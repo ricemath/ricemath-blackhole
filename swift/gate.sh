@@ -42,7 +42,7 @@ import subprocess
 import sys
 
 page = pathlib.Path("swift/README.md").read_text(encoding="utf-8")
-code = re.search(r"```swift\n(.*?)```", page, re.DOTALL)
+code = re.search(r"```swift\n(import RiceMathBlackhole\n.*?)```", page, re.DOTALL)
 shown = re.search(r"```text\n(.*?)```", page, re.DOTALL)
 if not code or not shown:
     sys.exit("swift/README.md: no example or no output block")
