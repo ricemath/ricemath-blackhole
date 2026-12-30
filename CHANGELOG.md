@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Swift package `RiceMathBlackhole` (`swift/`, Swift 6 on Linux): wrappers made by `tools/gen_swift.py` from the C header (throwing functions, `Double` and `Float` forms, `_u` and `_propagate` forms, batch calls, `Settings`), XCTest tests (coverage, replay of `tests/data`, errors, four threads), `swift/gate.sh` (run by `tools/gate.sh`; SKIPPED only when swift is missing) and the page `swift/README.md`, which is no longer in preparation.
 - Pages for Kotlin, PHP, Swift and Visual Basic (`kotlin/`, `php/`, `swift/`, `vb/`): each says the package is in preparation and names the page to use now; the Languages line links them, and `tools/gate.sh` runs a `gate.sh` of each folder when it exists.
 - A review (variable `SKYBUILD_REVIEW_BASE`) runs only the gate steps of the languages that the change touches (`tools/gate_scope.py`); the merge gate runs every step.
 - The wheels workflow `.github/workflows/wheels.yml` runs for a tag `py-v<version>` and its job `publish` uploads the wheels of pyrmathblackhole to PyPI with trusted publishing (`id-token`, environment `pypi`), after checking that each wheel has the version of the tag.
