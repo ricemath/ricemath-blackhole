@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- A review (variable `SKYBUILD_REVIEW_BASE`) runs only the gate steps of the languages that the change touches (`tools/gate_scope.py`); the merge gate runs every step.
 - The wheels workflow `.github/workflows/wheels.yml` runs for a tag `py-v<version>` and its job `publish` uploads the wheels of pyrmathblackhole to PyPI with trusted publishing (`id-token`, environment `pypi`), after checking that each wheel has the version of the tag.
 - The GitHub check runs in the shared tool image: job `gate` in `.github/workflows/ci.yml` runs `tools/gate.sh` in the image `ghcr.io/ricemath/ricemath-gate` (pinned by digest), and `.github/workflows/gate-setup.sh` fetches the crates of every tracked `Cargo.lock`.
 - GitHub gate job `gate` in `.github/workflows/ci.yml` runs only when the repository is public (`if: ${{ !github.event.repository.private }}`); on a private repository it shows as skipped, not failed. `tests/workflows.rs` checks that this is the only condition of the job and that no step hides a failure.
@@ -61,6 +62,7 @@
 - Module `orbit`: Kepler equation, true anomaly, sky offsets, radial velocity, Schwarzschild precession, redshift, Roemer and Shapiro delays; no new setting.
 
 ## Unreleased
+- A review (variable `SKYBUILD_REVIEW_BASE`) runs only the gate steps of the languages that the change touches (`tools/gate_scope.py`); the merge gate runs every step.
 - Ada crate `ricemath_blackhole` pins AUnit `^26.0.0` in `ada/alire.toml` (AUnit 27.0.0 crashes in its text reporter after the tests pass).
 - COBOL package in `cobol/` (GnuCOBOL, direct `CALL` of the C library): copybooks, the dispatcher `RMBDISP` for each function and form (plain, with settings, uncertain, propagate), the settings reader `RMBENV`, replay, invalid-input and settings tests, a coverage test of the C header, the user page `cobol/README.md`; `tools/gen_cobol.py`, `tools/cobol_test.sh`.
 
