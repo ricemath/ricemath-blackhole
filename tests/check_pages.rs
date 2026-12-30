@@ -72,5 +72,5 @@ fn check_pages_self_test_runs() {
         .arg("--self-test")
         .output()
         .unwrap();
-    assert!(out.status.success(), "{:?}", out);
+    assert!(out.status.success(), "{out:?}");
 }
