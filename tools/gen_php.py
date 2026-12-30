@@ -15,7 +15,6 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 HEADER = ROOT / "capi" / "include" / "ricemath_blackhole.h"
-SRC = ROOT / "php" / "src"
 README = ROOT / "php" / "README.md"
 MODULES = ("kerr", "accretion", "winds", "subgrid", "tde", "binary", "gw", "remnant", "orbit")
 BANNER = "Written by tools/gen_php.py from capi/include/ricemath_blackhole.h. DO NOT EDIT."
@@ -131,14 +130,6 @@ def short_of(func: Func) -> str:
     return base
 
 
-def module_of(func: Func) -> str:
-    """Return the module of a function, or batch."""
-    if func.form == "batch":
-        return "batch"
-    base = func.base
-    return next((m for m in MODULES if base.startswith(m + "_")), "settings")
-
-
 def declarations() -> str:
     """Return the C declarations for FFI::cdef: no comments, no preprocessor lines."""
     text = HEADER.read_text(encoding="utf-8")
@@ -248,8 +239,8 @@ def php_call(func: Func) -> tuple[str, str]:
 def doc_line(func: Func) -> str:
     """Return the one-line description of a method from the function specification."""
     spec = spec_of(short_of(func))
-    text = f"{spec.get('formula', short_of(func))}. Units: {spec.get('units', 'SI')}."
-    return text.replace("*/", "* /")
+    formula = spec.get("formula", short_of(func))
+    return f"{formula}. Units: {spec.get('units', 'SI')}.".replace("*/", "* /")
 
 
 def render_blackhole() -> str:
@@ -268,9 +259,11 @@ def render_blackhole() -> str:
             continue
         rtype, call = php_call(func)
         params = ", ".join(php_params(func))
-        out.append(f"    /** {doc_line(func)} */")
-        out.append(f"    public static function {func.name}({params}): {rtype}")
-        out.append(f"    {{\n        return {call};\n    }}\n")
+        out.extend((
+            f"    /** {doc_line(func)} */",
+            f"    public static function {func.name}({params}): {rtype}",
+            f"    {{\n        return {call};\n    }}\n",
+        ))
     out.append("}")
     return "\n".join(out) + "\n"
 
