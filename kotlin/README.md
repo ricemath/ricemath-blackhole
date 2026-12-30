@@ -49,7 +49,9 @@ fun main() {
 ```
 
 ```text
-OUTPUT
+4.233002529530825
+4.233002529530825 +- 0.03914788803437801
+OutOfRange spin
 ```
 
 Each function is a top-level function with the name of the C function without the prefix, for example

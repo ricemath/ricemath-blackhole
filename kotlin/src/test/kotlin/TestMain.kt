@@ -19,8 +19,8 @@ private fun require(ok: Boolean, message: () -> String) {
 
 /** The functions of the Kotlin wrapper, found by reflection on the generated file class. */
 private fun wrappers(): List<Method> =
-    Class.forName("com.ricemath.blackhole.kotlin.BlackholeKt").methods
-        .filter { !it.isSynthetic && !it.name.contains('$') }
+    Class.forName("com.ricemath.blackhole.kotlin.BlackholeKt").declaredMethods
+        .filter { java.lang.reflect.Modifier.isPublic(it.modifiers) && !it.isSynthetic && !it.name.contains('$') }
 
 /** A plain function: an optional mode key, doubles, and the optional Settings at the end. */
 private fun isPlain(m: Method): Boolean {
