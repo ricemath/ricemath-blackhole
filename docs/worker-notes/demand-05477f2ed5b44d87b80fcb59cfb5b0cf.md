@@ -3,3 +3,4 @@ Added Cargo.toml exclude for wheels_publish.rs; tests pass; running gate
 - 2026-12-30T02:34:05Z launcher: no commit for 60 s; 91 s elapsed. Files changed so far: Cargo.toml, docs/worker-notes/demand-05477f2ed5b44d87b80fcb59cfb5b0cf.md.
 - 2026-12-30T02:35:07Z launcher: no commit for 61 s; 153 s elapsed. Files changed so far: Cargo.toml, docs/worker-notes/demand-05477f2ed5b44d87b80fcb59cfb5b0cf.md.
 - 2026-12-30T02:36:20Z launcher: no commit for 62 s; 226 s elapsed. Files changed so far: Cargo.toml, docs/worker-notes/demand-05477f2ed5b44d87b80fcb59cfb5b0cf.md.
+gate progress noted
