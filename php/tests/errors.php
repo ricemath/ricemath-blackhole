@@ -62,7 +62,7 @@ $n += 3;
 // The _with form with the default settings gives the plain value.
 $a = Blackhole::kerr_gravitational_radius_with($settings, 4.0e6);
 require_ok($a === Blackhole::kerr_gravitational_radius(4.0e6), 'the _with form with the default settings');
-$key = Settings::info()[0]['key'];
+$key = "constants.gravitational_constant";
 $was = $settings->get($key);
 $settings->set($key, $was->value, $was->stdDev);
 require_ok($settings->get($key)->value === $was->value, 'set and get of one setting');
