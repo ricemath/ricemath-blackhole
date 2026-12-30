@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- PHP package `ricemath/blackhole` in `php/` (PHP 8.2 or later, `ext-ffi`, no other package; not published): one static method for each function of the C header with the `_u`, `_propagate` and batch forms, `Settings`, `BlackholeException` with the enum `Kind`, `tools/gen_php.py` (`--check` in `php/gate.sh`), replay and coverage tests in `php/tests/`, and the user page `php/README.md` with an example that the gate runs.
 - Pages for Kotlin, PHP, Swift and Visual Basic (`kotlin/`, `php/`, `swift/`, `vb/`): each says the package is in preparation and names the page to use now; the Languages line links them, and `tools/gate.sh` runs a `gate.sh` of each folder when it exists.
 - A review (variable `SKYBUILD_REVIEW_BASE`) runs only the gate steps of the languages that the change touches (`tools/gate_scope.py`); the merge gate runs every step.
 - The wheels workflow `.github/workflows/wheels.yml` runs for a tag `py-v<version>` and its job `publish` uploads the wheels of pyrmathblackhole to PyPI with trusted publishing (`id-token`, environment `pypi`), after checking that each wheel has the version of the tag.

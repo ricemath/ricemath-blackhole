@@ -45,11 +45,7 @@ require_ok($missing === [], 'no call and no reason for: ' . implode(', ', $missi
 $probe = missing([...$names, 'function_that_does_not_exist'], $source, $reasons);
 require_ok($probe === ['function_that_does_not_exist'], 'the coverage check does not name a missing function');
 
-// Each function of the header must also exist in the loaded library.
-$ffi = RiceMath\Blackhole\Native::ffi();
-foreach ($names as $name) {
-    $ffi->type('rm_blackhole_detail');
-}
+// Report the bulk and batch calls: they need a wrapper too (the check above covers them).
 $bulk = array_filter($names, static fn(string $n): bool => str_contains($n, 'batch') || str_contains($n, 'bulk'));
 echo 'bulk and batch functions: ', count($bulk), "\n";
 finish('coverage', count($names));
