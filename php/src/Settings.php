@@ -25,7 +25,7 @@ final class Settings
             Native::bad('settings', 'the alignment of the settings block is more than 8');
         }
         $block = $ffi->new('uint64_t[' . intdiv((int) $size->cdata + 7, 8) . ']');
-        $pointer = $ffi->cast('rm_blackhole_settings*', $block);
+        $pointer = $ffi->cast('rm_blackhole_settings*', \FFI::addr($block[0]));
         Native::run('settings_default', [$pointer]);
         return new self($block, $pointer);
     }
