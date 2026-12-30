@@ -54,6 +54,8 @@ def tables() -> list[str]:
 def shown() -> str:
     """Return the text of the baseline from its parts, when parts.py --write did not run."""
     spec = importlib.util.spec_from_file_location("parts", ROOT / "tools/parts.py")
+    if spec is None or spec.loader is None:
+        sys.exit("tools/parts.py: cannot load")
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module.joined(module.here(), module.text_of)["tools/lint/baseline.txt"]
