@@ -1,0 +1,22 @@
+batch_gw_frequency_hz	The Java package has no call for a whole column; call the function in a loop.
+batch_horizon_radius_rg	The Java package has no call for a whole column; call the function in a loop.
+batch_isco_efficiency	The Java package has no call for a whole column; call the function in a loop.
+batch_isco_radius_rg	The Java package has no call for a whole column; call the function in a loop.
+batch_orbital_frequency_hz	The Java package has no call for a whole column; call the function in a loop.
+batch_photon_orbit_radius_rg	The Java package has no call for a whole column; call the function in a loop.
+batch_strain_amplitude_face_on	The Java package has no call for a whole column; call the function in a loop.
+settings_align	Use the class Settings: it makes this call for you.
+settings_apply_env_text	Use the class Settings: it makes this call for you.
+settings_apply_env_var	Use the class Settings: it makes this call for you.
+settings_apply_yaml	Use the class Settings: it makes this call for you.
+settings_default	Use the class Settings: it makes this call for you.
+settings_fingerprint	Use the class Settings: it makes this call for you.
+settings_get	Use the class Settings: it makes this call for you.
+settings_info	Use the class Settings: it makes this call for you.
+settings_info_count	Use the class Settings: it makes this call for you.
+settings_set	Use the class Settings: it makes this call for you.
+settings_set_fraction	Use the class Settings: it makes this call for you.
+settings_set_named	Use the class Settings: it makes this call for you.
+settings_size	Use the class Settings: it makes this call for you.
+settings_validate	Use the class Settings: it makes this call for you.
+settings_yaml	Use the class Settings: it makes this call for you.
