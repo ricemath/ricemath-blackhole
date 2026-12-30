@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Visual Basic package (`vb/`): an example, a test program and the page `vb/README.md` over the C# assembly `Ricemath.Blackhole`; `vb/gate.sh` builds with warnings as errors, replays the reference data, checks the error kind and field, and runs the example of the page. It prints `SKIPPED: Visual Basic:` when dotnet is missing.
 - Kotlin package `com.ricemath.blackhole.kotlin` (`kotlin/`): a thin layer over the Java package with named and default arguments, written by `tools/gen_kotlin.py`; `kotlin/gate.sh` runs the coverage, replay, error and page tests. The page `kotlin/README.md` has the install steps, an example and the function table.
 - Pages for Kotlin, PHP, Swift and Visual Basic (`kotlin/`, `php/`, `swift/`, `vb/`): each says the package is in preparation and names the page to use now; the Languages line links them, and `tools/gate.sh` runs a `gate.sh` of each folder when it exists.
 - A review (variable `SKYBUILD_REVIEW_BASE`) runs only the gate steps of the languages that the change touches (`tools/gate_scope.py`); the merge gate runs every step.
