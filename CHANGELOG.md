@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Pages for Kotlin, PHP, Swift and Visual Basic (`kotlin/`, `php/`, `swift/`, `vb/`): each says the package is in preparation and names the page to use now; the Languages line links them, and `tools/gate.sh` runs a `gate.sh` of each folder when it exists.
 - A review (variable `SKYBUILD_REVIEW_BASE`) runs only the gate steps of the languages that the change touches (`tools/gate_scope.py`); the merge gate runs every step.
 - The wheels workflow `.github/workflows/wheels.yml` runs for a tag `py-v<version>` and its job `publish` uploads the wheels of pyrmathblackhole to PyPI with trusted publishing (`id-token`, environment `pypi`), after checking that each wheel has the version of the tag.
 - The GitHub check runs in the shared tool image: job `gate` in `.github/workflows/ci.yml` runs `tools/gate.sh` in the image `ghcr.io/ricemath/ricemath-gate` (pinned by digest), and `.github/workflows/gate-setup.sh` fetches the crates of every tracked `Cargo.lock`.

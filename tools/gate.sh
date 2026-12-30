@@ -123,6 +123,7 @@ python3 -I tools/gen_java.py --check
 step "Ada: made files"
 python3 -I tools/gen_ada.py --check
 step "Made files: pages"
+python3 -I tools/check_pages.py --self-test
 python3 -I tools/check_pages.py
 step "crate package: file list"
 echo "== crates.io package: file list and size"
@@ -485,4 +486,12 @@ nice -n 10 sh ada/gate.sh example
 step "cargo doc and build without default features"
 nice -n 10 cargo build --offline --locked -j 2 --no-default-features
 RUSTDOCFLAGS="-D warnings" nice -n 10 cargo doc --offline --locked -j 2 --no-deps --workspace
+step "Kotlin package tests"
+if [ -f kotlin/gate.sh ]; then bash kotlin/gate.sh; else echo "Kotlin: no kotlin/gate.sh, the package is in preparation"; fi
+step "PHP package tests"
+if [ -f php/gate.sh ]; then bash php/gate.sh; else echo "PHP: no php/gate.sh, the package is in preparation"; fi
+step "Swift package tests"
+if [ -f swift/gate.sh ]; then bash swift/gate.sh; else echo "Swift: no swift/gate.sh, the package is in preparation"; fi
+step "Visual Basic package tests"
+if [ -f vb/gate.sh ]; then bash vb/gate.sh; else echo "Visual Basic: no vb/gate.sh, the package is in preparation"; fi
 printf '\nGATE GREEN\n'
