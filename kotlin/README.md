@@ -199,26 +199,6 @@ this package does not have.
 
 | Function | Reason |
 |---|---|
-| `accretion_bondi_accretion_rate_msun_yr_propagate` | The Java package has no method for this function. |
-| `accretion_bondi_accretion_rate_msun_yr_u` | The Java package has no method for this function. |
-| `accretion_bondi_eigenvalue_propagate` | The Java package has no method for this function. |
-| `accretion_bondi_eigenvalue_u` | The Java package has no method for this function. |
-| `accretion_bondi_hoyle_lyttleton_rate_msun_yr_propagate` | The Java package has no method for this function. |
-| `accretion_bondi_hoyle_lyttleton_rate_msun_yr_u` | The Java package has no method for this function. |
-| `accretion_bondi_radius_propagate` | The Java package has no method for this function. |
-| `accretion_bondi_radius_u` | The Java package has no method for this function. |
-| `accretion_disc_viscous_time_yr_propagate` | The Java package has no method for this function. |
-| `accretion_disc_viscous_time_yr_u` | The Java package has no method for this function. |
-| `accretion_eddington_accretion_rate_msun_yr_propagate` | The Java package has no method for this function. |
-| `accretion_eddington_accretion_rate_msun_yr_u` | The Java package has no method for this function. |
-| `accretion_eddington_luminosity_erg_s_propagate` | The Java package has no method for this function. |
-| `accretion_eddington_luminosity_erg_s_u` | The Java package has no method for this function. |
-| `accretion_thin_disc_flux_propagate` | The Java package has no method for this function. |
-| `accretion_thin_disc_flux_u` | The Java package has no method for this function. |
-| `accretion_thin_disc_temperature_propagate` | The Java package has no method for this function. |
-| `accretion_thin_disc_temperature_u` | The Java package has no method for this function. |
-| `accretion_toomre_q_gas_propagate` | The Java package has no method for this function. |
-| `accretion_toomre_q_gas_u` | The Java package has no method for this function. |
 | `batch_gw_frequency_hz` | The Java package has no call for a whole column; call the function in a loop. |
 | `batch_horizon_radius_rg` | The Java package has no call for a whole column; call the function in a loop. |
 | `batch_isco_efficiency` | The Java package has no call for a whole column; call the function in a loop. |
@@ -226,74 +206,6 @@ this package does not have.
 | `batch_orbital_frequency_hz` | The Java package has no call for a whole column; call the function in a loop. |
 | `batch_photon_orbit_radius_rg` | The Java package has no call for a whole column; call the function in a loop. |
 | `batch_strain_amplitude_face_on` | The Java package has no call for a whole column; call the function in a loop. |
-| `binary_chirp_mass_msun_propagate` | The Java package has no method for this function. |
-| `binary_chirp_mass_msun_u` | The Java package has no method for this function. |
-| `binary_eccentricity_enhancement_propagate` | The Java package has no method for this function. |
-| `binary_eccentricity_enhancement_u` | The Java package has no method for this function. |
-| `binary_merger_time_yr_propagate` | The Java package has no method for this function. |
-| `binary_merger_time_yr_u` | The Java package has no method for this function. |
-| `binary_stellar_hardening_time_yr_propagate` | The Java package has no method for this function. |
-| `binary_stellar_hardening_time_yr_u` | The Java package has no method for this function. |
-| `gw_background_characteristic_strain_propagate` | The Java package has no method for this function. |
-| `gw_background_characteristic_strain_u` | The Java package has no method for this function. |
-| `gw_gw_frequency_hz_propagate` | The Java package has no method for this function. |
-| `gw_gw_frequency_hz_u` | The Java package has no method for this function. |
-| `gw_hellings_downs_propagate` | The Java package has no method for this function. |
-| `gw_hellings_downs_u` | The Java package has no method for this function. |
-| `gw_strain_amplitude_face_on_propagate` | The Java package has no method for this function. |
-| `gw_strain_amplitude_face_on_u` | The Java package has no method for this function. |
-| `kerr_gravitational_radius_propagate` | The Java package has no method for this function. |
-| `kerr_gravitational_radius_u` | The Java package has no method for this function. |
-| `kerr_horizon_radius_rg_propagate` | The Java package has no method for this function. |
-| `kerr_horizon_radius_rg_u` | The Java package has no method for this function. |
-| `kerr_isco_efficiency_propagate` | The Java package has no method for this function. |
-| `kerr_isco_efficiency_u` | The Java package has no method for this function. |
-| `kerr_isco_radius_rg_propagate` | The Java package has no method for this function. |
-| `kerr_isco_radius_rg_u` | The Java package has no method for this function. |
-| `kerr_orbit_specific_energy_propagate` | The Java package has no method for this function. |
-| `kerr_orbit_specific_energy_u` | The Java package has no method for this function. |
-| `kerr_orbital_frequency_hz_propagate` | The Java package has no method for this function. |
-| `kerr_orbital_frequency_hz_u` | The Java package has no method for this function. |
-| `kerr_photon_orbit_radius_rg_propagate` | The Java package has no method for this function. |
-| `kerr_photon_orbit_radius_rg_u` | The Java package has no method for this function. |
-| `kerr_radial_epicyclic_frequency_hz_propagate` | The Java package has no method for this function. |
-| `kerr_radial_epicyclic_frequency_hz_u` | The Java package has no method for this function. |
-| `kerr_spin_from_isco_efficiency_propagate` | The Java package has no method for this function. |
-| `kerr_spin_from_isco_efficiency_u` | The Java package has no method for this function. |
-| `kerr_vertical_epicyclic_frequency_hz_propagate` | The Java package has no method for this function. |
-| `kerr_vertical_epicyclic_frequency_hz_u` | The Java package has no method for this function. |
-| `orbit_eccentric_anomaly_rad_propagate` | The Java package has no method for this function. |
-| `orbit_eccentric_anomaly_rad_u` | The Java package has no method for this function. |
-| `orbit_orbital_period_yr_propagate` | The Java package has no method for this function. |
-| `orbit_orbital_period_yr_u` | The Java package has no method for this function. |
-| `orbit_radial_velocity_km_s_propagate` | The Java package has no method for this function. |
-| `orbit_radial_velocity_km_s_u` | The Java package has no method for this function. |
-| `orbit_relativistic_redshift_propagate` | The Java package has no method for this function. |
-| `orbit_relativistic_redshift_u` | The Java package has no method for this function. |
-| `orbit_roemer_delay_s_propagate` | The Java package has no method for this function. |
-| `orbit_roemer_delay_s_u` | The Java package has no method for this function. |
-| `orbit_schwarzschild_precession_rad_propagate` | The Java package has no method for this function. |
-| `orbit_schwarzschild_precession_rad_u` | The Java package has no method for this function. |
-| `orbit_shapiro_delay_s_propagate` | The Java package has no method for this function. |
-| `orbit_shapiro_delay_s_u` | The Java package has no method for this function. |
-| `orbit_sky_offset_east_arcsec_propagate` | The Java package has no method for this function. |
-| `orbit_sky_offset_east_arcsec_u` | The Java package has no method for this function. |
-| `orbit_sky_offset_north_arcsec_propagate` | The Java package has no method for this function. |
-| `orbit_sky_offset_north_arcsec_u` | The Java package has no method for this function. |
-| `orbit_true_anomaly_rad_propagate` | The Java package has no method for this function. |
-| `orbit_true_anomaly_rad_u` | The Java package has no method for this function. |
-| `remnant_final_mass_fraction_propagate` | The Java package has no method for this function. |
-| `remnant_final_mass_fraction_u` | The Java package has no method for this function. |
-| `remnant_final_spin_aligned_propagate` | The Java package has no method for this function. |
-| `remnant_final_spin_aligned_u` | The Java package has no method for this function. |
-| `remnant_final_spin_propagate` | The Java package has no method for this function. |
-| `remnant_final_spin_u` | The Java package has no method for this function. |
-| `remnant_qnm_frequency_hz_propagate` | The Java package has no method for this function. |
-| `remnant_qnm_frequency_hz_u` | The Java package has no method for this function. |
-| `remnant_qnm_quality_factor_propagate` | The Java package has no method for this function. |
-| `remnant_qnm_quality_factor_u` | The Java package has no method for this function. |
-| `remnant_recoil_speed_km_s_propagate` | The Java package has no method for this function. |
-| `remnant_recoil_speed_km_s_u` | The Java package has no method for this function. |
 | `settings_align` | Use the class Settings: it makes this call for you. |
 | `settings_apply_env_text` | Use the class Settings: it makes this call for you. |
 | `settings_apply_env_var` | Use the class Settings: it makes this call for you. |
@@ -309,42 +221,6 @@ this package does not have.
 | `settings_size` | Use the class Settings: it makes this call for you. |
 | `settings_validate` | Use the class Settings: it makes this call for you. |
 | `settings_yaml` | Use the class Settings: it makes this call for you. |
-| `subgrid_black_hole_growth_rate_msun_yr_propagate` | The Java package has no method for this function. |
-| `subgrid_black_hole_growth_rate_msun_yr_u` | The Java package has no method for this function. |
-| `subgrid_capped_bondi_rate_msun_yr_propagate` | The Java package has no method for this function. |
-| `subgrid_capped_bondi_rate_msun_yr_u` | The Java package has no method for this function. |
-| `subgrid_density_boost_factor_propagate` | The Java package has no method for this function. |
-| `subgrid_density_boost_factor_u` | The Java package has no method for this function. |
-| `subgrid_rotation_limited_accretion_factor_propagate` | The Java package has no method for this function. |
-| `subgrid_rotation_limited_accretion_factor_u` | The Java package has no method for this function. |
-| `subgrid_thermal_feedback_power_erg_s_propagate` | The Java package has no method for this function. |
-| `subgrid_thermal_feedback_power_erg_s_u` | The Java package has no method for this function. |
-| `tde_debris_energy_spread_propagate` | The Java package has no method for this function. |
-| `tde_debris_energy_spread_u` | The Java package has no method for this function. |
-| `tde_fallback_rate_msun_yr_propagate` | The Java package has no method for this function. |
-| `tde_fallback_rate_msun_yr_u` | The Java package has no method for this function. |
-| `tde_fallback_time_yr_propagate` | The Java package has no method for this function. |
-| `tde_fallback_time_yr_u` | The Java package has no method for this function. |
-| `tde_hills_mass_msun_propagate` | The Java package has no method for this function. |
-| `tde_hills_mass_msun_u` | The Java package has no method for this function. |
-| `tde_peak_fallback_eddington_ratio_propagate` | The Java package has no method for this function. |
-| `tde_peak_fallback_eddington_ratio_u` | The Java package has no method for this function. |
-| `tde_peak_fallback_rate_msun_yr_propagate` | The Java package has no method for this function. |
-| `tde_peak_fallback_rate_msun_yr_u` | The Java package has no method for this function. |
-| `tde_penetration_factor_propagate` | The Java package has no method for this function. |
-| `tde_penetration_factor_u` | The Java package has no method for this function. |
-| `tde_super_eddington_end_time_yr_propagate` | The Java package has no method for this function. |
-| `tde_super_eddington_end_time_yr_u` | The Java package has no method for this function. |
-| `tde_tidal_radius_propagate` | The Java package has no method for this function. |
-| `tde_tidal_radius_rg_propagate` | The Java package has no method for this function. |
-| `tde_tidal_radius_rg_u` | The Java package has no method for this function. |
-| `tde_tidal_radius_u` | The Java package has no method for this function. |
-| `winds_energy_driven_outflow_speed_km_s_propagate` | The Java package has no method for this function. |
-| `winds_energy_driven_outflow_speed_km_s_u` | The Java package has no method for this function. |
-| `winds_energy_driven_shell_speed_km_s_propagate` | The Java package has no method for this function. |
-| `winds_energy_driven_shell_speed_km_s_u` | The Java package has no method for this function. |
-| `winds_momentum_driven_critical_mass_msun_propagate` | The Java package has no method for this function. |
-| `winds_momentum_driven_critical_mass_msun_u` | The Java package has no method for this function. |
 
 <!-- end functions -->
 

@@ -110,7 +110,7 @@ def kotlin_name(name: str) -> str:
     return f"`{name}`" if name in KEYWORDS else name
 
 
-def kotlin_params(variant: Variant, settings: bool) -> list[str]:
+def kotlin_params(variant: Variant, *, settings: bool) -> list[str]:
     """Return the Kotlin argument texts of a function; Settings goes last with a default."""
     out = []
     for kind, name in variant.params:
@@ -128,7 +128,7 @@ def wrapper(function: Function) -> str:
     """Return the Kotlin text of one function."""
     variant = function.chosen()
     settings = function.has_settings()
-    params = kotlin_params(variant, settings)
+    params = kotlin_params(variant, settings=settings)
     names = [kotlin_name(n) for k, n in variant.params if k != "Settings"]
     call = (["settings"] if settings else []) + names
     out = ["/**", f" * {kdoc(function.doc)}", " *"]
@@ -150,7 +150,7 @@ def blackhole_file(functions: dict[str, Function]) -> str:
     """Return the text of Blackhole.kt."""
     head = (
         BANNER
-        + "@file:Suppress(\"ktlint\", \"FunctionName\", \"ConstructorParameterNaming\")\n\n"
+        + '@file:Suppress("ktlint", "FunctionName", "ConstructorParameterNaming")\n\n'
         + "package com.ricemath.blackhole.kotlin\n\n"
         + "import com.ricemath.blackhole.Blackhole as JavaBlackhole\n\n"
     )
@@ -186,7 +186,8 @@ def table_row(base: Function, forms: list[str]) -> str:
     variant = base.chosen()
     inputs = ", ".join(f"{n}: {TYPES[k]}" for k, n in variant.params if k != "Settings")
     result = TYPES[variant.result]
-    return f"| `{base.name}` | {cell(inputs)} | `{result}` | {', '.join(forms)} | {cell(base.doc)} |\n"
+    cells = [f"`{base.name}`", cell(inputs), f"`{result}`", ", ".join(forms), cell(base.doc)]
+    return "| " + " | ".join(cells) + " |\n"
 
 
 def forms_of(functions: dict[str, Function], name: str) -> list[str]:
@@ -229,7 +230,7 @@ def page_text(functions: dict[str, Function], java_names: set[str]) -> str:
 def outputs() -> dict[pathlib.Path, str]:
     """Return each file that this tool writes, with its text."""
     functions = parse_java(JAVA.read_text(encoding="utf-8"))
-    java_names = {n.removesuffix("_u").removesuffix("_propagate") for n in functions}
+    java_names = set(functions)
     return {
         OUT / "Blackhole.kt": blackhole_file(functions),
         OUT / "Types.kt": types_file(),
