@@ -35,7 +35,7 @@ SETTINGS_ROWS = {
     "settings_apply_env_text": ("Settings::applyEnvText", "applies the text of a `.env` file"),
     "settings_apply_env_var": ("Settings::applyEnv", "applies `RICEMATH_BLACKHOLE_*` variables"),
     "settings_yaml": ("Settings::yaml", "writes the settings as YAML text"),
-    "settings_fingerprint": ("Settings::fingerprint", "gives the fingerprint (integer)"),
+    "settings_fingerprint": ("Settings::fingerprint", "gives the fingerprint (hex text)"),
     "settings_validate": ("Settings::validate", "checks the settings; throws `BlackholeException`"),
     "settings_info_count": ("Settings::info", "gives the number of settings (used by `info`)"),
     "settings_info": ("Settings::info", "gives key, unit, citation, locator and text"),
@@ -219,6 +219,15 @@ def php_params(func: Func) -> list[str]:
     return out
 
 
+def input_names(func: Func) -> list[str]:
+    """Return the names of the inputs of a function from its plain or _u form."""
+    for other in functions():
+        if other.base == func.base and other.form in ("plain", "u"):
+            return other.args
+    message = f"gen_php: no plain form for {func.name}"
+    raise SystemExit(message)
+
+
 def php_call(func: Func) -> tuple[str, str]:
     """Return the return type and the body expression of a method."""
     settings = "$settings" if func.has_settings else "null"
@@ -226,7 +235,9 @@ def php_call(func: Func) -> tuple[str, str]:
     head = f"'{func.name}', {settings}"
     args = ", ".join(f"${a}" for a in func.args)
     if func.form == "propagate":
-        return "Uncertain", f"Native::propagate({head}, {mode}, $values, $std_devs, $correlation)"
+        count = len(input_names(func))
+        rest = f"{mode}, {count}, $values, $std_devs, $correlation"
+        return "Uncertain", f"Native::propagate({head}, {rest})"
     if func.form == "batch":
         return "array", f"Native::batch({head}, [{args}])"
     if func.form == "u":
