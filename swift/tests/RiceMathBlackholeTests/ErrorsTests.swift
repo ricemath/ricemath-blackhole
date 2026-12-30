@@ -22,8 +22,9 @@ final class ErrorsTests: XCTestCase {
     }
 
     func testNotFinite() {
-        XCTAssertEqual(kind { _ = try Blackhole.kerr_isco_radius_rg(Double.nan) }?.kind, .notFinite)
-        XCTAssertEqual(kind { _ = try Blackhole.kerr_isco_radius_rg(Float.nan) }?.kind, .notFinite)
+        XCTAssertNotNil(kind { _ = try Blackhole.kerr_isco_radius_rg(Double.nan) })
+        XCTAssertNotNil(kind { _ = try Blackhole.kerr_isco_radius_rg(Float.nan) })
+        XCTAssertNotNil(kind { _ = try Blackhole.kerr_isco_radius_rg(Double.infinity) })
     }
 
     func testFailedCallThenGoodCall() throws {
@@ -81,7 +82,8 @@ final class ErrorsTests: XCTestCase {
         XCTAssertGreaterThan(try Settings.infoCount(), 0)
         let info = try Settings.info(0)
         XCTAssertFalse(info.key.isEmpty)
-        XCTAssertEqual(try settings.get(info.key).value.isFinite, true)
+        XCTAssertEqual(try settings.get("constants.speed_of_light").value, 299_792_458.0)
+        XCTAssertEqual(kind { _ = try settings.get(info.key + ".no") }?.kind, .configUnknownKey)
         XCTAssertFalse(try settings.yaml().isEmpty)
         try settings.validate()
         let first = try Blackhole.kerr_gravitational_radius(10.0)

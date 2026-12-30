@@ -29,9 +29,24 @@ final class ReplayTests: XCTestCase {
                     continue
                 }
                 let mode = parts.count > 1 ? parts[1] : ""
-                let got = try (float ? call.float : call.double)(mode, inputs)
-                if reference.isFinite {
-                    XCTAssertTrue(Self.agrees(got, reference), "\(cells[0]) \(inputs): got \(got), reference \(reference)")
+                if float {
+                    // A Float input has an error of 6e-8; a row that this error moves out of the
+                    // tolerance with the Double call is not compared with the reference.
+                    let rounded = try call.double(mode, inputs.map { Double(Float($0)) })
+                    let got = try call.float(mode, inputs)
+                    XCTAssertTrue(Self.agrees(got, rounded), "\(cells[0]) \(inputs): Float \(got), Double \(rounded)")
+                    if reference.isFinite && !Self.agrees(rounded, reference) {
+                        skipped += 1
+                        continue
+                    }
+                    if reference.isFinite {
+                        XCTAssertTrue(Self.agrees(got, reference), "\(cells[0]) \(inputs): got \(got), reference \(reference)")
+                    }
+                } else {
+                    let got = try call.double(mode, inputs)
+                    if reference.isFinite {
+                        XCTAssertTrue(Self.agrees(got, reference), "\(cells[0]) \(inputs): got \(got), reference \(reference)")
+                    }
                 }
                 rows += 1
                 seen.insert(parts[0])
@@ -52,6 +67,6 @@ final class ReplayTests: XCTestCase {
     func testReplayFloat() throws {
         let result = try replay(float: true)
         XCTAssertGreaterThan(result.rows, 400, "too few reference rows replayed in float")
-        print("replay float: \(result.rows) rows, \(result.skipped) rows skipped (outside the range of Float)")
+        print("replay float: \(result.rows) rows, \(result.skipped) rows not compared with the reference (Float input rounding, or outside the range of Float)")
     }
 }

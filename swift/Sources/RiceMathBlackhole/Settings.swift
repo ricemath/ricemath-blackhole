@@ -135,8 +135,8 @@ public final class Settings: @unchecked Sendable {
             let status = buffer.withUnsafeMutableBufferPointer {
                 rm_blackhole_settings_yaml(pointer, $0.baseAddress, capacity, &needed, &detail)
             }
-            if status == 4 && needed > capacity {
-                capacity = needed
+            if status == 4 && needed + 1 > capacity {
+                capacity = needed + 1
                 continue
             }
             try Support.check(status, detail)
