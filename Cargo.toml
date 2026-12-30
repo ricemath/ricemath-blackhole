@@ -8,6 +8,7 @@ edition = "2024"
 rust-version = "1.85"
 description = "Formulas of black hole theory with cited, settable constants and uncertainty."
 license = "MIT OR Apache-2.0"
+repository = "https://github.com/ricemath/ricemath-blackhole"
 readme = "README.md"
 keywords = ["astronomy", "astrophysics", "black-hole", "kerr", "gravitational-waves"]
 categories = ["science", "mathematics", "no-std"]
