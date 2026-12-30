@@ -37,10 +37,15 @@ fn check_refuses_an_allow_attribute() {
         "Cargo.toml",
         "src/lib.rs",
         "tools/lint/check_lints.py",
-        "tools/lint/baseline.txt",
     ] {
         fs::copy(root().join(name), dir.join(name)).unwrap();
     }
+    let base = Command::new("python3")
+        .args(["-I", "tools/parts.py", "--show", "tools/lint/baseline.txt"])
+        .current_dir(root())
+        .output()
+        .expect("python3 runs");
+    fs::write(dir.join("tools/lint/baseline.txt"), base.stdout).unwrap();
     fs::write(
         dir.join("src/bad.rs"),
         format!("#[{}(dead_code)]\nfn f() {{}}\n", "allow"),

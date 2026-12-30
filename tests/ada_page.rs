@@ -5,6 +5,17 @@ fn read(path: &str) -> String {
     fs::read_to_string(format!("{}/{path}", env!("CARGO_MANIFEST_DIR"))).expect(path)
 }
 
+/// The text of a joined file, from `tools/parts.py`, also when `--write` never ran.
+fn shown(name: &str) -> String {
+    let out = std::process::Command::new("python3")
+        .args(["-I", "tools/parts.py", "--show", name])
+        .current_dir(env!("CARGO_MANIFEST_DIR"))
+        .output()
+        .expect("python3 runs");
+    assert!(out.status.success(), "parts.py --show {name} fails");
+    String::from_utf8_lossy(&out.stdout).into_owned()
+}
+
 fn has_word(text: &str, word: &str) -> bool {
     let w = |c: char| c.is_ascii_alphanumeric() || c == '_';
     text.match_indices(word).any(|(i, _)| {
@@ -66,7 +77,7 @@ fn other_languages_name_ada() {
 
 #[test]
 fn changelog_has_the_ada_page_line() {
-    assert!(read("CHANGELOG.md").contains("user page `ada/README.md`"));
+    assert!(shown("CHANGELOG.md").contains("user page `ada/README.md`"));
 }
 
 #[test]
