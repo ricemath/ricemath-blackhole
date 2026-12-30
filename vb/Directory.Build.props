@@ -1,0 +1,16 @@
+<Project>
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <OptionStrict>On</OptionStrict>
+    <OptionExplicit>On</OptionExplicit>
+    <OptionInfer>On</OptionInfer>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <RestoreSources></RestoreSources>
+    <UseAppHost>false</UseAppHost>
+    <IsPackable>false</IsPackable>
+    <RootNamespace></RootNamespace>
+    <VbOut>$(MSBuildThisFileDirectory)../target/vb/$(MSBuildProjectName)/</VbOut>
+    <BaseIntermediateOutputPath>$(VbOut)obj/</BaseIntermediateOutputPath>
+    <BaseOutputPath>$(VbOut)bin/</BaseOutputPath>
+  </PropertyGroup>
+</Project>
