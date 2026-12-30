@@ -2,6 +2,7 @@
   "name": "@ricemath/blackhole",
   "version": "0.1.0",
   "description": "Formulas of black hole theory with settable constants and uncertain numbers, for JavaScript and TypeScript (WebAssembly).",
+  "repository": { "type": "git", "url": "git+https://github.com/ricemath/ricemath-blackhole.git" },
   "type": "module",
   "main": "index.js",
   "module": "index.js",
