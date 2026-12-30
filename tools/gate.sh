@@ -125,9 +125,6 @@ step "Java: made files"
 python3 -I tools/gen_java.py --check
 step "Ada: made files"
 python3 -I tools/gen_ada.py --check
-step "Made files: pages"
-python3 -I tools/check_pages.py --self-test
-python3 -I tools/check_pages.py
 step "crate package: file list"
 echo "== crates.io package: file list and size"
 python3 -I - <<'EOF'
@@ -502,4 +499,7 @@ for part in tools/gate.d/[0-9][0-9]-*.sh; do
     [ -f "$part" ] || continue
     (. "./$part")
 done
+step "Made files: pages"
+python3 -I tools/check_pages.py --self-test
+python3 -I tools/check_pages.py
 printf '\nGATE GREEN\n'
