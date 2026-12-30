@@ -121,7 +121,7 @@ fn names_are_those_of_this_repository() {
     ] {
         assert!(wh.contains(n), "wheels.yml lacks {n}");
     }
-    assert!(!wh.contains("publish"), "wheels.yml must not publish");
+    assert!(wh.contains("publish:"), "wheels.yml lacks the job publish");
     let cr = get("c-release.yml");
     for n in [
         "LIB_CAPI_PACKAGE: ricemath-blackhole-capi",
