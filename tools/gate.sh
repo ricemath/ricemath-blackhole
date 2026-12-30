@@ -2,11 +2,25 @@
 # All checks are offline. Run from any directory.
 set -eu
 cd "$(dirname "$0")/.."
+# A review names the base commit of the change: the steps of the languages that the change does not
+# touch are left out first. When a step of this shorter gate fails, the whole gate decides.
+if [ "$#" -eq 0 ] && [ -n "${SKYBUILD_REVIEW_BASE:-}" ]; then
+  mkdir -p target
+  if python3 -I tools/gate_scope.py target/gate-scoped.sh; then
+    SCOPED=$(cat target/gate-scoped.sh)
+    if env -u SKYBUILD_REVIEW_BASE sh -c "$SCOPED" "$PWD/tools/gate.sh"; then exit 0; fi
+    printf '\n== A step of the shorter gate failed: the whole gate runs now\n'
+  fi
+  unset SKYBUILD_REVIEW_BASE
+fi
+step() { printf '\n== %s\n' "$1"; }
 export CARGO_NET_OFFLINE=true
 export RUSTUP_AUTO_INSTALL=0
 export RICEMATH_REPO_TESTS=1
 export PATH="$HOME/.cargo/bin:$PATH"
+step "Made files: third-party notices"
 python3 -I tools/third_party_notices.py --check
+step "Python: wheel licence files"
 python3 -I - <<'PY'
 import pathlib
 import os
@@ -46,6 +60,7 @@ with tempfile.TemporaryDirectory(prefix="blackhole-wheel-check-", dir="/tmp") as
                 sys.exit("wheel notice check: " + leaf + " differs from the root file")
 print("wheel licence files and NOTICE match root files")
 PY
+step "WebAssembly: npm licence files"
 if command -v npm >/dev/null 2>&1; then
     node - <<'JS'
 const fs = require('fs');
@@ -65,6 +80,7 @@ else
     echo "gate: missing tool: npm" >&2
     exit 1
 fi
+step "Made files: core snapshot, spec and number checks"
 python3 -I tools/check_core_snapshot.py --self-test
 python3 -I tools/check_core_snapshot.py
 python3 -I tools/check_spec_functions.py
@@ -72,26 +88,43 @@ python3 -I tools/check_exact_numbers.py --self-test
 python3 -I tools/check_exact_numbers.py
 python3 -I tools/list_uncertain_forms.py --check
 python3 -I tools/bibliography.py --check
+step "Made files: C API"
 python3 -I tools/gen_capi.py --check
+step "Python: made files"
 python3 -I tools/gen_pywrap.py --check
+step "WebAssembly: made files"
 python3 -I tools/gen_wasm.py --check
+step "R: made files"
 python3 -I tools/gen_rwrap.py --check
+step "COBOL: made files"
 python3 -I tools/gen_cobol.py --check
+step "Fortran: made files"
 python3 -I tools/gen_fortran.py --check
+step "Perl: made files"
 python3 -I tools/gen_perl.py --check
+step "MATLAB: made files"
 python3 -I tools/gen_matlab.py --check
+step "WebAssembly: JavaScript made files"
 python3 -I tools/gen_js.py --check
+step "Excel: made files"
 python3 -I tools/gen_excel.py --check
 
+step "C#: made files"
 python3 -I tools/gen_csharp.py --check
 
 
+step "XLL: made files"
 python3 -I tools/gen_excel_xll.py --check
+step "Go: made files"
 python3 -I tools/gen_go.py --check
 python3 -I tools/gen_go_forms.py --check
+step "Java: made files"
 python3 -I tools/gen_java.py --check
+step "Ada: made files"
 python3 -I tools/gen_ada.py --check
+step "Made files: pages"
 python3 -I tools/check_pages.py
+step "crate package: file list"
 echo "== crates.io package: file list and size"
 python3 -I - <<'EOF'
 """crates.io package: only the crate files, the required files, and a small archive."""
@@ -135,6 +168,7 @@ if size > LIMIT:
     sys.exit(f"crates.io package: archive is {size} bytes, more than {LIMIT}")
 print(f"crates.io package: {len(paths)} files, {size} bytes")
 EOF
+step "crate package: unpacked package tests"
 echo "== crates.io package: unpacked package tests with no python3, node or git"
 python3 -I - <<'EOF2'
 """Test the crate package as the user gets it: unpack it outside the repository, run cargo test there."""
@@ -201,6 +235,7 @@ print(f"package test: {total} tests passed in the unpacked package")
 if total == 0:
     sys.exit("package test: no test ran in the unpacked package")
 EOF2
+step "Made files: lint standard"
 echo "== lint standard v1: tables, exceptions, ruff"
 python3 -I tools/lint/check_lints.py
 if ! command -v ruff >/dev/null 2>&1; then
@@ -208,11 +243,14 @@ if ! command -v ruff >/dev/null 2>&1; then
     exit 1
 fi
 ruff check --no-cache --config tools/lint/ruff-baseline.toml tools tests
+step "cargo fmt"
 nice -n 10 cargo fmt --all --check
+step "cargo clippy and cargo test"
 nice -n 10 cargo clippy --offline --locked -j 2 --workspace --all-targets -- -D warnings
 nice -n 10 cargo test --offline --locked -j 2 --workspace
 nice -n 10 cargo clippy --offline --locked -j 2 -p ricemath-blackhole --all-targets --features simd -- -D warnings
 nice -n 10 cargo test --offline --locked -j 2 -p ricemath-blackhole --features simd
+step "no_std: build without the standard library"
 echo "== microcontroller: the library builds without the standard library"
 if ! rustup target list --installed | grep -qx thumbv7em-none-eabihf; then
     echo "gate: missing Rust target: thumbv7em-none-eabihf" >&2
@@ -220,6 +258,7 @@ if ! rustup target list --installed | grep -qx thumbv7em-none-eabihf; then
 fi
 nice -n 10 cargo build --offline --locked -j 2 -p ricemath-blackhole --no-default-features --target thumbv7em-none-eabihf
 nice -n 10 cargo build --offline --locked -j 2 -p ricemath-blackhole --no-default-features --features simd --target thumbv7em-none-eabihf
+step "ARM64 (NEON) kernels"
 echo "== ARM64 (NEON) kernels: tools and target"
 QEMU_BIN=""
 for candidate in qemu-aarch64 qemu-aarch64-static; do
@@ -246,6 +285,7 @@ CARGO_TARGET_AARCH64_UNKNOWN_LINUX_GNU_LINKER=aarch64-linux-gnu-gcc \
 CARGO_TARGET_AARCH64_UNKNOWN_LINUX_GNU_RUNNER="$QEMU_BIN -L /usr/aarch64-linux-gnu" \
     nice -n 10 cargo test --offline --locked -j 2 -p ricemath-blackhole --features simd \
     --target aarch64-unknown-linux-gnu --test batch --test batch_simd
+step "C library: smoke test and examples"
 echo "== C99 smoke test of the C library"
 nice -n 10 cargo build --offline --locked -j 2 -p ricemath-blackhole-capi
 SMOKE_DIR="$(mktemp -d)"
@@ -270,6 +310,7 @@ if not src or src.group(1) != open("capi/examples/batch.c").read():
 print("c-api example: output and code match docs/c-api.md")
 EOF
 nice -n 10 cargo test --offline --locked -j 2 -p ricemath-blackhole-capi --features simd --test batch_calls
+step "Python: package tests"
 echo "== Python package pyrmathblackhole: tests against the debug C library"
 if git ls-files python | grep -q '/_lib/.*\.\(so\|dylib\|dll\)$'; then
     echo "gate: a built library is a tracked file in python/" >&2
@@ -277,13 +318,16 @@ if git ls-files python | grep -q '/_lib/.*\.\(so\|dylib\|dll\)$'; then
 fi
 PYRMATHBLACKHOLE_LIB="${CARGO_TARGET_DIR:-target}/debug/libricemath_blackhole_capi.so" \
     python3 -I -m unittest discover -s python/tests
+step "Python: complete types"
 echo "== Python package pyrmathblackhole: each public name has a complete type"
 if ! command -v pyright >/dev/null 2>&1; then
     echo "gate: missing tool: pyright" >&2
     exit 1
 fi
 PYTHONPATH=python pyright --verifytypes pyrmathblackhole --ignoreexternal
+step "C library: smoke run"
 "$SMOKE_DIR/smoke"
+step "WebAssembly: build and replay"
 echo "== WebAssembly build: the file is built, not tracked; Node replays the reference files"
 if ! command -v node >/dev/null 2>&1; then
     echo "gate: missing tool: node" >&2
@@ -296,10 +340,13 @@ fi
 WASM_FILE="$(sh wasm/build.sh | tail -n 1)"
 nice -n 10 cargo run -q --offline --locked -j 2 -p ricemath-blackhole-wasm --example dump_bits -- . > "$SMOKE_DIR/bits.txt"
 node tools/wasm_replay.mjs "$WASM_FILE" "$SMOKE_DIR/bits.txt" .
+step "R: package"
 echo "== R package ricemathblackhole: install into a temporary library; testthat replays the reference files"
 sh tools/r_test.sh "$SMOKE_DIR/bits.txt"
+step "COBOL: package"
 echo "== COBOL package cobol/: GnuCOBOL build with -Wall, replay of the reference files, settings cases, example"
 sh tools/cobol_test.sh
+step "Fortran: package"
 echo "== Fortran package ricemath_blackhole: gfortran -std=f2018 -Wall -Wextra -Werror; fpm tests replay the reference files"
 for tool in gfortran fpm; do
     if ! command -v "$tool" >/dev/null 2>&1; then
@@ -333,12 +380,16 @@ if not out or out.group(1) != open(sys.argv[1]).read():
     sys.exit("fortran/README.md: the output block differs from the output of the example")
 print("fortran example: output and code match fortran/README.md")
 EOF
+step "Perl: package"
 echo "== Perl package Math::RiceMath::Blackhole: perltidy, perlcritic, build, prove (replay, errors, settings, coverage, page)"
 sh tools/perl_test.sh
+step "MATLAB: package"
 echo "== MATLAB package ricemath.blackhole: MEX build; Octave replays the reference files"
 sh tools/matlab_test.sh
+step "XLL: add-in"
 echo "== Excel add-in excel-xll: host test, README example, Windows build with mingw, exports"
 sh tools/excel_xll_test.sh
+step "WebAssembly: JavaScript package"
 echo "== JavaScript package @ricemath/blackhole: tsc strict, Node tests, README example"
 if ! command -v tsc >/dev/null 2>&1; then
     echo "gate: missing tool: tsc" >&2
@@ -347,6 +398,7 @@ fi
 tsc --noEmit --strict --checkJs --allowJs --target es2022 --module nodenext --moduleResolution nodenext \
     --lib es2022,dom wasm/js/test/api.test.js wasm/js/index.d.ts
 node wasm/js/test/run.mjs "$WASM_FILE" .
+step "Excel: Office.js package"
 echo "== Excel (Office.js) package excel/: tsc strict, Node tests (reference data, settings, coverage of the header, README example)"
 if ! node -e 'const [a, b] = process.versions.node.split(".").map(Number); process.exit(a > 22 || (a === 22 && b >= 18) ? 0 : 1)'; then
     echo "gate: node 22.18 or newer is needed for the tests of excel/" >&2
@@ -355,6 +407,7 @@ fi
 tsc -p excel/tsconfig.json
 node excel/test/run.ts "$WASM_FILE" .
 
+step "C#: assembly"
 echo "== C# assembly Ricemath.Blackhole: format, build with warnings as errors, tests, README example"
 if ! command -v dotnet >/dev/null 2>&1; then
     echo "gate: missing tool: dotnet" >&2
@@ -380,6 +433,7 @@ if not block or block.group(1) != open(sys.argv[1]).read():
 print("csharp example: output matches csharp/README.md")
 EOF2
 
+step "Go: format, vet, build, tests"
 echo "== Go port go/: gofmt, go vet, golangci-lint, build, go test -race"
 for tool in go gofmt golangci-lint; do
     if ! command -v "$tool" >/dev/null 2>&1; then
@@ -398,6 +452,7 @@ fi
     go build ./...
     go test -race -count=1 ./...
 )
+step "Go: coverage and example"
 echo "== Go port go/: header coverage, user page, README example"
 (
     cd go
@@ -418,12 +473,16 @@ if not out or out.group(1) != open(sys.argv[1]).read():
     sys.exit("go/README.md: the output block differs from the output of the example")
 print("go example: output and code match go/README.md")
 EOF
+step "Java: package"
 echo "== Java package com.ricemath.blackhole: javac -Xlint:all -Werror, javadoc doclint, test programs, README example"
 nice -n 10 sh tools/java_test.sh
+step "Ada: crate"
 echo "== Ada crate ricemath_blackhole: build with warnings as errors, AUnit tests"
 nice -n 10 sh ada/gate.sh
+step "Ada: README example"
 echo "== Ada README: build and run the example of ada/README.md, compare with its output block"
 nice -n 10 sh ada/gate.sh example
+step "cargo doc and build without default features"
 nice -n 10 cargo build --offline --locked -j 2 --no-default-features
 RUSTDOCFLAGS="-D warnings" nice -n 10 cargo doc --offline --locked -j 2 --no-deps --workspace
 printf '\nGATE GREEN\n'
