@@ -1,8 +1,8 @@
 """Check lint standard v1 (tables, unsafe policy, exceptions). --write makes the baseline."""
 
+import importlib.util
 import pathlib
 import re
-import subprocess
 import sys
 import tomllib
 
@@ -51,11 +51,12 @@ def tables() -> list[str]:
     return bad
 
 
-def shown():
+def shown() -> str:
     """Return the text of the baseline from its parts, when parts.py --write did not run."""
-    word = [sys.executable, "-I", str(ROOT / "tools/parts.py"), "--show", "tools/lint/baseline.txt"]
-    run = subprocess.run(word, capture_output=True, text=True, cwd=ROOT, check=False)
-    return run.stdout
+    spec = importlib.util.spec_from_file_location("parts", ROOT / "tools/parts.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module.joined(module.here(), module.text_of)["tools/lint/baseline.txt"]
 
 
 def main() -> None:

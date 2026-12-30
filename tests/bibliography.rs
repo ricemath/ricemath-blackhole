@@ -187,7 +187,11 @@ fn changed_made_file_is_written_again() {
     fs::write(&bib, format!("{text}% edited by hand\n")).unwrap();
     let (ok, out) = run(&dir, "--check");
     assert!(ok, "the check does not compare works.bib:\n{out}");
-    assert_eq!(fs::read_to_string(&bib).unwrap(), text, "the check writes works.bib again");
+    assert_eq!(
+        fs::read_to_string(&bib).unwrap(),
+        text,
+        "the check writes works.bib again"
+    );
 }
 
 #[test]

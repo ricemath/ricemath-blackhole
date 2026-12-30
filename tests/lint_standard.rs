@@ -33,11 +33,7 @@ fn check_refuses_an_allow_attribute() {
     let dir = std::env::temp_dir().join(format!("lint_standard_{}", std::process::id()));
     fs::create_dir_all(dir.join("tools/lint")).unwrap();
     fs::create_dir_all(dir.join("src")).unwrap();
-    for name in [
-        "Cargo.toml",
-        "src/lib.rs",
-        "tools/lint/check_lints.py",
-    ] {
+    for name in ["Cargo.toml", "src/lib.rs", "tools/lint/check_lints.py"] {
         fs::copy(root().join(name), dir.join(name)).unwrap();
     }
     let base = Command::new("python3")
