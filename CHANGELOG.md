@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- The wheels workflow `.github/workflows/wheels.yml` runs for a tag `py-v<version>` and its job `publish` uploads the wheels of pyrmathblackhole to PyPI with trusted publishing (`id-token`, environment `pypi`), after checking that each wheel has the version of the tag.
 - GitHub gate job `gate` in `.github/workflows/ci.yml` runs only when the repository is public (`if: ${{ !github.event.repository.private }}`); on a private repository it shows as skipped, not failed. `tests/workflows.rs` checks that this is the only condition of the job and that no step hides a failure.
 - README and the crate text of `src/lib.rs` show the dependency line for a system without the standard library, `ricemath-blackhole = { version = "0.1", default-features = false }`, and one sentence for each selectable feature (`std`, `simd`). A small `no_std` crate using this path dependency built for `thumbv7em-none-eabihf` with `cargo check --target thumbv7em-none-eabihf -j 2 --offline` (using a local patch for `ricemath-core`).
 - Release CI and the gate test the crate package as a user gets it: the package is unpacked outside the repository and `cargo test` runs there with no python3, node or git. Tests of the repository (ada_page, benchmarks_doc, bibliography, check_pages, cobol_coverage, exact_numbers, excel_xll_coverage, gitattributes, guide_numbers, guide_ratio, lint_standard, settings_data, workflows) are left out of the package; they and capi c_calls and library_soname still run in the gate only.
