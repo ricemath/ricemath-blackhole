@@ -1,4 +1,4 @@
-//! Checks of the PyPI publish job in .github/workflows/wheels.yml (text checks, no YAML parser).
+//! Checks of the `PyPI` publish job in `.github/workflows/wheels.yml` (text checks, no YAML parser).
 use std::fs;
 use std::path::PathBuf;
 
