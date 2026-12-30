@@ -27,18 +27,18 @@ SETTINGS_ROWS = {
     "settings_size": ("Settings::defaults", "the size of the settings block (internal)"),
     "settings_align": ("Settings::defaults", "the alignment of the settings block (internal)"),
     "settings_default": ("Settings::defaults", "makes the default settings"),
-    "settings_get": ("Settings::get", "reads one setting: `Measured` (value and standard deviation)"),
+    "settings_get": ("Settings::get", "reads one setting: `Measured` (value, deviation)"),
     "settings_set": ("Settings::set", "sets one setting: key, value, standard deviation"),
-    "settings_set_fraction": ("Settings::setFraction", "sets an exact setting: key, numerator, denominator"),
-    "settings_set_named": ("Settings::setNamed", "sets a setting to a named value: key, key of the set"),
-    "settings_apply_yaml": ("Settings::applyYaml", "applies a YAML text; gives the number of keys applied"),
+    "settings_set_fraction": ("Settings::setFraction", "sets an exact setting: key, num, den"),
+    "settings_set_named": ("Settings::setNamed", "sets a setting to a named value"),
+    "settings_apply_yaml": ("Settings::applyYaml", "applies a YAML text; gives the keys applied"),
     "settings_apply_env_text": ("Settings::applyEnvText", "applies the text of a `.env` file"),
-    "settings_apply_env_var": ("Settings::applyEnv", "applies the variables `RICEMATH_BLACKHOLE_*`"),
+    "settings_apply_env_var": ("Settings::applyEnv", "applies `RICEMATH_BLACKHOLE_*` variables"),
     "settings_yaml": ("Settings::yaml", "writes the settings as YAML text"),
-    "settings_fingerprint": ("Settings::fingerprint", "gives the fingerprint of the settings (integer)"),
+    "settings_fingerprint": ("Settings::fingerprint", "gives the fingerprint (integer)"),
     "settings_validate": ("Settings::validate", "checks the settings; throws `BlackholeException`"),
     "settings_info_count": ("Settings::info", "gives the number of settings (used by `info`)"),
-    "settings_info": ("Settings::info", "gives key, unit, citation, locator and text of each setting"),
+    "settings_info": ("Settings::info", "gives key, unit, citation, locator and text"),
 }
 
 
@@ -78,11 +78,9 @@ class Func:
         """Return the name without the suffixes _with, _u and _propagate."""
         name = self.name
         for suffix in ("_propagate", "_u"):
-            if self.form in ("u", "propagate") and name.endswith(suffix):
-                name = name[: -len(suffix)]
-        if name.endswith("_with"):
-            name = name[:-5]
-        return name
+            if self.form in ("u", "propagate"):
+                name = name.removesuffix(suffix)
+        return name.removesuffix("_with")
 
     @property
     def args(self) -> list[str]:
@@ -168,7 +166,8 @@ def kind_names() -> list[tuple[int, str]]:
     for name, value in re.findall(r"^#define RM_BLACKHOLE_(\w+) (\d+)$", text, re.MULTILINE):
         if name.startswith("WARNING_") or name in ("OK", "RICEMATH_BLACKHOLE_H"):
             continue
-        short = name.split("_", 1)[1] if name.startswith(("ERROR_", "UNCERTAIN_", "CONFIG_")) else name
+        prefixed = name.startswith(("ERROR_", "UNCERTAIN_", "CONFIG_"))
+        short = name.split("_", 1)[1] if prefixed else name
         case = camel(short)
         if case in seen:
             case = camel(name)
@@ -185,7 +184,7 @@ def render_kind() -> str:
     return (
         f"<?php\n// {BANNER}\n\ndeclare(strict_types=1);\n\nnamespace RiceMath\\Blackhole;\n\n"
         f"/** The kind of an error: the status of the C library. */\nenum Kind: int\n{{\n{body}\n\n"
-        "    /** Return the kind of a status; a status that this version does not know is Internal. */\n"
+        "    /** Return the kind of a status; an unknown status is Internal. */\n"
         "    public static function fromStatus(int $status): self\n    {\n"
         "        return self::tryFrom($status) ?? self::Internal;\n    }\n}\n"
     )
@@ -248,8 +247,8 @@ def render_blackhole() -> str:
         f"<?php\n// {BANNER}\n",
         "declare(strict_types=1);\n",
         "namespace RiceMath\\Blackhole;\n",
-        "/** One static method for each function of the C library (the name of the C function"
-        " without the prefix). */",
+        ("/** One static method for each function of the C library"
+         " (the C name without the prefix). */"),
         "final class Blackhole\n{",
         "    private function __construct()\n    {\n    }\n",
     ]
@@ -290,7 +289,9 @@ def table_row(group: list[Func]) -> str:
     if first.mode:
         inputs = "mode_key (string), " + inputs
     units = spec.get("units", "SI")
-    result = "array of float" if first.form == "batch" else "float; `Uncertain` for the forms with `_u`"
+    result = "float; `Uncertain` for `_u`"
+    if first.form == "batch":
+        result = "array of float"
     return (f"| `{shown}` | {cell(forms_of(group))} | {cell(inputs)} | {cell(units)} | "
             f"{cell(result)} |")
 
