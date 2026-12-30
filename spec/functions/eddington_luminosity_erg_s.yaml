@@ -1,0 +1,9 @@
+name: eddington_luminosity_erg_s
+signature: fn eddington_luminosity_erg_s(mass_msun: f64) -> Result<f64, Error>
+formula: "L = 4 pi G M m_p c mu_e / sigma_T, times 1e7 for erg/s"
+units: "mass in solar masses; result in erg/s"
+range: "mass_msun > 0"
+errors: "OutOfRange(mass_msun); NotFinite"
+settings: "electron_mean_molecular_weight, constants"
+derivatives: "dL/dM = L/M"
+citation: "Montesinos Armijo 2012 arXiv:1203.6851 Section 2.2 Eq. 44 (record eddington_pure_h); read: none; locator: missing"

@@ -1,0 +1,9 @@
+name: density_boost_factor
+signature: fn density_boost_factor(hydrogen_density_cm3: f64) -> Result<f64, Error>
+formula: "1 for n <= n*, else (n / n*)^slope"
+units: "n in hydrogen atoms for each cm^3; no unit for the result"
+range: "n > 0"
+errors: "OutOfRange(argument); NotFinite"
+settings: "density_boost (set; default bs09_boost; threshold_density_cm3 and slope)"
+derivatives: "d/dn = slope x / n above n*, else 0; d/dn* = -slope x / n*; d/dslope = x ln(n/n*); x = (n/n*)^slope"
+citation: "Booth and Schaye 2009 arXiv:0904.2572 Eq. 4 (record bs09_boost); Dubois et al. 2012 arXiv:1108.0110 Section 2.1.2 (record dubois12_boost). The value is continuous at n*; the derivative is not (seam)."

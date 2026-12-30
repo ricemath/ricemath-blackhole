@@ -1,0 +1,14 @@
+Package: ricemathblackhole
+Type: Package
+Title: Black Hole Astrophysics Functions with Uncertain Numbers
+Version: 0.1.0
+Authors@R: person("Kevin J.", "Rice", role = c("aut", "cre"), email = "noreply@example.invalid")
+Description: Vectorised functions for black hole astrophysics (Kerr metric, accretion, winds, sub-grid
+    models, tidal disruption, binaries, gravitational waves, remnants and orbits). The functions call
+    the C library of ricemath-blackhole, read a settings file, and give a standard deviation on request.
+License: MIT + file LICENSE
+Encoding: UTF-8
+Depends: R (>= 4.0.0)
+Suggests: testthat (>= 3.0.0)
+Config/testthat/edition: 3
+NeedsCompilation: yes

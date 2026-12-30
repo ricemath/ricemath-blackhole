@@ -1,0 +1,9 @@
+name: peak_fallback_eddington_ratio
+signature: fn peak_fallback_eddington_ratio(mass_msun: f64, star_mass_msun: f64, star_radius_rsun: f64) -> Result<f64, Error>
+formula: "peak / (L_Edd / (q c^2)), L_Edd = 4 pi G M m_p c mu_e / sigma_T"
+units: "as tidal_radius; result has no unit"
+range: "each argument > 0"
+errors: "OutOfRange(argument) (also for a setting); NotFinite"
+settings: "eddington_rate_efficiency, electron_mean_molecular_weight, and those of peak_fallback_rate_msun_yr"
+derivatives: "exponents of (M, m, R): (-3/2, 2, -3/2)"
+citation: "derived from the definition; rounded form: Stone and Metzger 2016 arXiv:1410.7772 (record stone_metzger16_peak_fallback_eddington); read: none; locator: missing"

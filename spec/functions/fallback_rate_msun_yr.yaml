@@ -1,0 +1,9 @@
+name: fallback_rate_msun_yr
+signature: fn fallback_rate_msun_yr(time_yr: f64, mass_msun: f64, star_mass_msun: f64, star_radius_rsun: f64) -> Result<f64, Error>
+formula: "h(t) = peak (t / t_fb)^(-n) for t >= t_fb, else 0"
+units: "time in years, star arguments as tidal_radius; result in solar masses for each year"
+range: "each argument > 0; seam at t = t_fb in the _u and _propagate forms"
+errors: "OutOfRange(argument) (also for a setting); NotFinite"
+settings: "fallback_decay_index, bound_debris_fraction, and those of fallback_time_yr"
+derivatives: "dh/dt = -n h / t; 0 before t_fb"
+citation: "Lodato, King and Pringle 2009 arXiv:0810.1288 (record lodato09_fallback_rate); read: none; locator: missing"

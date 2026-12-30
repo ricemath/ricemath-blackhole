@@ -1,0 +1,9 @@
+name: shapiro_delay_s
+signature: fn shapiro_delay_s(mass_msun: f64, eccentricity: f64, inclination_rad: f64, pericentre_rad: f64, eccentric_anomaly_rad: f64) -> Result<f64, Error>
+formula: "delay = -(2 G M / c^3) ln((r - z) / a) = -(2 G M / c^3) ln(1 - e cos E - sin i (sqrt(1 - e^2) sin E cos w + (cos E - e) sin w))"
+units: "mass in solar masses, angles in radians; result in seconds"
+range: "mass > 0, 0 <= e < 1, 0 <= i <= pi, other angles finite; NotFinite when the argument of the logarithm is 0 or less"
+errors: "OutOfRange(argument); NotFinite"
+settings: "constants.solar_mass_parameter, constants.speed_of_light"
+derivatives: "exact partial derivatives with respect to the five arguments; ddelay/dM = delay/M"
+citation: "derived from the definition; read: none; locator: missing"

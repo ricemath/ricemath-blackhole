@@ -1,0 +1,9 @@
+name: energy_driven_outflow_speed_km_s
+signature: fn energy_driven_outflow_speed_km_s(velocity_dispersion_km_s: f64, eddington_ratio: f64, gas_fraction_ratio: f64, adiabatic_index: f64) -> Result<f64, Error>
+formula: "v_out = (gamma + 1)/2 times the shell speed"
+units: "sigma in km/s; result in km/s"
+range: "each of the first three > 0; 1 <= adiabatic_index <= 5/3"
+errors: "OutOfRange(argument); NotFinite"
+settings: "radiative_efficiency, constants.speed_of_light"
+derivatives: "shell derivatives times (gamma + 1)/2; dv/dgamma = shell speed / 2"
+citation: "King and Pounds 2015 arXiv:1503.05206 (record kp15_outflow_velocity); read: none; locator: missing"

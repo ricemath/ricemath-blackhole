@@ -1,0 +1,9 @@
+name: orbit_specific_energy
+signature: fn orbit_specific_energy(spin: f64, radius_rg: f64) -> Result<f64, Error>
+formula: "(r^(3/2) - 2 r^(1/2) + a) / (r^(3/4) sqrt(r^(3/2) - 3 r^(1/2) + 2a))"
+units: "spin has no unit; radius in G M / c^2; result in units of the rest-mass energy"
+range: "-1 <= spin <= 1; radius above the photon orbit; a value above 1 is an unbound orbit"
+errors: "OutOfRange(spin or radius_rg)"
+settings: "none"
+derivatives: "exact partial derivatives for spin and radius_rg"
+citation: "Kerr metric in Boyer-Lindquist coordinates, energy of a circular equatorial timelike geodesic; derived from the definition of the function; read: none; locator: missing"

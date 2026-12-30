@@ -1,0 +1,9 @@
+name: disc_viscous_time_yr
+signature: fn disc_viscous_time_yr(mass_msun: f64, radius_rg: f64, viscosity_alpha: f64, aspect_ratio: f64) -> Result<f64, Error>
+formula: "t = R^2 / nu = 1 / (alpha (H/R)^2 Omega), Omega = sqrt(G M / R^3)"
+units: "mass in solar masses; radius in G M / c^2; result in Julian years"
+range: "mass > 0; radius > 0; 0 < alpha <= 1; 0 < aspect_ratio <= 1"
+errors: "OutOfRange(argument); NotFinite"
+settings: "constants"
+derivatives: "dt/dM = t/M; dt/dr = 3t/(2r); dt/dalpha = -t/alpha; dt/dh = -2t/h"
+citation: "alpha viscosity with nu = alpha c_s H; derived from the definition of the function; read: none; locator: missing"

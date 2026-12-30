@@ -1,0 +1,16 @@
+severity = 4
+theme = core
+verbose = 8
+
+[-ValuesAndExpressions::ProhibitMagicNumbers]
+[-Subroutines::RequireArgUnpacking]
+[-InputOutput::RequireBriefOpen]
+[-Variables::ProhibitPackageVars]
+[-Documentation::RequirePodSections]
+[-ValuesAndExpressions::ProhibitNoisyQuotes]
+[-RegularExpressions::RequireExtendedFormatting]
+[-RegularExpressions::RequireLineBoundaryMatching]
+[-RegularExpressions::RequireDotMatchAnything]
+[-Modules::RequireVersionVar]
+[-Modules::RequireEndWithOne]
+[-Modules::RequireExplicitPackage]

@@ -1,0 +1,85 @@
+[workspace]
+members = [".", "capi", "wasm"]
+
+[package]
+name = "ricemath-blackhole"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+description = "Formulas of black hole theory with cited, settable constants and uncertainty."
+license = "MIT OR Apache-2.0"
+readme = "README.md"
+keywords = ["astronomy", "astrophysics", "black-hole", "kerr", "gravitational-waves"]
+categories = ["science", "mathematics", "no-std"]
+include = [
+    "/src/**", "/tests/**", "/benches/**", "/examples/**", "/README.md", "/LICENSE-MIT",
+    "/LICENSE-APACHE", "/NOTICE", "/PROVENANCE.md", "/CHANGELOG.md",
+    "/CITATION.cff", "/Cargo.toml",
+    # The C library is its own crate.
+    "!/capi/**", "!/vendor/**", "!/wasm/**", "!/excel/**",
+    # Tests of the repository (they read spec/ or tools/); not in the package.
+    "!/tests/settings_data.rs", "!/tests/exact_numbers.rs", "!/tests/benchmarks_doc.rs", "!/tests/cobol_coverage.rs",
+    "!/tests/ada_page.rs", "!/tests/bibliography.rs", "!/tests/check_pages.rs", "!/tests/excel_xll_coverage.rs",
+    "!/tests/gitattributes.rs", "!/tests/guide_numbers.rs", "!/tests/guide_ratio.rs", "!/tests/lint_standard.rs",
+    "!/tests/workflows.rs",
+    # Support files that only those tests use.
+    "!/tests/tool_present/**", "!/tests/bibliography/**",
+]
+publish = false
+
+[lib]
+name = "ricemath_blackhole"
+
+[features]
+default = ["std"]
+# `std` adds `std::error::Error` for the error types. The mathematics is the same without it.
+std = []
+# Opt-in SIMD kernels for the batch calls. The results have the same bits as the scalar functions.
+simd = []
+
+[dependencies]
+libm = { version = "0.2", default-features = false }
+num_core = { package = "ricemath-core", version = "0.1.3" }
+
+[patch.crates-io]
+ricemath-core = { path = "vendor/generated/num-core" }
+
+[lints]
+workspace = true
+
+[workspace.lints.rust]
+rust_2018_idioms = { level = "deny", priority = -1 }
+missing_docs = "deny"
+missing_debug_implementations = "deny"
+unreachable_pub = "deny"
+trivial_casts = "deny"
+trivial_numeric_casts = "deny"
+unused_qualifications = "deny"
+unsafe_op_in_unsafe_fn = "deny"
+
+[workspace.lints.clippy]
+all = { level = "deny", priority = -1 }
+pedantic = { level = "deny", priority = -1 }
+many_single_char_names = "allow"
+allow_attributes = "deny"
+allow_attributes_without_reason = "deny"
+cognitive_complexity = "deny"
+dbg_macro = "deny"
+expect_used = "deny"
+float_cmp_const = "deny"
+indexing_slicing = "deny"
+lossy_float_literal = "deny"
+multiple_unsafe_ops_per_block = "deny"
+panic = "deny"
+print_stderr = "deny"
+print_stdout = "deny"
+std_instead_of_core = "deny"
+todo = "deny"
+undocumented_unsafe_blocks = "deny"
+unimplemented = "deny"
+unreachable = "deny"
+unwrap_used = "deny"
+
+[[bench]]
+name = "batch"
+harness = false

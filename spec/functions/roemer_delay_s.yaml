@@ -1,0 +1,9 @@
+name: roemer_delay_s
+signature: fn roemer_delay_s(semi_major_axis_au: f64, eccentricity: f64, inclination_rad: f64, pericentre_rad: f64, eccentric_anomaly_rad: f64) -> Result<f64, Error>
+formula: "delay = z / c, z = r sin i sin(w + f)"
+units: "a in au, angles in radians; result in seconds"
+range: "a > 0, 0 <= e < 1, 0 <= i <= pi, other angles finite"
+errors: "OutOfRange(argument); NotFinite"
+settings: "constants.astronomical_unit, constants.speed_of_light"
+derivatives: "exact partial derivatives with respect to the five arguments"
+citation: "derived from the definition; read: none; locator: missing"

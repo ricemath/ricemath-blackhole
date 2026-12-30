@@ -1,0 +1,9 @@
+name: tidal_radius_rg
+signature: fn tidal_radius_rg(mass_msun: f64, star_mass_msun: f64, star_radius_rsun: f64) -> Result<f64, Error>
+formula: "r_t c^2 / (G M)"
+units: "as tidal_radius; result has no unit"
+range: "each argument > 0"
+errors: "OutOfRange(argument) (also for a setting); NotFinite"
+settings: "tidal_radius_structure_factor, constants.solar_radius, constants.speed_of_light, constants.solar_mass_parameter"
+derivatives: "dx/dM = -2x/(3M); dx/dm = -x/(3m); dx/dR = x/R"
+citation: "derived from the definitions; read: none; locator: missing"

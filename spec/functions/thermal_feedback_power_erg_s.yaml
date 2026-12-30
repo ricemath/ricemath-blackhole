@@ -1,0 +1,9 @@
+name: thermal_feedback_power_erg_s
+signature: fn thermal_feedback_power_erg_s(accretion_rate_msun_yr: f64) -> Result<f64, Error>
+formula: "eps_f eps_r Mdot c^2; Mdot is the rate at which gas flows to the hole, before the radiated part is taken off"
+units: "Mdot in solar masses for each year; result in erg/s"
+range: "Mdot >= 0"
+errors: "OutOfRange(argument); NotFinite"
+settings: "thermal_feedback (set; default bs09_feedback; radiative_efficiency and coupling_efficiency); constants"
+derivatives: "d/dMdot = eps_f eps_r c^2 (solar mass / year) in erg/s"
+citation: "Booth and Schaye 2009 arXiv:0904.2572 Eq. 6 (record bs09_feedback); Springel, Di Matteo and Hernquist 2005 arXiv:astro-ph/0411108 Eq. 34 (record sdh05_feedback)"

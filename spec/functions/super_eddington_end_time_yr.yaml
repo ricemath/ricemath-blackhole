@@ -1,0 +1,9 @@
+name: super_eddington_end_time_yr
+signature: fn super_eddington_end_time_yr(mass_msun: f64, star_mass_msun: f64, star_radius_rsun: f64) -> Result<f64, Error>
+formula: "t_edd = t_fb ratio^(1/n)"
+units: "as tidal_radius; result in years"
+range: "each argument > 0; the Eddington ratio of the peak at least 1"
+errors: "OutOfRange(argument) (also for a setting); OutOfRange(mass_msun) when the Eddington ratio of the peak is below 1; NotFinite"
+settings: "as peak_fallback_eddington_ratio"
+derivatives: "from the product of powers"
+citation: "derived from the definition; rounded form: Stone and Metzger 2016 arXiv:1410.7772 (record stone_metzger16_eddington_duration); read: none; locator: missing"

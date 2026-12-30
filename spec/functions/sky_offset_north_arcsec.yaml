@@ -1,0 +1,9 @@
+name: sky_offset_north_arcsec
+signature: fn sky_offset_north_arcsec(semi_major_axis_arcsec: f64, eccentricity: f64, inclination_rad: f64, node_rad: f64, pericentre_rad: f64, eccentric_anomaly_rad: f64) -> Result<f64, Error>
+formula: "north = r (cos(node) cos u - sin(node) sin u cos i), u = w + f, r = a (1 - e cos E)"
+units: "a and result in arcseconds, angles in radians"
+range: "a > 0, 0 <= e < 1, 0 <= i <= pi, other angles finite"
+errors: "OutOfRange(argument); NotFinite"
+settings: "none"
+derivatives: "exact partial derivatives with respect to the six arguments; d(north)/d(node) = -east"
+citation: "derived from the definition; read: none; locator: missing"

@@ -1,0 +1,3 @@
+# The gate sets both variables: the include folder of the C library and the static library file.
+PKG_CPPFLAGS = -I$(RMB_CAPI_INCLUDE)
+PKG_LIBS = $(RMB_CAPI_LIB) -lpthread -ldl -lm

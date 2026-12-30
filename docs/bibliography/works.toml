@@ -1,0 +1,231 @@
+# Works cited by the register. See docs/bibliography/README.md for the form.
+
+[edgar2004]
+kind = "paper"
+authors = ["Edgar, R."]
+title = "A review of Bondi–Hoyle–Lyttleton accretion"
+year = 2004
+container = "New Astronomy Reviews"
+volume = "48"
+issue = "10"
+pages = "843-859"
+doi = "10.1016/j.newar.2004.06.001"
+checked = "Crossref register, 2026-12-25"
+
+[yuan2014]
+kind = "paper"
+authors = ["Yuan, F.", "Narayan, R."]
+title = "Hot Accretion Flows Around Black Holes"
+year = 2014
+container = "Annual Review of Astronomy and Astrophysics"
+volume = "52"
+issue = "1"
+pages = "529-588"
+doi = "10.1146/annurev-astro-082812-141003"
+checked = "Crossref register, 2026-12-25"
+
+[mandel2021]
+kind = "paper"
+authors = ["Mandel, I."]
+title = "An Accurate Analytical Fit to the Gravitational-wave Inspiral Duration for Eccentric Binaries"
+year = 2021
+container = "Research Notes of the AAS"
+volume = "5"
+issue = "10"
+pages = "223"
+doi = "10.3847/2515-5172/ac2d35"
+checked = "Crossref register, 2026-12-25"
+
+[barausse2009]
+kind = "paper"
+authors = ["Barausse, E.", "Rezzolla, L."]
+title = "PREDICTING THE DIRECTION OF THE FINAL SPIN FROM THE COALESCENCE OF TWO BLACK HOLES"
+year = 2009
+container = "The Astrophysical Journal"
+volume = "704"
+issue = "1"
+pages = "L40-L44"
+doi = "10.1088/0004-637x/704/1/l40"
+checked = "Crossref register, 2026-12-25"
+
+[barausse2012]
+kind = "paper"
+authors = ["Barausse, E.", "Morozova, V.", "Rezzolla, L."]
+title = "ON THE MASS RADIATED BY COALESCING BLACK HOLE BINARIES"
+year = 2012
+container = "The Astrophysical Journal"
+volume = "758"
+issue = "1"
+pages = "63"
+doi = "10.1088/0004-637x/758/1/63"
+checked = "Crossref register, 2026-12-25"
+
+[berti2006]
+kind = "paper"
+authors = ["Berti, E.", "Cardoso, V.", "Will, C. M."]
+title = "Gravitational-wave spectroscopy of massive black holes with the space interferometer LISA"
+year = 2006
+container = "Physical Review D"
+volume = "73"
+issue = "6"
+doi = "10.1103/physrevd.73.064030"
+checked = "Crossref register, 2026-12-25"
+
+[gerosa2016]
+kind = "paper"
+authors = ["Gerosa, D.", "Kesden, M."]
+title = "precession: Dynamics of spinning black-hole binaries with python"
+year = 2016
+container = "Physical Review D"
+volume = "93"
+issue = "12"
+doi = "10.1103/physrevd.93.124066"
+checked = "Crossref register, 2026-12-25"
+
+[booth2009]
+kind = "paper"
+authors = ["Booth, C. M.", "Schaye, J."]
+title = "Cosmological simulations of the growth of supermassive black holes and feedback from active galactic nuclei: method and tests"
+year = 2009
+container = "Monthly Notices of the Royal Astronomical Society"
+volume = "398"
+issue = "1"
+pages = "53-74"
+doi = "10.1111/j.1365-2966.2009.15043.x"
+checked = "Crossref register, 2026-12-25"
+
+[dubois2012]
+kind = "paper"
+authors = ["Dubois, Y.", "Devriendt, J.", "Slyz, A.", "Teyssier, R."]
+title = "Self-regulated growth of supermassive black holes by a dual jet-heating active galactic nucleus feedback mechanism: methods, tests and implications for cosmological simulations: AGN feedback for cosmological simulations"
+year = 2012
+container = "Monthly Notices of the Royal Astronomical Society"
+volume = "420"
+issue = "3"
+pages = "2662-2683"
+doi = "10.1111/j.1365-2966.2011.20236.x"
+checked = "Crossref register, 2026-12-25"
+
+[springel2005]
+kind = "paper"
+authors = ["Springel, V.", "Di Matteo, T.", "Hernquist, L."]
+title = "Modelling feedback from stars and black holes in galaxy mergers"
+year = 2005
+container = "Monthly Notices of the Royal Astronomical Society"
+volume = "361"
+issue = "3"
+pages = "776-794"
+doi = "10.1111/j.1365-2966.2005.09238.x"
+checked = "Crossref register, 2026-12-25"
+
+[schaye2015]
+kind = "paper"
+authors = ["Schaye, J.", "Crain, R. A.", "Bower, R. G.", "Furlong, M. et al."]
+title = "The EAGLE project: simulating the evolution and assembly of galaxies and their environments"
+year = 2014
+container = "Monthly Notices of the Royal Astronomical Society"
+volume = "446"
+issue = "1"
+pages = "521-554"
+doi = "10.1093/mnras/stu2058"
+checked = "Crossref register, 2026-12-25"
+
+[gezari2021]
+kind = "paper"
+authors = ["Gezari, S."]
+title = "Tidal Disruption Events"
+year = 2021
+container = "Annual Review of Astronomy and Astrophysics"
+volume = "59"
+issue = "1"
+pages = "21-58"
+doi = "10.1146/annurev-astro-111720-030029"
+checked = "Crossref register, 2026-12-25"
+
+[stone2016]
+kind = "paper"
+authors = ["Stone, N. C.", "Metzger, B. D."]
+title = "Rates of stellar tidal disruption as probes of the supermassive black hole mass function"
+year = 2015
+container = "Monthly Notices of the Royal Astronomical Society"
+volume = "455"
+issue = "1"
+pages = "859-883"
+doi = "10.1093/mnras/stv2281"
+checked = "Crossref register, 2026-12-25"
+
+[lodato2009]
+kind = "paper"
+authors = ["Lodato, G.", "King, A. R.", "Pringle, J. E."]
+title = "Stellar disruption by a supermassive black hole: is the light curve really proportional to t −5/3 ?"
+year = 2009
+container = "Monthly Notices of the Royal Astronomical Society"
+volume = "392"
+issue = "1"
+pages = "332-340"
+doi = "10.1111/j.1365-2966.2008.14049.x"
+checked = "Crossref register, 2026-12-25"
+
+[king2015]
+kind = "paper"
+authors = ["King, A.", "Pounds, K."]
+title = "Powerful Outflows and Feedback from Active Galactic Nuclei"
+year = 2015
+container = "Annual Review of Astronomy and Astrophysics"
+volume = "53"
+issue = "1"
+pages = "115-154"
+doi = "10.1146/annurev-astro-082214-122316"
+checked = "Crossref register, 2026-12-25"
+
+[zubovas2012]
+kind = "paper"
+authors = ["Zubovas, K.", "King, A."]
+title = "CLEARING OUT A GALAXY"
+year = 2012
+container = "The Astrophysical Journal"
+volume = "745"
+issue = "2"
+pages = "L34"
+doi = "10.1088/2041-8205/745/2/l34"
+checked = "Crossref register, 2026-12-25"
+
+[abramowicz2013]
+kind = "paper"
+authors = ["Abramowicz, M. A.", "Fragile, P. C."]
+title = "Foundations of Black Hole Accretion Disk Theory"
+year = 2013
+container = "Living Reviews in Relativity"
+volume = "16"
+pages = "1"
+url = "https://arxiv.org/abs/1104.5499"
+checked = "2026-12-26"
+
+[romano2024]
+kind = "paper"
+authors = ["Romano, J. D.", "Allen, B."]
+title = "Answers to frequently asked questions about the pulsar timing array Hellings and Downs curve"
+year = 2024
+container = "Classical and Quantum Gravity"
+url = "https://arxiv.org/abs/2308.05847"
+checked = "2026-12-26"
+
+[enoki2007]
+kind = "paper"
+authors = ["Enoki, M.", "Nagashima, M."]
+title = "The Effect of Orbital Eccentricity on Gravitational Wave Background Radiation from Supermassive Black Hole Binaries"
+year = 2007
+container = "Progress of Theoretical Physics"
+url = "https://arxiv.org/abs/astro-ph/0609377"
+checked = "2026-12-26"
+
+[stairs2003]
+kind = "paper"
+authors = ["Stairs, I. H."]
+title = "Testing General Relativity with Pulsar Timing"
+year = 2003
+container = "Living Reviews in Relativity"
+volume = "6"
+pages = "5"
+url = "https://arxiv.org/abs/astro-ph/0307536"
+checked = "2026-12-26"

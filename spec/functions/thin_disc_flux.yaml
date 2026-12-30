@@ -1,0 +1,9 @@
+name: thin_disc_flux
+signature: fn thin_disc_flux(mass_msun: f64, accretion_rate_msun_yr: f64, radius_rg: f64, inner_radius_rg: f64) -> Result<f64, Error>
+formula: "F = 3 G M Mdot / (8 pi R^3) (1 - sqrt(r_in / r)), R = r G M / c^2"
+units: "mass in solar masses; rate in solar masses for each year; radii in G M / c^2; result in W/m^2"
+range: "mass > 0; rate >= 0; inner_radius_rg >= 1; radius_rg >= inner_radius_rg"
+errors: "OutOfRange(argument); NotFinite"
+settings: "constants"
+derivatives: "dF/dM = -2F/M; dF/dMdot = F/Mdot; dF/dr = F0 (3.5 s - 3)/r; dF/dr_in = -F0/(2 s r) with s = sqrt(r_in/r)"
+citation: "steady Newtonian thin disc with no torque at the inner edge; derived from the definition of the function; read: none; locator: missing"

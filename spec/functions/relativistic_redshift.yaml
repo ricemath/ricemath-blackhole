@@ -1,0 +1,9 @@
+name: relativistic_redshift
+signature: fn relativistic_redshift(mass_msun: f64, semi_major_axis_au: f64, eccentricity: f64, eccentric_anomaly_rad: f64) -> Result<f64, Error>
+formula: "z = G M / (r c^2) + v^2 / (2 c^2) = (G M / c^2) (2/r - 1/(2a))"
+units: "mass in solar masses, a in au; result has no dimension"
+range: "mass > 0, a > 0, 0 <= e < 1, E finite"
+errors: "OutOfRange(argument); NotFinite"
+settings: "constants.solar_mass_parameter, constants.speed_of_light, constants.astronomical_unit"
+derivatives: "dz/dM = z/M; dz/da = -z/a; exact derivatives with respect to e and E"
+citation: "derived from the definition; read: none; locator: missing"

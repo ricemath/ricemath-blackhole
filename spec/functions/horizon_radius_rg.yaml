@@ -1,0 +1,9 @@
+name: horizon_radius_rg
+signature: fn horizon_radius_rg(spin: f64) -> Result<f64, Error>
+formula: "1 + sqrt((1 - a)(1 + a))"
+units: "spin has no unit; result in G M / c^2"
+range: "-1 <= spin <= 1"
+errors: "OutOfRange(spin)"
+settings: "none"
+derivatives: "-a / sqrt(1 - a^2); infinite at spin 1 and -1"
+citation: "Kerr metric in Boyer-Lindquist coordinates, outer horizon of the Kerr metric; derived from the definition of the function; read: none; locator: missing"

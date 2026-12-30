@@ -1,0 +1,9 @@
+name: qnm_frequency_hz
+signature: fn qnm_frequency_hz(mode: &QuasinormalMode, mass_final_msun: f64, spin_final: f64) -> Result<f64, Error>
+formula: "f = F c^3 / (2 pi G M_f), F = f1 + f2 (1 - j)^f3, G M_f = solar_mass_parameter * mass"
+units: "mass in solar masses (in the frame of the hole: times (1 + z)); result in Hz"
+range: "mass above 0; 0 <= spin_final < 1; warning outside_calibration above the range of the mode (0.99)"
+errors: "OutOfRange(argument); NotFinite"
+settings: "quasinormal_mode (default berti06_l2_m2_n0), constants.speed_of_light, solar_mass_parameter"
+derivatives: "dF/dj = -f2 f3 (1-j)^(f3-1); f ~ 1/mass; derivatives for the three coefficients and the constants"
+citation: "Berti, Cardoso & Will 2006 Phys. Rev. D 73, 064030 arXiv:gr-qc/0512160 Eq. E1 and Tables VIII to X (records berti06_qnm_fit_form, berti06_qnm_table_l2, _l3, _l4; read: direct); work: berti2006"

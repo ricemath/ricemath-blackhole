@@ -1,0 +1,9 @@
+name: capped_bondi_rate_msun_yr
+signature: fn capped_bondi_rate_msun_yr(mass_msun: f64, density: f64, sound_speed: f64, relative_speed: f64, boost_factor: f64) -> Result<f64, Error>
+formula: "min(boost_factor * Bondi-Hoyle-Lyttleton rate, Eddington accretion rate)"
+units: "mass in solar masses; density in kg/m^3; speeds in m/s; result in solar masses for each year"
+range: "mass, density, sound_speed, boost_factor > 0; relative_speed >= 0"
+errors: "OutOfRange(argument); NotFinite"
+settings: "bondi_hoyle_factor, eddington_rate_efficiency, electron_mean_molecular_weight, constants"
+derivatives: "derivatives of the smaller branch; seam at the cap"
+citation: "Booth and Schaye 2009 arXiv:0904.2572 (record bs09_accretion); cap derived; read: none; locator: missing"

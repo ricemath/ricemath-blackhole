@@ -1,0 +1,9 @@
+name: gw_frequency_hz
+signature: fn gw_frequency_hz(orbital_period_yr: f64, redshift: f64) -> Result<f64, Error>
+formula: "f = 2 / (P (1 + z))"
+units: "period in years (frame of the source), result in hertz"
+range: "period > 0, redshift >= 0"
+errors: "OutOfRange(argument); NotFinite"
+settings: "constants.julian_year"
+derivatives: "df/dP = -f/P; df/dz = -f/(1 + z)"
+citation: "derived from the definition; read: none; locator: missing"

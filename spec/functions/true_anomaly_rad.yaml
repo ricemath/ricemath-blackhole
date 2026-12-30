@@ -1,0 +1,9 @@
+name: true_anomaly_rad
+signature: fn true_anomaly_rad(eccentric_anomaly_rad: f64, eccentricity: f64) -> Result<f64, Error>
+formula: "f = E + 2 atan(b sin E / (1 - b cos E)), b = e / (1 + sqrt(1 - e^2))"
+units: "radians"
+range: "E finite, 0 <= e < 1"
+errors: "OutOfRange(argument); NotFinite"
+settings: "none"
+derivatives: "df/dE = sqrt(1 - e^2)/(1 - e cos E); df/de = sin E/((1 - e cos E) sqrt(1 - e^2))"
+citation: "derived from the definition; read: none; locator: missing"

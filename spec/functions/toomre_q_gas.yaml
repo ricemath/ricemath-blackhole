@@ -1,0 +1,9 @@
+name: toomre_q_gas
+signature: fn toomre_q_gas(sound_speed: f64, epicyclic_frequency: f64, surface_density: f64) -> Result<f64, Error>
+formula: "Q = c_s kappa / (pi G Sigma)"
+units: "sound speed in m/s; kappa in rad/s; Sigma in kg/m^2; no unit"
+range: "each argument > 0"
+errors: "OutOfRange(argument); NotFinite"
+settings: "constants.gravitational_constant"
+derivatives: "dQ/dx = +-Q/x"
+citation: "Toomre stability of a thin gas disc; derived from the definition of the function; read: none; locator: missing"

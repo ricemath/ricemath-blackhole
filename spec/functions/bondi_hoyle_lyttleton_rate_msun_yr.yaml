@@ -1,0 +1,9 @@
+name: bondi_hoyle_lyttleton_rate_msun_yr
+signature: fn bondi_hoyle_lyttleton_rate_msun_yr(mass_msun: f64, density: f64, sound_speed: f64, relative_speed: f64) -> Result<f64, Error>
+formula: "Mdot = f pi (G M)^2 rho / (c_s^2 + v^2)^(3/2)"
+units: "mass in solar masses; density in kg/m^3; speeds in m/s; result in solar masses for each year"
+range: "mass, density, sound_speed > 0; relative_speed >= 0"
+errors: "OutOfRange(argument); NotFinite"
+settings: "bondi_hoyle_factor, constants"
+derivatives: "dMdot/dc_s = -3 Mdot c_s/(c_s^2+v^2); /dv = -3 Mdot v/(c_s^2+v^2)"
+citation: "Edgar 2004 arXiv:astro-ph/0406166 Eqs. 31, 32 (record edgar04_bhl_interpolation); read: none; locator: missing; work: edgar2004"

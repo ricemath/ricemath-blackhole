@@ -1,0 +1,9 @@
+name: radial_velocity_km_s
+signature: fn radial_velocity_km_s(mass_msun: f64, semi_major_axis_au: f64, eccentricity: f64, inclination_rad: f64, pericentre_rad: f64, eccentric_anomaly_rad: f64) -> Result<f64, Error>
+formula: "dz/dt = K (cos(w + f) + e cos w), K = sin i sqrt(G M / (a (1 - e^2)))"
+units: "mass in solar masses, a in au, angles in radians; result in km/s, positive away from the observer"
+range: "mass > 0, a > 0, 0 <= e < 1, 0 <= i <= pi, other angles finite"
+errors: "OutOfRange(argument); NotFinite"
+settings: "constants.solar_mass_parameter, constants.astronomical_unit"
+derivatives: "exact partial derivatives with respect to the six arguments; dv/dM = v/(2M); dv/da = -v/(2a)"
+citation: "derived from the definition; read: none; locator: missing"

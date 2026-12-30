@@ -1,0 +1,9 @@
+name: orbital_period_yr
+signature: fn orbital_period_yr(mass_msun: f64, semi_major_axis_au: f64) -> Result<f64, Error>
+formula: "P = 2 pi sqrt(a^3 / (G M))"
+units: "mass in solar masses, a in au; result in Julian years"
+range: "mass > 0, a > 0"
+errors: "OutOfRange(argument); NotFinite"
+settings: "constants.solar_mass_parameter, constants.astronomical_unit, constants.julian_year"
+derivatives: "dP/dM = -P/(2M); dP/da = 3P/(2a)"
+citation: "derived from the definition; read: none; locator: missing"

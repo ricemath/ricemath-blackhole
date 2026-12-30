@@ -1,0 +1,19 @@
+{
+  "name": "@ricemath/blackhole",
+  "version": "0.1.0",
+  "description": "Formulas of black hole theory with settable constants and uncertain numbers, for JavaScript and TypeScript (WebAssembly).",
+  "type": "module",
+  "main": "index.js",
+  "module": "index.js",
+  "types": "index.d.ts",
+  "exports": {
+    ".": { "types": "./index.d.ts", "default": "./index.js" },
+    "./blackhole.wasm": "./blackhole.wasm"
+  },
+  "files": ["index.js", "functions.js", "index.d.ts", "blackhole.wasm", "README.md", "LICENSE-MIT", "LICENSE-APACHE", "NOTICE"],
+  "license": "MIT OR Apache-2.0",
+  "author": "Kevin J. Rice",
+  "sideEffects": false,
+  "private": true,
+  "keywords": ["astronomy", "black-hole", "kerr", "gravitational-waves", "webassembly"]
+}

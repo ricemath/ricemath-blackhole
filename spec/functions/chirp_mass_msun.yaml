@@ -1,0 +1,9 @@
+name: chirp_mass_msun
+signature: fn chirp_mass_msun(mass1_msun: f64, mass2_msun: f64) -> Result<f64, Error>
+formula: "Mc = (m1 m2)^(3/5) / (m1 + m2)^(1/5)"
+units: "masses and result in solar masses"
+range: "each mass > 0"
+errors: "OutOfRange(argument); NotFinite"
+settings: "none"
+derivatives: "dMc/dm_i = Mc (3/(5 m_i) - 1/(5 (m1 + m2)))"
+citation: "derived from the definition; read: none; locator: missing"

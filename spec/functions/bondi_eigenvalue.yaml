@@ -1,0 +1,9 @@
+name: bondi_eigenvalue
+signature: fn bondi_eigenvalue(adiabatic_index: f64) -> Result<f64, Error>
+formula: "ln(lambda) = -2 ln 2 - (2 - 3 d) ln(1 - 3 d / 2) / (2 d), d = gamma - 1; series near d = 0"
+units: "no unit"
+range: "1 <= adiabatic_index <= 5/3 (nearest f64)"
+errors: "OutOfRange(adiabatic_index)"
+settings: "none"
+derivatives: "dln(lambda)/dgamma = (3 d + 2 ln(1 - 3d/2)) / (2 d^2); -(9/8) lambda at 1; not finite at 5/3"
+citation: "steady spherical inflow of a polytropic gas; derived from the definition of the function; read: none; locator: missing"

@@ -1,0 +1,9 @@
+name: peak_fallback_rate_msun_yr
+signature: fn peak_fallback_rate_msun_yr(mass_msun: f64, star_mass_msun: f64, star_radius_rsun: f64) -> Result<f64, Error>
+formula: "(n - 1) w m / t_fb"
+units: "as tidal_radius; result in solar masses for each year"
+range: "each argument > 0"
+errors: "OutOfRange(argument) (also for a setting); NotFinite"
+settings: "fallback_decay_index, bound_debris_fraction, and those of fallback_time_yr"
+derivatives: "exponents of (M, m, R): (-1/2, 2, -3/2)"
+citation: "derived from the definition; read: none; locator: missing"

@@ -1,0 +1,15 @@
+name = "ricemath_blackhole"
+description = "Black hole formulas with cited, settable constants"
+version = "0.1.0-dev"
+licenses = "MIT OR Apache-2.0"
+authors = ["Kevin J. Rice"]
+project-files = ["ricemath_blackhole.gpr"]
+
+[build-switches]
+"*".ada_version = "Ada2022"
+"*".style_checks = "No"
+"*".compile_checks = "Warnings"
+
+[[depends-on]]
+# AUnit 27.0.0 crashes in its text reporter after the tests pass.
+aunit = "^26.0.0"

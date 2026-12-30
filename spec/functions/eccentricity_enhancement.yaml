@@ -1,0 +1,9 @@
+name: eccentricity_enhancement
+signature: fn eccentricity_enhancement(eccentricity: f64) -> Result<f64, Error>
+formula: "F(e) = (1 + 73/24 e^2 + 37/96 e^4) / (1 - e^2)^(7/2)"
+units: "no unit"
+range: "0 <= e < 1"
+errors: "OutOfRange(eccentricity); NotFinite"
+settings: "none"
+derivatives: "dF/de = (73/12 e + 37/24 e^3) / (1 - e^2)^(7/2) + 7 e F / (1 - e^2)"
+citation: "derived from the orbit average of the quadrupole power of a Kepler orbit; read: none; locator: missing"

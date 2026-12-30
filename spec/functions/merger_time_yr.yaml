@@ -1,0 +1,9 @@
+name: merger_time_yr
+signature: fn merger_time_yr(mass1_msun: f64, mass2_msun: f64, semi_major_axis_pc: f64, eccentricity: f64) -> Result<f64, Error>
+formula: "T = T_c (1 + c1 e^n1 + c2 e^n2 + c3 e^n3) (1 - e^2)^(7/2), T_c = (5/256) c^5 a^4 / (G^3 m1 m2 M)"
+units: "masses in solar masses, a in parsec; result in years"
+range: "masses and a > 0, 0 <= e < 1; warning outside_calibration for e outside the range of the set"
+errors: "OutOfRange(argument) (also eccentric_merger_time for a set outside its range); NotFinite"
+settings: "eccentric_merger_time (default mandel21_merger_time_fit), constants.solar_mass_parameter, speed_of_light, parsec, julian_year"
+derivatives: "dT/dm1 = -T (1/m1 + 1/M); dT/dm2 = -T (1/m2 + 1/M); dT/da = 4T/a; dT/de = T (f'/f - 7e/(1 - e^2)); at e = 0 the set is not used"
+citation: "Mandel 2021 RNAAS arXiv:2110.09254 (v3) Eq. 5 (record mandel21_merger_time_fit; read: direct); T_c derived from the quadrupole formula; fit error below 3 % for e up to 0.99999; work: mandel2021"

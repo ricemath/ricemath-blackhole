@@ -1,0 +1,16 @@
+Makefile.PL
+MANIFEST
+README.md
+lib/Math/RiceMath/Blackhole.pm
+lib/Math/RiceMath/Blackhole/Error.pm
+lib/Math/RiceMath/Blackhole/Functions.pm
+lib/Math/RiceMath/Blackhole/Settings.pm
+lib/Math/RiceMath/Blackhole/Uncertain.pm
+lib/Math/RiceMath/Blackhole/Measured.pm
+t/lib/RmbTest.pm
+t/01-reference.t
+t/02-errors.t
+t/03-uncertain.t
+t/04-settings.t
+t/05-coverage.t
+t/06-readme.t

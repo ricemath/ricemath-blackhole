@@ -1,0 +1,9 @@
+name: bondi_accretion_rate_msun_yr
+signature: fn bondi_accretion_rate_msun_yr(mass_msun: f64, density: f64, sound_speed: f64, adiabatic_index: f64) -> Result<f64, Error>
+formula: "Mdot = 4 pi lambda (G M)^2 rho / c_s^3"
+units: "mass in solar masses; density in kg/m^3; sound speed in m/s; result in solar masses for each year"
+range: "mass, density, sound_speed > 0; 1 <= adiabatic_index <= 5/3"
+errors: "OutOfRange(argument); NotFinite"
+settings: "constants"
+derivatives: "dMdot/dM = 2 Mdot/M; /drho = Mdot/rho; /dc_s = -3 Mdot/c_s; /dgamma = Mdot dln(lambda)/dgamma"
+citation: "steady spherical inflow of a polytropic gas; derived from the definition of the function; read: none; locator: missing"

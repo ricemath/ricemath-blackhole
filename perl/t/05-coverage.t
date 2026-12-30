@@ -1,0 +1,65 @@
+use strict;
+use warnings;
+use Test::More;
+use FindBin;
+use lib "$FindBin::Bin/lib";
+use File::Spec;
+use RmbTest qw( repo_root header_functions );
+use Math::RiceMath::Blackhole ':all';
+
+# Reads the names from the C header. Each function and each form (plain, _u, _propagate) must be in perl/,
+# or perl/README.md names it with a reason.
+sub readme_text {
+    my $path = File::Spec->catfile(repo_root(), 'perl', 'README.md');
+    open my $fh, '<', $path or die "cannot read $path: $!";
+    local $/ = undef;
+    my $text = <$fh>;
+    close $fh or die "cannot close $path: $!";
+    return $text;
+}
+
+# $have: {name => {plain, u, propagate}} of what perl/ has. Returns the list of missing "name form" texts.
+sub missing_forms {
+    my ($header, $have, $readme) = @_;
+    my @missing;
+    for my $name (sort keys %{$header}) {
+        for my $form (sort keys %{$header->{$name}}) {
+            next if $form eq 'with';                           # the plain form with settings is the plain form
+            next if $have->{$name} && $have->{$name}{$form};
+            my $reason = $readme =~ /^- `\Q$name\E` \(\Q$form\E\): (?!not written yet)\S.*$/m;
+            push @missing, "$name ($form)" unless $reason;
+        }
+    }
+    return @missing;
+}
+
+my $header = header_functions();
+cmp_ok(scalar keys %{$header}, '>', 0, 'the header has functions');
+
+my %have;
+for my $name (keys %Math::RiceMath::Blackhole::FN) {
+    my $defined = Math::RiceMath::Blackhole->can($name);
+    $have{$name} = {plain => $defined, u => $defined, propagate => $defined};
+}
+my @gone = missing_forms($header, \%have, readme_text());
+is_deeply(\@gone, [], 'perl/ has each function and each form of the header');
+
+# A copy of the table without one function: the check fails and names it.
+my ($victim) = sort keys %have;
+my %copy = %have;
+delete $copy{$victim};
+my @missing = missing_forms($header, \%copy, readme_text());
+ok(scalar @missing,                             'a copy without one function fails');
+ok((grep { index($_, $victim) == 0 } @missing), "the failure names $victim");
+
+# "not written yet" is not a reason.
+my @bad = missing_forms($header, \%copy, "- `$victim` (plain): not written yet\n");
+ok((grep { index($_, $victim) == 0 } @bad), 'not written yet is not a reason');
+my @ok = missing_forms($header, \%copy,
+    "- `$victim` (plain): needs a file system\n- `$victim` (u): the same\n- `$victim` (propagate): the same\n");
+ok(!(grep { index($_, $victim) == 0 } @ok), 'a README line with a reason is accepted');
+
+# Each function of perl/ is a function of the header.
+my @extra = grep { !$header->{$_} } sort keys %have;
+is_deeply(\@extra, [], 'perl/ has no function that the header does not have');
+done_testing;

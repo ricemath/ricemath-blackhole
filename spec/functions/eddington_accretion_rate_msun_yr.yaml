@@ -1,0 +1,9 @@
+name: eddington_accretion_rate_msun_yr
+signature: fn eddington_accretion_rate_msun_yr(mass_msun: f64) -> Result<f64, Error>
+formula: "Mdot = L_Edd / (eta c^2), in solar masses for each Julian year"
+units: "mass in solar masses; result in solar masses for each year"
+range: "mass_msun > 0"
+errors: "OutOfRange(mass_msun); NotFinite"
+settings: "electron_mean_molecular_weight, eddington_rate_efficiency, constants"
+derivatives: "dMdot/dM = Mdot/M"
+citation: "Yuan and Narayan 2014 arXiv:1401.0586 Section 1 (records yn14_mdot_edd, eddington_kappa); derived from the definition of the function; read: none; locator: missing; work: yuan2014"

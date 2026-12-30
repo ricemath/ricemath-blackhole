@@ -1,0 +1,9 @@
+name: hills_mass_msun
+signature: fn hills_mass_msun(star_mass_msun: f64, star_radius_rsun: f64) -> Result<f64, Error>
+formula: "G M_H = eta (R c^2 / x)^(3/2) / sqrt(G m)"
+units: "star mass in solar masses, radius in solar radii; result in solar masses"
+range: "each argument > 0"
+errors: "OutOfRange(argument) (also for a setting); NotFinite"
+settings: "tidal_radius_structure_factor, hills_critical_radius_rg, constants.solar_radius, constants.speed_of_light, constants.solar_mass_parameter"
+derivatives: "dM_H/dm = -M_H/(2m); dM_H/dR = 3 M_H/(2R)"
+citation: "Stone and Metzger 2016 arXiv:1410.7772 (record stone_metzger16_hills_mass); read: none; locator: missing"

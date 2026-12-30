@@ -1,0 +1,9 @@
+name: schwarzschild_precession_rad
+signature: fn schwarzschild_precession_rad(mass_msun: f64, semi_major_axis_au: f64, eccentricity: f64) -> Result<f64, Error>
+formula: "d(w) = 6 pi G M / (c^2 a (1 - e^2)) per orbit"
+units: "mass in solar masses, a in au; result in radians"
+range: "mass > 0, a > 0, 0 <= e < 1"
+errors: "OutOfRange(argument); NotFinite"
+settings: "constants.solar_mass_parameter, constants.speed_of_light, constants.astronomical_unit"
+derivatives: "dd/dM = d/M; dd/da = -d/a; dd/de = 2 e d/(1 - e^2)"
+citation: "derived from the definition; read: none; locator: missing"

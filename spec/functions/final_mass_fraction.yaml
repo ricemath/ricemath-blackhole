@@ -1,0 +1,9 @@
+name: final_mass_fraction
+signature: fn final_mass_fraction(mass_ratio: f64, spin1_parallel: f64, spin2_parallel: f64) -> Result<f64, Error>
+formula: "M_f / M = 1 - E_rad / M, E_rad / M = nu (1 - E_ISCO(at)) + 4 nu^2 (4 p0 + 16 p1 at (at + 1) + E_ISCO(at) - 1), at = (chi1 + q^2 chi2) / (1 + q)^2, E_ISCO = sqrt(1 - 2 / (3 r))"
+units: "dimensionless"
+range: "0 < q <= 1; each parallel spin from -1 to 1"
+errors: "OutOfRange(argument); NotFinite"
+settings: "radiated_energy (default bmr12_radiated_energy_equal_mass)"
+derivatives: "exact; dE_ISCO/dat from the implicit derivative of at = (sqrt(r)/3)(4 - sqrt(3 r - 2)); r by Newton steps for |at| below 1/2"
+citation: "Barausse, Morozova & Rezzolla 2012 ApJ arXiv:1206.3803 Eqs. 13, 18 (record bmr12_radiated_energy_general; read: direct); E_ISCO derived from the definition (read: none, locator: missing); work: barausse2012"

@@ -1,0 +1,9 @@
+name: rotation_limited_accretion_factor
+signature: fn rotation_limited_accretion_factor(sound_speed: f64, rotation_speed: f64, viscosity_parameter: f64) -> Result<f64, Error>
+formula: "min(1, (c_s / V_phi)^3 / C_visc)"
+units: "speeds in one unit; no unit for the result"
+range: "each argument > 0"
+errors: "OutOfRange(argument); NotFinite"
+settings: "none"
+derivatives: "d/dc_s = 3x/c_s; d/dV = -3x/V; d/dC = -x/C below 1, else 0; x = (c_s/V)^3/C"
+citation: "Schaye et al. 2015 arXiv:1407.7040 (record eagle_accretion); read: none; locator: missing"

@@ -1,0 +1,9 @@
+name: tidal_radius
+signature: fn tidal_radius(mass_msun: f64, star_mass_msun: f64, star_radius_rsun: f64) -> Result<f64, Error>
+formula: "r_t = R (eta^2 M / m)^(1/3)"
+units: "masses in solar masses, radius in solar radii; result in metres"
+range: "each argument > 0"
+errors: "OutOfRange(argument) (also for a setting); NotFinite"
+settings: "tidal_radius_structure_factor, constants.solar_radius"
+derivatives: "dr/dM = r/(3M); dr/dm = -r/(3m); dr/dR = r/R"
+citation: "Gezari 2021 arXiv:2104.14580 (record gezari21_tidal_radius_eta); Stone and Metzger 2016 arXiv:1410.7772 (record stone_metzger16_tidal_radius); read: none; locator: missing"

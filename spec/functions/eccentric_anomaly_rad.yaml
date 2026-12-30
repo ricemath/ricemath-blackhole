@@ -1,0 +1,9 @@
+name: eccentric_anomaly_rad
+signature: fn eccentric_anomaly_rad(mean_anomaly_rad: f64, eccentricity: f64) -> Result<f64, Error>
+formula: "E - e sin E = m"
+units: "radians"
+range: "m finite, 0 <= e < 1"
+errors: "OutOfRange(argument); NotFinite"
+settings: "none"
+derivatives: "dE/dm = 1/(1 - e cos E); dE/de = sin E/(1 - e cos E)"
+citation: "derived from the definition; read: none; locator: missing"

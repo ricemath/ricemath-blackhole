@@ -1,0 +1,9 @@
+name: horizon_radius_rg_batch
+signature: fn horizon_radius_rg_batch(spin: &[f64], out: &mut [f64]) -> Result<(), BatchError>
+formula: "out[i] = horizon_radius_rg(spin at i); the same bits as the plain function"
+units: "the units of the plain function, element by element"
+range: "all slices have the same length; each element has the range of the plain function"
+errors: "BatchError::Length(argument) writes nothing; BatchError::Element(index, error) for the first invalid element, whose result is NaN"
+settings: "the settings of the plain function"
+derivatives: "none"
+citation: "defined by the plain function horizon_radius_rg; read: none; locator: missing"

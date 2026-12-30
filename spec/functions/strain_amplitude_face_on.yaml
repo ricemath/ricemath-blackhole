@@ -1,0 +1,9 @@
+name: strain_amplitude_face_on
+signature: fn strain_amplitude_face_on(chirp_mass_msun: f64, gw_frequency_hz: f64, distance_mpc: f64) -> Result<f64, Error>
+formula: "h0 = 4 (G Mc)^(5/3) (pi f)^(2/3) / (c^4 D)"
+units: "chirp mass in solar masses, frequency in hertz, distance in megaparsec; result has no unit"
+range: "each argument > 0"
+errors: "OutOfRange(argument); NotFinite"
+settings: "constants.solar_mass_parameter, speed_of_light, parsec"
+derivatives: "dh/dMc = 5h/(3 Mc); dh/df = 2h/(3 f); dh/dD = -h/D"
+citation: "derived from the quadrupole formula; read: none; locator: missing"

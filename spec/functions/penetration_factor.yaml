@@ -1,0 +1,9 @@
+name: penetration_factor
+signature: fn penetration_factor(mass_msun: f64, star_mass_msun: f64, star_radius_rsun: f64, pericentre_radius: f64) -> Result<f64, Error>
+formula: "beta = r_t / r_p"
+units: "star arguments as tidal_radius; pericentre_radius in metres; result has no unit"
+range: "each argument > 0"
+errors: "OutOfRange(argument) (also for a setting); NotFinite"
+settings: "tidal_radius_structure_factor, constants.solar_radius"
+derivatives: "dbeta/dr_p = -beta/r_p; others as tidal_radius"
+citation: "Stone and Metzger 2016 arXiv:1410.7772 (record stone_metzger16_tidal_radius); read: none; locator: missing"

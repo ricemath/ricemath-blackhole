@@ -1,0 +1,686 @@
+# Register of the public functions. See docs/bibliography/README.md for the form.
+
+"background_characteristic_strain_propagate" = { kind = "same-as", of = "background_characteristic_strain" }
+"background_characteristic_strain_u" = { kind = "same-as", of = "background_characteristic_strain" }
+"bondi_accretion_rate_msun_yr_propagate" = { kind = "same-as", of = "bondi_accretion_rate_msun_yr" }
+"bondi_accretion_rate_msun_yr_u" = { kind = "same-as", of = "bondi_accretion_rate_msun_yr" }
+"bondi_accretion_rate_msun_yr_with" = { kind = "same-as", of = "bondi_accretion_rate_msun_yr" }
+"bondi_eigenvalue_propagate" = { kind = "same-as", of = "bondi_eigenvalue" }
+"bondi_eigenvalue_u" = { kind = "same-as", of = "bondi_eigenvalue" }
+"bondi_hoyle_lyttleton_rate_msun_yr_propagate" = { kind = "same-as", of = "bondi_hoyle_lyttleton_rate_msun_yr" }
+"bondi_hoyle_lyttleton_rate_msun_yr_u" = { kind = "same-as", of = "bondi_hoyle_lyttleton_rate_msun_yr" }
+"bondi_hoyle_lyttleton_rate_msun_yr_with" = { kind = "same-as", of = "bondi_hoyle_lyttleton_rate_msun_yr" }
+"bondi_radius_propagate" = { kind = "same-as", of = "bondi_radius" }
+"bondi_radius_u" = { kind = "same-as", of = "bondi_radius" }
+"bondi_radius_with" = { kind = "same-as", of = "bondi_radius" }
+"chirp_mass_msun_propagate" = { kind = "same-as", of = "chirp_mass_msun" }
+"chirp_mass_msun_u" = { kind = "same-as", of = "chirp_mass_msun" }
+"disc_viscous_time_yr_propagate" = { kind = "same-as", of = "disc_viscous_time_yr" }
+"disc_viscous_time_yr_u" = { kind = "same-as", of = "disc_viscous_time_yr" }
+"disc_viscous_time_yr_with" = { kind = "same-as", of = "disc_viscous_time_yr" }
+"eccentric_anomaly_rad_propagate" = { kind = "same-as", of = "eccentric_anomaly_rad" }
+"eccentric_anomaly_rad_u" = { kind = "same-as", of = "eccentric_anomaly_rad" }
+"eccentricity_enhancement_propagate" = { kind = "same-as", of = "eccentricity_enhancement" }
+"eccentricity_enhancement_u" = { kind = "same-as", of = "eccentricity_enhancement" }
+"eddington_accretion_rate_msun_yr_propagate" = { kind = "same-as", of = "eddington_accretion_rate_msun_yr" }
+"eddington_accretion_rate_msun_yr_u" = { kind = "same-as", of = "eddington_accretion_rate_msun_yr" }
+"eddington_accretion_rate_msun_yr_with" = { kind = "same-as", of = "eddington_accretion_rate_msun_yr" }
+"eddington_luminosity_erg_s_propagate" = { kind = "same-as", of = "eddington_luminosity_erg_s" }
+"eddington_luminosity_erg_s_u" = { kind = "same-as", of = "eddington_luminosity_erg_s" }
+"eddington_luminosity_erg_s_with" = { kind = "same-as", of = "eddington_luminosity_erg_s" }
+"final_mass_fraction_propagate" = { kind = "same-as", of = "final_mass_fraction" }
+"final_mass_fraction_u" = { kind = "same-as", of = "final_mass_fraction" }
+"final_mass_fraction_with" = { kind = "same-as", of = "final_mass_fraction" }
+"final_spin_aligned_propagate" = { kind = "same-as", of = "final_spin_aligned" }
+"final_spin_aligned_u" = { kind = "same-as", of = "final_spin_aligned" }
+"final_spin_aligned_with" = { kind = "same-as", of = "final_spin_aligned" }
+"final_spin_propagate" = { kind = "same-as", of = "final_spin" }
+"final_spin_u" = { kind = "same-as", of = "final_spin" }
+"final_spin_with" = { kind = "same-as", of = "final_spin" }
+"gravitational_radius_propagate" = { kind = "same-as", of = "gravitational_radius" }
+"gravitational_radius_u" = { kind = "same-as", of = "gravitational_radius" }
+"gravitational_radius_with" = { kind = "same-as", of = "gravitational_radius" }
+"gw_frequency_hz_batch" = { kind = "same-as", of = "gw_frequency_hz" }
+"gw_frequency_hz_propagate" = { kind = "same-as", of = "gw_frequency_hz" }
+"gw_frequency_hz_u" = { kind = "same-as", of = "gw_frequency_hz" }
+"gw_frequency_hz_with" = { kind = "same-as", of = "gw_frequency_hz" }
+"hellings_downs_propagate" = { kind = "same-as", of = "hellings_downs" }
+"hellings_downs_u" = { kind = "same-as", of = "hellings_downs" }
+"horizon_radius_rg_batch" = { kind = "same-as", of = "horizon_radius_rg" }
+"horizon_radius_rg_propagate" = { kind = "same-as", of = "horizon_radius_rg" }
+"horizon_radius_rg_u" = { kind = "same-as", of = "horizon_radius_rg" }
+"isco_efficiency_batch" = { kind = "same-as", of = "isco_efficiency" }
+"isco_efficiency_propagate" = { kind = "same-as", of = "isco_efficiency" }
+"isco_efficiency_u" = { kind = "same-as", of = "isco_efficiency" }
+"isco_radius_rg_batch" = { kind = "same-as", of = "isco_radius_rg" }
+"isco_radius_rg_propagate" = { kind = "same-as", of = "isco_radius_rg" }
+"isco_radius_rg_u" = { kind = "same-as", of = "isco_radius_rg" }
+"merger_time_yr_propagate" = { kind = "same-as", of = "merger_time_yr" }
+"merger_time_yr_u" = { kind = "same-as", of = "merger_time_yr" }
+"merger_time_yr_with" = { kind = "same-as", of = "merger_time_yr" }
+"orbit_specific_energy_propagate" = { kind = "same-as", of = "orbit_specific_energy" }
+"orbit_specific_energy_u" = { kind = "same-as", of = "orbit_specific_energy" }
+"orbital_frequency_hz_batch" = { kind = "same-as", of = "orbital_frequency_hz" }
+"orbital_frequency_hz_propagate" = { kind = "same-as", of = "orbital_frequency_hz" }
+"orbital_frequency_hz_u" = { kind = "same-as", of = "orbital_frequency_hz" }
+"orbital_frequency_hz_with" = { kind = "same-as", of = "orbital_frequency_hz" }
+"orbital_period_yr_propagate" = { kind = "same-as", of = "orbital_period_yr" }
+"orbital_period_yr_u" = { kind = "same-as", of = "orbital_period_yr" }
+"orbital_period_yr_with" = { kind = "same-as", of = "orbital_period_yr" }
+"photon_orbit_radius_rg_batch" = { kind = "same-as", of = "photon_orbit_radius_rg" }
+"photon_orbit_radius_rg_propagate" = { kind = "same-as", of = "photon_orbit_radius_rg" }
+"photon_orbit_radius_rg_u" = { kind = "same-as", of = "photon_orbit_radius_rg" }
+"qnm_frequency_hz_propagate" = { kind = "same-as", of = "qnm_frequency_hz" }
+"qnm_frequency_hz_u" = { kind = "same-as", of = "qnm_frequency_hz" }
+"qnm_frequency_hz_with" = { kind = "same-as", of = "qnm_frequency_hz" }
+"qnm_quality_factor_propagate" = { kind = "same-as", of = "qnm_quality_factor" }
+"qnm_quality_factor_u" = { kind = "same-as", of = "qnm_quality_factor" }
+"radial_epicyclic_frequency_hz_propagate" = { kind = "same-as", of = "radial_epicyclic_frequency_hz" }
+"radial_epicyclic_frequency_hz_u" = { kind = "same-as", of = "radial_epicyclic_frequency_hz" }
+"radial_epicyclic_frequency_hz_with" = { kind = "same-as", of = "radial_epicyclic_frequency_hz" }
+"radial_velocity_km_s_propagate" = { kind = "same-as", of = "radial_velocity_km_s" }
+"radial_velocity_km_s_u" = { kind = "same-as", of = "radial_velocity_km_s" }
+"radial_velocity_km_s_with" = { kind = "same-as", of = "radial_velocity_km_s" }
+"recoil_speed_km_s_propagate" = { kind = "same-as", of = "recoil_speed_km_s" }
+"recoil_speed_km_s_u" = { kind = "same-as", of = "recoil_speed_km_s" }
+"recoil_speed_km_s_with" = { kind = "same-as", of = "recoil_speed_km_s" }
+"relativistic_redshift_propagate" = { kind = "same-as", of = "relativistic_redshift" }
+"relativistic_redshift_u" = { kind = "same-as", of = "relativistic_redshift" }
+"relativistic_redshift_with" = { kind = "same-as", of = "relativistic_redshift" }
+"roemer_delay_s_propagate" = { kind = "same-as", of = "roemer_delay_s" }
+"roemer_delay_s_u" = { kind = "same-as", of = "roemer_delay_s" }
+"roemer_delay_s_with" = { kind = "same-as", of = "roemer_delay_s" }
+"schwarzschild_precession_rad_propagate" = { kind = "same-as", of = "schwarzschild_precession_rad" }
+"schwarzschild_precession_rad_u" = { kind = "same-as", of = "schwarzschild_precession_rad" }
+"schwarzschild_precession_rad_with" = { kind = "same-as", of = "schwarzschild_precession_rad" }
+"shapiro_delay_s_propagate" = { kind = "same-as", of = "shapiro_delay_s" }
+"shapiro_delay_s_u" = { kind = "same-as", of = "shapiro_delay_s" }
+"shapiro_delay_s_with" = { kind = "same-as", of = "shapiro_delay_s" }
+"sky_offset_east_arcsec_propagate" = { kind = "same-as", of = "sky_offset_east_arcsec" }
+"sky_offset_east_arcsec_u" = { kind = "same-as", of = "sky_offset_east_arcsec" }
+"sky_offset_north_arcsec_propagate" = { kind = "same-as", of = "sky_offset_north_arcsec" }
+"sky_offset_north_arcsec_u" = { kind = "same-as", of = "sky_offset_north_arcsec" }
+"spin_from_isco_efficiency_propagate" = { kind = "same-as", of = "spin_from_isco_efficiency" }
+"spin_from_isco_efficiency_u" = { kind = "same-as", of = "spin_from_isco_efficiency" }
+"stellar_hardening_time_yr_propagate" = { kind = "same-as", of = "stellar_hardening_time_yr" }
+"stellar_hardening_time_yr_u" = { kind = "same-as", of = "stellar_hardening_time_yr" }
+"stellar_hardening_time_yr_with" = { kind = "same-as", of = "stellar_hardening_time_yr" }
+"strain_amplitude_face_on_batch" = { kind = "same-as", of = "strain_amplitude_face_on" }
+"strain_amplitude_face_on_propagate" = { kind = "same-as", of = "strain_amplitude_face_on" }
+"strain_amplitude_face_on_u" = { kind = "same-as", of = "strain_amplitude_face_on" }
+"strain_amplitude_face_on_with" = { kind = "same-as", of = "strain_amplitude_face_on" }
+"thin_disc_flux_propagate" = { kind = "same-as", of = "thin_disc_flux" }
+"thin_disc_flux_u" = { kind = "same-as", of = "thin_disc_flux" }
+"thin_disc_flux_with" = { kind = "same-as", of = "thin_disc_flux" }
+"thin_disc_temperature_propagate" = { kind = "same-as", of = "thin_disc_temperature" }
+"thin_disc_temperature_u" = { kind = "same-as", of = "thin_disc_temperature" }
+"thin_disc_temperature_with" = { kind = "same-as", of = "thin_disc_temperature" }
+"toomre_q_gas_propagate" = { kind = "same-as", of = "toomre_q_gas" }
+"toomre_q_gas_u" = { kind = "same-as", of = "toomre_q_gas" }
+"toomre_q_gas_with" = { kind = "same-as", of = "toomre_q_gas" }
+"true_anomaly_rad_propagate" = { kind = "same-as", of = "true_anomaly_rad" }
+"true_anomaly_rad_u" = { kind = "same-as", of = "true_anomaly_rad" }
+"vertical_epicyclic_frequency_hz_propagate" = { kind = "same-as", of = "vertical_epicyclic_frequency_hz" }
+"vertical_epicyclic_frequency_hz_u" = { kind = "same-as", of = "vertical_epicyclic_frequency_hz" }
+"vertical_epicyclic_frequency_hz_with" = { kind = "same-as", of = "vertical_epicyclic_frequency_hz" }
+"black_hole_growth_rate_msun_yr_propagate" = { kind = "same-as", of = "black_hole_growth_rate_msun_yr" }
+"black_hole_growth_rate_msun_yr_u" = { kind = "same-as", of = "black_hole_growth_rate_msun_yr" }
+"black_hole_growth_rate_msun_yr_with" = { kind = "same-as", of = "black_hole_growth_rate_msun_yr" }
+"capped_bondi_rate_msun_yr_propagate" = { kind = "same-as", of = "capped_bondi_rate_msun_yr" }
+"capped_bondi_rate_msun_yr_u" = { kind = "same-as", of = "capped_bondi_rate_msun_yr" }
+"capped_bondi_rate_msun_yr_with" = { kind = "same-as", of = "capped_bondi_rate_msun_yr" }
+"debris_energy_spread_propagate" = { kind = "same-as", of = "debris_energy_spread" }
+"debris_energy_spread_u" = { kind = "same-as", of = "debris_energy_spread" }
+"debris_energy_spread_with" = { kind = "same-as", of = "debris_energy_spread" }
+"density_boost_factor_propagate" = { kind = "same-as", of = "density_boost_factor" }
+"density_boost_factor_u" = { kind = "same-as", of = "density_boost_factor" }
+"density_boost_factor_with" = { kind = "same-as", of = "density_boost_factor" }
+"energy_driven_outflow_speed_km_s_propagate" = { kind = "same-as", of = "energy_driven_outflow_speed_km_s" }
+"energy_driven_outflow_speed_km_s_u" = { kind = "same-as", of = "energy_driven_outflow_speed_km_s" }
+"energy_driven_outflow_speed_km_s_with" = { kind = "same-as", of = "energy_driven_outflow_speed_km_s" }
+"energy_driven_shell_speed_km_s_propagate" = { kind = "same-as", of = "energy_driven_shell_speed_km_s" }
+"energy_driven_shell_speed_km_s_u" = { kind = "same-as", of = "energy_driven_shell_speed_km_s" }
+"energy_driven_shell_speed_km_s_with" = { kind = "same-as", of = "energy_driven_shell_speed_km_s" }
+"fallback_rate_msun_yr_propagate" = { kind = "same-as", of = "fallback_rate_msun_yr" }
+"fallback_rate_msun_yr_u" = { kind = "same-as", of = "fallback_rate_msun_yr" }
+"fallback_rate_msun_yr_with" = { kind = "same-as", of = "fallback_rate_msun_yr" }
+"fallback_time_yr_propagate" = { kind = "same-as", of = "fallback_time_yr" }
+"fallback_time_yr_u" = { kind = "same-as", of = "fallback_time_yr" }
+"fallback_time_yr_with" = { kind = "same-as", of = "fallback_time_yr" }
+"hills_mass_msun_propagate" = { kind = "same-as", of = "hills_mass_msun" }
+"hills_mass_msun_u" = { kind = "same-as", of = "hills_mass_msun" }
+"hills_mass_msun_with" = { kind = "same-as", of = "hills_mass_msun" }
+"momentum_driven_critical_mass_msun_propagate" = { kind = "same-as", of = "momentum_driven_critical_mass_msun" }
+"momentum_driven_critical_mass_msun_u" = { kind = "same-as", of = "momentum_driven_critical_mass_msun" }
+"momentum_driven_critical_mass_msun_with" = { kind = "same-as", of = "momentum_driven_critical_mass_msun" }
+"peak_fallback_eddington_ratio_propagate" = { kind = "same-as", of = "peak_fallback_eddington_ratio" }
+"peak_fallback_eddington_ratio_u" = { kind = "same-as", of = "peak_fallback_eddington_ratio" }
+"peak_fallback_eddington_ratio_with" = { kind = "same-as", of = "peak_fallback_eddington_ratio" }
+"peak_fallback_rate_msun_yr_propagate" = { kind = "same-as", of = "peak_fallback_rate_msun_yr" }
+"peak_fallback_rate_msun_yr_u" = { kind = "same-as", of = "peak_fallback_rate_msun_yr" }
+"peak_fallback_rate_msun_yr_with" = { kind = "same-as", of = "peak_fallback_rate_msun_yr" }
+"penetration_factor_propagate" = { kind = "same-as", of = "penetration_factor" }
+"penetration_factor_u" = { kind = "same-as", of = "penetration_factor" }
+"penetration_factor_with" = { kind = "same-as", of = "penetration_factor" }
+"rotation_limited_accretion_factor_propagate" = { kind = "same-as", of = "rotation_limited_accretion_factor" }
+"rotation_limited_accretion_factor_u" = { kind = "same-as", of = "rotation_limited_accretion_factor" }
+"super_eddington_end_time_yr_propagate" = { kind = "same-as", of = "super_eddington_end_time_yr" }
+"super_eddington_end_time_yr_u" = { kind = "same-as", of = "super_eddington_end_time_yr" }
+"super_eddington_end_time_yr_with" = { kind = "same-as", of = "super_eddington_end_time_yr" }
+"thermal_feedback_power_erg_s_propagate" = { kind = "same-as", of = "thermal_feedback_power_erg_s" }
+"thermal_feedback_power_erg_s_u" = { kind = "same-as", of = "thermal_feedback_power_erg_s" }
+"thermal_feedback_power_erg_s_with" = { kind = "same-as", of = "thermal_feedback_power_erg_s" }
+"tidal_radius_propagate" = { kind = "same-as", of = "tidal_radius" }
+"tidal_radius_rg_propagate" = { kind = "same-as", of = "tidal_radius_rg" }
+"tidal_radius_rg_u" = { kind = "same-as", of = "tidal_radius_rg" }
+"tidal_radius_rg_with" = { kind = "same-as", of = "tidal_radius_rg" }
+"tidal_radius_u" = { kind = "same-as", of = "tidal_radius" }
+"tidal_radius_with" = { kind = "same-as", of = "tidal_radius" }
+
+["gravitational_radius"]
+kind = "definition"
+method = "docs/methods/kerr.md#gravitational_radius"
+
+["horizon_radius_rg"]
+kind = "derived"
+method = "docs/methods/kerr.md#horizon_radius_rg"
+
+["isco_radius_rg"]
+kind = "published"
+method = "docs/methods/kerr.md#isco_radius_rg"
+refs = [
+  { work = "abramowicz2013", locator = "Eq. (32) and the line after Eq. (34), p. 16 of the arXiv PDF", read = "direct", role = "formula" },
+]
+note = "The page prints the prograde sign; the code uses the sign + of the root for a < 0 (retrograde, a -> -a). place read by the planner, 2026-12-26."
+
+["photon_orbit_radius_rg"]
+kind = "published"
+method = "docs/methods/kerr.md#photon_orbit_radius_rg"
+refs = [
+  { work = "abramowicz2013", locator = "Eq. (30), p. 16 of the arXiv PDF", read = "direct", role = "formula" },
+]
+note = "The printed sign of a is the opposite of the code: with arccos(a) the value at a = 1 is 4, but the prograde photon orbit at a = 1 is 1. The code form r = 2 (1 + cos((2/3) arccos(-a))) is proved in the method section. place read by the planner, 2026-12-26."
+
+["orbit_specific_energy"]
+kind = "derived"
+method = "docs/methods/kerr.md#orbit_specific_energy"
+
+["isco_efficiency"]
+kind = "derived"
+method = "docs/methods/kerr.md#isco_efficiency"
+
+["orbital_frequency_hz"]
+kind = "published"
+method = "docs/methods/kerr.md#orbital_frequency_hz"
+refs = [
+  { work = "abramowicz2013", locator = "Eq. (36), p. 16 of the arXiv PDF", read = "direct", role = "formula" },
+]
+note = "place read by the planner, 2026-12-26."
+
+["radial_epicyclic_frequency_hz"]
+kind = "published"
+method = "docs/methods/kerr.md#radial_epicyclic_frequency_hz"
+refs = [
+  { work = "abramowicz2013", locator = "Eq. (39), p. 16 of the arXiv PDF", read = "direct", role = "formula" },
+]
+note = "place read by the planner, 2026-12-26."
+
+["vertical_epicyclic_frequency_hz"]
+kind = "published"
+method = "docs/methods/kerr.md#vertical_epicyclic_frequency_hz"
+refs = [
+  { work = "abramowicz2013", locator = "Eq. (40), p. 16 of the arXiv PDF", read = "direct", role = "formula" },
+]
+note = "place read by the planner, 2026-12-26."
+
+["spin_from_isco_efficiency"]
+kind = "derived"
+method = "docs/methods/kerr.md#spin_from_isco_efficiency"
+
+["eddington_luminosity_erg_s"]
+kind = "derived"
+method = "docs/methods/accretion.md#eddington_luminosity_erg_s"
+
+["eddington_accretion_rate_msun_yr"]
+kind = "derived"
+method = "docs/methods/accretion.md#eddington_accretion_rate_msun_yr"
+refs = [
+  { work = "yuan2014", locator = "missing", read = "none", role = "see-also" },
+]
+
+["thin_disc_flux"]
+kind = "derived"
+method = "docs/methods/accretion.md#thin_disc_flux"
+
+["thin_disc_temperature"]
+kind = "derived"
+method = "docs/methods/accretion.md#thin_disc_temperature"
+
+["disc_viscous_time_yr"]
+kind = "derived"
+method = "docs/methods/accretion.md#disc_viscous_time_yr"
+
+["toomre_q_gas"]
+kind = "definition"
+method = "docs/methods/accretion.md#toomre_q_gas"
+
+["bondi_radius"]
+kind = "published"
+method = "docs/methods/accretion.md#bondi_radius"
+refs = [
+  { work = "edgar2004", locator = "Eq. (30), p. 9 of the arXiv PDF", read = "direct", role = "formula" },
+]
+note = "Edgar prints r_B = 2 G M / c_s^2; the code has the setting bondi_radius_factor, default 1, range 1 to 2 (2 gives the printed form). place read by the planner, 2026-12-26."
+
+["bondi_eigenvalue"]
+kind = "derived"
+method = "docs/methods/accretion.md#bondi_eigenvalue"
+
+["bondi_accretion_rate_msun_yr"]
+kind = "derived"
+method = "docs/methods/accretion.md#bondi_accretion_rate_msun_yr"
+
+["bondi_hoyle_lyttleton_rate_msun_yr"]
+kind = "published"
+method = "docs/methods/accretion.md#bondi_hoyle_lyttleton_rate_msun_yr"
+refs = [
+  { work = "edgar2004", locator = "Eq. (31), p. 9 of the arXiv PDF", read = "direct", role = "formula" },
+]
+note = "Edgar prints Mdot = 2 pi G^2 M^2 rho / (c_s^2 + v^2)^(3/2); the code factor is the setting bondi_hoyle_factor, default 4 (k pi with k = 2 is Eq. (31)). Eq. (1) of booth2009 has 4 pi in the same formula. place read by the planner, 2026-12-26."
+
+["chirp_mass_msun"]
+kind = "definition"
+method = "docs/methods/binary.md#chirp_mass_msun"
+
+["eccentricity_enhancement"]
+kind = "published"
+method = "docs/methods/binary.md#eccentricity_enhancement"
+refs = [
+  { work = "enoki2007", locator = "Eq. (2.3), p. 3 of the arXiv PDF", read = "direct", role = "formula" },
+]
+note = "place read by the planner, 2026-12-26."
+
+["merger_time_yr"]
+kind = "published"
+method = "docs/methods/binary.md#merger_time_yr"
+refs = [
+  { work = "mandel2021", locator = "Eq. 5", read = "direct", role = "formula" },
+]
+note = "The Crossref record is the RNAAS note; the spec cites arXiv:2110.09254 version 3. The library default set is a choice of the library."
+
+["stellar_hardening_time_yr"]
+kind = "derived"
+method = "docs/methods/binary.md#stellar_hardening_time_yr"
+
+["gw_frequency_hz"]
+kind = "definition"
+method = "docs/methods/gw.md#gw_frequency_hz"
+
+["strain_amplitude_face_on"]
+kind = "derived"
+method = "docs/methods/gw.md#strain_amplitude_face_on"
+
+["background_characteristic_strain"]
+kind = "definition"
+method = "docs/methods/gw.md#background_characteristic_strain"
+
+["hellings_downs"]
+kind = "published"
+method = "docs/methods/gw.md#hellings_downs"
+refs = [
+  { work = "romano2024", locator = "Eq. (48), p. 18 of the arXiv PDF", read = "direct", role = "formula" },
+]
+note = "The code is 3/2 times the printed mu(g), so that the value is 1/2 at zero angle for two different pulsars. place read by the planner, 2026-12-26."
+
+["orbital_period_yr"]
+kind = "derived"
+method = "docs/methods/orbit.md#orbital_period_yr"
+
+["eccentric_anomaly_rad"]
+kind = "definition"
+method = "docs/methods/orbit.md#eccentric_anomaly_rad"
+
+["true_anomaly_rad"]
+kind = "published"
+method = "docs/methods/orbit.md#true_anomaly_rad"
+refs = [
+  { work = "stairs2003", locator = "Eq. (6), p. 11 of the arXiv PDF", read = "direct", role = "formula" },
+]
+note = "The code writes the equal form f = E + 2 atan(b sin E/(1 - b cos E)), b = e/(1 + sqrt(1 - e^2)), which has no jump; the method section shows the step. place read by the planner, 2026-12-26."
+
+["sky_offset_north_arcsec"]
+kind = "derived"
+method = "docs/methods/orbit.md#sky_offset_north_arcsec"
+
+["sky_offset_east_arcsec"]
+kind = "derived"
+method = "docs/methods/orbit.md#sky_offset_east_arcsec"
+
+["radial_velocity_km_s"]
+kind = "derived"
+method = "docs/methods/orbit.md#radial_velocity_km_s"
+
+["schwarzschild_precession_rad"]
+kind = "derived"
+method = "docs/methods/orbit.md#schwarzschild_precession_rad"
+
+["relativistic_redshift"]
+kind = "derived"
+method = "docs/methods/orbit.md#relativistic_redshift"
+
+["roemer_delay_s"]
+kind = "published"
+method = "docs/methods/orbit.md#roemer_delay_s"
+refs = [
+  { work = "stairs2003", locator = "Eq. (8), p. 11 of the arXiv PDF", read = "direct", role = "formula" },
+]
+note = "The two relativistic deformations are set to 0. The code has the same sign of the line of sight. place read by the planner, 2026-12-26."
+
+["shapiro_delay_s"]
+kind = "published"
+method = "docs/methods/orbit.md#shapiro_delay_s"
+refs = [
+  { work = "stairs2003", locator = "Eq. (10), p. 11 of the arXiv PDF", read = "direct", role = "formula" },
+]
+note = "r = G M/c^3 and s = sin i. place read by the planner, 2026-12-26."
+
+["final_spin_aligned"]
+kind = "published"
+method = "docs/methods/remnant.md#final_spin_aligned"
+refs = [
+  { work = "barausse2009", locator = "Eqs. 1-3", read = "direct", role = "formula" },
+]
+
+["final_spin"]
+kind = "published"
+method = "docs/methods/remnant.md#final_spin"
+refs = [
+  { work = "gerosa2016", locator = "Eqs. 42, 43", read = "direct", role = "formula" },
+  { work = "barausse2009", locator = "Eqs. 1-3", read = "direct", role = "constants" },
+]
+
+["final_mass_fraction"]
+kind = "published"
+method = "docs/methods/remnant.md#final_mass_fraction"
+refs = [
+  { work = "barausse2012", locator = "Eqs. 13, 18", read = "direct", role = "formula" },
+]
+
+["recoil_speed_km_s"]
+kind = "published"
+method = "docs/methods/remnant.md#recoil_speed_km_s"
+refs = [
+  { work = "gerosa2016", locator = "Eqs. 44-47", read = "direct", role = "formula" },
+]
+
+["qnm_frequency_hz"]
+kind = "published"
+method = "docs/methods/remnant.md#qnm_frequency_hz"
+refs = [
+  { work = "berti2006", locator = "Eq. E1; Tables VIII to X", read = "direct", role = "formula" },
+]
+
+["qnm_quality_factor"]
+kind = "published"
+method = "docs/methods/remnant.md#qnm_quality_factor"
+refs = [
+  { work = "berti2006", locator = "Eq. E2; Tables VIII to X", read = "direct", role = "formula" },
+]
+
+["Settings::apply_yaml"]
+kind = "definition"
+method = "docs/methods/config.md#settingsapply_yaml"
+
+["Settings::apply_env_text"]
+kind = "definition"
+method = "docs/methods/config.md#settingsapply_env_text"
+
+["Settings::apply_env_var"]
+kind = "definition"
+method = "docs/methods/config.md#settingsapply_env_var"
+
+["Settings::from_yaml"]
+kind = "definition"
+method = "docs/methods/config.md#settingsfrom_yaml"
+
+["Settings::yaml"]
+kind = "definition"
+method = "docs/methods/config.md#settingsyaml"
+
+["Settings::fingerprint"]
+kind = "definition"
+method = "docs/methods/config.md#settingsfingerprint"
+
+["ConfigErrorKind::text"]
+kind = "definition"
+method = "docs/methods/config.md#configerrorkindtext"
+
+["fraction"]
+kind = "definition"
+method = "docs/methods/exact.md#fraction"
+
+["batch_kernel"]
+kind = "definition"
+method = "docs/methods/batch.md#batch_kernel"
+
+["force_scalar_kernel"]
+kind = "definition"
+method = "docs/methods/batch.md#force_scalar_kernel"
+
+["Constants::by_key"]
+kind = "definition"
+method = "docs/methods/settings.md#constantsby_key"
+
+["Constants::solar_mass"]
+kind = "definition"
+method = "docs/methods/settings.md#constantssolar_mass"
+
+["DensityBoost::by_key"]
+kind = "definition"
+method = "docs/methods/settings.md#densityboostby_key"
+note = "The coefficients of the sets are cited at their own constants and functions, not here."
+
+["ThermalFeedback::by_key"]
+kind = "definition"
+method = "docs/methods/settings.md#thermalfeedbackby_key"
+note = "The coefficients of the sets are cited at their own constants and functions, not here."
+
+["EccentricMergerTime::by_key"]
+kind = "definition"
+method = "docs/methods/settings.md#eccentricmergertimeby_key"
+note = "The coefficients of the sets are cited at their own constants and functions, not here."
+
+["RemnantSpin::by_key"]
+kind = "definition"
+method = "docs/methods/settings.md#remnantspinby_key"
+note = "The coefficients of the sets are cited at their own constants and functions, not here."
+
+["RadiatedEnergy::by_key"]
+kind = "definition"
+method = "docs/methods/settings.md#radiatedenergyby_key"
+note = "The coefficients of the sets are cited at their own constants and functions, not here."
+
+["Recoil::by_key"]
+kind = "definition"
+method = "docs/methods/settings.md#recoilby_key"
+note = "The coefficients of the sets are cited at their own constants and functions, not here."
+
+["QuasinormalMode::by_key"]
+kind = "definition"
+method = "docs/methods/settings.md#quasinormalmodeby_key"
+note = "The coefficients of the sets are cited at their own constants and functions, not here."
+
+["Settings::info"]
+kind = "definition"
+method = "docs/methods/settings.md#settingsinfo"
+
+["Settings::get"]
+kind = "definition"
+method = "docs/methods/settings.md#settingsget"
+
+["Settings::set"]
+kind = "definition"
+method = "docs/methods/settings.md#settingsset"
+
+["Settings::set_fraction"]
+kind = "definition"
+method = "docs/methods/settings.md#settingsset_fraction"
+
+["Settings::set_named"]
+kind = "definition"
+method = "docs/methods/settings.md#settingsset_named"
+
+["Settings::validate"]
+kind = "definition"
+method = "docs/methods/settings.md#settingsvalidate"
+
+["named_set_value"]
+kind = "definition"
+method = "docs/methods/settings.md#named_set_value"
+
+["linear_from_log10"]
+kind = "definition"
+method = "docs/methods/uncertain.md#linear_from_log10"
+
+["log10_from_linear"]
+kind = "derived"
+method = "docs/methods/uncertain.md#log10_from_linear"
+
+["momentum_driven_critical_mass_msun"]
+kind = "published"
+method = "docs/methods/winds.md#momentum_driven_critical_mass_msun"
+refs = [
+  { work = "king2015", locator = "Eq. (39), p. 24 of the arXiv PDF", read = "direct", role = "formula" },
+]
+note = "place read by the planner, 2026-12-26."
+
+["energy_driven_shell_speed_km_s"]
+kind = "published"
+method = "docs/methods/winds.md#energy_driven_shell_speed_km_s"
+refs = [
+  { work = "zubovas2012", locator = "Eq. (6), p. 3 of the arXiv PDF", read = "direct", role = "formula" },
+]
+note = "place read by the planner, 2026-12-26."
+
+["energy_driven_outflow_speed_km_s"]
+kind = "derived"
+method = "docs/methods/winds.md#energy_driven_outflow_speed_km_s"
+refs = [
+  { work = "king2015", locator = "missing", read = "none", role = "see-also" },
+  { work = "zubovas2012", locator = "missing", read = "none", role = "see-also" },
+]
+
+["capped_bondi_rate_msun_yr"]
+kind = "published"
+method = "docs/methods/subgrid.md#capped_bondi_rate_msun_yr"
+refs = [
+  { work = "booth2009", locator = "Eq. (1), p. 4, and Eq. (5) with the sentence before it, p. 6 of the arXiv PDF", read = "direct", role = "formula" },
+]
+note = "Mdot = alpha 4 pi G^2 M^2 rho / (c_s^2 + v^2)^(3/2), limited to the Eddington rate 4 pi G M m_p / (e_r sigma_T c). place read by the planner, 2026-12-26."
+
+["rotation_limited_accretion_factor"]
+kind = "published"
+method = "docs/methods/subgrid.md#rotation_limited_accretion_factor"
+refs = [
+  { work = "schaye2015", locator = "Section 4.6.2, Eq. (9), p. 15 of the arXiv PDF", read = "direct", role = "formula" },
+]
+note = "place read by the planner, 2026-12-26."
+
+["density_boost_factor"]
+kind = "published"
+method = "docs/methods/subgrid.md#density_boost_factor"
+refs = [
+  { work = "booth2009", locator = "Eq. 4", read = "direct", role = "formula" },
+  { work = "dubois2012", locator = "Section 2.1.2", read = "direct", role = "formula" },
+]
+note = "Locators come from the records in spec/calibrations/kerr_accretion_winds.md. The code matches the record form."
+
+["thermal_feedback_power_erg_s"]
+kind = "published"
+method = "docs/methods/subgrid.md#thermal_feedback_power_erg_s"
+refs = [
+  { work = "booth2009", locator = "Eq. 6", read = "direct", role = "formula" },
+  { work = "springel2005", locator = "Eq. 34", read = "direct", role = "formula" },
+]
+note = "Locators come from the records in spec/calibrations/kerr_accretion_winds.md. The default set is a choice of the library."
+
+["black_hole_growth_rate_msun_yr"]
+kind = "published"
+method = "docs/methods/subgrid.md#black_hole_growth_rate_msun_yr"
+refs = [
+  { work = "booth2009", locator = "Eq. 1 and growth rule", read = "direct", role = "formula" },
+]
+note = "Locator comes from the record in spec/calibrations/kerr_accretion_winds.md."
+
+["tidal_radius"]
+kind = "published"
+method = "docs/methods/tde.md#tidal_radius"
+refs = [
+  { work = "stone2016", locator = "Eq. (7), p. 3 of the arXiv PDF", read = "direct", role = "formula" },
+  { work = "gezari2021", locator = "missing", read = "none", role = "see-also" },
+]
+note = "The code has the structure factor eta of the settings (r_t = R (eta^2 M/m)^(1/3)); eta = 1 gives Eq. (7). place read by the planner, 2026-12-26."
+
+["tidal_radius_rg"]
+kind = "derived"
+method = "docs/methods/tde.md#tidal_radius_rg"
+
+["penetration_factor"]
+kind = "published"
+method = "docs/methods/tde.md#penetration_factor"
+refs = [
+  { work = "stone2016", locator = "Eq. (7) and the text after it, p. 3 of the arXiv PDF", read = "direct", role = "formula" },
+]
+note = "beta = r_t/r_p is the definition with the tidal radius of Eq. (7). place read by the planner, 2026-12-26."
+
+["hills_mass_msun"]
+kind = "published"
+method = "docs/methods/tde.md#hills_mass_msun"
+refs = [
+  { work = "stone2016", locator = "Section 2.2, text before footnote 2, p. 3 of the arXiv PDF", read = "direct", role = "formula" },
+]
+note = "M_H^(2/3) = R c^2/(2 G m^(1/3)); the code with x = 2 and eta = 1 is the same, shown in the method section. place read by the planner, 2026-12-26."
+
+["debris_energy_spread"]
+kind = "published"
+method = "docs/methods/tde.md#debris_energy_spread"
+refs = [
+  { work = "stone2016", locator = "Eq. (22), p. 6 of the arXiv PDF", read = "direct", role = "formula" },
+]
+note = "The factor k of the code is a setting; k = 1 gives the printed G M R/r_t^2. place read by the planner, 2026-12-26."
+
+["fallback_time_yr"]
+kind = "derived"
+method = "docs/methods/tde.md#fallback_time_yr"
+refs = [
+  { work = "stone2016", locator = "missing", read = "none", role = "see-also" },
+]
+note = "The record stone_metzger16_fallback_time gives a rounded form for comparison; it was not read."
+
+["peak_fallback_rate_msun_yr"]
+kind = "derived"
+method = "docs/methods/tde.md#peak_fallback_rate_msun_yr"
+
+["fallback_rate_msun_yr"]
+kind = "published"
+method = "docs/methods/tde.md#fallback_rate_msun_yr"
+refs = [
+  { work = "lodato2009", locator = "Abstract and introduction, p. 1 of the arXiv PDF", read = "direct", role = "formula" },
+]
+note = "The paper gives the law t^(-5/3) for late times; the method section derives the form and the peak P = (n - 1) w m/t_fb. place read by the planner, 2026-12-26."
+
+["peak_fallback_eddington_ratio"]
+kind = "derived"
+method = "docs/methods/tde.md#peak_fallback_eddington_ratio"
+refs = [
+  { work = "stone2016", locator = "missing", read = "none", role = "see-also" },
+]
+note = "The record stone_metzger16_peak_fallback_eddington gives a rounded form for comparison; it was not read."
+
+["super_eddington_end_time_yr"]
+kind = "derived"
+method = "docs/methods/tde.md#super_eddington_end_time_yr"
+refs = [
+  { work = "stone2016", locator = "missing", read = "none", role = "see-also" },
+]
+note = "The record stone_metzger16_eddington_duration gives a rounded form for comparison; it was not read."

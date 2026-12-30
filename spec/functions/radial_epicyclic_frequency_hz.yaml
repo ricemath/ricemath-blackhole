@@ -1,0 +1,9 @@
+name: radial_epicyclic_frequency_hz
+signature: fn radial_epicyclic_frequency_hz(mass_msun: f64, spin: f64, radius_rg: f64) -> Result<f64, Error>
+formula: "orbital_frequency_hz * sqrt(1 - 6/r + 8a r^(-3/2) - 3a^2/r^2); 0 at the ISCO"
+units: "mass in solar masses; radius in G M / c^2; result in hertz"
+range: "mass_msun > 0; -1 <= spin <= 1; radius at or above the ISCO"
+errors: "OutOfRange(mass_msun, spin or radius_rg)"
+settings: "constants.solar_mass_parameter, constants.speed_of_light"
+derivatives: "exact partial derivatives; infinite for spin and radius_rg at the ISCO"
+citation: "Kerr metric in Boyer-Lindquist coordinates, radial epicyclic frequency of perturbed circular equatorial geodesics; derived from the definition of the function; read: none; locator: missing"

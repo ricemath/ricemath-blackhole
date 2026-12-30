@@ -1,0 +1,9 @@
+name: bondi_radius
+signature: fn bondi_radius(mass_msun: f64, sound_speed: f64) -> Result<f64, Error>
+formula: "R_B = f G M / c_s^2"
+units: "mass in solar masses; sound speed in m/s; result in metres"
+range: "mass > 0; sound_speed > 0"
+errors: "OutOfRange(argument); NotFinite"
+settings: "bondi_radius_factor, constants.solar_mass_parameter"
+derivatives: "dR/dM = R/M; dR/dc_s = -2R/c_s"
+citation: "Edgar 2004 arXiv:astro-ph/0406166 Eq. 30 (record edgar04_bondi_radius); read: none; locator: missing; work: edgar2004"

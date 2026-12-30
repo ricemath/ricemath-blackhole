@@ -1,0 +1,23 @@
+name: wheels
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# This file only builds and tests the wheels. It has no upload job.
+jobs:
+  platform-wheels:
+    uses: ./.github/workflows/platform-wheels.yml
+    with:
+      python-package: pyrmathblackhole
+      package-kind: ctypes
+      library-stem: ricemath_blackhole_capi
+      c-library-package: ricemath-blackhole-capi
+      c-library-dir: capi
+      replay-package: ricemath-blackhole
+      replay-results-variable: RICEMATH_BLACKHOLE_REPLAY_RESULTS
+      test-command: python -m unittest discover -s python/tests -v

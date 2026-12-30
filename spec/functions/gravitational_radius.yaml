@@ -1,0 +1,9 @@
+name: gravitational_radius
+signature: fn gravitational_radius(mass_msun: f64) -> Result<f64, Error>
+formula: "r_g = G M / c^2, G M = solar_mass_parameter * mass_msun"
+units: "mass in solar masses; result in metres"
+range: "mass_msun > 0"
+errors: "OutOfRange(mass_msun)"
+settings: "constants.solar_mass_parameter, constants.speed_of_light"
+derivatives: "d r_g / d mass_msun = r_g / mass_msun"
+citation: "Kerr metric in Boyer-Lindquist coordinates, gravitational radius of a mass; derived from the definition of the function; read: none; locator: missing"

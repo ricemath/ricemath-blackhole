@@ -1,0 +1,9 @@
+name: recoil_speed_km_s
+signature: fn recoil_speed_km_s(mass_ratio: f64, spin1: f64, spin2: f64, tilt1_rad: f64, tilt2_rad: f64, delta_phi_rad: f64, phase_rad: f64) -> Result<f64, Error>
+formula: "v = |(vm + vs cos(zeta), vs sin(zeta), vp)|, vm = A nu^2 ((1-q)/(1+q)) (1 + B nu), vs = H nu^2 Delta_par, vp = 16 nu^2 [Delta_perp (V11 + 2 VA x + 4 VB x^2 + 8 VC x^3) + 2 chit_perp Delta_par (C2 + 2 C3 x)] cos(Theta), x = chit_par, Delta = (chi1 - q chi2) / (1 + q)"
+units: "km/s; angles in radians; phase_rad is the angle Theta of the paper (the user draws it; pi/2 removes the part along L)"
+range: "0 < q <= 1; spins 0 to 1; tilts 0 to pi; delta_phi_rad and phase_rad any finite number"
+errors: "OutOfRange(argument); NotFinite"
+settings: "recoil (default gerosa_kesden16_kick)"
+derivatives: "exact by forward-mode differentiation; derivative 0 for an input that does not move a vector of length 0, no derivative (Unavailable when its standard deviation is above 0) for an input that moves it"
+citation: "Gerosa & Kesden 2016 Phys. Rev. D arXiv:1605.01067 Eqs. 44-47 (record gerosa_kesden16_kick; read: direct); work: gerosa2016"

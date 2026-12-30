@@ -1,0 +1,9 @@
+name: hellings_downs
+signature: fn hellings_downs(separation_rad: f64) -> Result<f64, Error>
+formula: "Gamma = 1/2 - x/4 + (3/2) x ln(x), x = sin^2(angle/2); 1/2 at angle 0 (two different pulsars)"
+units: "angle in radians; result has no unit"
+range: "0 <= angle <= pi"
+errors: "OutOfRange(separation_rad); NotFinite"
+settings: "none"
+derivatives: "dGamma/dangle = (5/4 + (3/2) ln x) sin(angle/2) cos(angle/2); 0 at angle 0 and pi"
+citation: "derived from the definition; read: none; locator: missing"

@@ -1,0 +1,9 @@
+name: black_hole_growth_rate_msun_yr
+signature: fn black_hole_growth_rate_msun_yr(accretion_rate_msun_yr: f64) -> Result<f64, Error>
+formula: "(1 - eps_r) Mdot"
+units: "solar masses for each year"
+range: "Mdot >= 0"
+errors: "OutOfRange(argument); NotFinite"
+settings: "thermal_feedback (set; default bs09_feedback; its radiative_efficiency)"
+derivatives: "d/dMdot = 1 - eps_r"
+citation: "Booth and Schaye 2009 arXiv:0904.2572 (record bs09_accretion, growth rule mdot_BH = mdot_accr (1 - eps_r))"

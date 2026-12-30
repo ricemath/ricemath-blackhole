@@ -1,0 +1,9 @@
+name: qnm_quality_factor
+signature: fn qnm_quality_factor(mode: &QuasinormalMode, spin_final: f64) -> Result<f64, Error>
+formula: "Q = q1 + q2 (1 - j)^q3; the damping time of the amplitude is Q / (pi f)"
+units: "dimensionless"
+range: "0 <= spin_final < 1; warning outside_calibration above the range of the mode (0.99)"
+errors: "OutOfRange(argument); NotFinite"
+settings: "quasinormal_mode (default berti06_l2_m2_n0); no constant, so no _with form"
+derivatives: "dQ/dj = -q2 q3 (1-j)^(q3-1)"
+citation: "Berti, Cardoso & Will 2006 Phys. Rev. D 73, 064030 arXiv:gr-qc/0512160 Eq. E2 and Tables VIII to X (records berti06_qnm_fit_form, berti06_qnm_table_l2, _l3, _l4; read: direct); work: berti2006"

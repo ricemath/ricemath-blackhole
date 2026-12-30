@@ -1,0 +1,9 @@
+name: thin_disc_temperature
+signature: fn thin_disc_temperature(mass_msun: f64, accretion_rate_msun_yr: f64, radius_rg: f64, inner_radius_rg: f64) -> Result<f64, Error>
+formula: "T = (F / sigma_SB)^(1/4), no colour correction"
+units: "as thin_disc_flux; result in K"
+range: "as thin_disc_flux"
+errors: "OutOfRange(argument); NotFinite"
+settings: "constants"
+derivatives: "dT/dx = T/(4F) dF/dx; not finite at r = r_in and at a rate of 0"
+citation: "effective temperature of a steady thin disc; derived from the definition of the function; read: none; locator: missing"

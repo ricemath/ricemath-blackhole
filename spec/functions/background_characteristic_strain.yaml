@@ -1,0 +1,9 @@
+name: background_characteristic_strain
+signature: fn background_characteristic_strain(frequency_hz: f64, amplitude: f64, reference_frequency_hz: f64, spectral_exponent: f64) -> Result<f64, Error>
+formula: "h_c = A (f / f_ref)^alpha"
+units: "frequencies in hertz; amplitude and result have no unit"
+range: "frequency, amplitude, reference frequency > 0; exponent any finite number"
+errors: "OutOfRange(argument); NotFinite"
+settings: "none"
+derivatives: "dh/df = alpha h/f; dh/dA = h/A; dh/dfref = -alpha h/fref; dh/dalpha = h ln(f/fref)"
+citation: "derived from the definition; read: none; locator: missing"

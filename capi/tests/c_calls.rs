@@ -1,0 +1,481 @@
+//! Each case of spec/config_cases.tsv through the C calls gives the result of the Rust calls.
+//! Also: each null pointer gives its status; after an error the outputs are unchanged.
+#![expect(
+    clippy::borrow_as_ptr,
+    reason = "test and example code: the lint is normal here"
+)]
+#![expect(
+    clippy::doc_markdown,
+    reason = "test and example code: the lint is normal here"
+)]
+#![expect(
+    clippy::multiple_unsafe_ops_per_block,
+    reason = "test and example code: the lint is normal here"
+)]
+#![expect(
+    clippy::panic,
+    reason = "test and example code: the lint is normal here"
+)]
+#![expect(
+    clippy::std_instead_of_core,
+    reason = "test and example code: the lint is normal here"
+)]
+#![expect(
+    clippy::too_many_lines,
+    reason = "test and example code: the lint is normal here"
+)]
+#![expect(
+    clippy::undocumented_unsafe_blocks,
+    reason = "test and example code: the lint is normal here"
+)]
+// The tests call the exports as a C caller does.
+#![expect(unsafe_code, reason = "test and example code: the lint is normal here")]
+
+use ricemath_blackhole::Settings;
+use ricemath_blackhole_capi::*;
+use std::ptr::{null, null_mut};
+
+/// A block of the caller (16 byte alignment, big enough; the size is checked).
+struct Block(Vec<u128>);
+
+impl Block {
+    fn new() -> Self {
+        let (mut size, mut align) = (0usize, 0usize);
+        // SAFETY: the pointers are valid locals.
+        unsafe {
+            assert_eq!(rm_blackhole_settings_size(&mut size), 0);
+            assert_eq!(rm_blackhole_settings_align(&mut align), 0);
+        }
+        assert!(align <= 16);
+        let mut b = Block(vec![0; size.div_ceil(16)]);
+        // SAFETY: the block has the size and a sufficient alignment.
+        assert_eq!(
+            unsafe { rm_blackhole_settings_default(b.ptr(), null_mut()) },
+            0
+        );
+        b
+    }
+    fn ptr(&mut self) -> *mut RmBlackholeSettings {
+        self.0.as_mut_ptr().cast()
+    }
+    fn get(&mut self, key: &str) -> RmBlackholeMeasured {
+        let mut m = RmBlackholeMeasured {
+            value: -1.0,
+            std_dev: -1.0,
+        };
+        // SAFETY: valid block, key and out.
+        let st = unsafe {
+            rm_blackhole_settings_get(self.ptr(), key.as_ptr(), key.len(), &mut m, null_mut())
+        };
+        assert_eq!(st, 0, "{key}");
+        m
+    }
+}
+
+fn unescape(t: &str) -> String {
+    t.replace("\\n", "\n")
+        .replace("\\r", "\r")
+        .replace("\\t", "\t")
+}
+
+fn code(kind: &str) -> i32 {
+    match kind {
+        "UnknownKey" => RM_BLACKHOLE_CONFIG_UNKNOWN_KEY,
+        "UnknownSet" => RM_BLACKHOLE_CONFIG_UNKNOWN_SET,
+        "BadNumber" => RM_BLACKHOLE_CONFIG_BAD_NUMBER,
+        "OutOfRange" => RM_BLACKHOLE_CONFIG_OUT_OF_RANGE,
+        "NegativeStdDev" => RM_BLACKHOLE_CONFIG_NEGATIVE_STD_DEV,
+        "BadSyntax" => RM_BLACKHOLE_CONFIG_BAD_SYNTAX,
+        "TooDeep" => RM_BLACKHOLE_CONFIG_TOO_DEEP,
+        "DuplicateKey" => RM_BLACKHOLE_CONFIG_DUPLICATE_KEY,
+        "DuplicateSection" => RM_BLACKHOLE_CONFIG_DUPLICATE_SECTION,
+        "NotSupported" => RM_BLACKHOLE_CONFIG_NOT_SUPPORTED,
+        other => panic!("kind {other}"),
+    }
+}
+
+fn empty_detail() -> RmBlackholeDetail {
+    RmBlackholeDetail {
+        kind: -1,
+        argument: null(),
+        argument_len: 0,
+        reason: null(),
+        reason_len: 0,
+        line: 99,
+        start: 99,
+        end: 99,
+    }
+}
+
+#[test]
+fn config_cases_give_the_same_result_through_c() {
+    let path = concat!(env!("CARGO_MANIFEST_DIR"), "/../spec/config_cases.tsv");
+    let file = std::fs::read_to_string(path).unwrap();
+    let mut count = 0;
+    for l in file
+        .lines()
+        .filter(|l| !l.starts_with('#') && !l.is_empty())
+    {
+        let c: Vec<&str> = l.split('\t').collect();
+        let (id, form, text, expect) = (c[0], c[1], unescape(c[2]), c[3]);
+        let checks = c.get(4).copied().unwrap_or("");
+        let mut b = Block::new();
+        let mut applied = usize::MAX;
+        let mut d = empty_detail();
+        // SAFETY: valid block, text, out and detail.
+        let st = unsafe {
+            if form == "yaml" {
+                rm_blackhole_settings_apply_yaml(
+                    b.ptr(),
+                    text.as_ptr(),
+                    text.len(),
+                    &mut applied,
+                    &mut d,
+                )
+            } else {
+                rm_blackhole_settings_apply_env_text(
+                    b.ptr(),
+                    text.as_ptr(),
+                    text.len(),
+                    &mut applied,
+                    &mut d,
+                )
+            }
+        };
+        let words: Vec<&str> = expect.split(' ').collect();
+        if words[0] == "ok" {
+            assert_eq!(st, 0, "{id}");
+            assert_eq!(applied, words[1].parse::<usize>().unwrap(), "{id}");
+        } else {
+            assert_eq!(st, code(words[1]), "{id}");
+            assert_eq!(d.kind, st, "{id}");
+            assert_eq!(d.line, words[2].parse::<u32>().unwrap(), "{id}");
+            assert_eq!(applied, usize::MAX, "{id}: output changed by an error");
+        }
+        for pair in checks.split(';').filter(|p| !p.is_empty()) {
+            let (key, vs) = pair.split_once('=').unwrap();
+            let (v, sd) = vs.split_once(' ').unwrap();
+            let got = b.get(key);
+            assert_eq!(got.value, v.parse::<f64>().unwrap(), "{id} {key}");
+            assert_eq!(got.std_dev, sd.parse::<f64>().unwrap(), "{id} {key} sd");
+        }
+        count += 1;
+    }
+    assert_eq!(count, 41);
+}
+
+#[test]
+fn rust_and_c_agree_on_the_error_range() {
+    let text = "blackhole:\n  constants.gravity: 1\n";
+    let e = Settings::default().apply_yaml(text).unwrap_err();
+    let mut b = Block::new();
+    let mut d = empty_detail();
+    let mut n = 0usize;
+    // SAFETY: valid pointers.
+    let st = unsafe {
+        rm_blackhole_settings_apply_yaml(b.ptr(), text.as_ptr(), text.len(), &mut n, &mut d)
+    };
+    assert_eq!(st, status_of_config_kind(e.kind));
+    assert_eq!((d.line, d.start, d.end), (e.line, e.start, e.end));
+    // SAFETY: the reason is a static text of the given length.
+    let reason = unsafe { std::slice::from_raw_parts(d.reason, d.reason_len) };
+    assert_eq!(reason, e.kind.text().as_bytes());
+}
+
+#[test]
+fn set_named_fraction_env_var_and_validate_match_rust() {
+    let mut b = Block::new();
+    let mut r = Settings::DEFAULT;
+    let k = "constants.gravitational_constant";
+    // SAFETY: valid pointers throughout.
+    unsafe {
+        assert_eq!(
+            rm_blackhole_settings_set(b.ptr(), k.as_ptr(), k.len(), 6.7e-11, 1e-14, null_mut()),
+            0
+        );
+        r.set(
+            k,
+            ricemath_blackhole::Measured::new(6.7e-11, 1e-14).unwrap(),
+        )
+        .unwrap();
+        assert_eq!(
+            rm_blackhole_settings_set_fraction(b.ptr(), k.as_ptr(), k.len(), 1, 3, null_mut()),
+            0
+        );
+        r.set_fraction(k, 1, 3).unwrap();
+        let (c, s) = ("constants", "codata2022_iau2015");
+        assert_eq!(
+            rm_blackhole_settings_set_named(
+                b.ptr(),
+                c.as_ptr(),
+                c.len(),
+                s.as_ptr(),
+                s.len(),
+                null_mut()
+            ),
+            0
+        );
+        r.set_named(c, s).unwrap();
+        let (n, v) = ("RICEMATH_BLACKHOLE_CONSTANTS__SPEED_OF_LIGHT", "3e8");
+        let mut used = -1i32;
+        assert_eq!(
+            rm_blackhole_settings_apply_env_var(
+                b.ptr(),
+                n.as_ptr(),
+                n.len(),
+                v.as_ptr(),
+                v.len(),
+                &mut used,
+                null_mut()
+            ),
+            0
+        );
+        assert_eq!(used, 1);
+        r.apply_env_var(n, v).unwrap();
+        let (n, v) = ("HOME", "/x");
+        assert_eq!(
+            rm_blackhole_settings_apply_env_var(
+                b.ptr(),
+                n.as_ptr(),
+                n.len(),
+                v.as_ptr(),
+                v.len(),
+                &mut used,
+                null_mut()
+            ),
+            0
+        );
+        assert_eq!(used, 0);
+        assert_eq!(rm_blackhole_settings_validate(b.ptr(), null_mut()), 0);
+        // A negative standard deviation is refused before the settings are touched.
+        let st = rm_blackhole_settings_set(b.ptr(), k.as_ptr(), k.len(), 1.0, -1.0, null_mut());
+        assert_eq!(st, RM_BLACKHOLE_UNCERTAIN_BAD_STD_DEV);
+        let st = rm_blackhole_settings_set(b.ptr(), k.as_ptr(), k.len(), -1.0, 0.0, null_mut());
+        assert_eq!(st, RM_BLACKHOLE_CONFIG_OUT_OF_RANGE);
+        let st = rm_blackhole_settings_set_fraction(b.ptr(), k.as_ptr(), k.len(), 1, 0, null_mut());
+        assert_eq!(st, RM_BLACKHOLE_CONFIG_BAD_NUMBER);
+        let bad = "nope";
+        let st = rm_blackhole_settings_get(
+            b.ptr(),
+            bad.as_ptr(),
+            bad.len(),
+            &mut RmBlackholeMeasured {
+                value: 0.0,
+                std_dev: 0.0,
+            },
+            null_mut(),
+        );
+        assert_eq!(st, RM_BLACKHOLE_CONFIG_UNKNOWN_KEY);
+    }
+    assert_eq!(b.get(k).value, r.get(k).unwrap().value());
+    assert_eq!(b.get(k).std_dev, r.get(k).unwrap().std_dev());
+    let mut fp = 0u64;
+    // SAFETY: valid pointers.
+    assert_eq!(
+        unsafe { rm_blackhole_settings_fingerprint(b.ptr(), &mut fp, null_mut()) },
+        0
+    );
+    assert_eq!(fp, r.fingerprint());
+}
+
+#[test]
+fn yaml_buffer_gives_the_needed_size_and_the_text() {
+    let mut b = Block::new();
+    let expect = Settings::DEFAULT.yaml().to_string();
+    let mut needed = 0usize;
+    // SAFETY: valid pointers; a null buffer with cap 0 asks for the size.
+    let st = unsafe { rm_blackhole_settings_yaml(b.ptr(), null_mut(), 0, &mut needed, null_mut()) };
+    assert_eq!(st, RM_BLACKHOLE_BUFFER_TOO_SMALL);
+    assert_eq!(needed, expect.len());
+    let mut small = vec![7u8; needed];
+    // SAFETY: valid pointers; the buffer has `cap` bytes.
+    let st = unsafe {
+        rm_blackhole_settings_yaml(
+            b.ptr(),
+            small.as_mut_ptr(),
+            small.len(),
+            &mut needed,
+            null_mut(),
+        )
+    };
+    assert_eq!(st, RM_BLACKHOLE_BUFFER_TOO_SMALL);
+    assert!(small.iter().all(|&x| x == 7), "buffer changed by an error");
+    let mut buf = vec![7u8; needed + 1];
+    // SAFETY: as above.
+    let st = unsafe {
+        rm_blackhole_settings_yaml(
+            b.ptr(),
+            buf.as_mut_ptr(),
+            buf.len(),
+            &mut needed,
+            null_mut(),
+        )
+    };
+    assert_eq!(st, 0);
+    assert_eq!(&buf[..needed], expect.as_bytes());
+    assert_eq!(buf[needed], 0);
+}
+
+#[test]
+fn info_gives_each_setting() {
+    let mut n = 0usize;
+    // SAFETY: valid pointers.
+    assert_eq!(unsafe { rm_blackhole_settings_info_count(&mut n) }, 0);
+    assert_eq!(n, Settings::info().len());
+    for (i, want) in Settings::info().iter().enumerate() {
+        let mut info = std::mem::MaybeUninit::<RmBlackholeInfo>::uninit();
+        // SAFETY: valid pointers; the struct is written on success.
+        let info = unsafe {
+            assert_eq!(
+                rm_blackhole_settings_info(i, info.as_mut_ptr(), null_mut()),
+                0
+            );
+            info.assume_init()
+        };
+        // SAFETY: static texts with the given lengths.
+        let key = unsafe { std::slice::from_raw_parts(info.key, info.key_len) };
+        assert_eq!(key, want.key.as_bytes());
+        // SAFETY: as above.
+        let text = unsafe { std::slice::from_raw_parts(info.text, info.text_len) };
+        assert_eq!(text, want.text.as_bytes());
+        assert_eq!(info.exact == 1, want.exact);
+    }
+    let mut d = empty_detail();
+    let mut info = std::mem::MaybeUninit::<RmBlackholeInfo>::uninit();
+    // SAFETY: valid pointers.
+    let st = unsafe { rm_blackhole_settings_info(n, info.as_mut_ptr(), &mut d) };
+    assert_eq!(st, RM_BLACKHOLE_BAD_ARGUMENT);
+}
+
+#[test]
+fn each_null_pointer_gives_its_status() {
+    let mut b = Block::new();
+    let s = b.ptr();
+    let (k, t) = (b"constants.speed_of_light".as_ptr(), 24usize);
+    let mut m = RmBlackholeMeasured {
+        value: 0.0,
+        std_dev: 0.0,
+    };
+    let (mut n, mut u, mut f) = (0usize, 0i32, 0u64);
+    let mut d = empty_detail();
+    let null_s: *mut RmBlackholeSettings = null_mut();
+    // SAFETY: null pointers are the point of the test; the others are valid.
+    unsafe {
+        let all = [
+            rm_blackhole_settings_size(null_mut()),
+            rm_blackhole_settings_align(null_mut()),
+            rm_blackhole_settings_default(null_s, null_mut()),
+            rm_blackhole_settings_get(null_s, k, t, &mut m, null_mut()),
+            rm_blackhole_settings_get(s, null(), t, &mut m, null_mut()),
+            rm_blackhole_settings_get(s, k, t, null_mut(), null_mut()),
+            rm_blackhole_settings_set(null_s, k, t, 1.0, 0.0, null_mut()),
+            rm_blackhole_settings_set(s, null(), t, 1.0, 0.0, null_mut()),
+            rm_blackhole_settings_set_fraction(null_s, k, t, 1, 2, null_mut()),
+            rm_blackhole_settings_set_fraction(s, null(), t, 1, 2, null_mut()),
+            rm_blackhole_settings_set_named(null_s, k, t, k, t, null_mut()),
+            rm_blackhole_settings_set_named(s, k, t, null(), t, null_mut()),
+            rm_blackhole_settings_apply_yaml(null_s, k, t, &mut n, null_mut()),
+            rm_blackhole_settings_apply_yaml(s, null(), t, &mut n, null_mut()),
+            rm_blackhole_settings_apply_yaml(s, k, t, null_mut(), null_mut()),
+            rm_blackhole_settings_apply_env_text(null_s, k, t, &mut n, null_mut()),
+            rm_blackhole_settings_apply_env_text(s, null(), t, &mut n, null_mut()),
+            rm_blackhole_settings_apply_env_text(s, k, t, null_mut(), null_mut()),
+            rm_blackhole_settings_apply_env_var(null_s, k, t, k, t, &mut u, null_mut()),
+            rm_blackhole_settings_apply_env_var(s, null(), t, k, t, &mut u, null_mut()),
+            rm_blackhole_settings_apply_env_var(s, k, t, null(), t, &mut u, null_mut()),
+            rm_blackhole_settings_apply_env_var(s, k, t, k, t, null_mut(), null_mut()),
+            rm_blackhole_settings_yaml(null(), null_mut(), 0, &mut n, null_mut()),
+            rm_blackhole_settings_yaml(s, null_mut(), 0, null_mut(), null_mut()),
+            rm_blackhole_settings_yaml(s, null_mut(), 5, &mut n, null_mut()),
+            rm_blackhole_settings_fingerprint(null(), &mut f, null_mut()),
+            rm_blackhole_settings_fingerprint(s, null_mut(), null_mut()),
+            rm_blackhole_settings_validate(null(), null_mut()),
+            rm_blackhole_settings_info_count(null_mut()),
+            rm_blackhole_settings_info(0, null_mut(), null_mut()),
+        ];
+        for (i, st) in all.iter().enumerate() {
+            assert_eq!(*st, RM_BLACKHOLE_NULL_POINTER, "call {i}");
+        }
+        let st = rm_blackhole_settings_get(null(), k, t, &mut m, &mut d);
+        assert_eq!(st, RM_BLACKHOLE_NULL_POINTER);
+        assert_eq!((d.kind, d.argument_len), (st, "settings".len()));
+    }
+    assert_eq!(
+        (m.value, m.std_dev, n, u, f),
+        (0.0, 0.0, 0, 0, 0),
+        "outputs changed by an error"
+    );
+}
+
+#[test]
+fn a_block_with_a_wrong_alignment_and_bad_utf8_are_refused() {
+    let mut b = Block::new();
+    // SAFETY: the pointer is one byte inside the block; the call refuses it before any read.
+    let st =
+        unsafe { rm_blackhole_settings_validate(b.ptr().cast::<u8>().add(1).cast(), null_mut()) };
+    assert_eq!(st, RM_BLACKHOLE_BAD_ARGUMENT);
+    let bad = [0xffu8, 0xfe];
+    // SAFETY: valid pointers.
+    let st =
+        unsafe { rm_blackhole_settings_set_fraction(b.ptr(), bad.as_ptr(), 2, 1, 2, null_mut()) };
+    assert_eq!(st, RM_BLACKHOLE_BAD_ARGUMENT);
+}
+
+#[test]
+fn error_kinds_map_to_one_code_each() {
+    use ricemath_blackhole::{Error, Unavailable, UncertainError};
+    let mut d = empty_detail();
+    assert_eq!(
+        status_of_error(Error::OutOfRange { argument: "spin" }, &mut d),
+        RM_BLACKHOLE_ERROR_OUT_OF_RANGE
+    );
+    assert_eq!(d.argument_len, 4);
+    assert_eq!(
+        status_of_error(Error::NotFinite { argument: "a" }, null_mut()),
+        RM_BLACKHOLE_ERROR_NOT_FINITE
+    );
+    assert_eq!(
+        status_of_uncertain_error(UncertainError::BadStdDev { input: "m" }, null_mut()),
+        RM_BLACKHOLE_UNCERTAIN_BAD_STD_DEV
+    );
+    assert_eq!(
+        status_of_uncertain_error(UncertainError::BadCorrelation { reason: "r" }, null_mut()),
+        RM_BLACKHOLE_UNCERTAIN_BAD_CORRELATION
+    );
+    assert_eq!(
+        status_of_uncertain_error(
+            UncertainError::Unavailable(Unavailable { reason: "r" }),
+            null_mut()
+        ),
+        RM_BLACKHOLE_UNCERTAIN_UNAVAILABLE
+    );
+    assert_eq!(
+        status_of_uncertain_error(
+            UncertainError::Plain(Error::NotFinite { argument: "a" }),
+            null_mut()
+        ),
+        RM_BLACKHOLE_ERROR_NOT_FINITE
+    );
+    let w = ricemath_blackhole::Warning {
+        kind: ricemath_blackhole::WarningKind::NearLimit,
+        input: "spin",
+    };
+    let u = uncertain_to_c(ricemath_blackhole::Uncertain {
+        value: 1.0,
+        std_dev: 0.5,
+        warning: Some(w),
+    });
+    assert_eq!(
+        (u.warning_kind, u.warning_input_len),
+        (RM_BLACKHOLE_WARNING_NEAR_LIMIT, 4)
+    );
+    let b = budget_to_c(ricemath_blackhole::Budget {
+        value: 1.0,
+        from_inputs: 2.0,
+        from_settings: 3.0,
+        scatter: 4.0,
+        total: 5.0,
+        warning: None,
+    });
+    assert_eq!((b.total, b.warning_kind), (5.0, RM_BLACKHOLE_WARNING_NONE));
+}

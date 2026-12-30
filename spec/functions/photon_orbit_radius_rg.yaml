@@ -1,0 +1,9 @@
+name: photon_orbit_radius_rg
+signature: fn photon_orbit_radius_rg(spin: f64) -> Result<f64, Error>
+formula: "2 (1 + cos((2/3) arccos(-a)))"
+units: "spin has no unit; result in G M / c^2"
+range: "-1 <= spin <= 1"
+errors: "OutOfRange(spin)"
+settings: "none"
+derivatives: "-(4/3) sin((2/3) arccos(-a)) / sqrt(1 - a^2); limit -8/9 at spin -1; infinite at spin 1"
+citation: "Kerr metric in Boyer-Lindquist coordinates, circular photon orbit of the Kerr metric, equatorial null geodesics; derived from the definition of the function; read: none; locator: missing"

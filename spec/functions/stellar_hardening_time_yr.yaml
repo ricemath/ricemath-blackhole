@@ -1,0 +1,9 @@
+name: stellar_hardening_time_yr
+signature: fn stellar_hardening_time_yr(semi_major_axis_pc: f64, stellar_density_msun_pc3: f64, velocity_dispersion_km_s: f64, hardening_rate: f64) -> Result<f64, Error>
+formula: "a / |da/dt| = sigma / (G rho H a), with d(1/a)/dt = G rho H / sigma"
+units: "a in parsec, density in solar masses per cubic parsec, sigma in km/s; result in years"
+range: "each argument > 0"
+errors: "OutOfRange(argument); NotFinite"
+settings: "constants.solar_mass_parameter, parsec, julian_year"
+derivatives: "dt/da = -t/a; dt/drho = -t/rho; dt/dsigma = t/sigma; dt/dH = -t/H"
+citation: "derived from the definition; read: none; locator: missing"

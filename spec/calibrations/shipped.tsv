@@ -1,0 +1,101 @@
+key	coefficient	value	sd	unit	source	locator
+bs09_boost	threshold_density_cm3	0.1	0	cm^-3	Booth and Schaye 2009 arXiv:0904.2572	Section 2.2, Eq. 4 (n*_H = 0.1 cm^-3)
+bs09_boost	slope	2	0	-	Booth and Schaye 2009 arXiv:0904.2572	Eq. 4, Table 1 (beta = 2, fiducial)
+dubois12_boost	threshold_density_cm3	0.1	0	cm^-3	Dubois et al. 2012 arXiv:1108.0110	Section 2.1.2 (rho_0 = 0.1 H cm^-3)
+dubois12_boost	slope	2	0	-	Dubois et al. 2012 arXiv:1108.0110	Section 2.1.2 (exponent 2)
+bs09_feedback	radiative_efficiency	0.1	0	-	Booth and Schaye 2009 arXiv:0904.2572	Table 1 (eps_r)
+bs09_feedback	coupling_efficiency	0.15	0	-	Booth and Schaye 2009 arXiv:0904.2572	Eq. 6, Table 1 (eps_f)
+sdh05_feedback	radiative_efficiency	0.1	0	-	Springel, Di Matteo and Hernquist 2005 arXiv:astro-ph/0411108	Section 2 text before Eq. 33 (eps_r = 0.1)
+sdh05_feedback	coupling_efficiency	0.05	0	-	Springel, Di Matteo and Hernquist 2005 arXiv:astro-ph/0411108	Eq. 34 and text (eps_f ~ 0.05)
+mandel21_merger_time_fit	coefficient_1	0.27	0	-	Mandel 2021 RNAAS arXiv:2110.09254 (v3)	Eq. 5 (0.27 e^10)
+mandel21_merger_time_fit	exponent_1	10	0	-	Mandel 2021 RNAAS arXiv:2110.09254 (v3)	Eq. 5 (0.27 e^10)
+mandel21_merger_time_fit	coefficient_2	0.33	0	-	Mandel 2021 RNAAS arXiv:2110.09254 (v3)	Eq. 5 (0.33 e^20)
+mandel21_merger_time_fit	exponent_2	20	0	-	Mandel 2021 RNAAS arXiv:2110.09254 (v3)	Eq. 5 (0.33 e^20)
+mandel21_merger_time_fit	coefficient_3	0.2	0	-	Mandel 2021 RNAAS arXiv:2110.09254 (v3)	Eq. 5 (0.2 e^1000)
+mandel21_merger_time_fit	exponent_3	1000	0	-	Mandel 2021 RNAAS arXiv:2110.09254 (v3)	Eq. 5 (0.2 e^1000)
+mandel21_merger_time_fit	scatter	0	0	-	Mandel 2021 RNAAS arXiv:2110.09254 (v3)	no scatter given; fit error below 3 % (abstract, text after Eq. 5)
+mandel21_merger_time_fit	valid_min.eccentricity	0	0	-	Mandel 2021 RNAAS arXiv:2110.09254 (v3)	text after Eq. 5 (0 to 0.99999)
+mandel21_merger_time_fit	valid_max.eccentricity	0.99999	0	-	Mandel 2021 RNAAS arXiv:2110.09254 (v3)	text after Eq. 5 (0 to 0.99999)
+barausse09_spin_aligned	s4	-0.1229	0.0075	-	Barausse & Rezzolla 2009 ApJL arXiv:0904.2577	Eq. 3
+barausse09_spin_aligned	s5	0.4537	0.1463	-	Barausse & Rezzolla 2009 ApJL arXiv:0904.2577	Eq. 3
+barausse09_spin_aligned	t0	-2.8904	0.0359	-	Barausse & Rezzolla 2009 ApJL arXiv:0904.2577	Eq. 3
+barausse09_spin_aligned	t2	-3.5171	0.1208	-	Barausse & Rezzolla 2009 ApJL arXiv:0904.2577	Eq. 3 text after (constraint Eq. 2)
+barausse09_spin_aligned	t3	2.5763	0.4833	-	Barausse & Rezzolla 2009 ApJL arXiv:0904.2577	Eq. 3
+barausse09_spin_aligned	scatter	0	0	-	Barausse & Rezzolla 2009 ApJL arXiv:0904.2577	no scatter given; residual at most 0.0085
+bmr12_radiated_energy_equal_mass	p0	0.04827	0.00039	-	Barausse, Morozova & Rezzolla 2012 ApJ arXiv:1206.3803	Eq. 12
+bmr12_radiated_energy_equal_mass	p1	0.01707	0.00032	-	Barausse, Morozova & Rezzolla 2012 ApJ arXiv:1206.3803	Eq. 12
+bmr12_radiated_energy_equal_mass	scatter	0	0	-	Barausse, Morozova & Rezzolla 2012 ApJ arXiv:1206.3803	no scatter given
+gerosa_kesden16_kick	a_km_s	1.2e4	0	km/s	Gerosa & Kesden 2016 Phys. Rev. D arXiv:1605.01067	Eqs. 44-47 and text after Eq. 47
+gerosa_kesden16_kick	b	-0.93	0	-	Gerosa & Kesden 2016 Phys. Rev. D arXiv:1605.01067	Eqs. 44-47 and text after Eq. 47
+gerosa_kesden16_kick	h_km_s	6.9e3	0	km/s	Gerosa & Kesden 2016 Phys. Rev. D arXiv:1605.01067	Eqs. 44-47 and text after Eq. 47
+gerosa_kesden16_kick	v11_km_s	3677.76	0	km/s	Gerosa & Kesden 2016 Phys. Rev. D arXiv:1605.01067	Eqs. 44-47 and text after Eq. 47
+gerosa_kesden16_kick	va_km_s	2481.21	0	km/s	Gerosa & Kesden 2016 Phys. Rev. D arXiv:1605.01067	Eqs. 44-47 and text after Eq. 47
+gerosa_kesden16_kick	vb_km_s	1792.45	0	km/s	Gerosa & Kesden 2016 Phys. Rev. D arXiv:1605.01067	Eqs. 44-47 and text after Eq. 47
+gerosa_kesden16_kick	vc_km_s	1506.52	0	km/s	Gerosa & Kesden 2016 Phys. Rev. D arXiv:1605.01067	Eqs. 44-47 and text after Eq. 47
+gerosa_kesden16_kick	c2_km_s	1140	0	km/s	Gerosa & Kesden 2016 Phys. Rev. D arXiv:1605.01067	Eqs. 44-47 and text after Eq. 47
+gerosa_kesden16_kick	c3_km_s	2481	0	km/s	Gerosa & Kesden 2016 Phys. Rev. D arXiv:1605.01067	Eqs. 44-47 and text after Eq. 47
+gerosa_kesden16_kick	zeta_deg	145	0	deg	Gerosa & Kesden 2016 Phys. Rev. D arXiv:1605.01067	Eqs. 44-47 and text after Eq. 47
+gerosa_kesden16_kick	scatter	0	0	-	Gerosa & Kesden 2016 Phys. Rev. D arXiv:1605.01067	no scatter given
+berti06_l2_m2_n0	f1	1.5251	0	-	Berti, Cardoso & Will 2006 Phys. Rev. D 73, 064030 arXiv:gr-qc/0512160	Table VIII, l=2 m=2 n=0; F = f1 + f2 (1-j)^f3
+berti06_l2_m2_n0	f2	-1.1568	0	-	Berti, Cardoso & Will 2006 Phys. Rev. D 73, 064030 arXiv:gr-qc/0512160	Table VIII, l=2 m=2 n=0; F = f1 + f2 (1-j)^f3
+berti06_l2_m2_n0	f3	0.1292	0	-	Berti, Cardoso & Will 2006 Phys. Rev. D 73, 064030 arXiv:gr-qc/0512160	Table VIII, l=2 m=2 n=0; F = f1 + f2 (1-j)^f3
+berti06_l2_m2_n0	q1	0.7000	0	-	Berti, Cardoso & Will 2006 Phys. Rev. D 73, 064030 arXiv:gr-qc/0512160	Table VIII, l=2 m=2 n=0; Q = q1 + q2 (1-j)^q3
+berti06_l2_m2_n0	q2	1.4187	0	-	Berti, Cardoso & Will 2006 Phys. Rev. D 73, 064030 arXiv:gr-qc/0512160	Table VIII, l=2 m=2 n=0; Q = q1 + q2 (1-j)^q3
+berti06_l2_m2_n0	q3	-0.4990	0	-	Berti, Cardoso & Will 2006 Phys. Rev. D 73, 064030 arXiv:gr-qc/0512160	Table VIII, l=2 m=2 n=0; Q = q1 + q2 (1-j)^q3
+berti06_l2_m2_n0	scatter	0	0	-	Berti, Cardoso & Will 2006 Phys. Rev. D 73, 064030 arXiv:gr-qc/0512160	no scatter given; largest fit error 1.85 % (F), 0.88 % (Q)
+berti06_l2_m2_n0	valid_min.spin_final	0	0	-	Berti, Cardoso & Will 2006 Phys. Rev. D 73, 064030 arXiv:gr-qc/0512160	fit range j in [0, 0.99]
+berti06_l2_m2_n0	valid_max.spin_final	0.99	0	-	Berti, Cardoso & Will 2006 Phys. Rev. D 73, 064030 arXiv:gr-qc/0512160	fit range j in [0, 0.99]
+berti06_l2_m2_n1	f1	1.3673	0	-	Berti, Cardoso & Will 2006 Phys. Rev. D 73, 064030 arXiv:gr-qc/0512160	Table VIII, l=2 m=2 n=1; F = f1 + f2 (1-j)^f3
+berti06_l2_m2_n1	f2	-1.0260	0	-	Berti, Cardoso & Will 2006 Phys. Rev. D 73, 064030 arXiv:gr-qc/0512160	Table VIII, l=2 m=2 n=1; F = f1 + f2 (1-j)^f3
+berti06_l2_m2_n1	f3	0.1628	0	-	Berti, Cardoso & Will 2006 Phys. Rev. D 73, 064030 arXiv:gr-qc/0512160	Table VIII, l=2 m=2 n=1; F = f1 + f2 (1-j)^f3
+berti06_l2_m2_n1	q1	0.1000	0	-	Berti, Cardoso & Will 2006 Phys. Rev. D 73, 064030 arXiv:gr-qc/0512160	Table VIII, l=2 m=2 n=1; Q = q1 + q2 (1-j)^q3
+berti06_l2_m2_n1	q2	0.5436	0	-	Berti, Cardoso & Will 2006 Phys. Rev. D 73, 064030 arXiv:gr-qc/0512160	Table VIII, l=2 m=2 n=1; Q = q1 + q2 (1-j)^q3
+berti06_l2_m2_n1	q3	-0.4731	0	-	Berti, Cardoso & Will 2006 Phys. Rev. D 73, 064030 arXiv:gr-qc/0512160	Table VIII, l=2 m=2 n=1; Q = q1 + q2 (1-j)^q3
+berti06_l2_m2_n1	scatter	0	0	-	Berti, Cardoso & Will 2006 Phys. Rev. D 73, 064030 arXiv:gr-qc/0512160	no scatter given; largest fit error 1.56 % (F), 1.69 % (Q)
+berti06_l2_m2_n1	valid_min.spin_final	0	0	-	Berti, Cardoso & Will 2006 Phys. Rev. D 73, 064030 arXiv:gr-qc/0512160	fit range j in [0, 0.99]
+berti06_l2_m2_n1	valid_max.spin_final	0.99	0	-	Berti, Cardoso & Will 2006 Phys. Rev. D 73, 064030 arXiv:gr-qc/0512160	fit range j in [0, 0.99]
+berti06_l2_m2_n2	f1	1.3223	0	-	Berti, Cardoso & Will 2006 Phys. Rev. D 73, 064030 arXiv:gr-qc/0512160	Table VIII, l=2 m=2 n=2; F = f1 + f2 (1-j)^f3
+berti06_l2_m2_n2	f2	-1.0257	0	-	Berti, Cardoso & Will 2006 Phys. Rev. D 73, 064030 arXiv:gr-qc/0512160	Table VIII, l=2 m=2 n=2; F = f1 + f2 (1-j)^f3
+berti06_l2_m2_n2	f3	0.1860	0	-	Berti, Cardoso & Will 2006 Phys. Rev. D 73, 064030 arXiv:gr-qc/0512160	Table VIII, l=2 m=2 n=2; F = f1 + f2 (1-j)^f3
+berti06_l2_m2_n2	q1	-0.1000	0	-	Berti, Cardoso & Will 2006 Phys. Rev. D 73, 064030 arXiv:gr-qc/0512160	Table VIII, l=2 m=2 n=2; Q = q1 + q2 (1-j)^q3
+berti06_l2_m2_n2	q2	0.4206	0	-	Berti, Cardoso & Will 2006 Phys. Rev. D 73, 064030 arXiv:gr-qc/0512160	Table VIII, l=2 m=2 n=2; Q = q1 + q2 (1-j)^q3
+berti06_l2_m2_n2	q3	-0.4256	0	-	Berti, Cardoso & Will 2006 Phys. Rev. D 73, 064030 arXiv:gr-qc/0512160	Table VIII, l=2 m=2 n=2; Q = q1 + q2 (1-j)^q3
+berti06_l2_m2_n2	scatter	0	0	-	Berti, Cardoso & Will 2006 Phys. Rev. D 73, 064030 arXiv:gr-qc/0512160	no scatter given; largest fit error 1.91 % (F), 2.52 % (Q)
+berti06_l2_m2_n2	valid_min.spin_final	0	0	-	Berti, Cardoso & Will 2006 Phys. Rev. D 73, 064030 arXiv:gr-qc/0512160	fit range j in [0, 0.99]
+berti06_l2_m2_n2	valid_max.spin_final	0.99	0	-	Berti, Cardoso & Will 2006 Phys. Rev. D 73, 064030 arXiv:gr-qc/0512160	fit range j in [0, 0.99]
+berti06_l2_m1_n0	f1	0.6000	0	-	Berti, Cardoso & Will 2006 Phys. Rev. D 73, 064030 arXiv:gr-qc/0512160	Table VIII, l=2 m=1 n=0; F = f1 + f2 (1-j)^f3
+berti06_l2_m1_n0	f2	-0.2339	0	-	Berti, Cardoso & Will 2006 Phys. Rev. D 73, 064030 arXiv:gr-qc/0512160	Table VIII, l=2 m=1 n=0; F = f1 + f2 (1-j)^f3
+berti06_l2_m1_n0	f3	0.4175	0	-	Berti, Cardoso & Will 2006 Phys. Rev. D 73, 064030 arXiv:gr-qc/0512160	Table VIII, l=2 m=1 n=0; F = f1 + f2 (1-j)^f3
+berti06_l2_m1_n0	q1	-0.3000	0	-	Berti, Cardoso & Will 2006 Phys. Rev. D 73, 064030 arXiv:gr-qc/0512160	Table VIII, l=2 m=1 n=0; Q = q1 + q2 (1-j)^q3
+berti06_l2_m1_n0	q2	2.3561	0	-	Berti, Cardoso & Will 2006 Phys. Rev. D 73, 064030 arXiv:gr-qc/0512160	Table VIII, l=2 m=1 n=0; Q = q1 + q2 (1-j)^q3
+berti06_l2_m1_n0	q3	-0.2277	0	-	Berti, Cardoso & Will 2006 Phys. Rev. D 73, 064030 arXiv:gr-qc/0512160	Table VIII, l=2 m=1 n=0; Q = q1 + q2 (1-j)^q3
+berti06_l2_m1_n0	scatter	0	0	-	Berti, Cardoso & Will 2006 Phys. Rev. D 73, 064030 arXiv:gr-qc/0512160	no scatter given; largest fit error 2.03 % (F), 3.65 % (Q)
+berti06_l2_m1_n0	valid_min.spin_final	0	0	-	Berti, Cardoso & Will 2006 Phys. Rev. D 73, 064030 arXiv:gr-qc/0512160	fit range j in [0, 0.99]
+berti06_l2_m1_n0	valid_max.spin_final	0.99	0	-	Berti, Cardoso & Will 2006 Phys. Rev. D 73, 064030 arXiv:gr-qc/0512160	fit range j in [0, 0.99]
+berti06_l2_m0_n0	f1	0.4437	0	-	Berti, Cardoso & Will 2006 Phys. Rev. D 73, 064030 arXiv:gr-qc/0512160	Table VIII, l=2 m=0 n=0; F = f1 + f2 (1-j)^f3
+berti06_l2_m0_n0	f2	-0.0739	0	-	Berti, Cardoso & Will 2006 Phys. Rev. D 73, 064030 arXiv:gr-qc/0512160	Table VIII, l=2 m=0 n=0; F = f1 + f2 (1-j)^f3
+berti06_l2_m0_n0	f3	0.3350	0	-	Berti, Cardoso & Will 2006 Phys. Rev. D 73, 064030 arXiv:gr-qc/0512160	Table VIII, l=2 m=0 n=0; F = f1 + f2 (1-j)^f3
+berti06_l2_m0_n0	q1	4.0000	0	-	Berti, Cardoso & Will 2006 Phys. Rev. D 73, 064030 arXiv:gr-qc/0512160	Table VIII, l=2 m=0 n=0; Q = q1 + q2 (1-j)^q3
+berti06_l2_m0_n0	q2	-1.9550	0	-	Berti, Cardoso & Will 2006 Phys. Rev. D 73, 064030 arXiv:gr-qc/0512160	Table VIII, l=2 m=0 n=0; Q = q1 + q2 (1-j)^q3
+berti06_l2_m0_n0	q3	0.1420	0	-	Berti, Cardoso & Will 2006 Phys. Rev. D 73, 064030 arXiv:gr-qc/0512160	Table VIII, l=2 m=0 n=0; Q = q1 + q2 (1-j)^q3
+berti06_l2_m0_n0	scatter	0	0	-	Berti, Cardoso & Will 2006 Phys. Rev. D 73, 064030 arXiv:gr-qc/0512160	no scatter given; largest fit error 1.04 % (F), 2.63 % (Q)
+berti06_l2_m0_n0	valid_min.spin_final	0	0	-	Berti, Cardoso & Will 2006 Phys. Rev. D 73, 064030 arXiv:gr-qc/0512160	fit range j in [0, 0.99]
+berti06_l2_m0_n0	valid_max.spin_final	0.99	0	-	Berti, Cardoso & Will 2006 Phys. Rev. D 73, 064030 arXiv:gr-qc/0512160	fit range j in [0, 0.99]
+berti06_l3_m3_n0	f1	1.8956	0	-	Berti, Cardoso & Will 2006 Phys. Rev. D 73, 064030 arXiv:gr-qc/0512160	Table IX, l=3 m=3 n=0; F = f1 + f2 (1-j)^f3
+berti06_l3_m3_n0	f2	-1.3043	0	-	Berti, Cardoso & Will 2006 Phys. Rev. D 73, 064030 arXiv:gr-qc/0512160	Table IX, l=3 m=3 n=0; F = f1 + f2 (1-j)^f3
+berti06_l3_m3_n0	f3	0.1818	0	-	Berti, Cardoso & Will 2006 Phys. Rev. D 73, 064030 arXiv:gr-qc/0512160	Table IX, l=3 m=3 n=0; F = f1 + f2 (1-j)^f3
+berti06_l3_m3_n0	q1	0.9000	0	-	Berti, Cardoso & Will 2006 Phys. Rev. D 73, 064030 arXiv:gr-qc/0512160	Table IX, l=3 m=3 n=0; Q = q1 + q2 (1-j)^q3
+berti06_l3_m3_n0	q2	2.3430	0	-	Berti, Cardoso & Will 2006 Phys. Rev. D 73, 064030 arXiv:gr-qc/0512160	Table IX, l=3 m=3 n=0; Q = q1 + q2 (1-j)^q3
+berti06_l3_m3_n0	q3	-0.4810	0	-	Berti, Cardoso & Will 2006 Phys. Rev. D 73, 064030 arXiv:gr-qc/0512160	Table IX, l=3 m=3 n=0; Q = q1 + q2 (1-j)^q3
+berti06_l3_m3_n0	scatter	0	0	-	Berti, Cardoso & Will 2006 Phys. Rev. D 73, 064030 arXiv:gr-qc/0512160	no scatter given; largest fit error 1.36 % (F), 0.42 % (Q)
+berti06_l3_m3_n0	valid_min.spin_final	0	0	-	Berti, Cardoso & Will 2006 Phys. Rev. D 73, 064030 arXiv:gr-qc/0512160	fit range j in [0, 0.99]
+berti06_l3_m3_n0	valid_max.spin_final	0.99	0	-	Berti, Cardoso & Will 2006 Phys. Rev. D 73, 064030 arXiv:gr-qc/0512160	fit range j in [0, 0.99]
+berti06_l4_m4_n0	f1	2.3000	0	-	Berti, Cardoso & Will 2006 Phys. Rev. D 73, 064030 arXiv:gr-qc/0512160	Table X, l=4 m=4 n=0; F = f1 + f2 (1-j)^f3
+berti06_l4_m4_n0	f2	-1.5056	0	-	Berti, Cardoso & Will 2006 Phys. Rev. D 73, 064030 arXiv:gr-qc/0512160	Table X, l=4 m=4 n=0; F = f1 + f2 (1-j)^f3
+berti06_l4_m4_n0	f3	0.2244	0	-	Berti, Cardoso & Will 2006 Phys. Rev. D 73, 064030 arXiv:gr-qc/0512160	Table X, l=4 m=4 n=0; F = f1 + f2 (1-j)^f3
+berti06_l4_m4_n0	q1	1.1929	0	-	Berti, Cardoso & Will 2006 Phys. Rev. D 73, 064030 arXiv:gr-qc/0512160	Table X, l=4 m=4 n=0; Q = q1 + q2 (1-j)^q3
+berti06_l4_m4_n0	q2	3.1191	0	-	Berti, Cardoso & Will 2006 Phys. Rev. D 73, 064030 arXiv:gr-qc/0512160	Table X, l=4 m=4 n=0; Q = q1 + q2 (1-j)^q3
+berti06_l4_m4_n0	q3	-0.4825	0	-	Berti, Cardoso & Will 2006 Phys. Rev. D 73, 064030 arXiv:gr-qc/0512160	Table X, l=4 m=4 n=0; Q = q1 + q2 (1-j)^q3
+berti06_l4_m4_n0	scatter	0	0	-	Berti, Cardoso & Will 2006 Phys. Rev. D 73, 064030 arXiv:gr-qc/0512160	no scatter given; largest fit error 1.83 % (F), 0.37 % (Q)
+berti06_l4_m4_n0	valid_min.spin_final	0	0	-	Berti, Cardoso & Will 2006 Phys. Rev. D 73, 064030 arXiv:gr-qc/0512160	fit range j in [0, 0.99]
+berti06_l4_m4_n0	valid_max.spin_final	0.99	0	-	Berti, Cardoso & Will 2006 Phys. Rev. D 73, 064030 arXiv:gr-qc/0512160	fit range j in [0, 0.99]

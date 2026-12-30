@@ -1,0 +1,9 @@
+name: momentum_driven_critical_mass_msun
+signature: fn momentum_driven_critical_mass_msun(velocity_dispersion_km_s: f64, gas_fraction: f64) -> Result<f64, Error>
+formula: "M_sigma = f_g kappa sigma^4 / (pi G^2), kappa = sigma_T / (m_p mu_e)"
+units: "sigma in km/s; result in solar masses"
+range: "sigma > 0; 0 < gas_fraction <= 1"
+errors: "OutOfRange(argument); NotFinite"
+settings: "electron_mean_molecular_weight, constants"
+derivatives: "dM/dsigma = 4M/sigma; dM/df_g = M/f_g"
+citation: "King and Pounds 2015 arXiv:1503.05206 (record kp15_momentum_shell); read: none; locator: missing"

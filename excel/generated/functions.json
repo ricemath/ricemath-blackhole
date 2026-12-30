@@ -1,0 +1,5365 @@
+{
+  "allowCustomDataForDataTypeAny": true,
+  "functions": [
+    {
+      "id": "KERR_GRAVITATIONAL_RADIUS",
+      "name": "KERR_GRAVITATIONAL_RADIUS",
+      "description": "r_g = G M / c^2, G M = solar_mass_parameter * mass_msun Units: mass in solar masses; result in metres.",
+      "parameters": [
+        {
+          "name": "mass_msun",
+          "description": "Input mass_msun.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "settings",
+          "description": "Optional settings as YAML text.",
+          "dimensionality": "scalar",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {
+        "requiresAddress": false
+      }
+    },
+    {
+      "id": "KERR_GRAVITATIONAL_RADIUS_U",
+      "name": "KERR_GRAVITATIONAL_RADIUS_U",
+      "description": "r_g = G M / c^2, G M = solar_mass_parameter * mass_msun Units: mass in solar masses; result in metres. Gives one row: value, std_dev, note.",
+      "parameters": [
+        {
+          "name": "mass_msun",
+          "description": "Value of mass_msun.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "mass_msun_std_dev",
+          "description": "Standard deviation of mass_msun.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "correlation",
+          "description": "Optional correlation matrix of the inputs.",
+          "dimensionality": "matrix",
+          "optional": true
+        },
+        {
+          "name": "settings",
+          "description": "Optional settings as YAML text.",
+          "dimensionality": "scalar",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {
+        "requiresAddress": false
+      }
+    },
+    {
+      "id": "KERR_HORIZON_RADIUS_RG",
+      "name": "KERR_HORIZON_RADIUS_RG",
+      "description": "1 + sqrt((1 - a)(1 + a)) Units: spin has no unit; result in G M / c^2.",
+      "parameters": [
+        {
+          "name": "spin",
+          "description": "Input spin.",
+          "dimensionality": "matrix"
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {
+        "requiresAddress": false
+      }
+    },
+    {
+      "id": "KERR_HORIZON_RADIUS_RG_U",
+      "name": "KERR_HORIZON_RADIUS_RG_U",
+      "description": "1 + sqrt((1 - a)(1 + a)) Units: spin has no unit; result in G M / c^2. Gives one row: value, std_dev, note.",
+      "parameters": [
+        {
+          "name": "spin",
+          "description": "Value of spin.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "spin_std_dev",
+          "description": "Standard deviation of spin.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "correlation",
+          "description": "Optional correlation matrix of the inputs.",
+          "dimensionality": "matrix",
+          "optional": true
+        },
+        {
+          "name": "settings",
+          "description": "Optional settings as YAML text.",
+          "dimensionality": "scalar",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {
+        "requiresAddress": false
+      }
+    },
+    {
+      "id": "KERR_ISCO_EFFICIENCY",
+      "name": "KERR_ISCO_EFFICIENCY",
+      "description": "1 - sqrt(1 - 2/(3r)) = q / (1 + sqrt(1 - q)), q = 2/(3r), r = isco_radius_rg(spin); photons that the hole captures are not included Units: spin has no unit; result has no unit.",
+      "parameters": [
+        {
+          "name": "spin",
+          "description": "Input spin.",
+          "dimensionality": "matrix"
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {
+        "requiresAddress": false
+      }
+    },
+    {
+      "id": "KERR_ISCO_EFFICIENCY_U",
+      "name": "KERR_ISCO_EFFICIENCY_U",
+      "description": "1 - sqrt(1 - 2/(3r)) = q / (1 + sqrt(1 - q)), q = 2/(3r), r = isco_radius_rg(spin); photons that the hole captures are not included Units: spin has no unit; result has no unit. Gives one row: value, std_dev, note.",
+      "parameters": [
+        {
+          "name": "spin",
+          "description": "Value of spin.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "spin_std_dev",
+          "description": "Standard deviation of spin.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "correlation",
+          "description": "Optional correlation matrix of the inputs.",
+          "dimensionality": "matrix",
+          "optional": true
+        },
+        {
+          "name": "settings",
+          "description": "Optional settings as YAML text.",
+          "dimensionality": "scalar",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {
+        "requiresAddress": false
+      }
+    },
+    {
+      "id": "KERR_ISCO_RADIUS_RG",
+      "name": "KERR_ISCO_RADIUS_RG",
+      "description": "r = 3 + Z2 - s sqrt((3 - Z1)(3 + Z1 + 2 Z2)); Z1 = 1 + (1-a^2)^(1/3)((1+a)^(1/3)+(1-a)^(1/3)); Z2 = sqrt(3a^2+Z1^2); one Newton step on F = r^2 - 6r + 8a sqrt(r) - 3a^2 for |a| <= 99/100 Units: spin has no unit; result in G M / c^2.",
+      "parameters": [
+        {
+          "name": "spin",
+          "description": "Input spin.",
+          "dimensionality": "matrix"
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {
+        "requiresAddress": false
+      }
+    },
+    {
+      "id": "KERR_ISCO_RADIUS_RG_U",
+      "name": "KERR_ISCO_RADIUS_RG_U",
+      "description": "r = 3 + Z2 - s sqrt((3 - Z1)(3 + Z1 + 2 Z2)); Z1 = 1 + (1-a^2)^(1/3)((1+a)^(1/3)+(1-a)^(1/3)); Z2 = sqrt(3a^2+Z1^2); one Newton step on F = r^2 - 6r + 8a sqrt(r) - 3a^2 for |a| <= 99/100 Units: spin has no unit; result in G M / c^2. Gives one row: value, std_dev, note.",
+      "parameters": [
+        {
+          "name": "spin",
+          "description": "Value of spin.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "spin_std_dev",
+          "description": "Standard deviation of spin.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "correlation",
+          "description": "Optional correlation matrix of the inputs.",
+          "dimensionality": "matrix",
+          "optional": true
+        },
+        {
+          "name": "settings",
+          "description": "Optional settings as YAML text.",
+          "dimensionality": "scalar",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {
+        "requiresAddress": false
+      }
+    },
+    {
+      "id": "KERR_ORBIT_SPECIFIC_ENERGY",
+      "name": "KERR_ORBIT_SPECIFIC_ENERGY",
+      "description": "(r^(3/2) - 2 r^(1/2) + a) / (r^(3/4) sqrt(r^(3/2) - 3 r^(1/2) + 2a)) Units: spin has no unit; radius in G M / c^2; result in units of the rest-mass energy.",
+      "parameters": [
+        {
+          "name": "spin",
+          "description": "Input spin.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "radius_rg",
+          "description": "Input radius_rg.",
+          "dimensionality": "matrix"
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {
+        "requiresAddress": false
+      }
+    },
+    {
+      "id": "KERR_ORBIT_SPECIFIC_ENERGY_U",
+      "name": "KERR_ORBIT_SPECIFIC_ENERGY_U",
+      "description": "(r^(3/2) - 2 r^(1/2) + a) / (r^(3/4) sqrt(r^(3/2) - 3 r^(1/2) + 2a)) Units: spin has no unit; radius in G M / c^2; result in units of the rest-mass energy. Gives one row: value, std_dev, note.",
+      "parameters": [
+        {
+          "name": "spin",
+          "description": "Value of spin.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "radius_rg",
+          "description": "Value of radius_rg.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "spin_std_dev",
+          "description": "Standard deviation of spin.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "radius_rg_std_dev",
+          "description": "Standard deviation of radius_rg.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "correlation",
+          "description": "Optional correlation matrix of the inputs.",
+          "dimensionality": "matrix",
+          "optional": true
+        },
+        {
+          "name": "settings",
+          "description": "Optional settings as YAML text.",
+          "dimensionality": "scalar",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {
+        "requiresAddress": false
+      }
+    },
+    {
+      "id": "KERR_ORBITAL_FREQUENCY_HZ",
+      "name": "KERR_ORBITAL_FREQUENCY_HZ",
+      "description": "c^3 / (2 pi G M) / (r^(3/2) + a) Units: mass in solar masses; radius in G M / c^2; result in hertz.",
+      "parameters": [
+        {
+          "name": "mass_msun",
+          "description": "Input mass_msun.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "spin",
+          "description": "Input spin.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "radius_rg",
+          "description": "Input radius_rg.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "settings",
+          "description": "Optional settings as YAML text.",
+          "dimensionality": "scalar",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {
+        "requiresAddress": false
+      }
+    },
+    {
+      "id": "KERR_ORBITAL_FREQUENCY_HZ_U",
+      "name": "KERR_ORBITAL_FREQUENCY_HZ_U",
+      "description": "c^3 / (2 pi G M) / (r^(3/2) + a) Units: mass in solar masses; radius in G M / c^2; result in hertz. Gives one row: value, std_dev, note.",
+      "parameters": [
+        {
+          "name": "mass_msun",
+          "description": "Value of mass_msun.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "spin",
+          "description": "Value of spin.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "radius_rg",
+          "description": "Value of radius_rg.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "mass_msun_std_dev",
+          "description": "Standard deviation of mass_msun.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "spin_std_dev",
+          "description": "Standard deviation of spin.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "radius_rg_std_dev",
+          "description": "Standard deviation of radius_rg.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "correlation",
+          "description": "Optional correlation matrix of the inputs.",
+          "dimensionality": "matrix",
+          "optional": true
+        },
+        {
+          "name": "settings",
+          "description": "Optional settings as YAML text.",
+          "dimensionality": "scalar",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {
+        "requiresAddress": false
+      }
+    },
+    {
+      "id": "KERR_PHOTON_ORBIT_RADIUS_RG",
+      "name": "KERR_PHOTON_ORBIT_RADIUS_RG",
+      "description": "2 (1 + cos((2/3) arccos(-a))) Units: spin has no unit; result in G M / c^2.",
+      "parameters": [
+        {
+          "name": "spin",
+          "description": "Input spin.",
+          "dimensionality": "matrix"
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {
+        "requiresAddress": false
+      }
+    },
+    {
+      "id": "KERR_PHOTON_ORBIT_RADIUS_RG_U",
+      "name": "KERR_PHOTON_ORBIT_RADIUS_RG_U",
+      "description": "2 (1 + cos((2/3) arccos(-a))) Units: spin has no unit; result in G M / c^2. Gives one row: value, std_dev, note.",
+      "parameters": [
+        {
+          "name": "spin",
+          "description": "Value of spin.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "spin_std_dev",
+          "description": "Standard deviation of spin.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "correlation",
+          "description": "Optional correlation matrix of the inputs.",
+          "dimensionality": "matrix",
+          "optional": true
+        },
+        {
+          "name": "settings",
+          "description": "Optional settings as YAML text.",
+          "dimensionality": "scalar",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {
+        "requiresAddress": false
+      }
+    },
+    {
+      "id": "KERR_RADIAL_EPICYCLIC_FREQUENCY_HZ",
+      "name": "KERR_RADIAL_EPICYCLIC_FREQUENCY_HZ",
+      "description": "orbital_frequency_hz * sqrt(1 - 6/r + 8a r^(-3/2) - 3a^2/r^2); 0 at the ISCO Units: mass in solar masses; radius in G M / c^2; result in hertz.",
+      "parameters": [
+        {
+          "name": "mass_msun",
+          "description": "Input mass_msun.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "spin",
+          "description": "Input spin.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "radius_rg",
+          "description": "Input radius_rg.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "settings",
+          "description": "Optional settings as YAML text.",
+          "dimensionality": "scalar",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {
+        "requiresAddress": false
+      }
+    },
+    {
+      "id": "KERR_RADIAL_EPICYCLIC_FREQUENCY_HZ_U",
+      "name": "KERR_RADIAL_EPICYCLIC_FREQUENCY_HZ_U",
+      "description": "orbital_frequency_hz * sqrt(1 - 6/r + 8a r^(-3/2) - 3a^2/r^2); 0 at the ISCO Units: mass in solar masses; radius in G M / c^2; result in hertz. Gives one row: value, std_dev, note.",
+      "parameters": [
+        {
+          "name": "mass_msun",
+          "description": "Value of mass_msun.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "spin",
+          "description": "Value of spin.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "radius_rg",
+          "description": "Value of radius_rg.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "mass_msun_std_dev",
+          "description": "Standard deviation of mass_msun.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "spin_std_dev",
+          "description": "Standard deviation of spin.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "radius_rg_std_dev",
+          "description": "Standard deviation of radius_rg.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "correlation",
+          "description": "Optional correlation matrix of the inputs.",
+          "dimensionality": "matrix",
+          "optional": true
+        },
+        {
+          "name": "settings",
+          "description": "Optional settings as YAML text.",
+          "dimensionality": "scalar",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {
+        "requiresAddress": false
+      }
+    },
+    {
+      "id": "KERR_SPIN_FROM_ISCO_EFFICIENCY",
+      "name": "KERR_SPIN_FROM_ISCO_EFFICIENCY",
+      "description": "r = 2 / (3 eta (2 - eta)); a = (sqrt(r)/3)(4 - sqrt(3r - 2)); closed form, no root search Units: efficiency has no unit; result is the spin.",
+      "parameters": [
+        {
+          "name": "efficiency",
+          "description": "Input efficiency.",
+          "dimensionality": "matrix"
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {
+        "requiresAddress": false
+      }
+    },
+    {
+      "id": "KERR_SPIN_FROM_ISCO_EFFICIENCY_U",
+      "name": "KERR_SPIN_FROM_ISCO_EFFICIENCY_U",
+      "description": "r = 2 / (3 eta (2 - eta)); a = (sqrt(r)/3)(4 - sqrt(3r - 2)); closed form, no root search Units: efficiency has no unit; result is the spin. Gives one row: value, std_dev, note.",
+      "parameters": [
+        {
+          "name": "efficiency",
+          "description": "Value of efficiency.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "efficiency_std_dev",
+          "description": "Standard deviation of efficiency.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "correlation",
+          "description": "Optional correlation matrix of the inputs.",
+          "dimensionality": "matrix",
+          "optional": true
+        },
+        {
+          "name": "settings",
+          "description": "Optional settings as YAML text.",
+          "dimensionality": "scalar",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {
+        "requiresAddress": false
+      }
+    },
+    {
+      "id": "KERR_VERTICAL_EPICYCLIC_FREQUENCY_HZ",
+      "name": "KERR_VERTICAL_EPICYCLIC_FREQUENCY_HZ",
+      "description": "orbital_frequency_hz * sqrt(1 - 4a r^(-3/2) + 3a^2/r^2) Units: mass in solar masses; radius in G M / c^2; result in hertz.",
+      "parameters": [
+        {
+          "name": "mass_msun",
+          "description": "Input mass_msun.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "spin",
+          "description": "Input spin.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "radius_rg",
+          "description": "Input radius_rg.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "settings",
+          "description": "Optional settings as YAML text.",
+          "dimensionality": "scalar",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {
+        "requiresAddress": false
+      }
+    },
+    {
+      "id": "KERR_VERTICAL_EPICYCLIC_FREQUENCY_HZ_U",
+      "name": "KERR_VERTICAL_EPICYCLIC_FREQUENCY_HZ_U",
+      "description": "orbital_frequency_hz * sqrt(1 - 4a r^(-3/2) + 3a^2/r^2) Units: mass in solar masses; radius in G M / c^2; result in hertz. Gives one row: value, std_dev, note.",
+      "parameters": [
+        {
+          "name": "mass_msun",
+          "description": "Value of mass_msun.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "spin",
+          "description": "Value of spin.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "radius_rg",
+          "description": "Value of radius_rg.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "mass_msun_std_dev",
+          "description": "Standard deviation of mass_msun.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "spin_std_dev",
+          "description": "Standard deviation of spin.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "radius_rg_std_dev",
+          "description": "Standard deviation of radius_rg.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "correlation",
+          "description": "Optional correlation matrix of the inputs.",
+          "dimensionality": "matrix",
+          "optional": true
+        },
+        {
+          "name": "settings",
+          "description": "Optional settings as YAML text.",
+          "dimensionality": "scalar",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {
+        "requiresAddress": false
+      }
+    },
+    {
+      "id": "ACCRETION_BONDI_ACCRETION_RATE_MSUN_YR",
+      "name": "ACCRETION_BONDI_ACCRETION_RATE_MSUN_YR",
+      "description": "Mdot = 4 pi lambda (G M)^2 rho / c_s^3 Units: mass in solar masses; density in kg/m^3; sound speed in m/s; result in solar masses for each year.",
+      "parameters": [
+        {
+          "name": "mass_msun",
+          "description": "Input mass_msun.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "density",
+          "description": "Input density.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "sound_speed",
+          "description": "Input sound_speed.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "adiabatic_index",
+          "description": "Input adiabatic_index.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "settings",
+          "description": "Optional settings as YAML text.",
+          "dimensionality": "scalar",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {
+        "requiresAddress": false
+      }
+    },
+    {
+      "id": "ACCRETION_BONDI_ACCRETION_RATE_MSUN_YR_U",
+      "name": "ACCRETION_BONDI_ACCRETION_RATE_MSUN_YR_U",
+      "description": "Mdot = 4 pi lambda (G M)^2 rho / c_s^3 Units: mass in solar masses; density in kg/m^3; sound speed in m/s; result in solar masses for each year. Gives one row: value, std_dev, note.",
+      "parameters": [
+        {
+          "name": "mass_msun",
+          "description": "Value of mass_msun.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "density",
+          "description": "Value of density.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "sound_speed",
+          "description": "Value of sound_speed.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "adiabatic_index",
+          "description": "Value of adiabatic_index.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "mass_msun_std_dev",
+          "description": "Standard deviation of mass_msun.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "density_std_dev",
+          "description": "Standard deviation of density.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "sound_speed_std_dev",
+          "description": "Standard deviation of sound_speed.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "adiabatic_index_std_dev",
+          "description": "Standard deviation of adiabatic_index.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "correlation",
+          "description": "Optional correlation matrix of the inputs.",
+          "dimensionality": "matrix",
+          "optional": true
+        },
+        {
+          "name": "settings",
+          "description": "Optional settings as YAML text.",
+          "dimensionality": "scalar",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {
+        "requiresAddress": false
+      }
+    },
+    {
+      "id": "ACCRETION_BONDI_EIGENVALUE",
+      "name": "ACCRETION_BONDI_EIGENVALUE",
+      "description": "ln(lambda) = -2 ln 2 - (2 - 3 d) ln(1 - 3 d / 2) / (2 d), d = gamma - 1; series near d = 0 Units: no unit.",
+      "parameters": [
+        {
+          "name": "adiabatic_index",
+          "description": "Input adiabatic_index.",
+          "dimensionality": "matrix"
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {
+        "requiresAddress": false
+      }
+    },
+    {
+      "id": "ACCRETION_BONDI_EIGENVALUE_U",
+      "name": "ACCRETION_BONDI_EIGENVALUE_U",
+      "description": "ln(lambda) = -2 ln 2 - (2 - 3 d) ln(1 - 3 d / 2) / (2 d), d = gamma - 1; series near d = 0 Units: no unit. Gives one row: value, std_dev, note.",
+      "parameters": [
+        {
+          "name": "adiabatic_index",
+          "description": "Value of adiabatic_index.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "adiabatic_index_std_dev",
+          "description": "Standard deviation of adiabatic_index.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "correlation",
+          "description": "Optional correlation matrix of the inputs.",
+          "dimensionality": "matrix",
+          "optional": true
+        },
+        {
+          "name": "settings",
+          "description": "Optional settings as YAML text.",
+          "dimensionality": "scalar",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {
+        "requiresAddress": false
+      }
+    },
+    {
+      "id": "ACCRETION_BONDI_HOYLE_LYTTLETON_RATE_MSUN_YR",
+      "name": "ACCRETION_BONDI_HOYLE_LYTTLETON_RATE_MSUN_YR",
+      "description": "Mdot = f pi (G M)^2 rho / (c_s^2 + v^2)^(3/2) Units: mass in solar masses; density in kg/m^3; speeds in m/s; result in solar masses for each year.",
+      "parameters": [
+        {
+          "name": "mass_msun",
+          "description": "Input mass_msun.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "density",
+          "description": "Input density.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "sound_speed",
+          "description": "Input sound_speed.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "relative_speed",
+          "description": "Input relative_speed.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "settings",
+          "description": "Optional settings as YAML text.",
+          "dimensionality": "scalar",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {
+        "requiresAddress": false
+      }
+    },
+    {
+      "id": "ACCRETION_BONDI_HOYLE_LYTTLETON_RATE_MSUN_YR_U",
+      "name": "ACCRETION_BONDI_HOYLE_LYTTLETON_RATE_MSUN_YR_U",
+      "description": "Mdot = f pi (G M)^2 rho / (c_s^2 + v^2)^(3/2) Units: mass in solar masses; density in kg/m^3; speeds in m/s; result in solar masses for each year. Gives one row: value, std_dev, note.",
+      "parameters": [
+        {
+          "name": "mass_msun",
+          "description": "Value of mass_msun.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "density",
+          "description": "Value of density.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "sound_speed",
+          "description": "Value of sound_speed.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "relative_speed",
+          "description": "Value of relative_speed.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "mass_msun_std_dev",
+          "description": "Standard deviation of mass_msun.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "density_std_dev",
+          "description": "Standard deviation of density.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "sound_speed_std_dev",
+          "description": "Standard deviation of sound_speed.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "relative_speed_std_dev",
+          "description": "Standard deviation of relative_speed.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "correlation",
+          "description": "Optional correlation matrix of the inputs.",
+          "dimensionality": "matrix",
+          "optional": true
+        },
+        {
+          "name": "settings",
+          "description": "Optional settings as YAML text.",
+          "dimensionality": "scalar",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {
+        "requiresAddress": false
+      }
+    },
+    {
+      "id": "ACCRETION_BONDI_RADIUS",
+      "name": "ACCRETION_BONDI_RADIUS",
+      "description": "R_B = f G M / c_s^2 Units: mass in solar masses; sound speed in m/s; result in metres.",
+      "parameters": [
+        {
+          "name": "mass_msun",
+          "description": "Input mass_msun.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "sound_speed",
+          "description": "Input sound_speed.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "settings",
+          "description": "Optional settings as YAML text.",
+          "dimensionality": "scalar",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {
+        "requiresAddress": false
+      }
+    },
+    {
+      "id": "ACCRETION_BONDI_RADIUS_U",
+      "name": "ACCRETION_BONDI_RADIUS_U",
+      "description": "R_B = f G M / c_s^2 Units: mass in solar masses; sound speed in m/s; result in metres. Gives one row: value, std_dev, note.",
+      "parameters": [
+        {
+          "name": "mass_msun",
+          "description": "Value of mass_msun.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "sound_speed",
+          "description": "Value of sound_speed.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "mass_msun_std_dev",
+          "description": "Standard deviation of mass_msun.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "sound_speed_std_dev",
+          "description": "Standard deviation of sound_speed.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "correlation",
+          "description": "Optional correlation matrix of the inputs.",
+          "dimensionality": "matrix",
+          "optional": true
+        },
+        {
+          "name": "settings",
+          "description": "Optional settings as YAML text.",
+          "dimensionality": "scalar",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {
+        "requiresAddress": false
+      }
+    },
+    {
+      "id": "ACCRETION_DISC_VISCOUS_TIME_YR",
+      "name": "ACCRETION_DISC_VISCOUS_TIME_YR",
+      "description": "t = R^2 / nu = 1 / (alpha (H/R)^2 Omega), Omega = sqrt(G M / R^3) Units: mass in solar masses; radius in G M / c^2; result in Julian years.",
+      "parameters": [
+        {
+          "name": "mass_msun",
+          "description": "Input mass_msun.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "radius_rg",
+          "description": "Input radius_rg.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "viscosity_alpha",
+          "description": "Input viscosity_alpha.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "aspect_ratio",
+          "description": "Input aspect_ratio.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "settings",
+          "description": "Optional settings as YAML text.",
+          "dimensionality": "scalar",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {
+        "requiresAddress": false
+      }
+    },
+    {
+      "id": "ACCRETION_DISC_VISCOUS_TIME_YR_U",
+      "name": "ACCRETION_DISC_VISCOUS_TIME_YR_U",
+      "description": "t = R^2 / nu = 1 / (alpha (H/R)^2 Omega), Omega = sqrt(G M / R^3) Units: mass in solar masses; radius in G M / c^2; result in Julian years. Gives one row: value, std_dev, note.",
+      "parameters": [
+        {
+          "name": "mass_msun",
+          "description": "Value of mass_msun.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "radius_rg",
+          "description": "Value of radius_rg.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "viscosity_alpha",
+          "description": "Value of viscosity_alpha.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "aspect_ratio",
+          "description": "Value of aspect_ratio.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "mass_msun_std_dev",
+          "description": "Standard deviation of mass_msun.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "radius_rg_std_dev",
+          "description": "Standard deviation of radius_rg.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "viscosity_alpha_std_dev",
+          "description": "Standard deviation of viscosity_alpha.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "aspect_ratio_std_dev",
+          "description": "Standard deviation of aspect_ratio.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "correlation",
+          "description": "Optional correlation matrix of the inputs.",
+          "dimensionality": "matrix",
+          "optional": true
+        },
+        {
+          "name": "settings",
+          "description": "Optional settings as YAML text.",
+          "dimensionality": "scalar",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {
+        "requiresAddress": false
+      }
+    },
+    {
+      "id": "ACCRETION_EDDINGTON_ACCRETION_RATE_MSUN_YR",
+      "name": "ACCRETION_EDDINGTON_ACCRETION_RATE_MSUN_YR",
+      "description": "Mdot = L_Edd / (eta c^2), in solar masses for each Julian year Units: mass in solar masses; result in solar masses for each year.",
+      "parameters": [
+        {
+          "name": "mass_msun",
+          "description": "Input mass_msun.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "settings",
+          "description": "Optional settings as YAML text.",
+          "dimensionality": "scalar",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {
+        "requiresAddress": false
+      }
+    },
+    {
+      "id": "ACCRETION_EDDINGTON_ACCRETION_RATE_MSUN_YR_U",
+      "name": "ACCRETION_EDDINGTON_ACCRETION_RATE_MSUN_YR_U",
+      "description": "Mdot = L_Edd / (eta c^2), in solar masses for each Julian year Units: mass in solar masses; result in solar masses for each year. Gives one row: value, std_dev, note.",
+      "parameters": [
+        {
+          "name": "mass_msun",
+          "description": "Value of mass_msun.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "mass_msun_std_dev",
+          "description": "Standard deviation of mass_msun.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "correlation",
+          "description": "Optional correlation matrix of the inputs.",
+          "dimensionality": "matrix",
+          "optional": true
+        },
+        {
+          "name": "settings",
+          "description": "Optional settings as YAML text.",
+          "dimensionality": "scalar",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {
+        "requiresAddress": false
+      }
+    },
+    {
+      "id": "ACCRETION_EDDINGTON_LUMINOSITY_ERG_S",
+      "name": "ACCRETION_EDDINGTON_LUMINOSITY_ERG_S",
+      "description": "L = 4 pi G M m_p c mu_e / sigma_T, times 1e7 for erg/s Units: mass in solar masses; result in erg/s.",
+      "parameters": [
+        {
+          "name": "mass_msun",
+          "description": "Input mass_msun.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "settings",
+          "description": "Optional settings as YAML text.",
+          "dimensionality": "scalar",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {
+        "requiresAddress": false
+      }
+    },
+    {
+      "id": "ACCRETION_EDDINGTON_LUMINOSITY_ERG_S_U",
+      "name": "ACCRETION_EDDINGTON_LUMINOSITY_ERG_S_U",
+      "description": "L = 4 pi G M m_p c mu_e / sigma_T, times 1e7 for erg/s Units: mass in solar masses; result in erg/s. Gives one row: value, std_dev, note.",
+      "parameters": [
+        {
+          "name": "mass_msun",
+          "description": "Value of mass_msun.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "mass_msun_std_dev",
+          "description": "Standard deviation of mass_msun.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "correlation",
+          "description": "Optional correlation matrix of the inputs.",
+          "dimensionality": "matrix",
+          "optional": true
+        },
+        {
+          "name": "settings",
+          "description": "Optional settings as YAML text.",
+          "dimensionality": "scalar",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {
+        "requiresAddress": false
+      }
+    },
+    {
+      "id": "ACCRETION_THIN_DISC_FLUX",
+      "name": "ACCRETION_THIN_DISC_FLUX",
+      "description": "F = 3 G M Mdot / (8 pi R^3) (1 - sqrt(r_in / r)), R = r G M / c^2 Units: mass in solar masses; rate in solar masses for each year; radii in G M / c^2; result in W/m^2.",
+      "parameters": [
+        {
+          "name": "mass_msun",
+          "description": "Input mass_msun.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "accretion_rate_msun_yr",
+          "description": "Input accretion_rate_msun_yr.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "radius_rg",
+          "description": "Input radius_rg.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "inner_radius_rg",
+          "description": "Input inner_radius_rg.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "settings",
+          "description": "Optional settings as YAML text.",
+          "dimensionality": "scalar",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {
+        "requiresAddress": false
+      }
+    },
+    {
+      "id": "ACCRETION_THIN_DISC_FLUX_U",
+      "name": "ACCRETION_THIN_DISC_FLUX_U",
+      "description": "F = 3 G M Mdot / (8 pi R^3) (1 - sqrt(r_in / r)), R = r G M / c^2 Units: mass in solar masses; rate in solar masses for each year; radii in G M / c^2; result in W/m^2. Gives one row: value, std_dev, note.",
+      "parameters": [
+        {
+          "name": "mass_msun",
+          "description": "Value of mass_msun.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "accretion_rate_msun_yr",
+          "description": "Value of accretion_rate_msun_yr.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "radius_rg",
+          "description": "Value of radius_rg.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "inner_radius_rg",
+          "description": "Value of inner_radius_rg.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "mass_msun_std_dev",
+          "description": "Standard deviation of mass_msun.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "accretion_rate_msun_yr_std_dev",
+          "description": "Standard deviation of accretion_rate_msun_yr.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "radius_rg_std_dev",
+          "description": "Standard deviation of radius_rg.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "inner_radius_rg_std_dev",
+          "description": "Standard deviation of inner_radius_rg.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "correlation",
+          "description": "Optional correlation matrix of the inputs.",
+          "dimensionality": "matrix",
+          "optional": true
+        },
+        {
+          "name": "settings",
+          "description": "Optional settings as YAML text.",
+          "dimensionality": "scalar",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {
+        "requiresAddress": false
+      }
+    },
+    {
+      "id": "ACCRETION_THIN_DISC_TEMPERATURE",
+      "name": "ACCRETION_THIN_DISC_TEMPERATURE",
+      "description": "T = (F / sigma_SB)^(1/4), no colour correction Units: as thin_disc_flux; result in K.",
+      "parameters": [
+        {
+          "name": "mass_msun",
+          "description": "Input mass_msun.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "accretion_rate_msun_yr",
+          "description": "Input accretion_rate_msun_yr.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "radius_rg",
+          "description": "Input radius_rg.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "inner_radius_rg",
+          "description": "Input inner_radius_rg.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "settings",
+          "description": "Optional settings as YAML text.",
+          "dimensionality": "scalar",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {
+        "requiresAddress": false
+      }
+    },
+    {
+      "id": "ACCRETION_THIN_DISC_TEMPERATURE_U",
+      "name": "ACCRETION_THIN_DISC_TEMPERATURE_U",
+      "description": "T = (F / sigma_SB)^(1/4), no colour correction Units: as thin_disc_flux; result in K. Gives one row: value, std_dev, note.",
+      "parameters": [
+        {
+          "name": "mass_msun",
+          "description": "Value of mass_msun.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "accretion_rate_msun_yr",
+          "description": "Value of accretion_rate_msun_yr.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "radius_rg",
+          "description": "Value of radius_rg.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "inner_radius_rg",
+          "description": "Value of inner_radius_rg.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "mass_msun_std_dev",
+          "description": "Standard deviation of mass_msun.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "accretion_rate_msun_yr_std_dev",
+          "description": "Standard deviation of accretion_rate_msun_yr.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "radius_rg_std_dev",
+          "description": "Standard deviation of radius_rg.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "inner_radius_rg_std_dev",
+          "description": "Standard deviation of inner_radius_rg.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "correlation",
+          "description": "Optional correlation matrix of the inputs.",
+          "dimensionality": "matrix",
+          "optional": true
+        },
+        {
+          "name": "settings",
+          "description": "Optional settings as YAML text.",
+          "dimensionality": "scalar",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {
+        "requiresAddress": false
+      }
+    },
+    {
+      "id": "ACCRETION_TOOMRE_Q_GAS",
+      "name": "ACCRETION_TOOMRE_Q_GAS",
+      "description": "Q = c_s kappa / (pi G Sigma) Units: sound speed in m/s; kappa in rad/s; Sigma in kg/m^2; no unit.",
+      "parameters": [
+        {
+          "name": "sound_speed",
+          "description": "Input sound_speed.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "epicyclic_frequency",
+          "description": "Input epicyclic_frequency.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "surface_density",
+          "description": "Input surface_density.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "settings",
+          "description": "Optional settings as YAML text.",
+          "dimensionality": "scalar",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {
+        "requiresAddress": false
+      }
+    },
+    {
+      "id": "ACCRETION_TOOMRE_Q_GAS_U",
+      "name": "ACCRETION_TOOMRE_Q_GAS_U",
+      "description": "Q = c_s kappa / (pi G Sigma) Units: sound speed in m/s; kappa in rad/s; Sigma in kg/m^2; no unit. Gives one row: value, std_dev, note.",
+      "parameters": [
+        {
+          "name": "sound_speed",
+          "description": "Value of sound_speed.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "epicyclic_frequency",
+          "description": "Value of epicyclic_frequency.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "surface_density",
+          "description": "Value of surface_density.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "sound_speed_std_dev",
+          "description": "Standard deviation of sound_speed.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "epicyclic_frequency_std_dev",
+          "description": "Standard deviation of epicyclic_frequency.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "surface_density_std_dev",
+          "description": "Standard deviation of surface_density.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "correlation",
+          "description": "Optional correlation matrix of the inputs.",
+          "dimensionality": "matrix",
+          "optional": true
+        },
+        {
+          "name": "settings",
+          "description": "Optional settings as YAML text.",
+          "dimensionality": "scalar",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {
+        "requiresAddress": false
+      }
+    },
+    {
+      "id": "WINDS_ENERGY_DRIVEN_OUTFLOW_SPEED_KM_S",
+      "name": "WINDS_ENERGY_DRIVEN_OUTFLOW_SPEED_KM_S",
+      "description": "v_out = (gamma + 1)/2 times the shell speed Units: sigma in km/s; result in km/s.",
+      "parameters": [
+        {
+          "name": "velocity_dispersion_km_s",
+          "description": "Input velocity_dispersion_km_s.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "eddington_ratio",
+          "description": "Input eddington_ratio.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "gas_fraction_ratio",
+          "description": "Input gas_fraction_ratio.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "adiabatic_index",
+          "description": "Input adiabatic_index.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "settings",
+          "description": "Optional settings as YAML text.",
+          "dimensionality": "scalar",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {
+        "requiresAddress": false
+      }
+    },
+    {
+      "id": "WINDS_ENERGY_DRIVEN_OUTFLOW_SPEED_KM_S_U",
+      "name": "WINDS_ENERGY_DRIVEN_OUTFLOW_SPEED_KM_S_U",
+      "description": "v_out = (gamma + 1)/2 times the shell speed Units: sigma in km/s; result in km/s. Gives one row: value, std_dev, note.",
+      "parameters": [
+        {
+          "name": "velocity_dispersion_km_s",
+          "description": "Value of velocity_dispersion_km_s.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "eddington_ratio",
+          "description": "Value of eddington_ratio.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "gas_fraction_ratio",
+          "description": "Value of gas_fraction_ratio.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "adiabatic_index",
+          "description": "Value of adiabatic_index.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "velocity_dispersion_km_s_std_dev",
+          "description": "Standard deviation of velocity_dispersion_km_s.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "eddington_ratio_std_dev",
+          "description": "Standard deviation of eddington_ratio.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "gas_fraction_ratio_std_dev",
+          "description": "Standard deviation of gas_fraction_ratio.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "adiabatic_index_std_dev",
+          "description": "Standard deviation of adiabatic_index.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "correlation",
+          "description": "Optional correlation matrix of the inputs.",
+          "dimensionality": "matrix",
+          "optional": true
+        },
+        {
+          "name": "settings",
+          "description": "Optional settings as YAML text.",
+          "dimensionality": "scalar",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {
+        "requiresAddress": false
+      }
+    },
+    {
+      "id": "WINDS_ENERGY_DRIVEN_SHELL_SPEED_KM_S",
+      "name": "WINDS_ENERGY_DRIVEN_SHELL_SPEED_KM_S",
+      "description": "v = (2 eta l q sigma^2 c / 3)^(1/3), q = f_c / f_g Units: sigma in km/s; result in km/s.",
+      "parameters": [
+        {
+          "name": "velocity_dispersion_km_s",
+          "description": "Input velocity_dispersion_km_s.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "eddington_ratio",
+          "description": "Input eddington_ratio.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "gas_fraction_ratio",
+          "description": "Input gas_fraction_ratio.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "settings",
+          "description": "Optional settings as YAML text.",
+          "dimensionality": "scalar",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {
+        "requiresAddress": false
+      }
+    },
+    {
+      "id": "WINDS_ENERGY_DRIVEN_SHELL_SPEED_KM_S_U",
+      "name": "WINDS_ENERGY_DRIVEN_SHELL_SPEED_KM_S_U",
+      "description": "v = (2 eta l q sigma^2 c / 3)^(1/3), q = f_c / f_g Units: sigma in km/s; result in km/s. Gives one row: value, std_dev, note.",
+      "parameters": [
+        {
+          "name": "velocity_dispersion_km_s",
+          "description": "Value of velocity_dispersion_km_s.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "eddington_ratio",
+          "description": "Value of eddington_ratio.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "gas_fraction_ratio",
+          "description": "Value of gas_fraction_ratio.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "velocity_dispersion_km_s_std_dev",
+          "description": "Standard deviation of velocity_dispersion_km_s.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "eddington_ratio_std_dev",
+          "description": "Standard deviation of eddington_ratio.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "gas_fraction_ratio_std_dev",
+          "description": "Standard deviation of gas_fraction_ratio.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "correlation",
+          "description": "Optional correlation matrix of the inputs.",
+          "dimensionality": "matrix",
+          "optional": true
+        },
+        {
+          "name": "settings",
+          "description": "Optional settings as YAML text.",
+          "dimensionality": "scalar",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {
+        "requiresAddress": false
+      }
+    },
+    {
+      "id": "WINDS_MOMENTUM_DRIVEN_CRITICAL_MASS_MSUN",
+      "name": "WINDS_MOMENTUM_DRIVEN_CRITICAL_MASS_MSUN",
+      "description": "M_sigma = f_g kappa sigma^4 / (pi G^2), kappa = sigma_T / (m_p mu_e) Units: sigma in km/s; result in solar masses.",
+      "parameters": [
+        {
+          "name": "velocity_dispersion_km_s",
+          "description": "Input velocity_dispersion_km_s.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "gas_fraction",
+          "description": "Input gas_fraction.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "settings",
+          "description": "Optional settings as YAML text.",
+          "dimensionality": "scalar",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {
+        "requiresAddress": false
+      }
+    },
+    {
+      "id": "WINDS_MOMENTUM_DRIVEN_CRITICAL_MASS_MSUN_U",
+      "name": "WINDS_MOMENTUM_DRIVEN_CRITICAL_MASS_MSUN_U",
+      "description": "M_sigma = f_g kappa sigma^4 / (pi G^2), kappa = sigma_T / (m_p mu_e) Units: sigma in km/s; result in solar masses. Gives one row: value, std_dev, note.",
+      "parameters": [
+        {
+          "name": "velocity_dispersion_km_s",
+          "description": "Value of velocity_dispersion_km_s.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "gas_fraction",
+          "description": "Value of gas_fraction.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "velocity_dispersion_km_s_std_dev",
+          "description": "Standard deviation of velocity_dispersion_km_s.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "gas_fraction_std_dev",
+          "description": "Standard deviation of gas_fraction.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "correlation",
+          "description": "Optional correlation matrix of the inputs.",
+          "dimensionality": "matrix",
+          "optional": true
+        },
+        {
+          "name": "settings",
+          "description": "Optional settings as YAML text.",
+          "dimensionality": "scalar",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {
+        "requiresAddress": false
+      }
+    },
+    {
+      "id": "SUBGRID_BLACK_HOLE_GROWTH_RATE_MSUN_YR",
+      "name": "SUBGRID_BLACK_HOLE_GROWTH_RATE_MSUN_YR",
+      "description": "(1 - eps_r) Mdot Units: solar masses for each year.",
+      "parameters": [
+        {
+          "name": "accretion_rate_msun_yr",
+          "description": "Input accretion_rate_msun_yr.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "settings",
+          "description": "Optional settings as YAML text.",
+          "dimensionality": "scalar",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {
+        "requiresAddress": false
+      }
+    },
+    {
+      "id": "SUBGRID_BLACK_HOLE_GROWTH_RATE_MSUN_YR_U",
+      "name": "SUBGRID_BLACK_HOLE_GROWTH_RATE_MSUN_YR_U",
+      "description": "(1 - eps_r) Mdot Units: solar masses for each year. Gives one row: value, std_dev, note.",
+      "parameters": [
+        {
+          "name": "accretion_rate_msun_yr",
+          "description": "Value of accretion_rate_msun_yr.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "accretion_rate_msun_yr_std_dev",
+          "description": "Standard deviation of accretion_rate_msun_yr.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "correlation",
+          "description": "Optional correlation matrix of the inputs.",
+          "dimensionality": "matrix",
+          "optional": true
+        },
+        {
+          "name": "settings",
+          "description": "Optional settings as YAML text.",
+          "dimensionality": "scalar",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {
+        "requiresAddress": false
+      }
+    },
+    {
+      "id": "SUBGRID_CAPPED_BONDI_RATE_MSUN_YR",
+      "name": "SUBGRID_CAPPED_BONDI_RATE_MSUN_YR",
+      "description": "min(boost_factor * Bondi-Hoyle-Lyttleton rate, Eddington accretion rate) Units: mass in solar masses; density in kg/m^3; speeds in m/s; result in solar masses for each year.",
+      "parameters": [
+        {
+          "name": "mass_msun",
+          "description": "Input mass_msun.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "density",
+          "description": "Input density.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "sound_speed",
+          "description": "Input sound_speed.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "relative_speed",
+          "description": "Input relative_speed.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "boost_factor",
+          "description": "Input boost_factor.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "settings",
+          "description": "Optional settings as YAML text.",
+          "dimensionality": "scalar",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {
+        "requiresAddress": false
+      }
+    },
+    {
+      "id": "SUBGRID_CAPPED_BONDI_RATE_MSUN_YR_U",
+      "name": "SUBGRID_CAPPED_BONDI_RATE_MSUN_YR_U",
+      "description": "min(boost_factor * Bondi-Hoyle-Lyttleton rate, Eddington accretion rate) Units: mass in solar masses; density in kg/m^3; speeds in m/s; result in solar masses for each year. Gives one row: value, std_dev, note.",
+      "parameters": [
+        {
+          "name": "mass_msun",
+          "description": "Value of mass_msun.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "density",
+          "description": "Value of density.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "sound_speed",
+          "description": "Value of sound_speed.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "relative_speed",
+          "description": "Value of relative_speed.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "boost_factor",
+          "description": "Value of boost_factor.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "mass_msun_std_dev",
+          "description": "Standard deviation of mass_msun.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "density_std_dev",
+          "description": "Standard deviation of density.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "sound_speed_std_dev",
+          "description": "Standard deviation of sound_speed.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "relative_speed_std_dev",
+          "description": "Standard deviation of relative_speed.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "boost_factor_std_dev",
+          "description": "Standard deviation of boost_factor.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "correlation",
+          "description": "Optional correlation matrix of the inputs.",
+          "dimensionality": "matrix",
+          "optional": true
+        },
+        {
+          "name": "settings",
+          "description": "Optional settings as YAML text.",
+          "dimensionality": "scalar",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {
+        "requiresAddress": false
+      }
+    },
+    {
+      "id": "SUBGRID_DENSITY_BOOST_FACTOR",
+      "name": "SUBGRID_DENSITY_BOOST_FACTOR",
+      "description": "1 for n <= n*, else (n / n*)^slope Units: n in hydrogen atoms for each cm^3; no unit for the result.",
+      "parameters": [
+        {
+          "name": "hydrogen_density_cm3",
+          "description": "Input hydrogen_density_cm3.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "settings",
+          "description": "Optional settings as YAML text.",
+          "dimensionality": "scalar",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {
+        "requiresAddress": false
+      }
+    },
+    {
+      "id": "SUBGRID_DENSITY_BOOST_FACTOR_U",
+      "name": "SUBGRID_DENSITY_BOOST_FACTOR_U",
+      "description": "1 for n <= n*, else (n / n*)^slope Units: n in hydrogen atoms for each cm^3; no unit for the result. Gives one row: value, std_dev, note.",
+      "parameters": [
+        {
+          "name": "hydrogen_density_cm3",
+          "description": "Value of hydrogen_density_cm3.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "hydrogen_density_cm3_std_dev",
+          "description": "Standard deviation of hydrogen_density_cm3.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "correlation",
+          "description": "Optional correlation matrix of the inputs.",
+          "dimensionality": "matrix",
+          "optional": true
+        },
+        {
+          "name": "settings",
+          "description": "Optional settings as YAML text.",
+          "dimensionality": "scalar",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {
+        "requiresAddress": false
+      }
+    },
+    {
+      "id": "SUBGRID_ROTATION_LIMITED_ACCRETION_FACTOR",
+      "name": "SUBGRID_ROTATION_LIMITED_ACCRETION_FACTOR",
+      "description": "min(1, (c_s / V_phi)^3 / C_visc) Units: speeds in one unit; no unit for the result.",
+      "parameters": [
+        {
+          "name": "sound_speed",
+          "description": "Input sound_speed.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "rotation_speed",
+          "description": "Input rotation_speed.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "viscosity_parameter",
+          "description": "Input viscosity_parameter.",
+          "dimensionality": "matrix"
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {
+        "requiresAddress": false
+      }
+    },
+    {
+      "id": "SUBGRID_ROTATION_LIMITED_ACCRETION_FACTOR_U",
+      "name": "SUBGRID_ROTATION_LIMITED_ACCRETION_FACTOR_U",
+      "description": "min(1, (c_s / V_phi)^3 / C_visc) Units: speeds in one unit; no unit for the result. Gives one row: value, std_dev, note.",
+      "parameters": [
+        {
+          "name": "sound_speed",
+          "description": "Value of sound_speed.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "rotation_speed",
+          "description": "Value of rotation_speed.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "viscosity_parameter",
+          "description": "Value of viscosity_parameter.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "sound_speed_std_dev",
+          "description": "Standard deviation of sound_speed.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "rotation_speed_std_dev",
+          "description": "Standard deviation of rotation_speed.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "viscosity_parameter_std_dev",
+          "description": "Standard deviation of viscosity_parameter.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "correlation",
+          "description": "Optional correlation matrix of the inputs.",
+          "dimensionality": "matrix",
+          "optional": true
+        },
+        {
+          "name": "settings",
+          "description": "Optional settings as YAML text.",
+          "dimensionality": "scalar",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {
+        "requiresAddress": false
+      }
+    },
+    {
+      "id": "SUBGRID_THERMAL_FEEDBACK_POWER_ERG_S",
+      "name": "SUBGRID_THERMAL_FEEDBACK_POWER_ERG_S",
+      "description": "eps_f eps_r Mdot c^2; Mdot is the rate at which gas flows to the hole, before the radiated part is taken off Units: Mdot in solar masses for each year; result in erg/s.",
+      "parameters": [
+        {
+          "name": "accretion_rate_msun_yr",
+          "description": "Input accretion_rate_msun_yr.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "settings",
+          "description": "Optional settings as YAML text.",
+          "dimensionality": "scalar",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {
+        "requiresAddress": false
+      }
+    },
+    {
+      "id": "SUBGRID_THERMAL_FEEDBACK_POWER_ERG_S_U",
+      "name": "SUBGRID_THERMAL_FEEDBACK_POWER_ERG_S_U",
+      "description": "eps_f eps_r Mdot c^2; Mdot is the rate at which gas flows to the hole, before the radiated part is taken off Units: Mdot in solar masses for each year; result in erg/s. Gives one row: value, std_dev, note.",
+      "parameters": [
+        {
+          "name": "accretion_rate_msun_yr",
+          "description": "Value of accretion_rate_msun_yr.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "accretion_rate_msun_yr_std_dev",
+          "description": "Standard deviation of accretion_rate_msun_yr.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "correlation",
+          "description": "Optional correlation matrix of the inputs.",
+          "dimensionality": "matrix",
+          "optional": true
+        },
+        {
+          "name": "settings",
+          "description": "Optional settings as YAML text.",
+          "dimensionality": "scalar",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {
+        "requiresAddress": false
+      }
+    },
+    {
+      "id": "TDE_DEBRIS_ENERGY_SPREAD",
+      "name": "TDE_DEBRIS_ENERGY_SPREAD",
+      "description": "d_eps = k G M R / r_t^2 Units: as tidal_radius; result in J/kg.",
+      "parameters": [
+        {
+          "name": "mass_msun",
+          "description": "Input mass_msun.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "star_mass_msun",
+          "description": "Input star_mass_msun.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "star_radius_rsun",
+          "description": "Input star_radius_rsun.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "settings",
+          "description": "Optional settings as YAML text.",
+          "dimensionality": "scalar",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {
+        "requiresAddress": false
+      }
+    },
+    {
+      "id": "TDE_DEBRIS_ENERGY_SPREAD_U",
+      "name": "TDE_DEBRIS_ENERGY_SPREAD_U",
+      "description": "d_eps = k G M R / r_t^2 Units: as tidal_radius; result in J/kg. Gives one row: value, std_dev, note.",
+      "parameters": [
+        {
+          "name": "mass_msun",
+          "description": "Value of mass_msun.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "star_mass_msun",
+          "description": "Value of star_mass_msun.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "star_radius_rsun",
+          "description": "Value of star_radius_rsun.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "mass_msun_std_dev",
+          "description": "Standard deviation of mass_msun.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "star_mass_msun_std_dev",
+          "description": "Standard deviation of star_mass_msun.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "star_radius_rsun_std_dev",
+          "description": "Standard deviation of star_radius_rsun.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "correlation",
+          "description": "Optional correlation matrix of the inputs.",
+          "dimensionality": "matrix",
+          "optional": true
+        },
+        {
+          "name": "settings",
+          "description": "Optional settings as YAML text.",
+          "dimensionality": "scalar",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {
+        "requiresAddress": false
+      }
+    },
+    {
+      "id": "TDE_FALLBACK_RATE_MSUN_YR",
+      "name": "TDE_FALLBACK_RATE_MSUN_YR",
+      "description": "h(t) = peak (t / t_fb)^(-n) for t >= t_fb, else 0 Units: time in years, star arguments as tidal_radius; result in solar masses for each year.",
+      "parameters": [
+        {
+          "name": "time_yr",
+          "description": "Input time_yr.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "mass_msun",
+          "description": "Input mass_msun.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "star_mass_msun",
+          "description": "Input star_mass_msun.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "star_radius_rsun",
+          "description": "Input star_radius_rsun.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "settings",
+          "description": "Optional settings as YAML text.",
+          "dimensionality": "scalar",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {
+        "requiresAddress": false
+      }
+    },
+    {
+      "id": "TDE_FALLBACK_RATE_MSUN_YR_U",
+      "name": "TDE_FALLBACK_RATE_MSUN_YR_U",
+      "description": "h(t) = peak (t / t_fb)^(-n) for t >= t_fb, else 0 Units: time in years, star arguments as tidal_radius; result in solar masses for each year. Gives one row: value, std_dev, note.",
+      "parameters": [
+        {
+          "name": "time_yr",
+          "description": "Value of time_yr.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "mass_msun",
+          "description": "Value of mass_msun.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "star_mass_msun",
+          "description": "Value of star_mass_msun.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "star_radius_rsun",
+          "description": "Value of star_radius_rsun.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "time_yr_std_dev",
+          "description": "Standard deviation of time_yr.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "mass_msun_std_dev",
+          "description": "Standard deviation of mass_msun.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "star_mass_msun_std_dev",
+          "description": "Standard deviation of star_mass_msun.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "star_radius_rsun_std_dev",
+          "description": "Standard deviation of star_radius_rsun.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "correlation",
+          "description": "Optional correlation matrix of the inputs.",
+          "dimensionality": "matrix",
+          "optional": true
+        },
+        {
+          "name": "settings",
+          "description": "Optional settings as YAML text.",
+          "dimensionality": "scalar",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {
+        "requiresAddress": false
+      }
+    },
+    {
+      "id": "TDE_FALLBACK_TIME_YR",
+      "name": "TDE_FALLBACK_TIME_YR",
+      "description": "t_fb = 2 pi G M / (2 d_eps)^(3/2) Units: as tidal_radius; result in Julian years.",
+      "parameters": [
+        {
+          "name": "mass_msun",
+          "description": "Input mass_msun.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "star_mass_msun",
+          "description": "Input star_mass_msun.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "star_radius_rsun",
+          "description": "Input star_radius_rsun.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "settings",
+          "description": "Optional settings as YAML text.",
+          "dimensionality": "scalar",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {
+        "requiresAddress": false
+      }
+    },
+    {
+      "id": "TDE_FALLBACK_TIME_YR_U",
+      "name": "TDE_FALLBACK_TIME_YR_U",
+      "description": "t_fb = 2 pi G M / (2 d_eps)^(3/2) Units: as tidal_radius; result in Julian years. Gives one row: value, std_dev, note.",
+      "parameters": [
+        {
+          "name": "mass_msun",
+          "description": "Value of mass_msun.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "star_mass_msun",
+          "description": "Value of star_mass_msun.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "star_radius_rsun",
+          "description": "Value of star_radius_rsun.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "mass_msun_std_dev",
+          "description": "Standard deviation of mass_msun.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "star_mass_msun_std_dev",
+          "description": "Standard deviation of star_mass_msun.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "star_radius_rsun_std_dev",
+          "description": "Standard deviation of star_radius_rsun.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "correlation",
+          "description": "Optional correlation matrix of the inputs.",
+          "dimensionality": "matrix",
+          "optional": true
+        },
+        {
+          "name": "settings",
+          "description": "Optional settings as YAML text.",
+          "dimensionality": "scalar",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {
+        "requiresAddress": false
+      }
+    },
+    {
+      "id": "TDE_HILLS_MASS_MSUN",
+      "name": "TDE_HILLS_MASS_MSUN",
+      "description": "G M_H = eta (R c^2 / x)^(3/2) / sqrt(G m) Units: star mass in solar masses, radius in solar radii; result in solar masses.",
+      "parameters": [
+        {
+          "name": "star_mass_msun",
+          "description": "Input star_mass_msun.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "star_radius_rsun",
+          "description": "Input star_radius_rsun.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "settings",
+          "description": "Optional settings as YAML text.",
+          "dimensionality": "scalar",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {
+        "requiresAddress": false
+      }
+    },
+    {
+      "id": "TDE_HILLS_MASS_MSUN_U",
+      "name": "TDE_HILLS_MASS_MSUN_U",
+      "description": "G M_H = eta (R c^2 / x)^(3/2) / sqrt(G m) Units: star mass in solar masses, radius in solar radii; result in solar masses. Gives one row: value, std_dev, note.",
+      "parameters": [
+        {
+          "name": "star_mass_msun",
+          "description": "Value of star_mass_msun.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "star_radius_rsun",
+          "description": "Value of star_radius_rsun.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "star_mass_msun_std_dev",
+          "description": "Standard deviation of star_mass_msun.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "star_radius_rsun_std_dev",
+          "description": "Standard deviation of star_radius_rsun.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "correlation",
+          "description": "Optional correlation matrix of the inputs.",
+          "dimensionality": "matrix",
+          "optional": true
+        },
+        {
+          "name": "settings",
+          "description": "Optional settings as YAML text.",
+          "dimensionality": "scalar",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {
+        "requiresAddress": false
+      }
+    },
+    {
+      "id": "TDE_PEAK_FALLBACK_EDDINGTON_RATIO",
+      "name": "TDE_PEAK_FALLBACK_EDDINGTON_RATIO",
+      "description": "peak / (L_Edd / (q c^2)), L_Edd = 4 pi G M m_p c mu_e / sigma_T Units: as tidal_radius; result has no unit.",
+      "parameters": [
+        {
+          "name": "mass_msun",
+          "description": "Input mass_msun.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "star_mass_msun",
+          "description": "Input star_mass_msun.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "star_radius_rsun",
+          "description": "Input star_radius_rsun.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "settings",
+          "description": "Optional settings as YAML text.",
+          "dimensionality": "scalar",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {
+        "requiresAddress": false
+      }
+    },
+    {
+      "id": "TDE_PEAK_FALLBACK_EDDINGTON_RATIO_U",
+      "name": "TDE_PEAK_FALLBACK_EDDINGTON_RATIO_U",
+      "description": "peak / (L_Edd / (q c^2)), L_Edd = 4 pi G M m_p c mu_e / sigma_T Units: as tidal_radius; result has no unit. Gives one row: value, std_dev, note.",
+      "parameters": [
+        {
+          "name": "mass_msun",
+          "description": "Value of mass_msun.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "star_mass_msun",
+          "description": "Value of star_mass_msun.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "star_radius_rsun",
+          "description": "Value of star_radius_rsun.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "mass_msun_std_dev",
+          "description": "Standard deviation of mass_msun.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "star_mass_msun_std_dev",
+          "description": "Standard deviation of star_mass_msun.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "star_radius_rsun_std_dev",
+          "description": "Standard deviation of star_radius_rsun.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "correlation",
+          "description": "Optional correlation matrix of the inputs.",
+          "dimensionality": "matrix",
+          "optional": true
+        },
+        {
+          "name": "settings",
+          "description": "Optional settings as YAML text.",
+          "dimensionality": "scalar",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {
+        "requiresAddress": false
+      }
+    },
+    {
+      "id": "TDE_PEAK_FALLBACK_RATE_MSUN_YR",
+      "name": "TDE_PEAK_FALLBACK_RATE_MSUN_YR",
+      "description": "(n - 1) w m / t_fb Units: as tidal_radius; result in solar masses for each year.",
+      "parameters": [
+        {
+          "name": "mass_msun",
+          "description": "Input mass_msun.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "star_mass_msun",
+          "description": "Input star_mass_msun.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "star_radius_rsun",
+          "description": "Input star_radius_rsun.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "settings",
+          "description": "Optional settings as YAML text.",
+          "dimensionality": "scalar",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {
+        "requiresAddress": false
+      }
+    },
+    {
+      "id": "TDE_PEAK_FALLBACK_RATE_MSUN_YR_U",
+      "name": "TDE_PEAK_FALLBACK_RATE_MSUN_YR_U",
+      "description": "(n - 1) w m / t_fb Units: as tidal_radius; result in solar masses for each year. Gives one row: value, std_dev, note.",
+      "parameters": [
+        {
+          "name": "mass_msun",
+          "description": "Value of mass_msun.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "star_mass_msun",
+          "description": "Value of star_mass_msun.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "star_radius_rsun",
+          "description": "Value of star_radius_rsun.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "mass_msun_std_dev",
+          "description": "Standard deviation of mass_msun.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "star_mass_msun_std_dev",
+          "description": "Standard deviation of star_mass_msun.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "star_radius_rsun_std_dev",
+          "description": "Standard deviation of star_radius_rsun.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "correlation",
+          "description": "Optional correlation matrix of the inputs.",
+          "dimensionality": "matrix",
+          "optional": true
+        },
+        {
+          "name": "settings",
+          "description": "Optional settings as YAML text.",
+          "dimensionality": "scalar",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {
+        "requiresAddress": false
+      }
+    },
+    {
+      "id": "TDE_PENETRATION_FACTOR",
+      "name": "TDE_PENETRATION_FACTOR",
+      "description": "beta = r_t / r_p Units: star arguments as tidal_radius; pericentre_radius in metres; result has no unit.",
+      "parameters": [
+        {
+          "name": "mass_msun",
+          "description": "Input mass_msun.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "star_mass_msun",
+          "description": "Input star_mass_msun.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "star_radius_rsun",
+          "description": "Input star_radius_rsun.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "pericentre_radius",
+          "description": "Input pericentre_radius.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "settings",
+          "description": "Optional settings as YAML text.",
+          "dimensionality": "scalar",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {
+        "requiresAddress": false
+      }
+    },
+    {
+      "id": "TDE_PENETRATION_FACTOR_U",
+      "name": "TDE_PENETRATION_FACTOR_U",
+      "description": "beta = r_t / r_p Units: star arguments as tidal_radius; pericentre_radius in metres; result has no unit. Gives one row: value, std_dev, note.",
+      "parameters": [
+        {
+          "name": "mass_msun",
+          "description": "Value of mass_msun.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "star_mass_msun",
+          "description": "Value of star_mass_msun.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "star_radius_rsun",
+          "description": "Value of star_radius_rsun.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "pericentre_radius",
+          "description": "Value of pericentre_radius.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "mass_msun_std_dev",
+          "description": "Standard deviation of mass_msun.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "star_mass_msun_std_dev",
+          "description": "Standard deviation of star_mass_msun.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "star_radius_rsun_std_dev",
+          "description": "Standard deviation of star_radius_rsun.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "pericentre_radius_std_dev",
+          "description": "Standard deviation of pericentre_radius.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "correlation",
+          "description": "Optional correlation matrix of the inputs.",
+          "dimensionality": "matrix",
+          "optional": true
+        },
+        {
+          "name": "settings",
+          "description": "Optional settings as YAML text.",
+          "dimensionality": "scalar",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {
+        "requiresAddress": false
+      }
+    },
+    {
+      "id": "TDE_SUPER_EDDINGTON_END_TIME_YR",
+      "name": "TDE_SUPER_EDDINGTON_END_TIME_YR",
+      "description": "t_edd = t_fb ratio^(1/n) Units: as tidal_radius; result in years.",
+      "parameters": [
+        {
+          "name": "mass_msun",
+          "description": "Input mass_msun.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "star_mass_msun",
+          "description": "Input star_mass_msun.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "star_radius_rsun",
+          "description": "Input star_radius_rsun.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "settings",
+          "description": "Optional settings as YAML text.",
+          "dimensionality": "scalar",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {
+        "requiresAddress": false
+      }
+    },
+    {
+      "id": "TDE_SUPER_EDDINGTON_END_TIME_YR_U",
+      "name": "TDE_SUPER_EDDINGTON_END_TIME_YR_U",
+      "description": "t_edd = t_fb ratio^(1/n) Units: as tidal_radius; result in years. Gives one row: value, std_dev, note.",
+      "parameters": [
+        {
+          "name": "mass_msun",
+          "description": "Value of mass_msun.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "star_mass_msun",
+          "description": "Value of star_mass_msun.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "star_radius_rsun",
+          "description": "Value of star_radius_rsun.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "mass_msun_std_dev",
+          "description": "Standard deviation of mass_msun.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "star_mass_msun_std_dev",
+          "description": "Standard deviation of star_mass_msun.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "star_radius_rsun_std_dev",
+          "description": "Standard deviation of star_radius_rsun.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "correlation",
+          "description": "Optional correlation matrix of the inputs.",
+          "dimensionality": "matrix",
+          "optional": true
+        },
+        {
+          "name": "settings",
+          "description": "Optional settings as YAML text.",
+          "dimensionality": "scalar",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {
+        "requiresAddress": false
+      }
+    },
+    {
+      "id": "TDE_TIDAL_RADIUS",
+      "name": "TDE_TIDAL_RADIUS",
+      "description": "r_t = R (eta^2 M / m)^(1/3) Units: masses in solar masses, radius in solar radii; result in metres.",
+      "parameters": [
+        {
+          "name": "mass_msun",
+          "description": "Input mass_msun.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "star_mass_msun",
+          "description": "Input star_mass_msun.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "star_radius_rsun",
+          "description": "Input star_radius_rsun.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "settings",
+          "description": "Optional settings as YAML text.",
+          "dimensionality": "scalar",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {
+        "requiresAddress": false
+      }
+    },
+    {
+      "id": "TDE_TIDAL_RADIUS_U",
+      "name": "TDE_TIDAL_RADIUS_U",
+      "description": "r_t = R (eta^2 M / m)^(1/3) Units: masses in solar masses, radius in solar radii; result in metres. Gives one row: value, std_dev, note.",
+      "parameters": [
+        {
+          "name": "mass_msun",
+          "description": "Value of mass_msun.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "star_mass_msun",
+          "description": "Value of star_mass_msun.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "star_radius_rsun",
+          "description": "Value of star_radius_rsun.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "mass_msun_std_dev",
+          "description": "Standard deviation of mass_msun.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "star_mass_msun_std_dev",
+          "description": "Standard deviation of star_mass_msun.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "star_radius_rsun_std_dev",
+          "description": "Standard deviation of star_radius_rsun.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "correlation",
+          "description": "Optional correlation matrix of the inputs.",
+          "dimensionality": "matrix",
+          "optional": true
+        },
+        {
+          "name": "settings",
+          "description": "Optional settings as YAML text.",
+          "dimensionality": "scalar",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {
+        "requiresAddress": false
+      }
+    },
+    {
+      "id": "TDE_TIDAL_RADIUS_RG",
+      "name": "TDE_TIDAL_RADIUS_RG",
+      "description": "r_t c^2 / (G M) Units: as tidal_radius; result has no unit.",
+      "parameters": [
+        {
+          "name": "mass_msun",
+          "description": "Input mass_msun.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "star_mass_msun",
+          "description": "Input star_mass_msun.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "star_radius_rsun",
+          "description": "Input star_radius_rsun.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "settings",
+          "description": "Optional settings as YAML text.",
+          "dimensionality": "scalar",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {
+        "requiresAddress": false
+      }
+    },
+    {
+      "id": "TDE_TIDAL_RADIUS_RG_U",
+      "name": "TDE_TIDAL_RADIUS_RG_U",
+      "description": "r_t c^2 / (G M) Units: as tidal_radius; result has no unit. Gives one row: value, std_dev, note.",
+      "parameters": [
+        {
+          "name": "mass_msun",
+          "description": "Value of mass_msun.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "star_mass_msun",
+          "description": "Value of star_mass_msun.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "star_radius_rsun",
+          "description": "Value of star_radius_rsun.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "mass_msun_std_dev",
+          "description": "Standard deviation of mass_msun.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "star_mass_msun_std_dev",
+          "description": "Standard deviation of star_mass_msun.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "star_radius_rsun_std_dev",
+          "description": "Standard deviation of star_radius_rsun.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "correlation",
+          "description": "Optional correlation matrix of the inputs.",
+          "dimensionality": "matrix",
+          "optional": true
+        },
+        {
+          "name": "settings",
+          "description": "Optional settings as YAML text.",
+          "dimensionality": "scalar",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {
+        "requiresAddress": false
+      }
+    },
+    {
+      "id": "BINARY_CHIRP_MASS_MSUN",
+      "name": "BINARY_CHIRP_MASS_MSUN",
+      "description": "Mc = (m1 m2)^(3/5) / (m1 + m2)^(1/5) Units: masses and result in solar masses.",
+      "parameters": [
+        {
+          "name": "mass1_msun",
+          "description": "Input mass1_msun.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "mass2_msun",
+          "description": "Input mass2_msun.",
+          "dimensionality": "matrix"
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {
+        "requiresAddress": false
+      }
+    },
+    {
+      "id": "BINARY_CHIRP_MASS_MSUN_U",
+      "name": "BINARY_CHIRP_MASS_MSUN_U",
+      "description": "Mc = (m1 m2)^(3/5) / (m1 + m2)^(1/5) Units: masses and result in solar masses. Gives one row: value, std_dev, note.",
+      "parameters": [
+        {
+          "name": "mass1_msun",
+          "description": "Value of mass1_msun.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "mass2_msun",
+          "description": "Value of mass2_msun.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "mass1_msun_std_dev",
+          "description": "Standard deviation of mass1_msun.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "mass2_msun_std_dev",
+          "description": "Standard deviation of mass2_msun.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "correlation",
+          "description": "Optional correlation matrix of the inputs.",
+          "dimensionality": "matrix",
+          "optional": true
+        },
+        {
+          "name": "settings",
+          "description": "Optional settings as YAML text.",
+          "dimensionality": "scalar",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {
+        "requiresAddress": false
+      }
+    },
+    {
+      "id": "BINARY_ECCENTRICITY_ENHANCEMENT",
+      "name": "BINARY_ECCENTRICITY_ENHANCEMENT",
+      "description": "F(e) = (1 + 73/24 e^2 + 37/96 e^4) / (1 - e^2)^(7/2) Units: no unit.",
+      "parameters": [
+        {
+          "name": "eccentricity",
+          "description": "Input eccentricity.",
+          "dimensionality": "matrix"
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {
+        "requiresAddress": false
+      }
+    },
+    {
+      "id": "BINARY_ECCENTRICITY_ENHANCEMENT_U",
+      "name": "BINARY_ECCENTRICITY_ENHANCEMENT_U",
+      "description": "F(e) = (1 + 73/24 e^2 + 37/96 e^4) / (1 - e^2)^(7/2) Units: no unit. Gives one row: value, std_dev, note.",
+      "parameters": [
+        {
+          "name": "eccentricity",
+          "description": "Value of eccentricity.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "eccentricity_std_dev",
+          "description": "Standard deviation of eccentricity.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "correlation",
+          "description": "Optional correlation matrix of the inputs.",
+          "dimensionality": "matrix",
+          "optional": true
+        },
+        {
+          "name": "settings",
+          "description": "Optional settings as YAML text.",
+          "dimensionality": "scalar",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {
+        "requiresAddress": false
+      }
+    },
+    {
+      "id": "BINARY_MERGER_TIME_YR",
+      "name": "BINARY_MERGER_TIME_YR",
+      "description": "T = T_c (1 + c1 e^n1 + c2 e^n2 + c3 e^n3) (1 - e^2)^(7/2), T_c = (5/256) c^5 a^4 / (G^3 m1 m2 M) Units: masses in solar masses, a in parsec; result in years.",
+      "parameters": [
+        {
+          "name": "mass1_msun",
+          "description": "Input mass1_msun.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "mass2_msun",
+          "description": "Input mass2_msun.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "semi_major_axis_pc",
+          "description": "Input semi_major_axis_pc.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "eccentricity",
+          "description": "Input eccentricity.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "settings",
+          "description": "Optional settings as YAML text.",
+          "dimensionality": "scalar",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {
+        "requiresAddress": false
+      }
+    },
+    {
+      "id": "BINARY_MERGER_TIME_YR_U",
+      "name": "BINARY_MERGER_TIME_YR_U",
+      "description": "T = T_c (1 + c1 e^n1 + c2 e^n2 + c3 e^n3) (1 - e^2)^(7/2), T_c = (5/256) c^5 a^4 / (G^3 m1 m2 M) Units: masses in solar masses, a in parsec; result in years. Gives one row: value, std_dev, note.",
+      "parameters": [
+        {
+          "name": "mass1_msun",
+          "description": "Value of mass1_msun.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "mass2_msun",
+          "description": "Value of mass2_msun.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "semi_major_axis_pc",
+          "description": "Value of semi_major_axis_pc.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "eccentricity",
+          "description": "Value of eccentricity.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "mass1_msun_std_dev",
+          "description": "Standard deviation of mass1_msun.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "mass2_msun_std_dev",
+          "description": "Standard deviation of mass2_msun.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "semi_major_axis_pc_std_dev",
+          "description": "Standard deviation of semi_major_axis_pc.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "eccentricity_std_dev",
+          "description": "Standard deviation of eccentricity.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "correlation",
+          "description": "Optional correlation matrix of the inputs.",
+          "dimensionality": "matrix",
+          "optional": true
+        },
+        {
+          "name": "settings",
+          "description": "Optional settings as YAML text.",
+          "dimensionality": "scalar",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {
+        "requiresAddress": false
+      }
+    },
+    {
+      "id": "BINARY_STELLAR_HARDENING_TIME_YR",
+      "name": "BINARY_STELLAR_HARDENING_TIME_YR",
+      "description": "a / |da/dt| = sigma / (G rho H a), with d(1/a)/dt = G rho H / sigma Units: a in parsec, density in solar masses per cubic parsec, sigma in km/s; result in years.",
+      "parameters": [
+        {
+          "name": "semi_major_axis_pc",
+          "description": "Input semi_major_axis_pc.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "stellar_density_msun_pc3",
+          "description": "Input stellar_density_msun_pc3.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "velocity_dispersion_km_s",
+          "description": "Input velocity_dispersion_km_s.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "hardening_rate",
+          "description": "Input hardening_rate.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "settings",
+          "description": "Optional settings as YAML text.",
+          "dimensionality": "scalar",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {
+        "requiresAddress": false
+      }
+    },
+    {
+      "id": "BINARY_STELLAR_HARDENING_TIME_YR_U",
+      "name": "BINARY_STELLAR_HARDENING_TIME_YR_U",
+      "description": "a / |da/dt| = sigma / (G rho H a), with d(1/a)/dt = G rho H / sigma Units: a in parsec, density in solar masses per cubic parsec, sigma in km/s; result in years. Gives one row: value, std_dev, note.",
+      "parameters": [
+        {
+          "name": "semi_major_axis_pc",
+          "description": "Value of semi_major_axis_pc.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "stellar_density_msun_pc3",
+          "description": "Value of stellar_density_msun_pc3.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "velocity_dispersion_km_s",
+          "description": "Value of velocity_dispersion_km_s.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "hardening_rate",
+          "description": "Value of hardening_rate.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "semi_major_axis_pc_std_dev",
+          "description": "Standard deviation of semi_major_axis_pc.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "stellar_density_msun_pc3_std_dev",
+          "description": "Standard deviation of stellar_density_msun_pc3.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "velocity_dispersion_km_s_std_dev",
+          "description": "Standard deviation of velocity_dispersion_km_s.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "hardening_rate_std_dev",
+          "description": "Standard deviation of hardening_rate.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "correlation",
+          "description": "Optional correlation matrix of the inputs.",
+          "dimensionality": "matrix",
+          "optional": true
+        },
+        {
+          "name": "settings",
+          "description": "Optional settings as YAML text.",
+          "dimensionality": "scalar",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {
+        "requiresAddress": false
+      }
+    },
+    {
+      "id": "GW_BACKGROUND_CHARACTERISTIC_STRAIN",
+      "name": "GW_BACKGROUND_CHARACTERISTIC_STRAIN",
+      "description": "h_c = A (f / f_ref)^alpha Units: frequencies in hertz; amplitude and result have no unit.",
+      "parameters": [
+        {
+          "name": "frequency_hz",
+          "description": "Input frequency_hz.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "amplitude",
+          "description": "Input amplitude.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "reference_frequency_hz",
+          "description": "Input reference_frequency_hz.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "spectral_exponent",
+          "description": "Input spectral_exponent.",
+          "dimensionality": "matrix"
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {
+        "requiresAddress": false
+      }
+    },
+    {
+      "id": "GW_BACKGROUND_CHARACTERISTIC_STRAIN_U",
+      "name": "GW_BACKGROUND_CHARACTERISTIC_STRAIN_U",
+      "description": "h_c = A (f / f_ref)^alpha Units: frequencies in hertz; amplitude and result have no unit. Gives one row: value, std_dev, note.",
+      "parameters": [
+        {
+          "name": "frequency_hz",
+          "description": "Value of frequency_hz.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "amplitude",
+          "description": "Value of amplitude.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "reference_frequency_hz",
+          "description": "Value of reference_frequency_hz.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "spectral_exponent",
+          "description": "Value of spectral_exponent.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "frequency_hz_std_dev",
+          "description": "Standard deviation of frequency_hz.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "amplitude_std_dev",
+          "description": "Standard deviation of amplitude.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "reference_frequency_hz_std_dev",
+          "description": "Standard deviation of reference_frequency_hz.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "spectral_exponent_std_dev",
+          "description": "Standard deviation of spectral_exponent.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "correlation",
+          "description": "Optional correlation matrix of the inputs.",
+          "dimensionality": "matrix",
+          "optional": true
+        },
+        {
+          "name": "settings",
+          "description": "Optional settings as YAML text.",
+          "dimensionality": "scalar",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {
+        "requiresAddress": false
+      }
+    },
+    {
+      "id": "GW_GW_FREQUENCY_HZ",
+      "name": "GW_GW_FREQUENCY_HZ",
+      "description": "f = 2 / (P (1 + z)) Units: period in years (frame of the source), result in hertz.",
+      "parameters": [
+        {
+          "name": "orbital_period_yr",
+          "description": "Input orbital_period_yr.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "redshift",
+          "description": "Input redshift.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "settings",
+          "description": "Optional settings as YAML text.",
+          "dimensionality": "scalar",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {
+        "requiresAddress": false
+      }
+    },
+    {
+      "id": "GW_GW_FREQUENCY_HZ_U",
+      "name": "GW_GW_FREQUENCY_HZ_U",
+      "description": "f = 2 / (P (1 + z)) Units: period in years (frame of the source), result in hertz. Gives one row: value, std_dev, note.",
+      "parameters": [
+        {
+          "name": "orbital_period_yr",
+          "description": "Value of orbital_period_yr.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "redshift",
+          "description": "Value of redshift.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "orbital_period_yr_std_dev",
+          "description": "Standard deviation of orbital_period_yr.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "redshift_std_dev",
+          "description": "Standard deviation of redshift.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "correlation",
+          "description": "Optional correlation matrix of the inputs.",
+          "dimensionality": "matrix",
+          "optional": true
+        },
+        {
+          "name": "settings",
+          "description": "Optional settings as YAML text.",
+          "dimensionality": "scalar",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {
+        "requiresAddress": false
+      }
+    },
+    {
+      "id": "GW_HELLINGS_DOWNS",
+      "name": "GW_HELLINGS_DOWNS",
+      "description": "Gamma = 1/2 - x/4 + (3/2) x ln(x), x = sin^2(angle/2); 1/2 at angle 0 (two different pulsars) Units: angle in radians; result has no unit.",
+      "parameters": [
+        {
+          "name": "separation_rad",
+          "description": "Input separation_rad.",
+          "dimensionality": "matrix"
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {
+        "requiresAddress": false
+      }
+    },
+    {
+      "id": "GW_HELLINGS_DOWNS_U",
+      "name": "GW_HELLINGS_DOWNS_U",
+      "description": "Gamma = 1/2 - x/4 + (3/2) x ln(x), x = sin^2(angle/2); 1/2 at angle 0 (two different pulsars) Units: angle in radians; result has no unit. Gives one row: value, std_dev, note.",
+      "parameters": [
+        {
+          "name": "separation_rad",
+          "description": "Value of separation_rad.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "separation_rad_std_dev",
+          "description": "Standard deviation of separation_rad.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "correlation",
+          "description": "Optional correlation matrix of the inputs.",
+          "dimensionality": "matrix",
+          "optional": true
+        },
+        {
+          "name": "settings",
+          "description": "Optional settings as YAML text.",
+          "dimensionality": "scalar",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {
+        "requiresAddress": false
+      }
+    },
+    {
+      "id": "GW_STRAIN_AMPLITUDE_FACE_ON",
+      "name": "GW_STRAIN_AMPLITUDE_FACE_ON",
+      "description": "h0 = 4 (G Mc)^(5/3) (pi f)^(2/3) / (c^4 D) Units: chirp mass in solar masses, frequency in hertz, distance in megaparsec; result has no unit.",
+      "parameters": [
+        {
+          "name": "chirp_mass_msun",
+          "description": "Input chirp_mass_msun.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "gw_frequency_hz",
+          "description": "Input gw_frequency_hz.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "distance_mpc",
+          "description": "Input distance_mpc.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "settings",
+          "description": "Optional settings as YAML text.",
+          "dimensionality": "scalar",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {
+        "requiresAddress": false
+      }
+    },
+    {
+      "id": "GW_STRAIN_AMPLITUDE_FACE_ON_U",
+      "name": "GW_STRAIN_AMPLITUDE_FACE_ON_U",
+      "description": "h0 = 4 (G Mc)^(5/3) (pi f)^(2/3) / (c^4 D) Units: chirp mass in solar masses, frequency in hertz, distance in megaparsec; result has no unit. Gives one row: value, std_dev, note.",
+      "parameters": [
+        {
+          "name": "chirp_mass_msun",
+          "description": "Value of chirp_mass_msun.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "gw_frequency_hz",
+          "description": "Value of gw_frequency_hz.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "distance_mpc",
+          "description": "Value of distance_mpc.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "chirp_mass_msun_std_dev",
+          "description": "Standard deviation of chirp_mass_msun.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "gw_frequency_hz_std_dev",
+          "description": "Standard deviation of gw_frequency_hz.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "distance_mpc_std_dev",
+          "description": "Standard deviation of distance_mpc.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "correlation",
+          "description": "Optional correlation matrix of the inputs.",
+          "dimensionality": "matrix",
+          "optional": true
+        },
+        {
+          "name": "settings",
+          "description": "Optional settings as YAML text.",
+          "dimensionality": "scalar",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {
+        "requiresAddress": false
+      }
+    },
+    {
+      "id": "REMNANT_FINAL_MASS_FRACTION",
+      "name": "REMNANT_FINAL_MASS_FRACTION",
+      "description": "M_f / M = 1 - E_rad / M, E_rad / M = nu (1 - E_ISCO(at)) + 4 nu^2 (4 p0 + 16 p1 at (at + 1) + E_ISCO(at) - 1), at = (chi1 + q^2 chi2) / (1 + q)^2, E_ISCO = sqrt(1 - 2 / (3 r)) Units: dimensionless.",
+      "parameters": [
+        {
+          "name": "mass_ratio",
+          "description": "Input mass_ratio.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "spin1_parallel",
+          "description": "Input spin1_parallel.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "spin2_parallel",
+          "description": "Input spin2_parallel.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "settings",
+          "description": "Optional settings as YAML text.",
+          "dimensionality": "scalar",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {
+        "requiresAddress": false
+      }
+    },
+    {
+      "id": "REMNANT_FINAL_MASS_FRACTION_U",
+      "name": "REMNANT_FINAL_MASS_FRACTION_U",
+      "description": "M_f / M = 1 - E_rad / M, E_rad / M = nu (1 - E_ISCO(at)) + 4 nu^2 (4 p0 + 16 p1 at (at + 1) + E_ISCO(at) - 1), at = (chi1 + q^2 chi2) / (1 + q)^2, E_ISCO = sqrt(1 - 2 / (3 r)) Units: dimensionless. Gives one row: value, std_dev, note.",
+      "parameters": [
+        {
+          "name": "mass_ratio",
+          "description": "Value of mass_ratio.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "spin1_parallel",
+          "description": "Value of spin1_parallel.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "spin2_parallel",
+          "description": "Value of spin2_parallel.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "mass_ratio_std_dev",
+          "description": "Standard deviation of mass_ratio.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "spin1_parallel_std_dev",
+          "description": "Standard deviation of spin1_parallel.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "spin2_parallel_std_dev",
+          "description": "Standard deviation of spin2_parallel.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "correlation",
+          "description": "Optional correlation matrix of the inputs.",
+          "dimensionality": "matrix",
+          "optional": true
+        },
+        {
+          "name": "settings",
+          "description": "Optional settings as YAML text.",
+          "dimensionality": "scalar",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {
+        "requiresAddress": false
+      }
+    },
+    {
+      "id": "REMNANT_FINAL_SPIN",
+      "name": "REMNANT_FINAL_SPIN",
+      "description": "chi_f = min(1, |chit + nu l L|), chit = (chi1 + q^2 chi2) / (1 + q)^2 as a vector, l = 2 sqrt(3) + t2 nu + t3 nu^2 + s4 (1+q)^4/(1+q^2)^2 chit^2 + (s5 nu + t0 + 2) (1+q)^2/(1+q^2) chit_par Units: dimensionless; angles in radians, as near the merger (separation of about 10 G M / c^2 or less).",
+      "parameters": [
+        {
+          "name": "mass_ratio",
+          "description": "Input mass_ratio.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "spin1",
+          "description": "Input spin1.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "spin2",
+          "description": "Input spin2.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "tilt1_rad",
+          "description": "Input tilt1_rad.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "tilt2_rad",
+          "description": "Input tilt2_rad.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "delta_phi_rad",
+          "description": "Input delta_phi_rad.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "settings",
+          "description": "Optional settings as YAML text.",
+          "dimensionality": "scalar",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {
+        "requiresAddress": false
+      }
+    },
+    {
+      "id": "REMNANT_FINAL_SPIN_U",
+      "name": "REMNANT_FINAL_SPIN_U",
+      "description": "chi_f = min(1, |chit + nu l L|), chit = (chi1 + q^2 chi2) / (1 + q)^2 as a vector, l = 2 sqrt(3) + t2 nu + t3 nu^2 + s4 (1+q)^4/(1+q^2)^2 chit^2 + (s5 nu + t0 + 2) (1+q)^2/(1+q^2) chit_par Units: dimensionless; angles in radians, as near the merger (separation of about 10 G M / c^2 or less). Gives one row: value, std_dev, note.",
+      "parameters": [
+        {
+          "name": "mass_ratio",
+          "description": "Value of mass_ratio.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "spin1",
+          "description": "Value of spin1.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "spin2",
+          "description": "Value of spin2.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "tilt1_rad",
+          "description": "Value of tilt1_rad.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "tilt2_rad",
+          "description": "Value of tilt2_rad.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "delta_phi_rad",
+          "description": "Value of delta_phi_rad.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "mass_ratio_std_dev",
+          "description": "Standard deviation of mass_ratio.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "spin1_std_dev",
+          "description": "Standard deviation of spin1.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "spin2_std_dev",
+          "description": "Standard deviation of spin2.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "tilt1_rad_std_dev",
+          "description": "Standard deviation of tilt1_rad.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "tilt2_rad_std_dev",
+          "description": "Standard deviation of tilt2_rad.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "delta_phi_rad_std_dev",
+          "description": "Standard deviation of delta_phi_rad.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "correlation",
+          "description": "Optional correlation matrix of the inputs.",
+          "dimensionality": "matrix",
+          "optional": true
+        },
+        {
+          "name": "settings",
+          "description": "Optional settings as YAML text.",
+          "dimensionality": "scalar",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {
+        "requiresAddress": false
+      }
+    },
+    {
+      "id": "REMNANT_FINAL_SPIN_ALIGNED",
+      "name": "REMNANT_FINAL_SPIN_ALIGNED",
+      "description": "a = at + at nu (s4 at + s5 nu + t0) + nu (2 sqrt(3) + t2 nu + t3 nu^2), at = (chi1 + q^2 chi2) / (1 + q^2), nu = q / (1 + q)^2; |a| above 1 gives 1 with its sign Units: dimensionless; negative is opposite to L.",
+      "parameters": [
+        {
+          "name": "mass_ratio",
+          "description": "Input mass_ratio.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "spin1_parallel",
+          "description": "Input spin1_parallel.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "spin2_parallel",
+          "description": "Input spin2_parallel.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "settings",
+          "description": "Optional settings as YAML text.",
+          "dimensionality": "scalar",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {
+        "requiresAddress": false
+      }
+    },
+    {
+      "id": "REMNANT_FINAL_SPIN_ALIGNED_U",
+      "name": "REMNANT_FINAL_SPIN_ALIGNED_U",
+      "description": "a = at + at nu (s4 at + s5 nu + t0) + nu (2 sqrt(3) + t2 nu + t3 nu^2), at = (chi1 + q^2 chi2) / (1 + q^2), nu = q / (1 + q)^2; |a| above 1 gives 1 with its sign Units: dimensionless; negative is opposite to L. Gives one row: value, std_dev, note.",
+      "parameters": [
+        {
+          "name": "mass_ratio",
+          "description": "Value of mass_ratio.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "spin1_parallel",
+          "description": "Value of spin1_parallel.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "spin2_parallel",
+          "description": "Value of spin2_parallel.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "mass_ratio_std_dev",
+          "description": "Standard deviation of mass_ratio.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "spin1_parallel_std_dev",
+          "description": "Standard deviation of spin1_parallel.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "spin2_parallel_std_dev",
+          "description": "Standard deviation of spin2_parallel.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "correlation",
+          "description": "Optional correlation matrix of the inputs.",
+          "dimensionality": "matrix",
+          "optional": true
+        },
+        {
+          "name": "settings",
+          "description": "Optional settings as YAML text.",
+          "dimensionality": "scalar",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {
+        "requiresAddress": false
+      }
+    },
+    {
+      "id": "REMNANT_QNM_FREQUENCY_HZ",
+      "name": "REMNANT_QNM_FREQUENCY_HZ",
+      "description": "f = F c^3 / (2 pi G M_f), F = f1 + f2 (1 - j)^f3, G M_f = solar_mass_parameter * mass Units: mass in solar masses (in the frame of the hole: times (1 + z)); result in Hz.",
+      "parameters": [
+        {
+          "name": "mode_key",
+          "description": "Key of the mode, for example berti06_l2_m2_n0.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "mass_final_msun",
+          "description": "Input mass_final_msun.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "spin_final",
+          "description": "Input spin_final.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "settings",
+          "description": "Optional settings as YAML text.",
+          "dimensionality": "scalar",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {
+        "requiresAddress": false
+      }
+    },
+    {
+      "id": "REMNANT_QNM_QUALITY_FACTOR",
+      "name": "REMNANT_QNM_QUALITY_FACTOR",
+      "description": "Q = q1 + q2 (1 - j)^q3; the damping time of the amplitude is Q / (pi f) Units: dimensionless.",
+      "parameters": [
+        {
+          "name": "mode_key",
+          "description": "Key of the mode, for example berti06_l2_m2_n0.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "spin_final",
+          "description": "Input spin_final.",
+          "dimensionality": "matrix"
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {
+        "requiresAddress": false
+      }
+    },
+    {
+      "id": "REMNANT_RECOIL_SPEED_KM_S",
+      "name": "REMNANT_RECOIL_SPEED_KM_S",
+      "description": "v = |(vm + vs cos(zeta), vs sin(zeta), vp)|, vm = A nu^2 ((1-q)/(1+q)) (1 + B nu), vs = H nu^2 Delta_par, vp = 16 nu^2 [Delta_perp (V11 + 2 VA x + 4 VB x^2 + 8 VC x^3) + 2 chit_perp Delta_par (C2 + 2 C3 x)] cos(Theta), x = chit_par, Delta = (chi1 - q chi2) / (1 + q) Units: km/s; angles in radians; phase_rad is the angle Theta of the paper (the user draws it; pi/2 removes the part along L).",
+      "parameters": [
+        {
+          "name": "mass_ratio",
+          "description": "Input mass_ratio.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "spin1",
+          "description": "Input spin1.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "spin2",
+          "description": "Input spin2.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "tilt1_rad",
+          "description": "Input tilt1_rad.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "tilt2_rad",
+          "description": "Input tilt2_rad.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "delta_phi_rad",
+          "description": "Input delta_phi_rad.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "phase_rad",
+          "description": "Input phase_rad.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "settings",
+          "description": "Optional settings as YAML text.",
+          "dimensionality": "scalar",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {
+        "requiresAddress": false
+      }
+    },
+    {
+      "id": "REMNANT_RECOIL_SPEED_KM_S_U",
+      "name": "REMNANT_RECOIL_SPEED_KM_S_U",
+      "description": "v = |(vm + vs cos(zeta), vs sin(zeta), vp)|, vm = A nu^2 ((1-q)/(1+q)) (1 + B nu), vs = H nu^2 Delta_par, vp = 16 nu^2 [Delta_perp (V11 + 2 VA x + 4 VB x^2 + 8 VC x^3) + 2 chit_perp Delta_par (C2 + 2 C3 x)] cos(Theta), x = chit_par, Delta = (chi1 - q chi2) / (1 + q) Units: km/s; angles in radians; phase_rad is the angle Theta of the paper (the user draws it; pi/2 removes the part along L). Gives one row: value, std_dev, note.",
+      "parameters": [
+        {
+          "name": "mass_ratio",
+          "description": "Value of mass_ratio.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "spin1",
+          "description": "Value of spin1.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "spin2",
+          "description": "Value of spin2.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "tilt1_rad",
+          "description": "Value of tilt1_rad.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "tilt2_rad",
+          "description": "Value of tilt2_rad.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "delta_phi_rad",
+          "description": "Value of delta_phi_rad.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "phase_rad",
+          "description": "Value of phase_rad.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "mass_ratio_std_dev",
+          "description": "Standard deviation of mass_ratio.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "spin1_std_dev",
+          "description": "Standard deviation of spin1.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "spin2_std_dev",
+          "description": "Standard deviation of spin2.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "tilt1_rad_std_dev",
+          "description": "Standard deviation of tilt1_rad.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "tilt2_rad_std_dev",
+          "description": "Standard deviation of tilt2_rad.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "delta_phi_rad_std_dev",
+          "description": "Standard deviation of delta_phi_rad.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "phase_rad_std_dev",
+          "description": "Standard deviation of phase_rad.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "correlation",
+          "description": "Optional correlation matrix of the inputs.",
+          "dimensionality": "matrix",
+          "optional": true
+        },
+        {
+          "name": "settings",
+          "description": "Optional settings as YAML text.",
+          "dimensionality": "scalar",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {
+        "requiresAddress": false
+      }
+    },
+    {
+      "id": "ORBIT_ECCENTRIC_ANOMALY_RAD",
+      "name": "ORBIT_ECCENTRIC_ANOMALY_RAD",
+      "description": "E - e sin E = m Units: radians.",
+      "parameters": [
+        {
+          "name": "mean_anomaly_rad",
+          "description": "Input mean_anomaly_rad.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "eccentricity",
+          "description": "Input eccentricity.",
+          "dimensionality": "matrix"
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {
+        "requiresAddress": false
+      }
+    },
+    {
+      "id": "ORBIT_ECCENTRIC_ANOMALY_RAD_U",
+      "name": "ORBIT_ECCENTRIC_ANOMALY_RAD_U",
+      "description": "E - e sin E = m Units: radians. Gives one row: value, std_dev, note.",
+      "parameters": [
+        {
+          "name": "mean_anomaly_rad",
+          "description": "Value of mean_anomaly_rad.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "eccentricity",
+          "description": "Value of eccentricity.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "mean_anomaly_rad_std_dev",
+          "description": "Standard deviation of mean_anomaly_rad.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "eccentricity_std_dev",
+          "description": "Standard deviation of eccentricity.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "correlation",
+          "description": "Optional correlation matrix of the inputs.",
+          "dimensionality": "matrix",
+          "optional": true
+        },
+        {
+          "name": "settings",
+          "description": "Optional settings as YAML text.",
+          "dimensionality": "scalar",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {
+        "requiresAddress": false
+      }
+    },
+    {
+      "id": "ORBIT_ORBITAL_PERIOD_YR",
+      "name": "ORBIT_ORBITAL_PERIOD_YR",
+      "description": "P = 2 pi sqrt(a^3 / (G M)) Units: mass in solar masses, a in au; result in Julian years.",
+      "parameters": [
+        {
+          "name": "mass_msun",
+          "description": "Input mass_msun.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "semi_major_axis_au",
+          "description": "Input semi_major_axis_au.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "settings",
+          "description": "Optional settings as YAML text.",
+          "dimensionality": "scalar",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {
+        "requiresAddress": false
+      }
+    },
+    {
+      "id": "ORBIT_ORBITAL_PERIOD_YR_U",
+      "name": "ORBIT_ORBITAL_PERIOD_YR_U",
+      "description": "P = 2 pi sqrt(a^3 / (G M)) Units: mass in solar masses, a in au; result in Julian years. Gives one row: value, std_dev, note.",
+      "parameters": [
+        {
+          "name": "mass_msun",
+          "description": "Value of mass_msun.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "semi_major_axis_au",
+          "description": "Value of semi_major_axis_au.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "mass_msun_std_dev",
+          "description": "Standard deviation of mass_msun.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "semi_major_axis_au_std_dev",
+          "description": "Standard deviation of semi_major_axis_au.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "correlation",
+          "description": "Optional correlation matrix of the inputs.",
+          "dimensionality": "matrix",
+          "optional": true
+        },
+        {
+          "name": "settings",
+          "description": "Optional settings as YAML text.",
+          "dimensionality": "scalar",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {
+        "requiresAddress": false
+      }
+    },
+    {
+      "id": "ORBIT_RADIAL_VELOCITY_KM_S",
+      "name": "ORBIT_RADIAL_VELOCITY_KM_S",
+      "description": "dz/dt = K (cos(w + f) + e cos w), K = sin i sqrt(G M / (a (1 - e^2))) Units: mass in solar masses, a in au, angles in radians; result in km/s, positive away from the observer.",
+      "parameters": [
+        {
+          "name": "mass_msun",
+          "description": "Input mass_msun.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "semi_major_axis_au",
+          "description": "Input semi_major_axis_au.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "eccentricity",
+          "description": "Input eccentricity.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "inclination_rad",
+          "description": "Input inclination_rad.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "pericentre_rad",
+          "description": "Input pericentre_rad.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "eccentric_anomaly_rad",
+          "description": "Input eccentric_anomaly_rad.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "settings",
+          "description": "Optional settings as YAML text.",
+          "dimensionality": "scalar",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {
+        "requiresAddress": false
+      }
+    },
+    {
+      "id": "ORBIT_RADIAL_VELOCITY_KM_S_U",
+      "name": "ORBIT_RADIAL_VELOCITY_KM_S_U",
+      "description": "dz/dt = K (cos(w + f) + e cos w), K = sin i sqrt(G M / (a (1 - e^2))) Units: mass in solar masses, a in au, angles in radians; result in km/s, positive away from the observer. Gives one row: value, std_dev, note.",
+      "parameters": [
+        {
+          "name": "mass_msun",
+          "description": "Value of mass_msun.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "semi_major_axis_au",
+          "description": "Value of semi_major_axis_au.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "eccentricity",
+          "description": "Value of eccentricity.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "inclination_rad",
+          "description": "Value of inclination_rad.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "pericentre_rad",
+          "description": "Value of pericentre_rad.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "eccentric_anomaly_rad",
+          "description": "Value of eccentric_anomaly_rad.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "mass_msun_std_dev",
+          "description": "Standard deviation of mass_msun.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "semi_major_axis_au_std_dev",
+          "description": "Standard deviation of semi_major_axis_au.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "eccentricity_std_dev",
+          "description": "Standard deviation of eccentricity.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "inclination_rad_std_dev",
+          "description": "Standard deviation of inclination_rad.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "pericentre_rad_std_dev",
+          "description": "Standard deviation of pericentre_rad.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "eccentric_anomaly_rad_std_dev",
+          "description": "Standard deviation of eccentric_anomaly_rad.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "correlation",
+          "description": "Optional correlation matrix of the inputs.",
+          "dimensionality": "matrix",
+          "optional": true
+        },
+        {
+          "name": "settings",
+          "description": "Optional settings as YAML text.",
+          "dimensionality": "scalar",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {
+        "requiresAddress": false
+      }
+    },
+    {
+      "id": "ORBIT_RELATIVISTIC_REDSHIFT",
+      "name": "ORBIT_RELATIVISTIC_REDSHIFT",
+      "description": "z = G M / (r c^2) + v^2 / (2 c^2) = (G M / c^2) (2/r - 1/(2a)) Units: mass in solar masses, a in au; result has no dimension.",
+      "parameters": [
+        {
+          "name": "mass_msun",
+          "description": "Input mass_msun.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "semi_major_axis_au",
+          "description": "Input semi_major_axis_au.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "eccentricity",
+          "description": "Input eccentricity.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "eccentric_anomaly_rad",
+          "description": "Input eccentric_anomaly_rad.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "settings",
+          "description": "Optional settings as YAML text.",
+          "dimensionality": "scalar",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {
+        "requiresAddress": false
+      }
+    },
+    {
+      "id": "ORBIT_RELATIVISTIC_REDSHIFT_U",
+      "name": "ORBIT_RELATIVISTIC_REDSHIFT_U",
+      "description": "z = G M / (r c^2) + v^2 / (2 c^2) = (G M / c^2) (2/r - 1/(2a)) Units: mass in solar masses, a in au; result has no dimension. Gives one row: value, std_dev, note.",
+      "parameters": [
+        {
+          "name": "mass_msun",
+          "description": "Value of mass_msun.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "semi_major_axis_au",
+          "description": "Value of semi_major_axis_au.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "eccentricity",
+          "description": "Value of eccentricity.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "eccentric_anomaly_rad",
+          "description": "Value of eccentric_anomaly_rad.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "mass_msun_std_dev",
+          "description": "Standard deviation of mass_msun.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "semi_major_axis_au_std_dev",
+          "description": "Standard deviation of semi_major_axis_au.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "eccentricity_std_dev",
+          "description": "Standard deviation of eccentricity.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "eccentric_anomaly_rad_std_dev",
+          "description": "Standard deviation of eccentric_anomaly_rad.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "correlation",
+          "description": "Optional correlation matrix of the inputs.",
+          "dimensionality": "matrix",
+          "optional": true
+        },
+        {
+          "name": "settings",
+          "description": "Optional settings as YAML text.",
+          "dimensionality": "scalar",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {
+        "requiresAddress": false
+      }
+    },
+    {
+      "id": "ORBIT_ROEMER_DELAY_S",
+      "name": "ORBIT_ROEMER_DELAY_S",
+      "description": "delay = z / c, z = r sin i sin(w + f) Units: a in au, angles in radians; result in seconds.",
+      "parameters": [
+        {
+          "name": "semi_major_axis_au",
+          "description": "Input semi_major_axis_au.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "eccentricity",
+          "description": "Input eccentricity.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "inclination_rad",
+          "description": "Input inclination_rad.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "pericentre_rad",
+          "description": "Input pericentre_rad.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "eccentric_anomaly_rad",
+          "description": "Input eccentric_anomaly_rad.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "settings",
+          "description": "Optional settings as YAML text.",
+          "dimensionality": "scalar",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {
+        "requiresAddress": false
+      }
+    },
+    {
+      "id": "ORBIT_ROEMER_DELAY_S_U",
+      "name": "ORBIT_ROEMER_DELAY_S_U",
+      "description": "delay = z / c, z = r sin i sin(w + f) Units: a in au, angles in radians; result in seconds. Gives one row: value, std_dev, note.",
+      "parameters": [
+        {
+          "name": "semi_major_axis_au",
+          "description": "Value of semi_major_axis_au.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "eccentricity",
+          "description": "Value of eccentricity.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "inclination_rad",
+          "description": "Value of inclination_rad.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "pericentre_rad",
+          "description": "Value of pericentre_rad.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "eccentric_anomaly_rad",
+          "description": "Value of eccentric_anomaly_rad.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "semi_major_axis_au_std_dev",
+          "description": "Standard deviation of semi_major_axis_au.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "eccentricity_std_dev",
+          "description": "Standard deviation of eccentricity.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "inclination_rad_std_dev",
+          "description": "Standard deviation of inclination_rad.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "pericentre_rad_std_dev",
+          "description": "Standard deviation of pericentre_rad.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "eccentric_anomaly_rad_std_dev",
+          "description": "Standard deviation of eccentric_anomaly_rad.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "correlation",
+          "description": "Optional correlation matrix of the inputs.",
+          "dimensionality": "matrix",
+          "optional": true
+        },
+        {
+          "name": "settings",
+          "description": "Optional settings as YAML text.",
+          "dimensionality": "scalar",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {
+        "requiresAddress": false
+      }
+    },
+    {
+      "id": "ORBIT_SCHWARZSCHILD_PRECESSION_RAD",
+      "name": "ORBIT_SCHWARZSCHILD_PRECESSION_RAD",
+      "description": "d(w) = 6 pi G M / (c^2 a (1 - e^2)) per orbit Units: mass in solar masses, a in au; result in radians.",
+      "parameters": [
+        {
+          "name": "mass_msun",
+          "description": "Input mass_msun.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "semi_major_axis_au",
+          "description": "Input semi_major_axis_au.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "eccentricity",
+          "description": "Input eccentricity.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "settings",
+          "description": "Optional settings as YAML text.",
+          "dimensionality": "scalar",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {
+        "requiresAddress": false
+      }
+    },
+    {
+      "id": "ORBIT_SCHWARZSCHILD_PRECESSION_RAD_U",
+      "name": "ORBIT_SCHWARZSCHILD_PRECESSION_RAD_U",
+      "description": "d(w) = 6 pi G M / (c^2 a (1 - e^2)) per orbit Units: mass in solar masses, a in au; result in radians. Gives one row: value, std_dev, note.",
+      "parameters": [
+        {
+          "name": "mass_msun",
+          "description": "Value of mass_msun.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "semi_major_axis_au",
+          "description": "Value of semi_major_axis_au.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "eccentricity",
+          "description": "Value of eccentricity.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "mass_msun_std_dev",
+          "description": "Standard deviation of mass_msun.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "semi_major_axis_au_std_dev",
+          "description": "Standard deviation of semi_major_axis_au.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "eccentricity_std_dev",
+          "description": "Standard deviation of eccentricity.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "correlation",
+          "description": "Optional correlation matrix of the inputs.",
+          "dimensionality": "matrix",
+          "optional": true
+        },
+        {
+          "name": "settings",
+          "description": "Optional settings as YAML text.",
+          "dimensionality": "scalar",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {
+        "requiresAddress": false
+      }
+    },
+    {
+      "id": "ORBIT_SHAPIRO_DELAY_S",
+      "name": "ORBIT_SHAPIRO_DELAY_S",
+      "description": "delay = -(2 G M / c^3) ln((r - z) / a) = -(2 G M / c^3) ln(1 - e cos E - sin i (sqrt(1 - e^2) sin E cos w + (cos E - e) sin w)) Units: mass in solar masses, angles in radians; result in seconds.",
+      "parameters": [
+        {
+          "name": "mass_msun",
+          "description": "Input mass_msun.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "eccentricity",
+          "description": "Input eccentricity.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "inclination_rad",
+          "description": "Input inclination_rad.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "pericentre_rad",
+          "description": "Input pericentre_rad.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "eccentric_anomaly_rad",
+          "description": "Input eccentric_anomaly_rad.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "settings",
+          "description": "Optional settings as YAML text.",
+          "dimensionality": "scalar",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {
+        "requiresAddress": false
+      }
+    },
+    {
+      "id": "ORBIT_SHAPIRO_DELAY_S_U",
+      "name": "ORBIT_SHAPIRO_DELAY_S_U",
+      "description": "delay = -(2 G M / c^3) ln((r - z) / a) = -(2 G M / c^3) ln(1 - e cos E - sin i (sqrt(1 - e^2) sin E cos w + (cos E - e) sin w)) Units: mass in solar masses, angles in radians; result in seconds. Gives one row: value, std_dev, note.",
+      "parameters": [
+        {
+          "name": "mass_msun",
+          "description": "Value of mass_msun.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "eccentricity",
+          "description": "Value of eccentricity.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "inclination_rad",
+          "description": "Value of inclination_rad.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "pericentre_rad",
+          "description": "Value of pericentre_rad.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "eccentric_anomaly_rad",
+          "description": "Value of eccentric_anomaly_rad.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "mass_msun_std_dev",
+          "description": "Standard deviation of mass_msun.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "eccentricity_std_dev",
+          "description": "Standard deviation of eccentricity.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "inclination_rad_std_dev",
+          "description": "Standard deviation of inclination_rad.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "pericentre_rad_std_dev",
+          "description": "Standard deviation of pericentre_rad.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "eccentric_anomaly_rad_std_dev",
+          "description": "Standard deviation of eccentric_anomaly_rad.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "correlation",
+          "description": "Optional correlation matrix of the inputs.",
+          "dimensionality": "matrix",
+          "optional": true
+        },
+        {
+          "name": "settings",
+          "description": "Optional settings as YAML text.",
+          "dimensionality": "scalar",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {
+        "requiresAddress": false
+      }
+    },
+    {
+      "id": "ORBIT_SKY_OFFSET_EAST_ARCSEC",
+      "name": "ORBIT_SKY_OFFSET_EAST_ARCSEC",
+      "description": "east = r (sin(node) cos u + cos(node) sin u cos i), u = w + f Units: a and result in arcseconds, angles in radians.",
+      "parameters": [
+        {
+          "name": "semi_major_axis_arcsec",
+          "description": "Input semi_major_axis_arcsec.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "eccentricity",
+          "description": "Input eccentricity.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "inclination_rad",
+          "description": "Input inclination_rad.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "node_rad",
+          "description": "Input node_rad.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "pericentre_rad",
+          "description": "Input pericentre_rad.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "eccentric_anomaly_rad",
+          "description": "Input eccentric_anomaly_rad.",
+          "dimensionality": "matrix"
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {
+        "requiresAddress": false
+      }
+    },
+    {
+      "id": "ORBIT_SKY_OFFSET_EAST_ARCSEC_U",
+      "name": "ORBIT_SKY_OFFSET_EAST_ARCSEC_U",
+      "description": "east = r (sin(node) cos u + cos(node) sin u cos i), u = w + f Units: a and result in arcseconds, angles in radians. Gives one row: value, std_dev, note.",
+      "parameters": [
+        {
+          "name": "semi_major_axis_arcsec",
+          "description": "Value of semi_major_axis_arcsec.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "eccentricity",
+          "description": "Value of eccentricity.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "inclination_rad",
+          "description": "Value of inclination_rad.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "node_rad",
+          "description": "Value of node_rad.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "pericentre_rad",
+          "description": "Value of pericentre_rad.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "eccentric_anomaly_rad",
+          "description": "Value of eccentric_anomaly_rad.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "semi_major_axis_arcsec_std_dev",
+          "description": "Standard deviation of semi_major_axis_arcsec.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "eccentricity_std_dev",
+          "description": "Standard deviation of eccentricity.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "inclination_rad_std_dev",
+          "description": "Standard deviation of inclination_rad.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "node_rad_std_dev",
+          "description": "Standard deviation of node_rad.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "pericentre_rad_std_dev",
+          "description": "Standard deviation of pericentre_rad.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "eccentric_anomaly_rad_std_dev",
+          "description": "Standard deviation of eccentric_anomaly_rad.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "correlation",
+          "description": "Optional correlation matrix of the inputs.",
+          "dimensionality": "matrix",
+          "optional": true
+        },
+        {
+          "name": "settings",
+          "description": "Optional settings as YAML text.",
+          "dimensionality": "scalar",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {
+        "requiresAddress": false
+      }
+    },
+    {
+      "id": "ORBIT_SKY_OFFSET_NORTH_ARCSEC",
+      "name": "ORBIT_SKY_OFFSET_NORTH_ARCSEC",
+      "description": "north = r (cos(node) cos u - sin(node) sin u cos i), u = w + f, r = a (1 - e cos E) Units: a and result in arcseconds, angles in radians.",
+      "parameters": [
+        {
+          "name": "semi_major_axis_arcsec",
+          "description": "Input semi_major_axis_arcsec.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "eccentricity",
+          "description": "Input eccentricity.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "inclination_rad",
+          "description": "Input inclination_rad.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "node_rad",
+          "description": "Input node_rad.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "pericentre_rad",
+          "description": "Input pericentre_rad.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "eccentric_anomaly_rad",
+          "description": "Input eccentric_anomaly_rad.",
+          "dimensionality": "matrix"
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {
+        "requiresAddress": false
+      }
+    },
+    {
+      "id": "ORBIT_SKY_OFFSET_NORTH_ARCSEC_U",
+      "name": "ORBIT_SKY_OFFSET_NORTH_ARCSEC_U",
+      "description": "north = r (cos(node) cos u - sin(node) sin u cos i), u = w + f, r = a (1 - e cos E) Units: a and result in arcseconds, angles in radians. Gives one row: value, std_dev, note.",
+      "parameters": [
+        {
+          "name": "semi_major_axis_arcsec",
+          "description": "Value of semi_major_axis_arcsec.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "eccentricity",
+          "description": "Value of eccentricity.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "inclination_rad",
+          "description": "Value of inclination_rad.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "node_rad",
+          "description": "Value of node_rad.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "pericentre_rad",
+          "description": "Value of pericentre_rad.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "eccentric_anomaly_rad",
+          "description": "Value of eccentric_anomaly_rad.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "semi_major_axis_arcsec_std_dev",
+          "description": "Standard deviation of semi_major_axis_arcsec.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "eccentricity_std_dev",
+          "description": "Standard deviation of eccentricity.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "inclination_rad_std_dev",
+          "description": "Standard deviation of inclination_rad.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "node_rad_std_dev",
+          "description": "Standard deviation of node_rad.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "pericentre_rad_std_dev",
+          "description": "Standard deviation of pericentre_rad.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "eccentric_anomaly_rad_std_dev",
+          "description": "Standard deviation of eccentric_anomaly_rad.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "correlation",
+          "description": "Optional correlation matrix of the inputs.",
+          "dimensionality": "matrix",
+          "optional": true
+        },
+        {
+          "name": "settings",
+          "description": "Optional settings as YAML text.",
+          "dimensionality": "scalar",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {
+        "requiresAddress": false
+      }
+    },
+    {
+      "id": "ORBIT_TRUE_ANOMALY_RAD",
+      "name": "ORBIT_TRUE_ANOMALY_RAD",
+      "description": "f = E + 2 atan(b sin E / (1 - b cos E)), b = e / (1 + sqrt(1 - e^2)) Units: radians.",
+      "parameters": [
+        {
+          "name": "eccentric_anomaly_rad",
+          "description": "Input eccentric_anomaly_rad.",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "eccentricity",
+          "description": "Input eccentricity.",
+          "dimensionality": "matrix"
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {
+        "requiresAddress": false
+      }
+    },
+    {
+      "id": "ORBIT_TRUE_ANOMALY_RAD_U",
+      "name": "ORBIT_TRUE_ANOMALY_RAD_U",
+      "description": "f = E + 2 atan(b sin E / (1 - b cos E)), b = e / (1 + sqrt(1 - e^2)) Units: radians. Gives one row: value, std_dev, note.",
+      "parameters": [
+        {
+          "name": "eccentric_anomaly_rad",
+          "description": "Value of eccentric_anomaly_rad.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "eccentricity",
+          "description": "Value of eccentricity.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "eccentric_anomaly_rad_std_dev",
+          "description": "Standard deviation of eccentric_anomaly_rad.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "eccentricity_std_dev",
+          "description": "Standard deviation of eccentricity.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "correlation",
+          "description": "Optional correlation matrix of the inputs.",
+          "dimensionality": "matrix",
+          "optional": true
+        },
+        {
+          "name": "settings",
+          "description": "Optional settings as YAML text.",
+          "dimensionality": "scalar",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {
+        "requiresAddress": false
+      }
+    },
+    {
+      "id": "SETTINGS",
+      "name": "SETTINGS",
+      "description": "The settings that the library uses with no settings argument, as YAML text.",
+      "parameters": [],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {
+        "requiresAddress": false
+      }
+    },
+    {
+      "id": "SETTINGS_FROM_YAML",
+      "name": "SETTINGS_FROM_YAML",
+      "description": "Settings from YAML text (the text of a file), as YAML text.",
+      "parameters": [
+        {
+          "name": "text",
+          "description": "YAML text of the settings.",
+          "dimensionality": "scalar"
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {
+        "requiresAddress": false
+      }
+    },
+    {
+      "id": "SETTINGS_FROM_ENV",
+      "name": "SETTINGS_FROM_ENV",
+      "description": "Settings from lines NAME=value of the variables RICEMATH_BLACKHOLE_*, as YAML text.",
+      "parameters": [
+        {
+          "name": "text",
+          "description": "Lines of the variables.",
+          "dimensionality": "scalar"
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {
+        "requiresAddress": false
+      }
+    },
+    {
+      "id": "SETTINGS_SET_DEFAULT",
+      "name": "SETTINGS_SET_DEFAULT",
+      "description": "Sets the default settings from YAML text; gives the new default as YAML text.",
+      "parameters": [
+        {
+          "name": "text",
+          "description": "YAML text of the settings.",
+          "dimensionality": "scalar"
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {
+        "requiresAddress": false
+      }
+    },
+    {
+      "id": "SETTINGS_YAML",
+      "name": "SETTINGS_YAML",
+      "description": "Writes settings as YAML text.",
+      "parameters": [
+        {
+          "name": "settings",
+          "description": "Settings as YAML text.",
+          "dimensionality": "scalar",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {
+        "requiresAddress": false
+      }
+    },
+    {
+      "id": "DESCRIBE_SETTINGS",
+      "name": "DESCRIBE_SETTINGS",
+      "description": "Table of the settings: key, value, std_dev.",
+      "parameters": [
+        {
+          "name": "settings",
+          "description": "Settings as YAML text.",
+          "dimensionality": "scalar",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {
+        "requiresAddress": false
+      }
+    }
+  ]
+}

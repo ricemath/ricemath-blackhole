@@ -1,0 +1,18 @@
+[package]
+name = "ricemath-blackhole-wasm"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+description = "WebAssembly build of ricemath-blackhole: named exports, no wasm-bindgen."
+license = "MIT OR Apache-2.0"
+publish = false
+
+[lib]
+name = "ricemath_blackhole_wasm"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+ricemath-blackhole = { path = ".." }
+
+[lints]
+workspace = true
