@@ -161,8 +161,8 @@ public final class Settings: @unchecked Sendable {
     /// The number of settings that the library knows.
     public static func infoCount() throws -> Int {
         var out = 0
-        var detail = rm_blackhole_detail()
-        try Support.check(rm_blackhole_settings_info_count(&out), detail)
+        let status = rm_blackhole_settings_info_count(&out)
+        try Support.check(status, rm_blackhole_detail())
         return out
     }
 
