@@ -147,7 +147,7 @@ final class Settings
     /** Return one array (key, unit, citation, locator, text, exact) for each setting. */
     public static function info(): array
     {
-        $count = ffiSize();
+        $count = self::count();
         $list = [];
         for ($i = 0; $i < $count; $i++) {
             $out = Native::ffi()->new('rm_blackhole_info');
@@ -163,12 +163,11 @@ final class Settings
         }
         return $list;
     }
-}
 
-/** Return the number of settings of the library. */
-function ffiSize(): int
-{
-    $count = Native::ffi()->new('size_t');
-    Native::raw('settings_info_count', [\FFI::addr($count)]);
-    return (int) $count->cdata;
+    private static function count(): int
+    {
+        $count = Native::ffi()->new('size_t');
+        Native::raw('settings_info_count', [\FFI::addr($count)]);
+        return (int) $count->cdata;
+    }
 }
