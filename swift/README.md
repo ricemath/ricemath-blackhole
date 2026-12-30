@@ -3,14 +3,95 @@
 
 **Languages:** [Rust](https://github.com/ricemath/ricemath-blackhole/blob/main/README.md) | [Go](https://github.com/ricemath/ricemath-blackhole/blob/main/go/README.md) | [Python](https://github.com/ricemath/ricemath-blackhole/blob/main/python/README.md) | [JavaScript and TypeScript](https://github.com/ricemath/ricemath-blackhole/blob/main/wasm/js/README.md) | [C](https://github.com/ricemath/ricemath-blackhole/blob/main/docs/c-api.md) | [R](https://github.com/ricemath/ricemath-blackhole/blob/main/r/README.md) | [Perl](https://github.com/ricemath/ricemath-blackhole/blob/main/docs/perl.md) | [Java](https://github.com/ricemath/ricemath-blackhole/blob/main/java/README.md) | [Ada](https://github.com/ricemath/ricemath-blackhole/blob/main/ada/README.md) | [Kotlin](https://github.com/ricemath/ricemath-blackhole/blob/main/kotlin/README.md) | [Fortran](https://github.com/ricemath/ricemath-blackhole/blob/main/fortran/README.md) | [COBOL](https://github.com/ricemath/ricemath-blackhole/blob/main/cobol/README.md) | [MATLAB and Octave](https://github.com/ricemath/ricemath-blackhole/blob/main/matlab/README.md) | [C# and .NET](https://github.com/ricemath/ricemath-blackhole/blob/main/csharp/README.md) | [Excel](https://github.com/ricemath/ricemath-blackhole/blob/main/docs/excel.md) | [PHP](https://github.com/ricemath/ricemath-blackhole/blob/main/php/README.md) | [Swift](https://github.com/ricemath/ricemath-blackhole/blob/main/swift/README.md) | [Visual Basic](https://github.com/ricemath/ricemath-blackhole/blob/main/vb/README.md)
 
-<!-- package: in preparation -->
-The Swift package is in preparation. A Swift program on Linux can call the C library of this project now.
+Swift package `RiceMathBlackhole` for black hole astrophysics: Kerr orbits, accretion, winds, sub-grid
+models, tidal disruption, binaries, gravitational waves, remnants and orbits. The package calls the C library of
+ricemath-blackhole. It has no other dependency. A Swift result has the same bits as the result of the C library.
 
-Use the page [C](https://github.com/ricemath/ricemath-blackhole/blob/main/docs/c-api.md) now.
+This release is for Swift 6 on Linux. The parts for iPhone and Mac are not in this release.
 
-## Release notes
+## Install
 
-No release yet.
+You need Swift 6 on Linux, Rust with cargo, and a C library file. Build the C library, then use the `swift/`
+folder as a path dependency:
+
+```sh
+cargo build --release -p ricemath-blackhole-capi
+```
+
+```swift
+// In Package.swift of your program:
+dependencies: [.package(path: "../ricemath-blackhole/swift")],
+targets: [.executableTarget(name: "App", dependencies: [
+    .product(name: "RiceMathBlackhole", package: "swift")
+])]
+```
+
+When you build your program, tell the linker where the C library is, and where the program finds it when it runs:
+
+```sh
+swift build -Xlinker -L../ricemath-blackhole/target/release \
+    -Xlinker -rpath -Xlinker ../ricemath-blackhole/target/release
+```
+
+The package is not on a package index. Use the path dependency.
+
+## Example
+
+```swift
+import RiceMathBlackhole
+
+print(try Blackhole.kerr_isco_radius_rg(0.5))
+let r = try Blackhole.kerr_isco_radius_rg_u(Measured(0.5, stdDev: 0.01))
+print("\(r.value) +- \(r.stdDev)")
+do {
+    _ = try Blackhole.kerr_isco_radius_rg(2.0)
+} catch let error as BlackholeError {
+    print("\(error.kind) \(error.argument)")
+}
+```
+
+```text
+4.233002529530825
+4.233002529530825 +- 0.03914788803437801
+outOfRange spin
+```
+
+Each function is a static function of `Blackhole`. The name is the module and the function, for example
+`kerr_isco_radius_rg`. The plain form takes `Double` or `Float` and gives the same type. The input of a mode
+function (a quasinormal mode) starts with the key of the mode, a `String`.
+
+## Errors
+
+A wrong input makes the function throw `BlackholeError`. It has `kind` (the enum `BlackholeErrorKind`, for example
+`outOfRange` or `notFinite`), `argument` (the name of the wrong argument), `reason` and, for a config text,
+`line` (the first line is 1). A call that fails changes nothing. Use `do` and `catch let error as BlackholeError`.
+
+## Results with a standard deviation
+
+Give an input with its standard deviation as `Measured(value, stdDev: sd)`. The function with the suffix `_u`
+takes `Measured` arguments and gives an `Uncertain` with `value`, `stdDev` and `warning`. The `warning` is `nil` or
+a note with `kind` (`nearLimit` or `outsideCalibration`) and `input` (the name of the input that causes it). A
+result with a note is still a result: read the note before you use the number. `Uncertain` has `measured`, so a
+result can be the input of the next call. The function with the suffix `_propagate` takes the arrays `values` and
+`stdDevs` and an optional `correlation` matrix (row by row). It gives a `Propagated` with `result` and `gradient`
+(the partial derivative of the value for each input).
+
+## Settings
+
+A function that uses a constant of a paper has a second form with a `Settings` value as the first argument. A call
+without `Settings` uses the default settings of the process. `Settings.defaults()` makes the defaults of the
+library. See `docs/pages/settings.md` for the keys.
+
+## Batch calls
+
+A function with the prefix `batch_` takes arrays of the same length and gives one result for each row. It throws
+when the arrays have different lengths.
+
+## Functions
+
+Each line is one function. The `Double` and `Float` forms, the form with `Settings` (marked "settings"), and the
+forms with a standard deviation (`_u` and `_propagate`) share the line. The formulas, units and ranges are the words
+of `docs/pages/functions.md`.
 
 <!-- functions -->
 
@@ -124,6 +205,11 @@ No release yet.
 - `Settings.infoCount()` and `Settings.info(index)`: the number of settings and the description of one (key, unit, citation, locator, text, exact).
 
 <!-- end functions -->
+
+## Release notes
+
+- First version: all functions of the C header, the forms `_u` and `_propagate`, the batch calls, the settings calls,
+  and the error `BlackholeError`. Swift 6 on Linux only.
 
 ---
 **[justanyone.com](https://justanyone.com)** is the home page of Kevin J. Rice, who makes this library.
