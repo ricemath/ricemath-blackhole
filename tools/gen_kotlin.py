@@ -135,9 +135,14 @@ def wrapper(function: Function) -> str:
     out += [f" * @param {n} the argument {n}" for k, n in variant.params if k != "Settings"]
     if settings:
         out.append(" * @param settings the settings, or null for the default settings")
-    out.append(f" * @return the {'value' if variant.result == 'double' else 'result'}")
-    out.append(" * @throws BlackholeException when the library rejects an input")
-    out.append(" */")
+    kind = "value" if variant.result == "double" else "result"
+    out.extend(
+        (
+            f" * @return the {kind}",
+            " * @throws BlackholeException when the library rejects an input",
+            " */",
+        ),
+    )
     result = TYPES[variant.result]
     out.append(
         f"fun {function.name}({', '.join(params)}): {result} =\n"
@@ -161,8 +166,12 @@ def types_file() -> str:
     """Return the text of Types.kt."""
     out = [BANNER + "package com.ricemath.blackhole.kotlin\n"]
     for name in KOTLIN_TYPES:
-        out.append(f"/** The class {name} of the Java package, with the same fields. */")
-        out.append(f"typealias {name} = com.ricemath.blackhole.{name}\n")
+        out.extend(
+            (
+                f"/** The class {name} of the Java package, with the same fields. */",
+                f"typealias {name} = com.ricemath.blackhole.{name}\n",
+            ),
+        )
     return "\n".join(out)
 
 
