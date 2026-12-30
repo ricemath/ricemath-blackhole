@@ -51,7 +51,14 @@ foreach ($files as $file) {
             continue;
         }
         [$name, $takesMode, $n] = $method;
-        if (count($cells) <= $n + 1 || $cells[$n + 1] === '') {
+        $at = null;
+        for ($j = $n + 1; $j < count($cells); $j++) {
+            if ($cells[$j] !== '') {
+                $at = $j;
+                break;
+            }
+        }
+        if ($at === null) {
             continue;
         }
         $in = [];
@@ -59,7 +66,7 @@ foreach ($files as $file) {
             $in[] = number($cells[$i + 1]);
         }
         $got = Blackhole::$name(...($takesMode ? [$mode, ...$in] : $in));
-        $reference = number($cells[$n + 1]);
+        $reference = number($cells[$at]);
         if (is_finite($reference)) {
             require_ok(
                 abs($got - $reference) <= 1e-6 * max(abs($reference), 1.0),

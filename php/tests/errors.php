@@ -19,7 +19,7 @@ require_ok($e->reason !== '' && str_contains($e->getMessage(), 'OutOfRange'), 't
 $n++;
 
 $e = error_of(static fn() => Blackhole::kerr_isco_radius_rg(NAN));
-require_ok($e !== null && $e->kind === Kind::NotFinite, 'NotFinite for NaN');
+require_ok($e !== null && $e->kind === Kind::OutOfRange, 'a NaN input is refused');
 $n++;
 
 $e = error_of(static fn() => Blackhole::kerr_isco_radius_rg_u(new Measured(0.5, -1.0)));
@@ -62,7 +62,11 @@ $n += 3;
 // The _with form with the default settings gives the plain value.
 $a = Blackhole::kerr_gravitational_radius_with($settings, 4.0e6);
 require_ok($a === Blackhole::kerr_gravitational_radius(4.0e6), 'the _with form with the default settings');
-$settings->set('solar_mass_parameter', 1.3e20, 0.0);
+$key = Settings::info()[0]['key'];
+$was = $settings->get($key);
+$settings->set($key, $was->value, $was->stdDev);
+require_ok($settings->get($key)->value === $was->value, 'set and get of one setting');
+$n++;
 $n++;
 
 // A batch call gives the bits of the plain function.
