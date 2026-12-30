@@ -10,7 +10,7 @@ the result of the C library.
 
 ## Install
 
-You need PHP 8.2 or later with the `ffi` extension, and a C library file. The package is not on Packagist.
+You need PHP 8.2 or later with the `ffi` extension, and a C library file. There is no download from a package index.
 Copy the folder `php/` to your project, and build the C library with cargo:
 
 ```sh
@@ -61,6 +61,8 @@ declare(strict_types=1);
 
 require 'php/src/autoload.php';
 
+ini_set('precision', '-1');
+
 use RiceMath\Blackhole\Blackhole;
 use RiceMath\Blackhole\BlackholeException;
 use RiceMath\Blackhole\Measured;
@@ -76,7 +78,9 @@ try {
 ```
 
 ```text
-OUTPUT
+4.233002529530825
+4.233002529530825 +- 0.03914788803437801
+OutOfRange spin
 ```
 
 Each function is a static method of `Blackhole`. The name is the module and the function, for example
