@@ -178,14 +178,20 @@ fn missing_heading_fails() {
 }
 
 #[test]
-fn changed_generated_file_fails() {
+fn changed_made_file_is_written_again() {
     let Some(dir) = sample("generated") else {
         return;
     };
     let bib = dir.join("docs/bibliography/works.bib");
     let text = fs::read_to_string(&bib).unwrap();
     fs::write(&bib, format!("{text}% edited by hand\n")).unwrap();
-    must_fail(&dir, &["docs/bibliography/works.bib: differs"]);
+    let (ok, out) = run(&dir, "--check");
+    assert!(ok, "the check does not compare works.bib:\n{out}");
+    assert_eq!(
+        fs::read_to_string(&bib).unwrap(),
+        text,
+        "the check writes works.bib again"
+    );
 }
 
 #[test]

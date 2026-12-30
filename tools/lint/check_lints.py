@@ -1,5 +1,6 @@
 """Check lint standard v1 (tables, unsafe policy, exceptions). --write makes the baseline."""
 
+import importlib.util
 import pathlib
 import re
 import sys
@@ -50,6 +51,16 @@ def tables() -> list[str]:
     return bad
 
 
+def shown() -> str:
+    """Return the text of the baseline from its parts, when parts.py --write did not run."""
+    spec = importlib.util.spec_from_file_location("parts", ROOT / "tools/parts.py")
+    if spec is None or spec.loader is None:
+        sys.exit("tools/parts.py: cannot load")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module.joined(module.here(), module.text_of)["tools/lint/baseline.txt"]
+
+
 def main() -> None:
     """Run each rule and print the faults."""
     bad = tables()
@@ -64,11 +75,12 @@ def main() -> None:
     text = "# Lint exceptions: path and count. A new exception adds its line.\n"
     text += "".join(f"{name} {n}\n" for name, n in sorted(counts.items()))
     if "--write" in sys.argv:
-        BASE.write_text(text, encoding="utf-8")
-    old = BASE.read_text(encoding="utf-8") if BASE.is_file() else ""
+        print(text, end="")
+        sys.exit("lint standard v1: put the lines you add in your file of tools/lint/baseline.d/")
+    old = BASE.read_text(encoding="utf-8") if BASE.is_file() else shown()
     lines = [x for x in old.splitlines() if x and x[0] != "#"]
     if sorted(lines) != sorted(text.splitlines()[1:]):
-        bad.append("tools/lint/baseline.txt: does not agree with the expect attributes")
+        bad.append("tools/lint/baseline.d/: does not agree with the expect attributes")
     if bad:
         sys.exit("\n".join(bad))
     print(f"lint standard v1: ok, {sum(counts.values())} exceptions")

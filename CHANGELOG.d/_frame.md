@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+<!-- parts -->
 - Visual Basic package (`vb/`): an example, a test program and the page `vb/README.md` over the C# assembly `Ricemath.Blackhole`; `vb/gate.sh` builds with warnings as errors, replays the reference data, checks the error kind and field, and runs the example of the page. It prints `SKIPPED: Visual Basic:` when dotnet is missing.
 - Kotlin package `com.ricemath.blackhole.kotlin` (`kotlin/`): a thin layer over the Java package with named and default arguments, written by `tools/gen_kotlin.py`; `kotlin/gate.sh` runs the coverage, replay, error and page tests. The page `kotlin/README.md` has the install steps, an example and the function table.
 - PHP package `ricemath/blackhole` in `php/` (PHP 8.2 or later, `ext-ffi`, no other package; not published): one static method for each function of the C header with the `_u`, `_propagate` and batch forms, `Settings`, `BlackholeException` with the enum `Kind`, `tools/gen_php.py` (`--check` in `php/gate.sh`), replay and coverage tests in `php/tests/`, and the user page `php/README.md` with an example that the gate runs.
