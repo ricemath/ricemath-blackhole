@@ -1,0 +1,1 @@
+rm_blackhole_settings_apply_env_text	the package reads each variable with apply_env_var, so a text of variables is not a second call

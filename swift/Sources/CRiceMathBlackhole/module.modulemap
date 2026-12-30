@@ -1,0 +1,5 @@
+module CRiceMathBlackhole [system] {
+    header "../../../capi/include/ricemath_blackhole.h"
+    link "ricemath_blackhole_capi"
+    export *
+}
