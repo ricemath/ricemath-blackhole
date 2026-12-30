@@ -102,6 +102,13 @@ enum Support {
         return Uncertain(value: u.value, stdDev: u.std_dev, warning: warning)
     }
 
+    static func withBytes(
+        _ text: String, _ body: (UnsafePointer<UInt8>?, Int) -> Int32
+    ) -> Int32 {
+        let bytes = Array(text.utf8)
+        return bytes.withUnsafeBufferPointer { body($0.baseAddress, $0.count) }
+    }
+
     /// Check the arrays of a propagate call: `count` inputs, an optional `count` by `count` matrix.
     static func checkPropagate(
         _ values: [Double], _ stdDevs: [Double], _ correlation: [Double]?, count: Int
