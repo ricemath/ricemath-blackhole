@@ -89,7 +89,7 @@ fn every_uses_line_has_a_full_commit_hash() {
         let (_, rev) = spec
             .split_once('@')
             .unwrap_or_else(|| panic!("no @ in {line}"));
-        let hash: String = rev.chars().take_while(|c| c.is_ascii_hexdigit()).collect();
+        let hash: String = rev.chars().take_while(char::is_ascii_hexdigit).collect();
         assert_eq!(hash.len(), 40, "not a full commit hash: {line}");
     }
 }
