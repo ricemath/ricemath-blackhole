@@ -139,3 +139,7 @@ one number type, use a generic package over the real type; otherwise `Long_Float
 `spec/`; the gate fails when it differs. `ada/gate.sh` builds with all warnings as errors and runs the AUnit tests in
 `ada/tests/` (replay of `spec/config_cases.tsv`, coverage of `capi/include/ricemath_blackhole.h`); a missing tool is an
 error. A header function without an Ada subprogram needs the line ``- `name`: reason`` in `ada/README.md`.
+
+## Language folders
+
+`kotlin/`, `php/`, `swift/` and `vb/` each have their package, tests, page and own `gate.sh`. A task of one language changes only its folder and its generator in tools/.

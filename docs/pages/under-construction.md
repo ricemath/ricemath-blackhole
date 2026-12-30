@@ -2,29 +2,7 @@
 
 **Languages:** [Rust](https://github.com/ricemath/ricemath-blackhole/blob/main/README.md) | [Go](https://github.com/ricemath/ricemath-blackhole/blob/main/go/README.md) | [Python](https://github.com/ricemath/ricemath-blackhole/blob/main/python/README.md) | [JavaScript and TypeScript](https://github.com/ricemath/ricemath-blackhole/blob/main/wasm/js/README.md) | [C](https://github.com/ricemath/ricemath-blackhole/blob/main/docs/c-api.md) | [R](https://github.com/ricemath/ricemath-blackhole/blob/main/r/README.md) | [Perl](https://github.com/ricemath/ricemath-blackhole/blob/main/docs/perl.md) | [Java](https://github.com/ricemath/ricemath-blackhole/blob/main/java/README.md) | [Ada](https://github.com/ricemath/ricemath-blackhole/blob/main/ada/README.md) | [Kotlin](https://github.com/ricemath/ricemath-blackhole/blob/main/kotlin/README.md) | [Fortran](https://github.com/ricemath/ricemath-blackhole/blob/main/fortran/README.md) | [COBOL](https://github.com/ricemath/ricemath-blackhole/blob/main/cobol/README.md) | [MATLAB and Octave](https://github.com/ricemath/ricemath-blackhole/blob/main/matlab/README.md) | [C# and .NET](https://github.com/ricemath/ricemath-blackhole/blob/main/csharp/README.md) | [Excel](https://github.com/ricemath/ricemath-blackhole/blob/main/docs/excel.md) | [PHP](https://github.com/ricemath/ricemath-blackhole/blob/main/php/README.md) | [Swift](https://github.com/ricemath/ricemath-blackhole/blob/main/swift/README.md) | [Visual Basic](https://github.com/ricemath/ricemath-blackhole/blob/main/vb/README.md)
 
-<a id="kotlin"></a>
-
-## Kotlin
-
-Under construction. The Kotlin package will call the C library and give each function of the library to Kotlin and JVM programs. Use the [Java package](https://github.com/ricemath/ricemath-blackhole/blob/main/java/README.md) now.
-
-<a id="php"></a>
-
-## PHP
-
-Under construction. The PHP package will call the C library and give each function of the library to PHP programs. Use the [Python package](https://github.com/ricemath/ricemath-blackhole/blob/main/python/README.md) or the [C library](https://github.com/ricemath/ricemath-blackhole/blob/main/docs/c-api.md) now.
-
-<a id="swift"></a>
-
-## Swift
-
-Under construction. The Swift package will call the C library and give each function of the library to Swift programs. Use the [C library](https://github.com/ricemath/ricemath-blackhole/blob/main/docs/c-api.md) now.
-
-<a id="vb"></a>
-
-## Visual Basic
-
-Under construction. The Visual Basic package will give each function of the library to Visual Basic programs. Use the [C# assembly](https://github.com/ricemath/ricemath-blackhole/blob/main/csharp/README.md) now, because it works in the same .NET runtime.
+Each language has its own page.
 
 ---
 **[justanyone.com](https://justanyone.com)** is the home page of Kevin J. Rice, who makes this library.

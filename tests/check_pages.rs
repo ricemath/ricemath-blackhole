@@ -62,3 +62,15 @@ fn page_without_footer_fails_and_is_named() {
     );
     assert!(!text.contains("functions.md: missing"), "{text}");
 }
+
+#[test]
+fn check_pages_self_test_runs() {
+    let manifest = Path::new(env!("CARGO_MANIFEST_DIR"));
+    let out = Command::new("python3")
+        .arg("-I")
+        .arg(manifest.join("tools/check_pages.py"))
+        .arg("--self-test")
+        .output()
+        .unwrap();
+    assert!(out.status.success(), "{:?}", out);
+}
