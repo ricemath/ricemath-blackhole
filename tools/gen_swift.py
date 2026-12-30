@@ -25,15 +25,15 @@ SKIP = ("out", "detail", "mode_key_len")
 SETTINGS_ROWS = (
     "- `Settings()` and `Settings.defaults()`: the settings with the defaults of the library.",
     "- `settings.get(key)`: a `Measured` with the value and the standard deviation of one setting.",
-    "- `settings.set(key, value:, stdDev:)` and `settings.set(key, numerator:, denominator:)`: "
-    "change one setting (an exact fraction in the second form).",
+    ("- `settings.set(key, value:, stdDev:)` and `settings.set(key, numerator:, denominator:)`: "
+     "change one setting (an exact fraction in the second form)."),
     "- `settings.setNamed(key, setKey:)`: set a setting to a named set of values.",
-    "- `settings.applyYaml(text)` and `settings.applyEnvironment(environment)`: apply a YAML text "
-    "or the variables `RICEMATH_BLACKHOLE_*`; the result is the number of settings used.",
-    "- `settings.yaml()`, `settings.fingerprint()` and `settings.validate()`: write the settings "
-    "as YAML, give a number for the same settings, and check them.",
-    "- `Settings.infoCount()` and `Settings.info(index)`: the number of settings and the "
-    "description of one (key, unit, citation, locator, text, exact).",
+    ("- `settings.applyYaml(text)` and `settings.applyEnvironment(environment)`: apply a YAML "
+     "text or the variables `RICEMATH_BLACKHOLE_*`; the result is the number of settings used."),
+    ("- `settings.yaml()`, `settings.fingerprint()` and `settings.validate()`: write the "
+     "settings as YAML, give a number for the same settings, and check them."),
+    ("- `Settings.infoCount()` and `Settings.info(index)`: the number of settings and the "
+     "description of one (key, unit, citation, locator, text, exact)."),
 )
 
 
@@ -148,61 +148,70 @@ def signature(leading: list[str], params: list[str], ret: str, name: str) -> str
     return f"    public static func {name}({', '.join(leading + params)}) throws -> {ret} {{"
 
 
-def tail(f: Func, with_mode: bool) -> list[str]:
-    """Return the Swift parameters that the function adds to the settings."""
-    return [f"_ modeKey: String"] if with_mode and f.mode else []
+def mode_param(f: Func) -> list[str]:
+    """Return the Swift parameter of the mode key, when the function has one."""
+    return ["_ modeKey: String"] if f.mode else []
 
 
-def render_plain(f: Func, form_with: bool) -> list[str]:
+def render_plain(f: Func, *, settings: bool) -> list[str]:
     """Return the Double and the Float function of one plain form."""
-    cname = f"rm_blackhole_{f.full}" + ("_with" if form_with else "")
-    lead = ["_ settings: Settings"] if form_with else []
-    params = [f"_ {a}: Double" for a in f.args]
-    cargs = ", ".join((["settings.pointer"] if form_with else []) + ["keyPointer, keyCount"] * f.mode + list(f.args))
-    call = f"{cname}({cargs}, &out, &detail)"
+    cname = f"rm_blackhole_{f.full}" + ("_with" if settings else "")
+    lead = (["_ settings: Settings"] if settings else []) + mode_param(f)
+    cargs = (["settings.pointer"] if settings else []) + ["keyPointer, keyCount"] * f.mode
+    call = f"{cname}({', '.join([*cargs, *f.args, '&out', '&detail'])})"
     if f.mode:
         call = f"Support.withBytes(modeKey) {{ keyPointer, keyCount in {call} }}"
-    out = [f"    /// {doc_of(f.short)}", signature(lead + tail(f, True), params, "Double", f.full),
+    double_params = [f"_ {a}: Double" for a in f.args]
+    out = [f"    /// {doc_of(f.short)}", signature(lead, double_params, "Double", f.full),
            "        var out = 0.0", "        var detail = rm_blackhole_detail()",
-           f"        let status = {call}", "        try Support.check(status, detail)", "        return out", "    }", ""]
-    fargs = ", ".join((["settings"] if form_with else []) + ["modeKey"] * f.mode + [f"Double({a})" for a in f.args])
-    out += [signature(lead + tail(f, True), [f"_ {a}: Float" for a in f.args], "Float", f.full),
-            f"        let result: Double = try {f.full}({fargs})", "        return Float(result)", "    }", ""]
+           f"        let status = {call}", "        try Support.check(status, detail)",
+           "        return out", "    }", ""]
+    fargs = (["settings"] if settings else []) + ["modeKey"] * f.mode
+    fargs += [f"Double({a})" for a in f.args]
+    out += [signature(lead, [f"_ {a}: Float" for a in f.args], "Float", f.full),
+            f"        let result: Double = try {f.full}({', '.join(fargs)})",
+            "        return Float(result)", "    }", ""]
     return out
 
 
-def render_uncertain(f: Func, form: str, with_settings: bool) -> list[str]:
-    """Return one function of the form _u or _propagate."""
-    c_settings = f.settings_in(form)
+def uncertain_call(f: Func, form: str, first: list[str]) -> str:
+    """Return the Swift statement that calls the C function of the form _u or _propagate."""
     cname = f"rm_blackhole_{f.full}_{form}"
-    lead = ["_ settings: Settings"] if with_settings else []
-    lead += tail(f, True)
-    first = ["settings.pointer" if with_settings else "nil"] if c_settings else []
     keyed = ["keyPointer, keyCount"] if f.mode else []
+    wrap = "Support.withBytes(modeKey) { keyPointer, keyCount in "
+    if form == "u":
+        cargs = [*first, *keyed, *[f"Support.measured({a})" for a in f.args], "&out", "&detail"]
+        call = f"{cname}({', '.join(cargs)})"
+        return wrap + call + " }" if f.mode else call
+    cargs = [*first, *keyed, "p[0]", "p[1]", "p[2]", "g.baseAddress", "&out", "&detail"]
+    inner = (f"Support.withArrays([values, stdDevs, correlation]) {{ p in\n"
+             f"            gradient.withUnsafeMutableBufferPointer {{ g in "
+             f"{cname}({', '.join(cargs)}) }}\n        }}")
+    return wrap + inner + " }" if f.mode else inner
+
+
+def render_uncertain(f: Func, form: str, *, settings: bool) -> list[str]:
+    """Return one function of the form _u or _propagate."""
+    first = ["settings.pointer" if settings else "nil"] if f.settings_in(form) else []
+    lead = (["_ settings: Settings"] if settings else []) + mode_param(f)
+    count = len(f.args)
+    call = uncertain_call(f, form, first)
+    head = ["        var out = rm_blackhole_uncertain()"]
     if form == "u":
         params = [f"_ {a}: Measured" for a in f.args]
-        cargs = ", ".join(first + keyed + [f"Support.measured({a})" for a in f.args])
-        call = f"{cname}({cargs}, &out, &detail)"
-        body = ["        var out = rm_blackhole_uncertain()"]
-        ret, last = "Uncertain", "        return Support.uncertain(out)"
-        pre: list[str] = []
+        ret, last, pre = "Uncertain", "        return Support.uncertain(out)", []
+        note = " With a standard deviation."
     else:
         params = ["_ values: [Double]", "_ stdDevs: [Double]", "_ correlation: [Double]? = nil"]
-        cargs = ", ".join(first + keyed + ["p[0]", "p[1]", "p[2]", "g.baseAddress", "&out", "&detail"])
-        call = (f"Support.withArrays([values, stdDevs, correlation]) {{ p in\n"
-                f"            gradient.withUnsafeMutableBufferPointer {{ g in {cname}({cargs}) }}\n        }}")
-        pre = [f"        try Support.checkPropagate(values, stdDevs, correlation, count: {len(f.args)})"]
-        body = ["        var out = rm_blackhole_uncertain()",
-                f"        var gradient = [Double](repeating: 0, count: {len(f.args)})"]
-        ret, last = "Propagated", "        return Propagated(result: Support.uncertain(out), gradient: gradient)"
-    if f.mode and form == "u":
-        call = f"Support.withBytes(modeKey) {{ keyPointer, keyCount in {call} }}"
-    if f.mode and form == "propagate":
-        call = call.replace("Support.withArrays", "Support.withBytes(modeKey) { keyPointer, keyCount in Support.withArrays", 1) + " }"
-    suffix = " With a standard deviation." if form == "u" else " With a matrix of correlation."
-    return [f"    /// {doc_of(f.short)}{suffix}", signature(lead, params, ret, f"{f.full}_{form}"), *pre, *body,
-            "        var detail = rm_blackhole_detail()", f"        let status = {call}",
-            "        try Support.check(status, detail)", last, "    }", ""]
+        ret = "Propagated"
+        last = "        return Propagated(result: Support.uncertain(out), gradient: gradient)"
+        pre = [f"        try Support.checkPropagate(values, stdDevs, correlation, count: {count})"]
+        head.append(f"        var gradient = [Double](repeating: 0, count: {count})")
+        note = " With a matrix of correlation."
+    return [f"    /// {doc_of(f.short)}{note}", signature(lead, params, ret, f"{f.full}_{form}"),
+            *pre, *head, "        var detail = rm_blackhole_detail()",
+            f"        let status = {call}", "        try Support.check(status, detail)",
+            last, "    }", ""]
 
 
 def render_module(module: str, funcs: list[Func]) -> str:
@@ -211,37 +220,45 @@ def render_module(module: str, funcs: list[Func]) -> str:
     for f in funcs:
         if f.module != module:
             continue
-        out += render_plain(f, False)
+        out += render_plain(f, settings=False)
         if "with" in f.forms:
-            out += render_plain(f, True)
+            out += render_plain(f, settings=True)
         for form in ("u", "propagate"):
             if form in f.forms:
-                out += render_uncertain(f, form, False)
+                out += render_uncertain(f, form, settings=False)
                 if f.settings_in(form):
-                    out += render_uncertain(f, form, True)
+                    out += render_uncertain(f, form, settings=True)
     out.append("}")
     return "\n".join(out) + "\n"
+
+
+def render_one_batch(b: Batch, full: str) -> list[str]:
+    """Return the Swift function of one batch call."""
+    lead = ["_ settings: Settings"] if b.has_settings else []
+    params = [f"_ {a}: [Double]" for a in b.inputs]
+    cname = f"rm_blackhole_batch_{b.short}" + ("_with" if b.has_settings else "")
+    names = ", ".join(f'"{a}"' for a in b.inputs)
+    arrays = ", ".join(b.inputs)
+    cargs = (["settings.pointer"] if b.has_settings else [])
+    cargs += [f"p[{i}]" for i in range(len(b.inputs))]
+    cargs += ["count", "o.baseAddress", "count", "&detail"]
+    return [f"    /// Batch call of {full}: one result for each row of the arrays.",
+            signature(lead, params, "[Double]", f"batch_{b.short}"),
+            f"        try Support.checkBatch([{names}], [{arrays}])",
+            f"        let count = {b.inputs[0]}.count",
+            "        var out = [Double](repeating: 0, count: count)",
+            "        var detail = rm_blackhole_detail()",
+            f"        let status = Support.withArrays([{arrays}]) {{ p in",
+            f"            out.withUnsafeMutableBufferPointer {{ o in {cname}({', '.join(cargs)}) }}",
+            "        }", "        try Support.check(status, detail)", "        return out", "    }", ""]
 
 
 def render_batch(batches: list[Batch], funcs: list[Func]) -> str:
     """Return the text of Batch.swift."""
     out = [BANNER, "import CRiceMathBlackhole", "", "extension Blackhole {"]
     for b in batches:
-        short = next((f.full for f in funcs if f.short == b.short), b.short)
-        lead = ["_ settings: Settings"] if b.has_settings else []
-        params = [f"_ {a}: [Double]" for a in b.inputs]
-        cname = f"rm_blackhole_batch_{b.short}" + ("_with" if b.has_settings else "")
-        names = ", ".join(f'"{a}"' for a in b.inputs)
-        cargs = ", ".join((["settings.pointer"] if b.has_settings else [])
-                          + [f"p[{i}]" for i in range(len(b.inputs))] + ["count", "o.baseAddress", "count", "&detail"])
-        out += [f"    /// Batch call of {short}: one result for each row of the arrays.",
-                signature(lead, params, "[Double]", f"batch_{b.short}"),
-                f"        try Support.checkBatch([{names}], [{', '.join(b.inputs)}])",
-                f"        let count = {b.inputs[0]}.count", "        var out = [Double](repeating: 0, count: count)",
-                "        var detail = rm_blackhole_detail()",
-                f"        let status = Support.withArrays([{', '.join(b.inputs)}]) {{ p in",
-                f"            out.withUnsafeMutableBufferPointer {{ o in {cname}({cargs}) }}", "        }",
-                "        try Support.check(status, detail)", "        return out", "    }", ""]
+        full = next((f.full for f in funcs if f.short == b.short), b.short)
+        out += render_one_batch(b, full)
     out.append("}")
     return "\n".join(out) + "\n"
 
@@ -257,9 +274,10 @@ def render_replay(funcs: list[Func]) -> str:
         mode = "mode, " if f.mode else ""
         dargs = ", ".join(f"a[{i}]" for i in range(len(f.args)))
         fargs = ", ".join(f"Float(a[{i}])" for i in range(len(f.args)))
+        call = f"Blackhole.{f.full}({mode}"
         out += [f'        "{f.short}": ReplayCall(', f"            inputs: {len(f.args)},",
-                f"            double: {{ mode, a in try Blackhole.{f.full}({mode}{dargs}) }},",
-                f"            float: {{ mode, a in Double(try Blackhole.{f.full}({mode}{fargs})) }}),"]
+                f"            double: {{ mode, a in try {call}{dargs}) }},",
+                f"            float: {{ mode, a in Double(try {call}{fargs})) }}),"]
     return "\n".join([*out, "    ]", "}"]) + "\n"
 
 
