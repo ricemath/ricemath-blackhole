@@ -68,7 +68,7 @@ class Batch:
 
 def pname(param: str) -> str:
     """Return the name of a C parameter."""
-    return param.split()[-1].lstrip("*")
+    return param.rsplit(maxsplit=1)[-1].lstrip("*")
 
 
 def header_text() -> str:
@@ -101,8 +101,13 @@ def parse() -> tuple[list[Func], list[Batch]]:
             module = next((m for m in MODULES if base.startswith(m + "_")), "")
             found.setdefault((module, base[len(module) + 1 :]), {})[form] = plist
     funcs = []
-    for (module, short), forms in sorted(found.items(), key=lambda kv: (MODULES.index(kv[0][0]), kv[0][1])):
-        names = [pname(p) for p in forms["plain"] if not p.startswith("const rm_blackhole_settings*")]
+    def order(item: tuple[tuple[str, str], object]) -> tuple[int, str]:
+        """Return the sort key of a function."""
+        return MODULES.index(item[0][0]), item[0][1]
+
+    for (module, short), forms in sorted(found.items(), key=order):
+        plain = [p for p in forms["plain"] if not p.startswith("const rm_blackhole_settings*")]
+        names = [pname(p) for p in plain]
         args = tuple(n for n in names if n not in (*SKIP, "mode_key"))
         funcs.append(Func(module, short, args, "mode_key" in names, forms))
     return funcs, batches
@@ -136,10 +141,12 @@ def camel(name: str) -> str:
 def render_kinds() -> str:
     """Return the text of Kinds.swift."""
     rows = re.findall(r"^#define RM_BLACKHOLE_(\w+) (\d+)$", header_text(), re.MULTILINE)
-    cases = [f"    case {camel(n)} = {v}" for n, v in rows if n != "OK" and not n.startswith("WARNING_")]
+    kept = [(n, v) for n, v in rows if n != "OK" and not n.startswith("WARNING_")]
+    cases = [f"    case {camel(n)} = {v}" for n, v in kept]
     lines = [BANNER, "", "/// The functions of the C library.", "public enum Blackhole {}", "",
-             "/// The kind of an error.", "public enum BlackholeErrorKind: Int32, Sendable {", *cases,
-             "    /// A status code that this version does not know.", "    case unknownStatus = -1", "}"]
+             "/// The kind of an error.", "public enum BlackholeErrorKind: Int32, Sendable {",
+             *cases, "    /// A status code that this version does not know.",
+             "    case unknownStatus = -1", "}"]
     return "\n".join(lines) + "\n"
 
 
@@ -242,6 +249,7 @@ def render_one_batch(b: Batch, full: str) -> list[str]:
     cargs = (["settings.pointer"] if b.has_settings else [])
     cargs += [f"p[{i}]" for i in range(len(b.inputs))]
     cargs += ["count", "o.baseAddress", "count", "&detail"]
+    call = f"{cname}({', '.join(cargs)})"
     return [f"    /// Batch call of {full}: one result for each row of the arrays.",
             signature(lead, params, "[Double]", f"batch_{b.short}"),
             f"        try Support.checkBatch([{names}], [{arrays}])",
@@ -249,8 +257,9 @@ def render_one_batch(b: Batch, full: str) -> list[str]:
             "        var out = [Double](repeating: 0, count: count)",
             "        var detail = rm_blackhole_detail()",
             f"        let status = Support.withArrays([{arrays}]) {{ p in",
-            f"            out.withUnsafeMutableBufferPointer {{ o in {cname}({', '.join(cargs)}) }}",
-            "        }", "        try Support.check(status, detail)", "        return out", "    }", ""]
+            f"            out.withUnsafeMutableBufferPointer {{ o in {call} }}",
+            "        }", "        try Support.check(status, detail)", "        return out",
+            "    }", ""]
 
 
 def render_batch(batches: list[Batch], funcs: list[Func]) -> str:
@@ -319,8 +328,10 @@ def render_page(funcs: list[Func], batches: list[Batch]) -> str:
 def main() -> None:
     """Write the files, or compare them with --check."""
     funcs, batches = parse()
-    files = {SRC + "Kinds.swift": render_kinds(), SRC + "Batch.swift": render_batch(batches, funcs),
-             TESTS + "ReplayTable.swift": render_replay(funcs), "swift/README.md": render_page(funcs, batches)}
+    files = {SRC + "Kinds.swift": render_kinds(),
+             SRC + "Batch.swift": render_batch(batches, funcs),
+             TESTS + "ReplayTable.swift": render_replay(funcs),
+             "swift/README.md": render_page(funcs, batches)}
     for module in MODULES:
         files[f"{SRC}Functions_{module}.swift"] = render_module(module, funcs)
     bad = []
