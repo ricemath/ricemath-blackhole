@@ -6,8 +6,9 @@
 Files (see docs/bibliography/README.md):
   docs/bibliography/works.toml, functions.toml, first-gaps.txt, docs/missing-citations.txt,
   docs/methods/<module>.md.
---write makes docs/bibliography/works.bib, docs/pages/bibliography.md, the `# References` part of the
-rustdoc of each registered function, a Sources block in docs/pages/functions.md and one README line.
+--write makes docs/bibliography/works.bib, docs/pages/bibliography.md (with the list of the sources of
+the functions at its end) and the `# References` part of the rustdoc of each registered function.
+Those two files are not in git: --check writes them and does not compare them.
 --check fails (exit 1) with one line for each problem; the line names the function and what to write.
 """
 import re
@@ -19,7 +20,7 @@ from pathlib import Path
 KINDS = {"published", "textbook", "derived", "definition", "algorithm", "constants", "same-as"}
 READS = ("none", "via", "direct")
 ROLES = {"formula", "algorithm", "constants", "range", "see-also"}
-BEGIN, END = "<!-- bibliography:begin -->", "<!-- bibliography:end -->"
+MADE = ("docs/bibliography/works.bib", "docs/pages/bibliography.md")
 REF_HEAD = "/// # References"
 MACRO = r"\bplain\s+(\w+),\s*(?:with\s+(\w+),\s*)?u\s+(\w+),\s*propagate\s+(\w+),"
 
@@ -238,6 +239,11 @@ def check(root):
             check_spec_file(p, works, funcs, err)
     for rel, want in generate(root, works, funcs, gaps, found).items():
         p = root / rel
+        if rel in MADE:
+            p.parent.mkdir(parents=True, exist_ok=True)
+            if not p.exists() or p.read_text() != want:
+                p.write_text(want)
+            continue
         have = p.read_text() if p.exists() else None
         if have != want:
             err.append(f"{rel}: differs from the output of --write. Run: python3 -I tools/bibliography.py --write")
@@ -358,7 +364,7 @@ def apply_rustdoc(text, found_in_file, blocks):
     return "\n".join(lines)
 
 
-def bibliography_page(works, funcs):
+def bibliography_page(works, funcs, gaps):
     users = {}
     for name, f in funcs.items():
         for r in f.get("refs", []):
@@ -375,11 +381,11 @@ def bibliography_page(works, funcs):
         else:
             page.append("No function uses this work yet.")
         page.append("")
-    return "\n".join(page)
+    return "\n".join([*page, *functions_lines(funcs, gaps, works)])
 
 
-def functions_block(funcs, gaps, works):
-    lines = [BEGIN, "", "## Sources of the functions", "",
+def functions_lines(funcs, gaps, works):
+    lines = ["## Sources of the functions", "",
              "Sources: for each function, where its method comes from and how it works inside (generated).", ""]
     for name in sorted(funcs):
         f = funcs[name]
@@ -390,11 +396,11 @@ def functions_block(funcs, gaps, works):
         mfile = m.split("#")[0].split("/")[-1]
         link = f" Method: [{mfile}](../methods/{mfile}#{m.partition('#')[2]})." if m else ""
         lines.append(f"- `{name}`. Sources: {func_summary(f, gaps, works, name)}.{link}")
-    return "\n".join([*lines, "", END])
+    return lines
 
 
 def generate(root, works, funcs, gaps, found):
-    out = {"docs/bibliography/works.bib": bib(works), "docs/pages/bibliography.md": bibliography_page(works, funcs)}
+    out = {"docs/bibliography/works.bib": bib(works), "docs/pages/bibliography.md": bibliography_page(works, funcs, gaps)}
     by_file = {}
     for name, (rel, idx) in found.items():
         if name in funcs:
@@ -402,26 +408,7 @@ def generate(root, works, funcs, gaps, found):
     for rel, items in by_file.items():
         blocks = {n: rustdoc_block(n, funcs[n], gaps, works) for n, _ in items}
         out[rel] = apply_rustdoc((root / rel).read_text(), items, blocks)
-    fm = root / "docs/pages/functions.md"
-    if fm.exists():
-        out["docs/pages/functions.md"] = replace_block(fm.read_text(), functions_block(funcs, gaps, works))
-    rd = root / "README.md"
-    if rd.exists():
-        total = len(found)
-        complete = sum(1 for n in found if covers(funcs, n) and is_complete(covers(funcs, n), funcs, root))
-        line = (f"{BEGIN}\nSources and methods: {complete} of {total} public functions have a complete entry "
-                f"(source read or derivation written); the others are listed with the reason in "
-                f"[docs/missing-citations.txt](docs/missing-citations.txt). See [docs/pages/bibliography.md](docs/pages/bibliography.md).\n{END}")
-        out["README.md"] = replace_block(rd.read_text(), line)
     return out
-
-
-def replace_block(text, block):
-    if BEGIN in text and END in text:
-        a = text.index(BEGIN)
-        b = text.index(END) + len(END)
-        return text[:a] + block + text[b:]
-    return text.rstrip("\n") + "\n\n" + block + "\n"
 
 
 def write(root):

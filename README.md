@@ -167,9 +167,7 @@ The notes come from [CHANGELOG.md](CHANGELOG.md). There is no release yet. The f
 - the batch calls, with optional SIMD kernels;
 - packages for C, Python, JavaScript, R, Java, Go, Ada, Fortran, COBOL, Perl, MATLAB, C# and Excel.
 
-<!-- bibliography:begin -->
-Sources and methods: 266 of 266 public functions have a complete entry (source read or derivation written); the others are listed with the reason in [docs/missing-citations.txt](docs/missing-citations.txt). See [docs/pages/bibliography.md](docs/pages/bibliography.md).
-<!-- bibliography:end -->
+The [bibliography](https://github.com/ricemath/ricemath-blackhole/blob/main/docs/pages/bibliography.md) names the source of each function.
 
 ---
 **[justanyone.com](https://justanyone.com)** is the home page of Kevin J. Rice, who makes this library.
