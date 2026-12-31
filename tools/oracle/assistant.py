@@ -12,6 +12,7 @@ import json
 import re
 import sys
 import tomllib
+from collections.abc import Callable
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -510,10 +511,17 @@ def unit(name: str) -> str:
     return UNITS.get(name, next((v for k, v in SUFFIXES.items() if name.endswith(k)), "1"))
 
 
-def arguments(function: object) -> dict:
+def arguments(function: Callable[..., object]) -> dict:
     """Parse the documented literal example call without evaluating code."""
-    doc = inspect.getdoc(function)
-    call = ast.parse(re.search(r">>> (.+)", doc)[1], mode="eval").body
+    doc = inspect.getdoc(function) or ""
+    example = re.search(r">>> (.+)", doc)
+    if example is None:
+        msg = "The function needs a documented example call"
+        raise ValueError(msg)
+    call = ast.parse(example[1], mode="eval").body
+    if not isinstance(call, ast.Call):
+        msg = "The documented example must be a function call"
+        raise TypeError(msg)
     positional = dict(
         zip(inspect.signature(function).parameters, map(ast.literal_eval, call.args), strict=False)
     )

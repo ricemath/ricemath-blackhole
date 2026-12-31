@@ -84,10 +84,10 @@ def build(kind: object, value: object) -> object:
 def simple(value: object) -> object:
     """Return a result as JSON data: a record is an object of names."""
     if hasattr(value, "_asdict"):
-        return {k: simple(v) for k, v in value._asdict().items()}
+        return {k: simple(v) for k, v in getattr(value, "_asdict")().items()}
     # Settings is a public result of resolve/load_env_file, not a named tuple.
     if hasattr(value, "yaml"):
-        return simple(value.describe(as_dict=True))
+        return simple(getattr(value, "describe")(as_dict=True))
     if isinstance(value, dict):
         return {k: simple(v) for k, v in value.items()}
     if isinstance(value, list | tuple):
