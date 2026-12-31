@@ -176,3 +176,29 @@ fn the_user_page_has_its_mark_and_names_no_registry() {
         assert!(!readme.contains(word), "the page names a registry: {word}");
     }
 }
+
+#[test]
+fn settings_and_batch_gaps_have_worksheet_exports_or_documented_names() {
+    // Given C settings and batch calls, When checking the XLL surface, Then each has an export or a named equivalent.
+    let header = read("capi/include/ricemath_blackhole.h");
+    let coverage = read("docs/language-coverage.md");
+    let wrappers = read("excel-xll/generated/udf_wrappers.c");
+    let settings = read("excel-xll/src/udf_settings.c");
+    for line in header.lines() {
+        let Some(rest) = line.strip_prefix("int32_t rm_blackhole_") else {
+            continue;
+        };
+        let name = rest.split('(').next().expect("header function name");
+        if !(name.ends_with("_with")
+            || name.starts_with("batch_")
+            || ["settings_set", "settings_set_fraction", "settings_set_named", "settings_validate", "settings_fingerprint"].contains(&name)) {
+            continue;
+        }
+        assert!(
+            coverage.contains(&format!("| excel-xll | {name} | the name is BLACKHOLE_"))
+                || wrappers.contains(&format!("RMX_CALL rmx_{name}("))
+                || settings.contains(&format!("RMX_CALL rmx_{name}(")),
+            "no worksheet export or documented name for {name}"
+        );
+    }
+}
