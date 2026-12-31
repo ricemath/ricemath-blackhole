@@ -2,3 +2,4 @@ I will inspect the assistant checker and the repository rules before changing co
 This attempt addresses the three reported unused declarations without weakening validation.
 I will run the focused assistant checks and the configured project gate, and record their outcomes.
 Removed the two cast-only protocols and their unused parameter; focused catalog validation and Ruff are running.
+Ruff, checker self-test, and all 65 examples/49 questions passed. The Python suite, Rust catalog test, and full gate are running; vulture is available as a command rather than a system Python module.
