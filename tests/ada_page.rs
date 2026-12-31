@@ -100,12 +100,57 @@ fn each_header_function_is_listed_or_has_a_reason() {
     assert!(count > 100);
 }
 
+/// Run the offline build with tools that expose whether it reaches the AUnit runner.
+#[cfg(unix)]
+fn offline_build_status(build_fails: bool) -> std::process::Output {
+    use std::os::unix::fs::PermissionsExt;
+    let root = std::env::temp_dir().join(format!(
+        "ada_offline_{}_{build_fails}",
+        std::process::id()
+    ));
+    fs::create_dir_all(root.join("ada/tests/bin")).unwrap();
+    fs::create_dir_all(root.join("tools")).unwrap();
+    fs::write(root.join("ada/gate.sh"), read("ada/gate.sh")).unwrap();
+    let builder = if build_fails {
+        "#!/bin/sh\nexit 19\n"
+    } else {
+        "#!/bin/sh\nprintf '%s\\n' \"$*\"\n"
+    };
+    for (name, script) in [
+        ("tools/gnat", "#!/bin/sh\nexit 0\n"),
+        ("tools/alr", "#!/bin/sh\necho unexpected-alire-resolution\nexit 23\n"),
+        ("tools/gprbuild", builder),
+        ("ada/tests/bin/run_tests", "#!/bin/sh\necho aunit-runner-reached\nexit 17\n"),
+    ] {
+        let path = root.join(name);
+        fs::write(&path, script).unwrap();
+        fs::set_permissions(&path, fs::Permissions::from_mode(0o755)).unwrap();
+    }
+    let out = std::process::Command::new("/bin/sh")
+        .arg(root.join("ada/gate.sh"))
+        .env("PATH", format!("{}:/usr/bin:/bin", root.join("tools").display()))
+        .output()
+        .unwrap();
+    fs::remove_dir_all(root).unwrap();
+    out
+}
+
+#[cfg(unix)]
 #[test]
-fn offline_build_uses_gprbuild_without_alire_resolution() {
-    let script = read("ada/gate.sh");
-    assert!(script.contains("gprbuild -q -p -P ricemath_blackhole.gpr"));
-    assert!(script.contains("gprbuild -q -p -P tests/ricemath_blackhole_tests.gpr"));
-    assert!(script.contains("./tests/bin/run_tests"));
-    assert!(script.contains("gprbuild -q -p -P \"$EXDIR/example.gpr\""));
-    assert!(!script.contains("alr --non-interactive"));
+fn offline_build_runs_aunit_and_propagates_its_failure() {
+    let out = offline_build_status(false);
+    let text = String::from_utf8_lossy(&out.stdout);
+    assert_eq!(out.status.code(), Some(17), "{out:?}");
+    assert!(text.contains("ricemath_blackhole.gpr"), "{text}");
+    assert!(text.contains("tests/ricemath_blackhole_tests.gpr"), "{text}");
+    assert!(text.contains("aunit-runner-reached"), "{text}");
+    assert!(!text.contains("unexpected-alire-resolution"), "{text}");
+}
+
+#[cfg(unix)]
+#[test]
+fn offline_build_stops_on_compiler_failure() {
+    let out = offline_build_status(true);
+    assert_eq!(out.status.code(), Some(19), "{out:?}");
+    assert!(!String::from_utf8_lossy(&out.stdout).contains("aunit-runner-reached"));
 }

@@ -4,15 +4,16 @@
 # A missing required tool is an error, never a skip. Run from any directory; offline.
 set -eu
 cd "$(dirname "$0")"
-for tool in alr gnat gprbuild; do
+for tool in gnat gprbuild; do
     if ! command -v "$tool" >/dev/null 2>&1; then
         echo "gate: missing tool: $tool" >&2
         exit 1
     fi
 done
-alr --non-interactive build --development
+# Use the installed toolchain and AUnit project without resolving an Alire index.
+gprbuild -q -p -P ricemath_blackhole.gpr
 if [ "${1:-}" != "example" ]; then
-    alr --non-interactive exec -- gprbuild -q -p -P tests/ricemath_blackhole_tests.gpr
+    gprbuild -q -p -P tests/ricemath_blackhole_tests.gpr
     ./tests/bin/run_tests
 fi
 # Build and run the example of README.md and compare its output with the output block of the page.
@@ -41,7 +42,7 @@ project Example is
    end Compiler;
 end Example;
 EOF2
-alr --non-interactive exec -- gprbuild -q -p -P "$EXDIR/example.gpr"
+gprbuild -q -p -P "$EXDIR/example.gpr"
 "$EXDIR/example" > "$EXDIR/actual.txt"
 if ! cmp -s "$EXDIR/actual.txt" "$EXDIR/expected.txt"; then
     echo "ada/README.md: the output block differs from the output of the example" >&2
