@@ -1,0 +1,10 @@
+function	f64	f32	uncertain	ratio	integer	formula	example	reason
+batch_kernel	-	-	-	-	-			no real number
+force_scalar_kernel	-	-	-	-	-			no real number
+horizon_radius_rg_batch	yes	-	-	-	-			?
+isco_radius_rg_batch	yes	-	-	-	-			?
+photon_orbit_radius_rg_batch	yes	-	-	-	-			?
+isco_efficiency_batch	yes	-	-	-	-			?
+orbital_frequency_hz_batch	yes	-	-	-	-			?
+gw_frequency_hz_batch	yes	-	-	-	-			?
+strain_amplitude_face_on_batch	yes	-	-	-	-			?
