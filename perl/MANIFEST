@@ -20,3 +20,4 @@ LICENSE
 .perltidyrc
 lib/Math/RiceMath/Blackhole/Loader.pm
 t/07-loader.t
+t/08-distribution.t

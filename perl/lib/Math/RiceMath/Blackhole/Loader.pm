@@ -1,17 +1,17 @@
 package Math::RiceMath::Blackhole::Loader;
 use strict;
 use warnings;
-use Carp ();
+use Carp           ();
 use File::Basename ();
-use File::Spec ();
-use FFI::CheckLib ();
+use File::Spec     ();
+use FFI::CheckLib  ();
 
 sub library_name {
     my ($os) = @_;
     return
           $os eq 'MSWin32' ? 'ricemath_blackhole_capi.dll'
         : $os eq 'darwin'  ? 'libricemath_blackhole_capi.dylib'
-        :                   'libricemath_blackhole_capi.so';
+        :                    'libricemath_blackhole_capi.so';
 }
 
 sub find {
@@ -23,8 +23,8 @@ sub find {
     }
     my $system = FFI::CheckLib::find_lib(lib => 'ricemath_blackhole_capi');
     return $system if defined $system && -f $system;
-    my $here = File::Basename::dirname(File::Spec->rel2abs(__FILE__));
-    my $root = File::Spec->catdir($here, (File::Spec->updir) x 5);
+    my $here   = File::Basename::dirname(File::Spec->rel2abs(__FILE__));
+    my $root   = File::Spec->catdir($here, (File::Spec->updir) x 5);
     my $target = $ENV{CARGO_TARGET_DIR} || File::Spec->catdir($root, 'target');
     for my $profile (qw( release debug )) {
         my $path = File::Spec->catfile($target, $profile, library_name($^O));

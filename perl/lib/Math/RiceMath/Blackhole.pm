@@ -45,7 +45,6 @@ our %FN;
 our @EXPORT_OK;
 our %EXPORT_TAGS;
 
-
 my $ffi = FFI::Platypus->new(api => 2, lib => [Math::RiceMath::Blackhole::Loader::find()]);
 my %fn_cache;
 
