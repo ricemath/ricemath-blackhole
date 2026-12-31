@@ -194,7 +194,13 @@ fn empty_lists_and_lists_of_a_wrong_length() {
     assert!(batch::isco_efficiency_batch(&[0.1, 0.2, 0.3], &mut out).is_err());
     assert_eq!(out, [7.0; 2]);
     let settings = Settings::default();
-    let r = batch::orbital_frequency_hz_batch(&settings, &[1.0e6, 2.0e6], &[0.5], &[9.0, 9.0], &mut out);
+    let r = batch::orbital_frequency_hz_batch(
+        &settings,
+        &[1.0e6, 2.0e6],
+        &[0.5],
+        &[9.0, 9.0],
+        &mut out,
+    );
     assert!(r.is_err());
     assert_eq!(out, [7.0; 2]);
     let r = batch::gw_frequency_hz_batch(&settings, &[1.0], &[0.1, 0.2], &mut out);
@@ -205,7 +211,17 @@ fn empty_lists_and_lists_of_a_wrong_length() {
 
 #[test]
 fn whole_numbers_at_their_limits() {
-    for (num, den) in [(0, 1), (-1, 1), (1, 0), (0, 0), (i64::MIN, -1), (i64::MAX, i64::MIN), (i64::MIN, i64::MIN), (i64::MAX, 1), (1, i64::MAX)] {
+    for (num, den) in [
+        (0, 1),
+        (-1, 1),
+        (1, 0),
+        (0, 0),
+        (i64::MIN, -1),
+        (i64::MAX, i64::MIN),
+        (i64::MIN, i64::MIN),
+        (i64::MAX, 1),
+        (1, i64::MAX),
+    ] {
         if let Some(x) = exact::fraction(num, den) {
             assert!(!x.is_nan(), "fraction({num}, {den}) is NaN");
         }

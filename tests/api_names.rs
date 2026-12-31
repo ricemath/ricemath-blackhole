@@ -11,7 +11,16 @@ const PREFIX: &str = "rm_blackhole_";
 const FORMS: [&str; 6] = ["_u", "_propagate", "_f32", "_batch", "_exact", "_with"];
 /// The modules of the library. The C name of a function starts with its module; the Rust name does not.
 const MODULES: [&str; 10] = [
-    "kerr", "accretion", "winds", "subgrid", "tde", "binary", "gw", "remnant", "orbit", "batch",
+    "kerr",
+    "accretion",
+    "winds",
+    "subgrid",
+    "tde",
+    "binary",
+    "gw",
+    "remnant",
+    "orbit",
+    "batch",
 ];
 
 fn read(name: &str) -> String {
@@ -37,7 +46,10 @@ fn words(text: &str) -> impl Iterator<Item = &str> {
 /// The name of a C function without its module.
 fn rust_name(c_name: &str) -> &str {
     for module in MODULES {
-        if let Some(rest) = c_name.strip_prefix(module).and_then(|r| r.strip_prefix('_')) {
+        if let Some(rest) = c_name
+            .strip_prefix(module)
+            .and_then(|r| r.strip_prefix('_'))
+        {
             return rest;
         }
     }
@@ -66,9 +78,10 @@ fn plain_functions() -> BTreeSet<String> {
         .filter(|name| words(name).count() == 1)
         .collect();
     let second = |name: &str| {
-        FORMS
-            .iter()
-            .any(|form| name.strip_suffix(form).is_some_and(|base| all.contains(base)))
+        FORMS.iter().any(|form| {
+            name.strip_suffix(form)
+                .is_some_and(|base| all.contains(base))
+        })
     };
     all.iter()
         .filter(|name| !second(name))

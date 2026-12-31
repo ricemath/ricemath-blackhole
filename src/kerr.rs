@@ -770,7 +770,10 @@ pub fn orbital_frequency_hz_with(
 ) -> Result<f64, Error> {
     mass_ok(mass_msun)?;
     above_photon(spin, radius_rg)?;
-    finite(orbital_raw(settings, mass_msun, spin, radius_rg), "mass_msun")
+    finite(
+        orbital_raw(settings, mass_msun, spin, radius_rg),
+        "mass_msun",
+    )
 }
 
 fn d_orbital(s: &Settings, m: f64, a: f64, r: f64) -> [f64; 3] {
@@ -893,7 +896,10 @@ pub fn radial_epicyclic_frequency_hz_with(
         return Ok(0.0);
     }
     let q = radial_q(spin, radius_rg).max(0.0);
-    finite(orbital_raw(settings, mass_msun, spin, radius_rg) * sqrt(q), "mass_msun")
+    finite(
+        orbital_raw(settings, mass_msun, spin, radius_rg) * sqrt(q),
+        "mass_msun",
+    )
 }
 
 fn d_radial(s: &Settings, m: f64, a: f64, r: f64, v: f64) -> [f64; 3] {
@@ -1020,7 +1026,10 @@ pub fn vertical_epicyclic_frequency_hz_with(
     mass_ok(mass_msun)?;
     above_photon(spin, radius_rg)?;
     let q = vertical_q(spin, radius_rg).max(0.0);
-    finite(orbital_raw(settings, mass_msun, spin, radius_rg) * sqrt(q), "mass_msun")
+    finite(
+        orbital_raw(settings, mass_msun, spin, radius_rg) * sqrt(q),
+        "mass_msun",
+    )
 }
 
 fn d_vertical(s: &Settings, m: f64, a: f64, r: f64, v: f64) -> [f64; 3] {

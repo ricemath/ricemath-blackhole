@@ -38,7 +38,12 @@ fn close(what: &str, got: f64, want: f64, tolerance: f64) {
 fn kerr_spin_and_isco_efficiency_are_inverse_functions() {
     law(11, [(0.05, 0.95)], |[a]| {
         let eta = kerr::isco_efficiency(a).unwrap();
-        close("spin", kerr::spin_from_isco_efficiency(eta).unwrap(), a, 1e-9);
+        close(
+            "spin",
+            kerr::spin_from_isco_efficiency(eta).unwrap(),
+            a,
+            1e-9,
+        );
     });
 }
 
@@ -46,7 +51,10 @@ fn kerr_spin_and_isco_efficiency_are_inverse_functions() {
 #[test]
 fn kerr_horizon_symmetry_and_isco_order() {
     law(12, [(0.01, 1.0)], |[a]| {
-        let (up, down) = (kerr::horizon_radius_rg(a).unwrap(), kerr::horizon_radius_rg(-a).unwrap());
+        let (up, down) = (
+            kerr::horizon_radius_rg(a).unwrap(),
+            kerr::horizon_radius_rg(-a).unwrap(),
+        );
         close("horizon", up, down, 1e-15);
         assert!(kerr::isco_radius_rg(-a).unwrap() > kerr::isco_radius_rg(a).unwrap());
     });
@@ -57,41 +65,78 @@ fn kerr_horizon_symmetry_and_isco_order() {
 fn accretion_eddington_luminosity_scales_with_mass() {
     law(13, [(1.0, 1.0e9), (2.0, 50.0)], |[m, k]| {
         let l = accretion::eddington_luminosity_erg_s(m).unwrap();
-        close("luminosity", accretion::eddington_luminosity_erg_s(k * m).unwrap(), k * l, 1e-14);
+        close(
+            "luminosity",
+            accretion::eddington_luminosity_erg_s(k * m).unwrap(),
+            k * l,
+            1e-14,
+        );
     });
 }
 
 /// Seed 14. The chirp mass is symmetric in the two masses and is a scale law of degree 1.
 #[test]
 fn binary_chirp_mass_is_symmetric_and_homogeneous() {
-    law(14, [(1.0, 1.0e9), (1.0, 1.0e9), (2.0, 50.0)], |[a, b, k]| {
-        let c = binary::chirp_mass_msun(a, b).unwrap();
-        close("symmetry", binary::chirp_mass_msun(b, a).unwrap(), c, 1e-15);
-        close("scale", binary::chirp_mass_msun(k * a, k * b).unwrap(), k * c, 1e-14);
-    });
+    law(
+        14,
+        [(1.0, 1.0e9), (1.0, 1.0e9), (2.0, 50.0)],
+        |[a, b, k]| {
+            let c = binary::chirp_mass_msun(a, b).unwrap();
+            close("symmetry", binary::chirp_mass_msun(b, a).unwrap(), c, 1e-15);
+            close(
+                "scale",
+                binary::chirp_mass_msun(k * a, k * b).unwrap(),
+                k * c,
+                1e-14,
+            );
+        },
+    );
 }
 
 /// Seed 15. The strain is proportional to `M^(5/3)`, so a mass of 8 times gives 32 times, and to `1/d`.
 #[test]
 fn gw_strain_scale_laws() {
-    law(15, [(1.0e6, 1.0e9), (1.0e-9, 1.0e-7), (10.0, 1000.0)], |[m, f, d]| {
-        let s = Settings::default();
-        let h = gw::strain_amplitude_face_on_with(&s, m, f, d).unwrap();
-        close("mass", gw::strain_amplitude_face_on_with(&s, 8.0 * m, f, d).unwrap(), 32.0 * h, 1e-12);
-        close("distance", gw::strain_amplitude_face_on_with(&s, m, f, 2.0 * d).unwrap(), 0.5 * h, 1e-14);
-    });
+    law(
+        15,
+        [(1.0e6, 1.0e9), (1.0e-9, 1.0e-7), (10.0, 1000.0)],
+        |[m, f, d]| {
+            let s = Settings::default();
+            let h = gw::strain_amplitude_face_on_with(&s, m, f, d).unwrap();
+            close(
+                "mass",
+                gw::strain_amplitude_face_on_with(&s, 8.0 * m, f, d).unwrap(),
+                32.0 * h,
+                1e-12,
+            );
+            close(
+                "distance",
+                gw::strain_amplitude_face_on_with(&s, m, f, 2.0 * d).unwrap(),
+                0.5 * h,
+                1e-14,
+            );
+        },
+    );
 }
 
 /// Seed 16. Kepler's equation `M = E - e sin E` holds for the solution, and the true anomaly starts at 0.
 #[test]
 fn orbit_kepler_equation_and_period_scale() {
-    law(16, [(0.1, 6.0), (0.0, 0.9), (1.0, 1000.0), (1.0e5, 1.0e7)], |[mean, e, a, m]| {
-        let big_e = orbit::eccentric_anomaly_rad(mean, e).unwrap();
-        close("kepler", big_e - e * big_e.sin(), mean, 1e-11);
-        assert_eq!(orbit::true_anomaly_rad(0.0, e).unwrap(), 0.0);
-        let t = orbit::orbital_period_yr(m, a).unwrap();
-        close("period", orbit::orbital_period_yr(m, 4.0 * a).unwrap(), 8.0 * t, 1e-12);
-    });
+    law(
+        16,
+        [(0.1, 6.0), (0.0, 0.9), (1.0, 1000.0), (1.0e5, 1.0e7)],
+        |[mean, e, a, m]| {
+            let big_e = orbit::eccentric_anomaly_rad(mean, e).unwrap();
+            close("kepler", big_e - e * big_e.sin(), mean, 1e-11);
+            assert_eq!(orbit::true_anomaly_rad(0.0, e).unwrap(), 0.0);
+            let t = orbit::orbital_period_yr(m, a).unwrap();
+            close(
+                "period",
+                orbit::orbital_period_yr(m, 4.0 * a).unwrap(),
+                8.0 * t,
+                1e-12,
+            );
+        },
+    );
 }
 
 /// Seed 17. A quasinormal frequency is proportional to `1/M`.
@@ -100,7 +145,12 @@ fn remnant_qnm_frequency_scales_with_inverse_mass() {
     let mode = QuasinormalMode::by_key(QuasinormalMode::KEYS[0]).unwrap();
     law(17, [(5.0, 500.0), (0.1, 0.9), (2.0, 20.0)], |[m, a, k]| {
         let f = remnant::qnm_frequency_hz(&mode, m, a).unwrap();
-        close("frequency", remnant::qnm_frequency_hz(&mode, k * m, a).unwrap(), f / k, 1e-14);
+        close(
+            "frequency",
+            remnant::qnm_frequency_hz(&mode, k * m, a).unwrap(),
+            f / k,
+            1e-14,
+        );
     });
 }
 
@@ -109,7 +159,12 @@ fn remnant_qnm_frequency_scales_with_inverse_mass() {
 fn subgrid_feedback_is_linear_and_growth_is_below_accretion() {
     law(18, [(1.0e-6, 10.0), (2.0, 50.0)], |[rate, k]| {
         let p = subgrid::thermal_feedback_power_erg_s(rate).unwrap();
-        close("power", subgrid::thermal_feedback_power_erg_s(k * rate).unwrap(), k * p, 1e-14);
+        close(
+            "power",
+            subgrid::thermal_feedback_power_erg_s(k * rate).unwrap(),
+            k * p,
+            1e-14,
+        );
         let growth = subgrid::black_hole_growth_rate_msun_yr(rate).unwrap();
         assert!(growth > 0.0 && growth < rate);
     });
@@ -118,10 +173,19 @@ fn subgrid_feedback_is_linear_and_growth_is_below_accretion() {
 /// Seed 19. The tidal radius is proportional to `M^(1/3)`: eight times the mass gives twice the radius.
 #[test]
 fn tde_tidal_radius_scales_with_cube_root_of_mass() {
-    law(19, [(1.0e5, 1.0e9), (0.2, 5.0), (0.2, 5.0)], |[m, ms, rs]| {
-        let r = tde::tidal_radius(m, ms, rs).unwrap();
-        close("radius", tde::tidal_radius(8.0 * m, ms, rs).unwrap(), 2.0 * r, 1e-12);
-    });
+    law(
+        19,
+        [(1.0e5, 1.0e9), (0.2, 5.0), (0.2, 5.0)],
+        |[m, ms, rs]| {
+            let r = tde::tidal_radius(m, ms, rs).unwrap();
+            close(
+                "radius",
+                tde::tidal_radius(8.0 * m, ms, rs).unwrap(),
+                2.0 * r,
+                1e-12,
+            );
+        },
+    );
 }
 
 /// Seed 20. The critical mass of a momentum-driven wind is proportional to `sigma^4`.
@@ -129,7 +193,12 @@ fn tde_tidal_radius_scales_with_cube_root_of_mass() {
 fn winds_critical_mass_scales_with_fourth_power_of_dispersion() {
     law(20, [(50.0, 400.0), (0.05, 0.5)], |[sigma, fg]| {
         let m = winds::momentum_driven_critical_mass_msun(sigma, fg).unwrap();
-        close("mass", winds::momentum_driven_critical_mass_msun(2.0 * sigma, fg).unwrap(), 16.0 * m, 1e-12);
+        close(
+            "mass",
+            winds::momentum_driven_critical_mass_msun(2.0 * sigma, fg).unwrap(),
+            16.0 * m,
+            1e-12,
+        );
     });
 }
 
@@ -139,6 +208,11 @@ fn exact_fraction_identity_and_sign() {
     law(21, [(1.0, 1.0e9), (1.0, 1.0e6)], |[n, d]| {
         let (n, d) = (n as i64, d as i64);
         assert_eq!(exact::fraction(n, 1), Some(n as f64));
-        close("product", exact::fraction(n, d).unwrap() * d as f64, n as f64, 4.0 * f64::EPSILON);
+        close(
+            "product",
+            exact::fraction(n, d).unwrap() * d as f64,
+            n as f64,
+            4.0 * f64::EPSILON,
+        );
     });
 }
