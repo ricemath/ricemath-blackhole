@@ -13,10 +13,6 @@
     clippy::cast_precision_loss,
     reason = "test and example code: the lint is normal here"
 )]
-#![expect(
-    clippy::unreadable_literal,
-    reason = "test and example code: the lint is normal here"
-)]
 
 use core::f64::consts::{FRAC_PI_2, PI};
 use ricemath_blackhole::{Error, Measured, Settings, orbit as o};
@@ -194,7 +190,7 @@ fn precession_is_the_limit_of_the_exact_schwarzschild_orbit() {
 
 #[test]
 fn kepler_equation_is_solved_for_the_whole_range() {
-    let es = [0.0, 1e-6, 0.3, 0.9, 0.999, 0.99999, 0.999999];
+    let es = [0.0, 1e-6, 0.3, 0.9, 0.999, 0.99999, 0.999_999];
     let ms = [
         1e-12,
         1e-6,
@@ -432,8 +428,8 @@ impl Lcg {
     fn uniform(&mut self) -> f64 {
         self.0 = self
             .0
-            .wrapping_mul(6364136223846793005)
-            .wrapping_add(1442695040888963407);
+            .wrapping_mul(6_364_136_223_846_793_005)
+            .wrapping_add(1_442_695_040_888_963_407);
         ((self.0 >> 11) as f64 + 0.5) / (1u64 << 53) as f64
     }
     fn normal(&mut self) -> f64 {

@@ -13,14 +13,6 @@
     clippy::cast_precision_loss,
     reason = "test and example code: the lint is normal here"
 )]
-#![expect(
-    clippy::unreadable_literal,
-    reason = "test and example code: the lint is normal here"
-)]
-#![expect(
-    clippy::std_instead_of_core,
-    reason = "test and example code: the lint is normal here"
-)]
 
 use ricemath_blackhole::accretion as a;
 use ricemath_blackhole::{Error, Measured, Settings, UncertainError, WarningKind, exact};
@@ -201,7 +193,7 @@ fn flux_integral_is_gm_mdot_over_two_rin() {
         }
         let r = rin / (t * t);
         let flux = a::thin_disc_flux(m, mdot, r, rin).unwrap();
-        4.0 * std::f64::consts::PI * rg * rg * r * flux * 2.0 * rin / (t * t * t)
+        4.0 * core::f64::consts::PI * rg * rg * r * flux * 2.0 * rin / (t * t * t)
     };
     let n = 2000;
     let h = 1.0 / f64::from(n);
@@ -228,7 +220,7 @@ fn temperature_peaks_at_49_36_of_the_inner_radius() {
     let gm = gm_of(&s, m);
     let rg = gm / k.speed_of_light.value().powi(2);
     let mdot_kg = mdot * k.solar_mass().value() / k.julian_year.value();
-    let base = 3.0 * gm * mdot_kg / (8.0 * std::f64::consts::PI * (rin * rg).powi(3));
+    let base = 3.0 * gm * mdot_kg / (8.0 * core::f64::consts::PI * (rin * rg).powi(3));
     let want = 6.0_f64.powi(6) / 7.0_f64.powi(7) * base;
     assert!(close(
         t.powi(4) * k.stefan_boltzmann_constant.value(),
@@ -253,8 +245,8 @@ fn viscous_time_with_ones_is_the_kepler_period_over_two_pi() {
         let gm = gm_of(&s, m);
         let big_r = r * gm / k.speed_of_light.value().powi(2);
         let period =
-            2.0 * std::f64::consts::PI * (big_r.powi(3) / gm).sqrt() / k.julian_year.value();
-        assert!(close(2.0 * std::f64::consts::PI * t, period, 1e-12));
+            2.0 * core::f64::consts::PI * (big_r.powi(3) / gm).sqrt() / k.julian_year.value();
+        assert!(close(2.0 * core::f64::consts::PI * t, period, 1e-12));
         // aspect_ratio 1 is the thermal time 1 / (alpha Omega).
         let th = a::disc_viscous_time_yr(m, r, 0.1, 1.0).unwrap();
         assert!(close(th, 10.0 * t, 1e-12));
@@ -276,8 +268,8 @@ fn eigenvalue_known_values_and_continuity() {
     let step = e(1.0 + 1e-8).unwrap() / e(1.0).unwrap() - 1.0;
     assert!(step.abs() < 2e-8, "{step}");
     // the seam between the series and the closed form
-    let lo = e(1.0099999999).unwrap();
-    let hi = e(1.0100000001).unwrap();
+    let lo = e(1.009_999_999_9).unwrap();
+    let hi = e(1.010_000_000_1).unwrap();
     assert!((hi / lo - 1.0).abs() < 3e-10, "{}", hi / lo - 1.0);
     // the derivative at gamma = 1 is -(9/8) lambda
     let p = a::bondi_eigenvalue_propagate(&[1.0], &[0.0], None).unwrap();
@@ -509,14 +501,14 @@ impl Lcg {
     fn uniform(&mut self) -> f64 {
         self.0 = self
             .0
-            .wrapping_mul(6364136223846793005)
-            .wrapping_add(1442695040888963407);
+            .wrapping_mul(6_364_136_223_846_793_005)
+            .wrapping_add(1_442_695_040_888_963_407);
         ((self.0 >> 11) as f64 + 0.5) / (1u64 << 53) as f64
     }
 
     fn normal(&mut self) -> f64 {
         let (u, v) = (self.uniform(), self.uniform());
-        (-2.0 * u.ln()).sqrt() * (2.0 * std::f64::consts::PI * v).cos()
+        (-2.0 * u.ln()).sqrt() * (2.0 * core::f64::consts::PI * v).cos()
     }
 }
 
@@ -531,7 +523,7 @@ fn monte_carlo_agrees_with_the_propagated_deviation() {
     let mut s = Settings::DEFAULT;
     s.constants.gravitational_constant =
         Measured::exact(s.constants.gravitational_constant.value());
-    let mut rng = Lcg(20261224);
+    let mut rng = Lcg(20_261_224);
     let n = 20000;
     let rho = 0.6_f64;
     let (m0, mdot0, r0, rin) = (10.0, 1e-8, 20.0, 6.0);

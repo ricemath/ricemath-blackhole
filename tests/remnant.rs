@@ -13,10 +13,6 @@
     clippy::cast_precision_loss,
     reason = "test and example code: the lint is normal here"
 )]
-#![expect(
-    clippy::unreadable_literal,
-    reason = "test and example code: the lint is normal here"
-)]
 
 use core::f64::consts::PI;
 use ricemath_blackhole::remnant as r;
@@ -503,8 +499,8 @@ impl Lcg {
     fn uniform(&mut self) -> f64 {
         self.0 = self
             .0
-            .wrapping_mul(6364136223846793005)
-            .wrapping_add(1442695040888963407);
+            .wrapping_mul(6_364_136_223_846_793_005)
+            .wrapping_add(1_442_695_040_888_963_407);
         ((self.0 >> 11) as f64 + 0.5) / (1u64 << 53) as f64
     }
     fn normal(&mut self) -> f64 {

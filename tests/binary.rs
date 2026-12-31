@@ -13,10 +13,6 @@
     clippy::cast_precision_loss,
     reason = "test and example code: the lint is normal here"
 )]
-#![expect(
-    clippy::unreadable_literal,
-    reason = "test and example code: the lint is normal here"
-)]
 
 use ricemath_blackhole::{Error, Measured, Settings, WarningKind, binary as b, gw};
 

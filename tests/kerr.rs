@@ -13,14 +13,6 @@
     clippy::cast_precision_loss,
     reason = "test and example code: the lint is normal here"
 )]
-#![expect(
-    clippy::unreadable_literal,
-    reason = "test and example code: the lint is normal here"
-)]
-#![expect(
-    clippy::std_instead_of_core,
-    reason = "test and example code: the lint is normal here"
-)]
 
 use ricemath_blackhole::{Error, Measured, Settings, UncertainError, WarningKind, kerr};
 
@@ -396,7 +388,7 @@ impl Rng {
         (x as f64 + 0.5) / 9_007_199_254_740_992.0
     }
     fn normal(&mut self) -> f64 {
-        (-2.0 * self.uniform().ln()).sqrt() * (2.0 * std::f64::consts::PI * self.uniform()).cos()
+        (-2.0 * self.uniform().ln()).sqrt() * (2.0 * core::f64::consts::PI * self.uniform()).cos()
     }
 }
 
@@ -444,7 +436,7 @@ fn monte_carlo_agrees_with_propagation() {
 #[test]
 fn settings_enter_the_standard_deviation() {
     let mut s = Settings::DEFAULT;
-    s.constants.solar_mass_parameter = Measured::new(1.3271244e20, 1.0e10).unwrap();
+    s.constants.solar_mass_parameter = Measured::new(1.327_124_4e20, 1.0e10).unwrap();
     let u = kerr::gravitational_radius_u(&s, Measured::exact(10.0)).unwrap();
     assert!(u.std_dev > 0.0);
     let plain = kerr::gravitational_radius_with(&s, 10.0).unwrap();
