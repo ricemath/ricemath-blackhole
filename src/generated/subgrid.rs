@@ -218,9 +218,9 @@ mod tests {
 
     #[test]
     fn thermal_feedback_power_erg_s_forms() {
-        let single = thermal_feedback_power_erg_s_f32(number::rounded(1.0));
-        assert_eq!(single.unwrap().to_bits(), number::rounded(super::super::thermal_feedback_power_erg_s(f64::from(number::rounded(1.0))).unwrap()).to_bits());
-        assert_eq!(thermal_feedback_power_erg_s_ratio(1_i64), super::super::thermal_feedback_power_erg_s(1.0));
+        let single = thermal_feedback_power_erg_s_f32(number::rounded(1.0e-8));
+        assert_eq!(single.unwrap().to_bits(), number::rounded(super::super::thermal_feedback_power_erg_s(f64::from(number::rounded(1.0e-8))).unwrap()).to_bits());
+        assert_eq!(thermal_feedback_power_erg_s_ratio((1, 100_000_000)), super::super::thermal_feedback_power_erg_s(1.0e-8));
         let big = thermal_feedback_power_erg_s_ratio(9_007_199_254_740_993_i64);
         assert_eq!(big.err(), Some(number::refused("accretion_rate_msun_yr")));
     }

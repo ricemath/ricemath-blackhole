@@ -68,7 +68,6 @@ pub mod winds;
 pub use batch::BatchError;
 pub use config::{ConfigError, ConfigErrorKind};
 pub use error::Error;
-pub use exact::fraction_f32;
 pub use number::ExactNumber;
 pub use settings::{
     Constants, DensityBoost, EccentricMergerTime, QuasinormalMode, RadiatedEnergy, Recoil,
