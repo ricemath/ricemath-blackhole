@@ -7,15 +7,14 @@
 //! A warning is a field of the result. An output that is not available gives
 //! `RM_BLACKHOLE_UNCERTAIN_UNAVAILABLE`, with the reason in the detail struct.
 
-#![cfg_attr(
-    not(test),
-    expect(
-        clippy::wildcard_imports,
-        reason = "the module is a part of the crate root"
-    )
-)]
 
-use super::*;
+
+use super::{
+    RmBlackholeDetail, RmBlackholeMeasured, RmBlackholeSettings, RmBlackholeUncertain, guard,
+    mode_by_key, put, settings_ref, status_of_uncertain_error, uncertain_to_c,
+};
+use core::ptr::null;
+use ricemath_blackhole::{Measured, UncertainError};
 
 /// A measured number of the caller; a standard deviation that is not valid gives its own status, with the
 /// name of the input in the detail.
