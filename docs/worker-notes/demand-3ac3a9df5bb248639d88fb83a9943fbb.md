@@ -9,3 +9,6 @@ The gate passed all 35 Python tests, the installed-wheel catalog comparison, pub
 R, COBOL, Fortran, Perl, MATLAB, Excel XLL, JavaScript, and Office.js checks passed; the full gate is now checking C# and the remaining packages.
 The full gate remains active in its C# step with no failure output; the assistant-specific checks and both static analyzers are already green.
 C# and Go passed, including reference replay and coverage; the gate is now running Java. No code changes have been needed since the final checker passed static analysis.
+The full gate stopped after Swift tests passed: Swift emitted warnings because its default user cache/configuration/security directories are not writable. I will rerun with Swift-supported writable temporary directories, without changing package code or weakening the warning check.
+The reported unused declarations are removed; Ruff, vulture, and Pyright all pass. Assistant self-test and validation pass for 65 functions and 49 questions; Rust catalog and all 35 Python tests pass, including the installed-wheel resource comparison.
+Final outcome: implementation complete. Full tools/gate.sh exited 1 at the Swift warning check after all 16 Swift tests passed, because its user cache/configuration/security directories are unwritable in this sandbox. No Swift package or gate policy was changed, and no full-gate pass is claimed.
