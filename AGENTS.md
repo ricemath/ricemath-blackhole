@@ -52,6 +52,14 @@ Each field of `Settings` has a line in spec/settings.tsv. Each coefficient of a 
 a line in spec/calibrations/shipped.tsv. tests/settings_data.rs compares these files with the code.
 A function specification is spec/functions/<name>.yaml with the keys name, signature, formula, units, range,
 errors, settings, derivatives and citation. Other data files in spec/ end in .tsv or .md, never in .yaml.
+
+## Number forms
+
+Each public function with real numbers has the forms `name` (`f64`), `name_f32`, `name_u` (measured numbers) and `name_ratio`
+(integers of 32 and 64 bits and exact ratios). `tools/gen_number_forms.py --write MODULE` writes `name_f32` and `name_ratio` to
+src/generated/ and the list to docs/number-forms/MODULE.tsv. Edit only the columns formula, example and reason of that list. Never
+edit a generated file. When you change a public function, run `--write` for its module, then `--join` when
+docs/number-forms.tsv exists.
 A fetched document goes to docs/sources/ and is never in the package. Copy no sentence and no whole table.
 A new public function comes with its entry in `docs/bibliography/functions.toml` and its section in `docs/methods/<module>.md`
 (or a line in `docs/missing-citations.txt`, never a new name in `docs/bibliography/first-gaps.txt`). `tools/bibliography.py --write`
