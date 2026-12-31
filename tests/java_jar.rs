@@ -24,8 +24,7 @@ fn java_jar_has_metadata_loader_and_offline_replay() -> Result<(), Box<dyn Error
     ] {
         assert!(pom.contains(text), "POM lacks {text}");
     }
-    let loader =
-        fs::read_to_string(root.join("java/src/com/ricemath/blackhole/Native.java"))?;
+    let loader = fs::read_to_string(root.join("java/src/com/ricemath/blackhole/Native.java"))?;
     for text in [
         "ricemath.blackhole.lib",
         "RICEMATH_BLACKHOLE_LIB",
