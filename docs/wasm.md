@@ -99,4 +99,4 @@ The Ada library `ricemath_blackhole` in `ada/` has the same function names, sett
 
 ## Go
 
-The Go package in `go/` (module `github.com/ricemath/ricemath-blackhole/go`) has the same function names (in PascalCase), settings and errors. See `go/README.md`.
+The Go package in `go/` (module `ricemath.com/blackhole`) has the same function names (in PascalCase), settings and errors. See `go/README.md`.
