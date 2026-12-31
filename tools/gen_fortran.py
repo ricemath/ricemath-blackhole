@@ -253,6 +253,24 @@ def render_readme_block(found):
     return "\n".join(out)
 
 
+FORMS_START = "<!-- C number forms: generated -->"
+FORMS_END = "<!-- C number forms: end -->"
+
+
+def sync_forms(page):
+    """The names of the C number forms, each with a reason, between two markers of the page."""
+    names = re.findall(r"^int32_t (rm_blackhole_\w+)\((.*?)\);", pw.HEADER.read_text(), re.MULTILINE)
+    lines = [f"- `{n}`. Reason: the forms of this language come with its own task."
+             for n, params in names
+             if n.endswith(("_f32", "_ratio", "_i64")) and any(t in params for t in ("float", "rm_ratio", "int64_t"))]
+    block = FORMS_START + "\n\nThe number forms of the C library (`_f32`, `_ratio`, `_i64`):\n\n" + "\n".join(lines) \
+        + "\n" + FORMS_END
+    if FORMS_START in page:
+        a = page.index(FORMS_START)
+        return page[:a] + block + page[page.index(FORMS_END, a) + len(FORMS_END):]
+    return page.replace("\n## Release notes", "\n" + block + "\n\n## Release notes", 1)
+
+
 def check_forms(found):
     for module in found.values():
         for short, forms in module.items():
@@ -281,6 +299,7 @@ def main():
     old = readme.read_text()
     a, b = old.index("<!-- functions:start -->"), old.index("<!-- functions:end -->") + len("<!-- functions:end -->")
     new_readme = old[:a] + render_readme_block(found) + old[b:]
+    new_readme = sync_forms(new_readme)
     bad = []
     sync(readme, new_readme, check, "fortran/README.md", bad)
     for name, text in files.items():
