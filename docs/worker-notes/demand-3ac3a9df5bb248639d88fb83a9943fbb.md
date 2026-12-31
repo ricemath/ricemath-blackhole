@@ -7,3 +7,5 @@ The wheel resource test failed as expected because assistant.json is absent. Add
 - 2026-12-31T06:10:48Z launcher: no commit for 60 s; 243 s elapsed. Files changed so far: docs/assistant/questions.tsv, docs/worker-notes/demand-3ac3a9df5bb248639d88fb83a9943fbb.md, python/tests/test_wheel_contract.py, tests/assistant.rs, tools/check_assistant.py.
 All catalog questions pass without changing their wording. Generated numeric results agree with all 62 rounded documented examples; package helpers produce structured settings/citation records.
 Focused checker, Rust packaging test, and wheel installation/resource checks are now running or passing. Full gate started; no numerical library code changed.
+Reviewed each numeric result against the rounded function page and expanded argument meanings from the documented conventions. Fixed the first gate failure (Rust formatting); rerunning the full gate.
+Strict ruff check passes for the two new Python tools. The remaining gate run covers the unchanged numerical library and all existing bindings.
