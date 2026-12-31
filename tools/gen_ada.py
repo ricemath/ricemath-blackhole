@@ -12,8 +12,12 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import gen_go as G
+from gen_pywrap import number_exclusions
 
 OUT = HERE.parent / "ada" / "src" / "ricemath_blackhole-settings_data.ads"
+PAGE = HERE.parent / "ada" / "README.md"
+PAGE_START = "<!-- C number forms: generated -->"
+PAGE_END = "<!-- C number forms: end -->"
 INF = G.INF
 
 
@@ -107,12 +111,23 @@ def build():
 
 def main():
     text = build()
+    block = PAGE_START + number_exclusions("- `") + PAGE_END
+    page = PAGE.read_text(encoding="utf-8")
+    if PAGE_START in page:
+        start = page.index(PAGE_START)
+        stop = page.index(PAGE_END, start) + len(PAGE_END)
+        page = page[:start] + block + page[stop:]
+    else:
+        page = page.replace("## Release notes", block + "\n\n## Release notes", 1)
     if "--check" in sys.argv:
         if OUT.read_text(encoding="utf-8") != text:
             sys.exit("gen_ada: ada/src/ricemath_blackhole-settings_data.ads differs; run tools/gen_ada.py")
+        if PAGE.read_text(encoding="utf-8") != page:
+            sys.exit("gen_ada: ada/README.md differs; run tools/gen_ada.py")
         print("gen_ada: ada/src/ricemath_blackhole-settings_data.ads is current")
         return
     OUT.write_text(text, encoding="utf-8")
+    PAGE.write_text(page, encoding="utf-8")
 
 
 if __name__ == "__main__":
