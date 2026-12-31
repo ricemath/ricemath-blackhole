@@ -29,10 +29,12 @@ fn plain_words_page_has_short_distinct_explanations() {
             "missing requested text: {name}"
         );
     }
-    let pages = format!("{page}\n{additional}");
     let mut names = std::collections::BTreeSet::new();
     let mut paragraphs = std::collections::BTreeSet::new();
-    for section in pages.split("\n### ").skip(1) {
+    for section in [&page, &additional]
+        .into_iter()
+        .flat_map(|text| text.split("\n### ").skip(1))
+    {
         let (name, body) = section.split_once('\n').expect("a section has a body");
         assert!(names.insert(name), "repeated heading: {name}");
         let text = body

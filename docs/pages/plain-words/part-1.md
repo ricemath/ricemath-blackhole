@@ -181,7 +181,7 @@ The website shows each text on the page of its function. The formulas, units and
 
 ### eccentric_anomaly_rad
 
-**In plain words:** Finds a position angle on an oval orbit from the steadily advancing orbital clock. Use it as the first step in working out where an orbiting body is at a chosen time.
+**In plain words:** Finds an angle used to track progress around an oval orbit from a steadily advancing orbital clock. Use it as the first step in working out where an orbiting body is at a chosen time.
 
 ### true_anomaly_rad
 

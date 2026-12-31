@@ -124,11 +124,11 @@ The formulas, units and limits are in [functions.md](../functions.md).
 
 ### eccentric_anomaly_rad_f32
 
-**In plain words:** Finds a position angle on an oval orbit from the steadily advancing orbital clock. Use it when the numbers in your calculation need less storage space.
+**In plain words:** Finds an angle used to track progress around an oval orbit from a steadily advancing orbital clock. Use it when the numbers in your calculation need less storage space.
 
 ### eccentric_anomaly_rad_ratio
 
-**In plain words:** Finds a position angle on an oval orbit from the steadily advancing orbital clock. Use it when entering whole numbers or fractions directly into a calculation.
+**In plain words:** Finds an angle used to track progress around an oval orbit from a steadily advancing orbital clock. Use it when entering whole numbers or fractions directly into a calculation.
 
 ### eccentricity_enhancement_f32
 
