@@ -44,6 +44,10 @@ func TestQnmReplayAndInvalidInput(t *testing.T) {
 			if err != nil {
 				t.Fatal(err)
 			}
+			u, err := QnmFrequencyHzU(key, Measured{Value: x[0]}, Measured{Value: x[1]})
+			if err != nil || u != p.Output {
+				t.Fatalf("%s %v: measured form %+v differs from propagated %+v: %v", r["function"], x, u, p.Output, err)
+			}
 			grad = p.Gradient
 		} else {
 			if got, err = QnmQualityFactor(key, x[0]); err != nil {

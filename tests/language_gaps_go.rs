@@ -132,3 +132,32 @@ fn go_packet_names_have_verified_mappings_or_batch_reasons() {
         );
     }
 }
+
+#[test]
+fn go_packet_replays_existing_forms_and_checks_header_coverage() {
+    // Given the existing Go forms, When replayed, Then reference values and header coverage pass.
+    let root = Path::new(env!("CARGO_MANIFEST_DIR"));
+    if !root.join("go").is_dir() {
+        return;
+    }
+    let out = std::process::Command::new("go")
+        .args([
+            "test",
+            "-count=1",
+            "-timeout=45s",
+            "-run",
+            "TestReplayReferenceData|TestQnmReplayAndInvalidInput|TestHeaderCoverage|TestFormsCoverTheHeader",
+            ".",
+        ])
+        .current_dir(root.join("go"))
+        .env("GOTOOLCHAIN", "local")
+        .env("GOPROXY", "off")
+        .output()
+        .expect("run focused Go replay and coverage tests");
+    assert!(
+        out.status.success(),
+        "{}{}",
+        String::from_utf8_lossy(&out.stdout),
+        String::from_utf8_lossy(&out.stderr)
+    );
+}
