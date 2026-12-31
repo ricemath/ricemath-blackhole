@@ -189,8 +189,24 @@ single thread (`capi/tests/batch_calls.rs`, four threads).
 ## Use a release archive
 
 A version tag (`v*` or `c-v*`) starts `.github/workflows/c-release.yml`. It builds one archive for
-each of five targets and attaches them to the tag release with `SHA256SUMS.txt`. A start by hand
+each of six targets, and two more levels for Linux and Windows on x86-64 (ten archives), and attaches them to the tag release with `SHA256SUMS.txt`. A start by hand
 builds the archives and attaches nothing.
+
+| Archive ends in | Processor | Use |
+|---|---|---|
+| `<target>` (no level) | Any processor of the target. | Normal and recommended. |
+| `<target>-x86-64-v3` | x86-64 with AVX2, BMI1, BMI2, FMA, MOVBE and LZCNT (Linux and Windows only). | Optional. |
+| `<target>-x86-64-v4` | x86-64 with AVX-512 (F, BW, CD, DQ, VL) (Linux and Windows only). | Optional. |
+
+The targets are `x86_64-unknown-linux-gnu`, `aarch64-unknown-linux-gnu`, `x86_64-apple-darwin`,
+`aarch64-apple-darwin`, `x86_64-pc-windows-msvc` and `aarch64-pc-windows-msvc`. The level archives
+are built with `-C target-feature=-fma`, so no fused multiply-add changes a result bit, and the
+fixtures give the same bits as the normal archive. A level archive that the build machine could not
+run is named in the release text.
+
+To see the level of your processor on Linux, run `grep -o -w -E 'avx2|avx512f|avx512bw|avx512cd|avx512dq|avx512vl|bmi1|bmi2|fma|movbe' /proc/cpuinfo | sort -u`:
+the v3 words (without the avx512 words) mean v3, and all of them mean v4. On Windows, Task Manager or
+`IsProcessorFeaturePresent` (feature 40 is AVX2, 41 is AVX-512F) tells the same. When unsure, use the normal archive.
 
 1. Download the archive of your target, for example `ricemath-blackhole-capi-<version>-x86_64-unknown-linux-gnu.tar.gz`
    (`.zip` on Windows), and `SHA256SUMS.txt`.
