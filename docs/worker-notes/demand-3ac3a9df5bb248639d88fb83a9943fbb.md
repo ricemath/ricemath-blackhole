@@ -31,3 +31,5 @@ The full gate is still active. All task-specific acceptance checks passed before
 C# and Go passed again, and Java replay passed. The rerun is approaching the Ada step that previously hit the sandbox temporary-directory restriction.
 The writable runtime directory resolved the Ada failure. Ada now builds successfully far enough to compile its library and tests; the full gate is continuing beyond the former blocker.
 Ada passed all 29 tests and both README example checks. Full gate is now beyond all binding packages and is running the remaining documentation, language and shared checks.
+Rust documentation checks passed after Ada. Kotlin and the remaining language-folder gates are running; the assistant gate part remains queued for the final shared steps.
+Full gate reached Swift: all 16 tests passed, but swift/gate.sh rejected a warning or skipped-test diagnostic. Investigating the direct gate output without changing Swift implementation or checks.
