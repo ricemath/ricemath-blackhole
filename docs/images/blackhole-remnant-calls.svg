@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 470" role="img" aria-labelledby="title desc">
+  <title id="title">From merger properties to remnant ringing</title>
+  <desc id="desc">The mass ratio and parallel spin components give a final_mass_fraction. Multiply it by the original total mass for the final mass. The final_spin call gives the final spin length from the spin geometry. The final mass and spin enter qnm_frequency_hz; the same spin enters qnm_quality_factor. Both ringing calls use the same selected mode. The aligned spin call is an alternative with a signed output.</desc>
+  <rect width="760" height="470" rx="12" fill="#f8fafc"/>
+  <g font-family="sans-serif" font-size="16" fill="#172554">
+    <text x="28" y="34" font-size="22">Merger: mass and spin set the ringing</text>
+    <text x="28" y="69">Mass ratio + parallel spins</text>
+    <text x="420" y="69">Mass ratio + spin geometry</text>
+    <g stroke="#334155" stroke-width="2" fill="none">
+      <path d="M180 80V101 M173 93L180 101L187 93 M570 80V101 M563 93L570 101L577 93"/>
+      <rect x="28" y="103" width="310" height="55" rx="8" fill="#dbeafe"/>
+      <rect x="420" y="103" width="312" height="55" rx="8" fill="#dbeafe"/>
+      <path d="M180 158V206 M173 198L180 206L187 198"/>
+      <rect x="28" y="208" width="310" height="55" rx="8" fill="#e0f2fe"/>
+      <path d="M180 263V324 M173 316L180 324L187 316 M570 158V324 M563 316L570 324L577 316 M570 287H270V324 M263 316L270 324L277 316"/>
+      <rect x="28" y="326" width="310" height="55" rx="8" fill="#e0f2fe"/>
+      <rect x="420" y="326" width="312" height="55" rx="8" fill="#e0f2fe"/>
+    </g>
+    <text x="48" y="136">final_mass_fraction</text>
+    <text x="440" y="136">final_spin</text>
+    <text x="48" y="232">Multiply by original total mass</text>
+    <text x="48" y="254">output: final mass</text>
+    <text x="585" y="237">final spin</text>
+    <text x="48" y="359">qnm_frequency_hz</text>
+    <text x="440" y="359">qnm_quality_factor</text>
+    <text x="28" y="411">Both ringing calls also take the same selected mode.</text>
+    <text x="28" y="435">Aligned spins: final_spin_aligned gives a signed alternative.</text>
+    <text x="28" y="459">Arrows show data flow; illustration, not to scale.</text>
+  </g>
+</svg>
