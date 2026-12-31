@@ -1,31 +1,35 @@
-# Remaining lint cleanup: C batch and settings tests
+# Remaining lint cleanup: C replay tests
 
-The completed files are `capi/tests/batch_calls.rs` and `capi/tests/c_calls.rs`.
-Their exception counts each fall from seven to one. The retained exception is
-`unsafe_code`: the tests must invoke unsafe C exports to verify the pointer boundary.
-The shared macro in `capi/tests/support/mod.rs` documents each invocation and keeps
-one unsafe operation in each block. Pointer arguments use explicit raw borrows.
-Test groups are split by operation; null-pointer cases still check unchanged outputs.
-Bounded input enumeration converts `u32` values exactly to `f64`.
+Completed whole files: `capi/tests/batch_calls.rs`, `capi/tests/c_calls.rs`,
+`capi/tests/module_calls.rs` and `capi/tests/uncertain_calls.rs`.
+Each retains only `unsafe_code`: the tests must invoke unsafe C exports to
+verify the pointer boundary with caller-owned buffers. No public signatures
+were added or changed, and no library formulas or reference data changed.
 
-No library signature, formula or numeric result changes. No reference data changes.
-The measured checks are exact bit comparisons against the same Rust calls, the
-configuration reference replay, and unchanged sentinel outputs after errors.
-The C tests pass: seven batch tests and twenty-five settings tests.
-The new Rust regression fails on the base and passes after the change.
-The existing lint-standard tests and the baseline checker pass. Focused Clippy
-passes with warnings denied. The full gate is reserved for merge tests.
+The shared macro in `capi/tests/support/mod.rs` gives each export call its own
+unsafe block. Explicit raw borrows replace implicit pointer conversions.
+Fixture parsers return errors for empty data, short rows or invalid numbers.
+Array copies enforce propagation dimensions. Tests are split by operation,
+including null pointers, invalid numeric inputs, wrong mode keys and calibration
+warnings. The module export table is immutable data rather than a long function.
+
+Accuracy checks compare exact result bits with the same Rust calls and assert
+that errors leave sentinel outputs unchanged. Focused replay results:
+seven batch tests, twenty-five settings tests, nine module tests and nine
+uncertainty tests passed. The three lint-standard tests passed. Each test binary
+finished in less than one second after compilation. Focused Clippy passes with
+warnings denied. The baseline checker passes with 80 exceptions across the
+repository. The full gate is reserved for merge tests and was not run here.
 
 ## Files left for subsequent whole-file cleanup
 
-The following files retain baseline exceptions outside the two completed files.
-Each needs a separate decision to remove the exception or retain a necessary one
-with a specific reason. This task does not claim that these reasons were resolved.
+The four completed files retain only the necessary unsafe-boundary exception.
+The following other files still require a decision to remove their exceptions
+or explain why the lint cannot be satisfied under the API and bit-preservation
+constraints. Their current reasons have not all been resolved by this task.
 
 - `capi/src/batch.rs`: 1
 - `capi/src/lib.rs`: 2
-- `capi/tests/module_calls.rs`: 9
-- `capi/tests/uncertain_calls.rs`: 9
 - `examples/guide_numbers.rs`: 3
 - `examples/guide_ratio.rs`: 3
 - `examples/quick_start.rs`: 2

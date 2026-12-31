@@ -572,6 +572,9 @@ fn rows_n(data: &str, default_n: usize) -> Result<Vec<(String, Vec<f64>)>, Strin
         .map(|l| {
             let mut c = l.split('\t');
             let name = c.next().ok_or("the fixture row has no name")?;
+            if c.clone().count() < n_in {
+                return Err(format!("{name}: too few fixture columns"));
+            }
             let x = c
                 .take(n_in)
                 .filter(|t| !t.is_empty())
@@ -681,7 +684,7 @@ fn the_quasinormal_mode_calls_replay_with_the_bits_of_the_rust_calls() {
 }
 
 #[test]
-fn the_quasinormal_mode_calls_have_invalid_inputs_and_a_wrong_key_gives_the_unknown_set_status() {
+fn the_quasinormal_mode_calls_with_a_wrong_key_give_the_unknown_set_status() {
     let mut block = Block::new();
     let p = block.ptr();
     let bad = b"no_such_mode";

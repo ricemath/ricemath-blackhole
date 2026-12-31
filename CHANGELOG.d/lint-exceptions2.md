@@ -1,1 +1,1 @@
-- Remove twelve Clippy exceptions from the C batch and settings replay tests; keep the unsafe C boundary exception with its reason and check the reduced counts.
+- Remove Clippy exceptions from all four C replay test files; retain only the required unsafe-boundary exceptions, preserve bit and error checks, and verify their baseline counts.

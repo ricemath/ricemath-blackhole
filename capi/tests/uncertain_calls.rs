@@ -267,7 +267,8 @@ fn text(p: *const u8, len: usize) -> String {
         return String::new();
     }
     // SAFETY: the detail and the warning give static texts of this length.
-    let bytes = c_call!(core::slice::from_raw_parts(p, len));
+    // SAFETY: successful exports return static UTF-8 text with its exact byte length.
+    let bytes = unsafe { core::slice::from_raw_parts(p, len) };
     let text = String::from_utf8_lossy(bytes);
     assert!(
         matches!(text, std::borrow::Cow::Borrowed(_)),
@@ -351,6 +352,9 @@ fn rows_n(data: &str, default_n: usize) -> Result<Vec<(String, Vec<f64>)>, Strin
         .map(|l| {
             let mut c = l.split('\t');
             let name = c.next().ok_or("the fixture row has no name")?;
+            if c.clone().count() < n_in {
+                return Err(format!("{name}: too few fixture columns"));
+            }
             let x = c
                 .take(n_in)
                 .filter(|t| !t.is_empty())
