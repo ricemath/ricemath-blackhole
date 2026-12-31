@@ -327,7 +327,7 @@ def signature(f: Function, form: str, params: list[str], result: str) -> str:
 
 
 def single_result(f: Function, *, fallible: bool) -> tuple[str, str]:
-    """Return result type and conversion lines for the `_f32` form."""
+    """Return the result type of the `_f32` form and the lines that make it from `value`."""
     inner = re.sub(r"^Result<(.*), Error>$", r"\1", f.result)
     checked = fallible or inner != f.result
     if inner == "f64":
@@ -357,7 +357,7 @@ def single_result(f: Function, *, fallible: bool) -> tuple[str, str]:
 
 
 def body_of(f: Function, form: str) -> tuple[list[str], list[str], list[str]]:
-    """Return parameters, leading lines, and plain arguments."""
+    """Return the parameters of a form, its first lines, and the plain arguments."""
     params, lines, args = [], [], []
     single = form == "f32"
     lists = [p for p in f.params if p.kind == "list" or (p.kind == "out" and single)]
@@ -466,7 +466,7 @@ def ratio_form(f: Function, formula: str) -> str:
 
 
 def literal(value: Fraction) -> str:
-    """Return Rust text of nearest `f64`."""
+    """Return the Rust text of the nearest `f64`."""
     text, _, power = repr(float(value)).partition("e")
     head, _, tail = text.partition(".")
     sign, head = ("-", head[1:]) if head.startswith("-") else ("", head)
@@ -475,7 +475,7 @@ def literal(value: Fraction) -> str:
 
 
 def exact_literal(value: Fraction, *, pair: bool = False) -> str:
-    """Return Rust text of an exact number."""
+    """Return the Rust text of an exact number."""
     if max(abs(value.numerator), value.denominator) >= LIMIT:
         message = f"gen_number_forms: use an example with fewer digits than {value}"
         raise SystemExit(message)
@@ -485,7 +485,7 @@ def exact_literal(value: Fraction, *, pair: bool = False) -> str:
 
 
 def call_args(f: Function, args: list[str], form: str, big: str) -> str:
-    """Return arguments of a form for tests; `big` names parameter with 2^53 + 1."""
+    """Return the arguments of a form for the test; `big` names the parameter with 2^53 + 1."""
     out = []
     for p, arg in zip(f.params, args, strict=True):
         values = (
@@ -517,7 +517,7 @@ def call_args(f: Function, args: list[str], form: str, big: str) -> str:
 
 
 def f32_test(f: Function, args: list[str]) -> list[str]:
-    """Return test lines: result has plain form bits, rounded one time."""
+    """Return the test lines of `name_f32`: it has the bits of the plain form, rounded one time."""
     plain = f"super::super::{f.name}({call_args(f, args, 'wide', '')})"
     lines = [f"        let single = {f.name}_f32({call_args(f, args, 'f32', '')});"]
     result, _ = single_result(
