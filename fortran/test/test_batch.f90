@@ -12,8 +12,8 @@ program test_batch
   type(settings_t) :: s, unset_settings
   type(measured) :: light
   character(len=:), allocatable :: text, lines(:), stem
-  character(len=300) :: cells(24), errmsg
-  integer :: f, n, nl, i, j, nc, col, st
+  character(len=300) :: cells(24), errmsg, scalar_errmsg
+  integer :: f, n, nl, i, j, nc, col, st, scalar_status
   logical :: ok
 
   do f = 1, size(names)
@@ -72,8 +72,9 @@ program test_batch
     ! One invalid element gives NaN and an error, while the other elements are still evaluated.
     saved = x(1, 2)
     x(1, 2) = nan_value()
+    call invoke_scalar(f, x(:, 2), scalar, scalar_status, scalar_errmsg)
     call invoke(f, x(:, :n), got(:n), st, errmsg)
-    call check(st == rmb_error_not_finite .and. len_trim(errmsg) > 0, "invalid element status: " // trim(errmsg))
+    call check(st /= 0 .and. st == scalar_status .and. errmsg == scalar_errmsg, "invalid element matches scalar")
     call check(ieee_is_nan(got(2)), "invalid element becomes NaN")
     call check(abs(got(1) - want(1)) <= 1.0d-6 * abs(want(1)) + 1.0d-12, "valid element before error")
     if (n > 2) call check(all(abs(got(3:n) - want(3:n)) <= 1.0d-6 * abs(want(3:n)) + 1.0d-12), &
@@ -88,14 +89,7 @@ program test_batch
     call invoke(f, x(:, :n), got(:n), st, errmsg, settings=s)
     call check(st == 0, "explicit settings status")
     do i = 1, n
-      select case (f)
-      case (5)
-        scalar = kerr_orbital_frequency_hz(x(1,i), x(2,i), x(3,i), settings=s, stat=st)
-      case (6)
-        scalar = gw_gw_frequency_hz(x(1,i), x(2,i), settings=s, stat=st)
-      case (7)
-        scalar = gw_strain_amplitude_face_on(x(1,i), x(2,i), x(3,i), settings=s, stat=st)
-      end select
+      call invoke_scalar(f, x(:, i), scalar, st, errmsg, settings=s)
       call check(st == 0 .and. abs(got(i) - scalar) <= 0, "explicit settings match scalar bits")
     end do
     want(:n) = got(:n)
@@ -111,6 +105,31 @@ program test_batch
   call finish("test_batch")
 
 contains
+
+  subroutine invoke_scalar(f, x, out, stat, errmsg, settings)
+    integer, intent(in) :: f
+    real(dp), intent(in) :: x(:)
+    real(dp), intent(out) :: out
+    integer, intent(out) :: stat
+    character(len=*), intent(out) :: errmsg
+    type(settings_t), intent(in), optional :: settings
+    select case (f)
+    case (1)
+      out = kerr_horizon_radius_rg(x(1), stat=stat, errmsg=errmsg)
+    case (2)
+      out = kerr_isco_radius_rg(x(1), stat=stat, errmsg=errmsg)
+    case (3)
+      out = kerr_photon_orbit_radius_rg(x(1), stat=stat, errmsg=errmsg)
+    case (4)
+      out = kerr_isco_efficiency(x(1), stat=stat, errmsg=errmsg)
+    case (5)
+      out = kerr_orbital_frequency_hz(x(1), x(2), x(3), settings=settings, stat=stat, errmsg=errmsg)
+    case (6)
+      out = gw_gw_frequency_hz(x(1), x(2), settings=settings, stat=stat, errmsg=errmsg)
+    case (7)
+      out = gw_strain_amplitude_face_on(x(1), x(2), x(3), settings=settings, stat=stat, errmsg=errmsg)
+    end select
+  end subroutine invoke_scalar
 
   subroutine invoke(f, x, out, stat, errmsg, settings, short_input)
     integer, intent(in) :: f
