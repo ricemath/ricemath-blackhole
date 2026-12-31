@@ -254,7 +254,7 @@ static void replay(const char *root)
                     double pair[2] = {x[j], x[j]};
                     ranges[j] = range(pair, 2);
                 }
-                LPXLOPER12 defaults = rmx_xl_settings(NULL);
+                LPXLOPER12 defaults = rmx_make_str("blackhole:\n");
                 r = rmx_xl_batch(idx, ranges, defaults);
                 CHECK(r && (r->xltype & 0xFFFu) == xltypeMulti, "%s range replay shape", f->name);
                 if (r && (r->xltype & 0xFFFu) == xltypeMulti) {
