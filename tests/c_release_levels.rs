@@ -94,3 +94,12 @@ fn the_release_job_counts_ten_archives_and_vsdevcmd_takes_the_target_architectur
     assert!(text.contains("'arm64'"));
     assert!(text.contains("python tools/cpu_level.py"));
 }
+
+#[test]
+fn replay_checks_the_shared_library_against_a_baseline_build_before_packing() {
+    let text = workflow();
+    assert!(text.contains("tools/c_archive_replay.py"));
+    assert!(text.contains("target/baseline"));
+    assert!(text.contains("CAN_RUN"));
+    assert!(text.contains("*.txt) continue"));
+}
