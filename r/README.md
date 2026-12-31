@@ -78,7 +78,7 @@ The library is also available for Java: see `java/README.md`.
 
 The Ada library `ricemath_blackhole` in `ada/` has the same function names, settings and errors, without the forms with an uncertainty. See `ada/README.md`.
 
-The Go package in `go/` (module `github.com/ricemath/ricemath-blackhole/go`) has the same function names (in PascalCase), settings and errors. See `go/README.md`.
+The Go package in `go/` (module `ricemath.com/blackhole`) has the same function names (in PascalCase), settings and errors. See `go/README.md`.
 
 ## Release notes
 

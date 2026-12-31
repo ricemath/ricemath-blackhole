@@ -9,7 +9,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/ricemath/ricemath-blackhole/go/internal/fixture"
+	"ricemath.com/blackhole/internal/fixture"
 )
 
 var coverageModules = []string{"kerr", "accretion", "binary", "gw", "orbit", "remnant", "subgrid", "tde", "winds"}

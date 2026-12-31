@@ -1,0 +1,1 @@
+- Go module path is `ricemath.com/blackhole`; the Go package comment is in `go/doc.go`; the Ada crate lists its maintainer (`ada/alire.toml`). A test reads these names.
