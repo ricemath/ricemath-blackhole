@@ -31,8 +31,8 @@ fn go_forms_stay_current_when_the_c_header_has_number_forms() {
         "{}",
         String::from_utf8_lossy(&run.stderr)
     );
-    let source = fs::read_to_string(root.join("go/forms_gen.go"))
-        .expect("generated Go forms can be read");
+    let source =
+        fs::read_to_string(root.join("go/forms_gen.go")).expect("generated Go forms can be read");
     assert!(source.contains("func PeakFallbackEddingtonRatio("));
     assert!(source.contains("func PeakFallbackEddingtonRatioU("));
     assert!(source.contains("func PeakFallbackEddingtonRatioPropagate("));
