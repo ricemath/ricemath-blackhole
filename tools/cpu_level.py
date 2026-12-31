@@ -2,13 +2,15 @@
 
 import ctypes
 import sys
+from pathlib import Path
 
 V3 = {"avx2", "bmi1", "bmi2", "fma", "movbe", "abm"}
 V4 = V3 | {"avx512f", "avx512bw", "avx512cd", "avx512dq", "avx512vl"}
 
 
-def linux_flags():
-    with open("/proc/cpuinfo", encoding="utf-8") as f:
+def linux_flags() -> set[str]:
+    """Return the processor flags that Linux lists."""
+    with Path("/proc/cpuinfo").open(encoding="utf-8") as f:
         for line in f:
             if line.startswith("flags"):
                 flags = set(line.split(":", 1)[1].split())
@@ -18,7 +20,8 @@ def linux_flags():
     return set()
 
 
-def windows_flags():
+def windows_flags() -> set[str]:
+    """Return the level flags that Windows reports."""
     present = ctypes.windll.kernel32.IsProcessorFeaturePresent
     flags = set()
     if present(40):  # PF_AVX2_INSTRUCTIONS_AVAILABLE
@@ -28,7 +31,8 @@ def windows_flags():
     return flags
 
 
-def main():
+def main() -> int:
+    """Return 0 when the level can run here, 1 when not, 2 for a wrong argument."""
     level = sys.argv[1] if len(sys.argv) > 1 else ""
     need = {"x86-64-v3": V3, "x86-64-v4": V4}.get(level)
     if need is None:
