@@ -37,7 +37,9 @@ fn go_module_and_ada_fields_have_their_final_names() {
 
     let alire = read(root, "ada/alire.toml");
     assert!(
-        alire.lines().any(|line| line == r#"authors = ["Kevin J. Rice"]"#),
+        alire
+            .lines()
+            .any(|line| line == r#"authors = ["Kevin J. Rice"]"#),
         "ada/alire.toml must have the authors line"
     );
     assert!(
