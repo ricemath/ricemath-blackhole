@@ -44,3 +44,5 @@ C# is the current full-gate step; earlier sandbox fixes are in place for Ada and
 Waiting for the final rerun to finish C# and proceed through the remaining cached checks. The working tree still contains only the authorized assistant-task changes.
 C# and Go passed in the final rerun; Java and Ada are next. Full gate completion is the only remaining acceptance check.
 Final rerun passed Java, all 29 Ada tests, Kotlin, and PHP. Swift is now running with the previously verified writable-cache wrapper.
+Swift and Visual Basic passed in the full gate. Repository basics passed; the final shared language lint and assistant/page checks are running.
+Final: all five acceptance criteria passed. Full tools/gate.sh exited 0 with final line GATE GREEN, using writable Ada runtime and Swift tool-cache directories. Only authorized assistant-task files differ from the base; no source-library changes, publication, or git writes were made.
