@@ -1,0 +1,1 @@
+- Add plain-language topics, linked definitions, call-order guidance and accessible SVG call maps to the functions page.
