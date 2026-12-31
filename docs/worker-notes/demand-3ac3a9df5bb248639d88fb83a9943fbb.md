@@ -12,3 +12,4 @@ Gate Python suite passed all 35 tests and reported 100% type completeness; WebAs
 Full gate continues through remaining language checks; waiting for its final status.
 Full gate continues through remaining language checks; waiting for its final status.
 Full gate stopped at Swift: sandbox denied user cache/configuration writes, and Swift gate rejects those warnings. All preceding tests passed. Checking supported Swift cache options before rerunning.
+Final validation window: rerunning the unchanged full gate with supported Swift cache/config/security paths redirected to /tmp by a temporary launcher; no repository gate changes or check suppression.
