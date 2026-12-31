@@ -3,43 +3,14 @@
 //! the reference files of these modules are replayed through the exports; each function has an invalid
 //! input; a changed setting changes the result of a `_with` call as in Rust; the header lists each
 //! public plain and `_with` function (the left-out forms are named with the reason).
-#![expect(
-    clippy::assert_is_empty,
-    reason = "the assertion reports the number of missing exported forms"
-)]
-#![expect(
-    clippy::borrow_as_ptr,
-    reason = "C exports receive pointers to live local inputs and output values"
-)]
-#![expect(
-    clippy::doc_markdown,
-    reason = "the test descriptions name C and Rust types in plain prose"
-)]
-#![expect(
-    clippy::indexing_slicing,
-    reason = "fixture columns and caller-owned buffers have lengths checked by the test"
-)]
-#![expect(
-    clippy::multiple_unsafe_ops_per_block,
-    reason = "each grouped C call uses the same live settings block and output buffers"
-)]
-#![expect(
-    clippy::too_many_lines,
-    reason = "the replay groups each exported form with its input and status assertions"
-)]
-#![expect(
-    clippy::undocumented_unsafe_blocks,
-    reason = "the grouped assertions use live caller-owned buffers described by the enclosing test"
-)]
-#![expect(
-    clippy::unwrap_used,
-    reason = "invalid fixture data or an unsuccessful reference call must fail the replay"
-)]
 // The tests call the exports as a C caller does.
 #![expect(
     unsafe_code,
     reason = "the tests must call unsafe C exports with caller-owned buffers"
 )]
+
+#[macro_use]
+mod support;
 
 use core::ptr::null_mut;
 use ricemath_blackhole::{
@@ -67,7 +38,7 @@ macro_rules! plain {
             n: [$($i),+].len(),
             rust_plain: |x| $m::$f($(x[$i]),+),
             // SAFETY: the pointers are valid locals of the test.
-            c_plain: |x, out, d| unsafe { $c($(x[$i],)+ out, d) },
+            c_plain: |x, out, d| { $c($(x[$i],)+ out, d) },
             with: None,
         }
     };
@@ -80,18 +51,17 @@ macro_rules! both {
             n: [$($i),+].len(),
             rust_plain: |x| $m::$f($(x[$i]),+),
             // SAFETY: the pointers are valid locals of the test.
-            c_plain: |x, out, d| unsafe { $c($(x[$i],)+ out, d) },
+            c_plain: |x, out, d| { $c($(x[$i],)+ out, d) },
             with: Some((
                 |s, x| $m::$fw(s, $(x[$i]),+),
                 // SAFETY: the pointers are valid locals of the test.
-                |s, x, out, d| unsafe { $cw(s, $(x[$i],)+ out, d) },
+                |s, x, out, d| { $cw(s, $(x[$i],)+ out, d) },
             )),
         }
     };
 }
 
-fn table() -> Vec<Entry> {
-    vec![
+const TABLE: &[Entry] = &[
         both!(
             kerr,
             gravitational_radius,
@@ -530,10 +500,9 @@ fn table() -> Vec<Entry> {
             rm_blackhole_orbit_shapiro_delay_s_with,
             (0, 1, 2, 3, 4)
         ),
-    ]
-}
+    ];
 
-const SENTINEL: f64 = -12345.678;
+const SENTINEL: f64 = -12_345.678;
 
 /// A block of the caller (16 byte alignment, big enough).
 struct Block(Vec<u128>);
@@ -542,11 +511,11 @@ impl Block {
     fn new() -> Self {
         let mut size = 0usize;
         // SAFETY: the pointer is a valid local.
-        assert_eq!(unsafe { rm_blackhole_settings_size(&mut size) }, 0);
+        assert_eq!({ c_call!(rm_blackhole_settings_size(&raw mut size)) }, 0);
         let mut b = Block(vec![0; size.div_ceil(16)]);
         // SAFETY: the block has the size and a sufficient alignment.
         assert_eq!(
-            unsafe { rm_blackhole_settings_default(b.ptr(), null_mut()) },
+            { c_call!(rm_blackhole_settings_default(b.ptr(), null_mut())) },
             0
         );
         b
@@ -567,7 +536,7 @@ fn expect(r: Result<f64, Error>) -> (i32, Option<u64>) {
 /// The status and the output of a C call (the output is the sentinel after an error).
 fn run_c(call: impl FnOnce(*mut f64) -> i32) -> (i32, u64) {
     let mut out = SENTINEL;
-    let st = call(&mut out);
+    let st = call(&raw mut out);
     (st, out.to_bits())
 }
 
@@ -593,7 +562,7 @@ fn rows(data: &str) -> Vec<(String, Vec<f64>)> {
 fn rows_n(data: &str, default_n: usize) -> Vec<(String, Vec<f64>)> {
     let mut lines = data.lines();
     // Some files have no header line: a fixed number of input columns. The others have a header.
-    let first = data.lines().next().unwrap();
+    let first = data.lines().next().expect("fixture data and reference calls are valid");
     let n_in = if first.starts_with("function\t") {
         lines.next();
         first.split('\t').filter(|h| h.starts_with("in")).count()
@@ -602,13 +571,13 @@ fn rows_n(data: &str, default_n: usize) -> Vec<(String, Vec<f64>)> {
     };
     lines
         .map(|l| {
-            let c: Vec<&str> = l.split('\t').collect();
-            let x = c[1..=n_in]
-                .iter()
+            let mut c = l.split('\t');
+            let name = c.next().expect("a fixture row has a name");
+            let x = c.take(n_in)
                 .filter(|t| !t.is_empty())
-                .map(|t| t.parse::<f64>().unwrap())
+                .map(|t| t.parse::<f64>().expect("fixture data and reference calls are valid"))
                 .collect();
-            (c[0].to_string(), x)
+            (name.to_string(), x)
         })
         .collect()
 }
@@ -653,22 +622,22 @@ fn the_quasinormal_mode_calls_replay_with_the_bits_of_the_rust_calls() {
             check_same(
                 &key,
                 rust,
-                run_c(|o| unsafe {
-                    rm_blackhole_remnant_qnm_frequency_hz(
+                run_c(|o| {
+                    c_call!(rm_blackhole_remnant_qnm_frequency_hz(
                         k.as_ptr(),
                         k.len(),
                         x[0],
                         x[1],
                         o,
                         null_mut(),
-                    )
+                    ))
                 }),
             );
             check_same(
                 &key,
                 remnant::qnm_frequency_hz_with(&Settings::DEFAULT, &mode, x[0], x[1]),
-                run_c(|o| unsafe {
-                    rm_blackhole_remnant_qnm_frequency_hz_with(
+                run_c(|o| {
+                    c_call!(rm_blackhole_remnant_qnm_frequency_hz_with(
                         p,
                         k.as_ptr(),
                         k.len(),
@@ -676,21 +645,21 @@ fn the_quasinormal_mode_calls_replay_with_the_bits_of_the_rust_calls() {
                         x[1],
                         o,
                         null_mut(),
-                    )
+                    ))
                 }),
             );
         } else {
             check_same(
                 &key,
                 remnant::qnm_quality_factor(&mode, x[0]),
-                run_c(|o| unsafe {
-                    rm_blackhole_remnant_qnm_quality_factor(
+                run_c(|o| {
+                    c_call!(rm_blackhole_remnant_qnm_quality_factor(
                         k.as_ptr(),
                         k.len(),
                         x[0],
                         o,
                         null_mut(),
-                    )
+                    ))
                 }),
             );
         }
@@ -706,14 +675,14 @@ fn the_quasinormal_mode_calls_have_invalid_inputs_and_a_wrong_key_gives_the_unkn
     let good = b"berti06_l2_m2_n0";
     let bad = b"no_such_mode";
     // SAFETY (all calls below): the keys are valid text and the pointers are valid locals.
-    unsafe {
+    {
         // A wrong key: the status of an unknown set, and `out` stays.
         let c = run_c(|o| {
-            rm_blackhole_remnant_qnm_frequency_hz(bad.as_ptr(), bad.len(), 10.0, 0.5, o, null_mut())
+            c_call!(rm_blackhole_remnant_qnm_frequency_hz(bad.as_ptr(), bad.len(), 10.0, 0.5, o, null_mut()))
         });
         assert_eq!(c, (RM_BLACKHOLE_CONFIG_UNKNOWN_SET, SENTINEL.to_bits()));
         let c = run_c(|o| {
-            rm_blackhole_remnant_qnm_frequency_hz_with(
+            c_call!(rm_blackhole_remnant_qnm_frequency_hz_with(
                 p,
                 bad.as_ptr(),
                 bad.len(),
@@ -721,51 +690,51 @@ fn the_quasinormal_mode_calls_have_invalid_inputs_and_a_wrong_key_gives_the_unkn
                 0.5,
                 o,
                 null_mut(),
-            )
+            ))
         });
         assert_eq!(c, (RM_BLACKHOLE_CONFIG_UNKNOWN_SET, SENTINEL.to_bits()));
         let c = run_c(|o| {
-            rm_blackhole_remnant_qnm_quality_factor(bad.as_ptr(), bad.len(), 0.5, o, null_mut())
+            c_call!(rm_blackhole_remnant_qnm_quality_factor(bad.as_ptr(), bad.len(), 0.5, o, null_mut()))
         });
         assert_eq!(c, (RM_BLACKHOLE_CONFIG_UNKNOWN_SET, SENTINEL.to_bits()));
         // A NaN input, a null key and a null output.
         let c = run_c(|o| {
-            rm_blackhole_remnant_qnm_frequency_hz(
+            c_call!(rm_blackhole_remnant_qnm_frequency_hz(
                 good.as_ptr(),
                 good.len(),
                 f64::NAN,
                 0.5,
                 o,
                 null_mut(),
-            )
+            ))
         });
         assert_ne!(c.0, 0);
         assert_eq!(c.1, SENTINEL.to_bits());
         let c = run_c(|o| {
-            rm_blackhole_remnant_qnm_quality_factor(
+            c_call!(rm_blackhole_remnant_qnm_quality_factor(
                 good.as_ptr(),
                 good.len(),
                 f64::NAN,
                 o,
                 null_mut(),
-            )
+            ))
         });
         assert_ne!(c.0, 0);
         let c = run_c(|o| {
-            rm_blackhole_remnant_qnm_quality_factor(core::ptr::null(), 0, 0.5, o, null_mut())
+            c_call!(rm_blackhole_remnant_qnm_quality_factor(core::ptr::null(), 0, 0.5, o, null_mut()))
         });
         assert_eq!(c.0, RM_BLACKHOLE_NULL_POINTER);
-        let st = rm_blackhole_remnant_qnm_frequency_hz(
+        let st = c_call!(rm_blackhole_remnant_qnm_frequency_hz(
             good.as_ptr(),
             good.len(),
             10.0,
             0.5,
             null_mut(),
             null_mut(),
-        );
+        ));
         assert_eq!(st, RM_BLACKHOLE_NULL_POINTER);
         let c = run_c(|o| {
-            rm_blackhole_remnant_qnm_frequency_hz_with(
+            c_call!(rm_blackhole_remnant_qnm_frequency_hz_with(
                 core::ptr::null(),
                 good.as_ptr(),
                 good.len(),
@@ -773,7 +742,7 @@ fn the_quasinormal_mode_calls_have_invalid_inputs_and_a_wrong_key_gives_the_unkn
                 0.5,
                 o,
                 null_mut(),
-            )
+            ))
         });
         assert_eq!(c.0, RM_BLACKHOLE_NULL_POINTER);
     }
@@ -783,21 +752,21 @@ fn the_quasinormal_mode_calls_have_invalid_inputs_and_a_wrong_key_gives_the_unkn
 fn a_changed_constant_changes_the_quasinormal_frequency_as_in_rust() {
     let mut block = Block::new();
     let key = "constants.speed_of_light";
-    let m = Settings::DEFAULT.get(key).unwrap();
-    let new = Measured::new(m.value() * 1.01, m.std_dev()).unwrap();
+    let m = Settings::DEFAULT.get(key).expect("fixture data and reference calls are valid");
+    let new = Measured::new(m.value() * 1.01, m.std_dev()).expect("fixture data and reference calls are valid");
     let mut s = Settings::DEFAULT;
-    s.set(key, new).unwrap();
+    s.set(key, new).expect("fixture data and reference calls are valid");
     // SAFETY: valid block and key.
     assert_eq!(
-        unsafe {
-            rm_blackhole_settings_set(
+        {
+            c_call!(rm_blackhole_settings_set(
                 block.ptr(),
                 key.as_ptr(),
                 key.len(),
                 new.value(),
                 new.std_dev(),
                 null_mut(),
-            )
+            ))
         },
         0
     );
@@ -806,8 +775,8 @@ fn a_changed_constant_changes_the_quasinormal_frequency_as_in_rust() {
     let mode = ricemath_blackhole::QuasinormalMode::BERTI06_L2_M2_N0;
     let c = run_c(|o| {
         // SAFETY: valid key and pointers.
-        unsafe {
-            rm_blackhole_remnant_qnm_frequency_hz_with(
+        {
+            c_call!(rm_blackhole_remnant_qnm_frequency_hz_with(
                 p,
                 k.as_ptr(),
                 k.len(),
@@ -815,22 +784,22 @@ fn a_changed_constant_changes_the_quasinormal_frequency_as_in_rust() {
                 0.5,
                 o,
                 null_mut(),
-            )
+            ))
         }
     });
     let changed = remnant::qnm_frequency_hz_with(&s, &mode, 10.0, 0.5);
     check_same("changed c", changed, c);
     assert_ne!(
-        changed.unwrap().to_bits(),
+        changed.expect("fixture data and reference calls are valid").to_bits(),
         remnant::qnm_frequency_hz(&mode, 10.0, 0.5)
-            .unwrap()
+            .expect("fixture data and reference calls are valid")
             .to_bits()
     );
 }
 
 #[test]
 fn the_reference_files_replay_with_the_bits_of_the_rust_calls() {
-    let t = table();
+    let t = TABLE;
     let mut block = Block::new();
     let mut count = 0;
     for (name, x) in all_rows() {
@@ -866,9 +835,9 @@ fn the_reference_files_replay_with_the_bits_of_the_rust_calls() {
 
 #[test]
 fn each_function_has_one_invalid_input_and_keeps_its_output() {
-    let t = table();
+    let t = TABLE;
     let mut block = Block::new();
-    for e in &t {
+    for e in t {
         let mut x = vec![1.0; e.n];
         x[0] = f64::NAN;
         let rust = (e.rust_plain)(&x);
@@ -883,7 +852,7 @@ fn each_function_has_one_invalid_input_and_keeps_its_output() {
             start: 0,
             end: 0,
         };
-        let c = run_c(|o| (e.c_plain)(&x, o, &mut d));
+        let c = run_c(|o| (e.c_plain)(&x, o, &raw mut d));
         check_same(e.name, rust, c);
         assert_ne!(c.0, 0);
         assert_eq!(d.kind, c.0, "{}: detail", e.name);
@@ -908,7 +877,7 @@ fn each_function_has_one_invalid_input_and_keeps_its_output() {
 
 #[test]
 fn a_changed_setting_changes_a_with_call_as_in_rust() {
-    let t = table();
+    let t = TABLE;
     // For each function: the first reference row that is valid.
     let data = all_rows();
     // The keys of the plain fields, and the fields of the calibration sets and of the constants.
@@ -966,7 +935,7 @@ fn a_changed_setting_changes_a_with_call_as_in_rust() {
         keys.push(k.to_string());
     }
     let mut tested = 0;
-    for e in &t {
+    for e in t {
         let Some((rw, cw)) = &e.with else { continue };
         let x = data
             .iter()
@@ -974,7 +943,7 @@ fn a_changed_setting_changes_a_with_call_as_in_rust() {
             .map(|(_, x)| x)
             .find(|x| (e.rust_plain)(x).is_ok_and(|v| v.is_finite() && v != 0.0))
             .unwrap_or_else(|| panic!("{}: no valid row", e.name));
-        let base = rw(&Settings::DEFAULT, x).unwrap();
+        let base = rw(&Settings::DEFAULT, x).expect("fixture data and reference calls are valid");
         let mut changed = 0;
         for key in keys.iter().map(String::as_str) {
             let Some(m) = Settings::DEFAULT.get(key) else {
@@ -988,7 +957,7 @@ fn a_changed_setting_changes_a_with_call_as_in_rust() {
             let mut new = m;
             let mut rust_set = s.set(key, m);
             for f in [1.01, 1.0001, 0.9999] {
-                new = Measured::new(m.value() * f, m.std_dev()).unwrap();
+                new = Measured::new(m.value() * f, m.std_dev()).expect("fixture data and reference calls are valid");
                 rust_set = s.set(key, new);
                 if rust_set.is_ok() {
                     break;
@@ -996,15 +965,15 @@ fn a_changed_setting_changes_a_with_call_as_in_rust() {
             }
             let mut block = Block::new();
             // SAFETY: valid block and key.
-            let c_set = unsafe {
-                rm_blackhole_settings_set(
+            let c_set = {
+                c_call!(rm_blackhole_settings_set(
                     block.ptr(),
                     key.as_ptr(),
                     key.len(),
                     new.value(),
                     new.std_dev(),
                     null_mut(),
-                )
+                ))
             };
             assert_eq!(rust_set.is_ok(), c_set == 0, "{key}");
             if rust_set.is_err() {
@@ -1029,7 +998,7 @@ fn a_changed_setting_changes_a_with_call_as_in_rust() {
 
 /// Forms that this header leaves out, with the reason. Each other public function of the four modules
 /// has an export.
-/// The forms `_u` and `_propagate` have their own exports; capi/tests/uncertain_calls.rs checks them.
+/// The forms `_u` and `_propagate` have their own exports; `capi/tests/uncertain_calls.rs` checks them.
 const LEFT_OUT_SUFFIXES: [(&str, &str); 2] = [
     (
         "_u",
@@ -1061,7 +1030,7 @@ fn the_header_has_each_public_plain_and_with_function() {
         let mut names: Vec<String> = src
             .lines()
             .filter_map(|l| l.strip_prefix("pub fn "))
-            .map(|l| l.split(['(', '<']).next().unwrap().to_string())
+            .map(|l| l.split(['(', '<']).next().expect("fixture data and reference calls are valid").to_string())
             .collect();
         for l in src.lines() {
             let l = l.trim();
@@ -1100,15 +1069,15 @@ fn the_unknown_set_key_gives_its_status() {
     let mut block = Block::new();
     let (k, v) = ("constants", "no_such_set");
     // SAFETY: valid block and texts.
-    let st = unsafe {
-        rm_blackhole_settings_set_named(
+    let st = {
+        c_call!(rm_blackhole_settings_set_named(
             block.ptr(),
             k.as_ptr(),
             k.len(),
             v.as_ptr(),
             v.len(),
             null_mut(),
-        )
+        ))
     };
     assert_eq!(st, RM_BLACKHOLE_CONFIG_UNKNOWN_SET);
 }
