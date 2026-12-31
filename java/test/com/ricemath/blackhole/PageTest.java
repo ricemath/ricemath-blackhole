@@ -30,9 +30,15 @@ public final class PageTest {
         Process compile = new ProcessBuilder(javac, "--release", "22", "-cp", classes, "-d", dir.toString(),
             dir.resolve("Example.java").toString()).inheritIO().start();
         Check.require(compile.waitFor() == 0, "the example does not compile");
-        Process run = new ProcessBuilder(javaBin, "--enable-native-access=ALL-UNNAMED",
-            "-Dricemath.blackhole.lib=" + System.getProperty("ricemath.blackhole.lib"),
-            "-cp", classes + java.io.File.pathSeparator + dir, "Example").redirectErrorStream(true).start();
+        java.util.List<String> command = new java.util.ArrayList<>();
+        command.add(javaBin);
+        command.add("--enable-native-access=ALL-UNNAMED");
+        String library = System.getProperty("ricemath.blackhole.lib");
+        if (library != null) {
+            command.add("-Dricemath.blackhole.lib=" + library);
+        }
+        command.addAll(java.util.List.of("-cp", classes + java.io.File.pathSeparator + dir, "Example"));
+        Process run = new ProcessBuilder(command).redirectErrorStream(true).start();
         String got = new String(run.getInputStream().readAllBytes(), java.nio.charset.StandardCharsets.UTF_8);
         Check.require(run.waitFor() == 0, "the example fails: " + got);
         Check.require(got.equals(output.group(1)), "the output differs from the page:\n" + got);
