@@ -75,6 +75,15 @@ fn above_photon(spin: f64, radius_rg: f64) -> Result<(), Error> {
     }
 }
 
+/// A result that overflowed or is NaN is an error that names the argument to check.
+fn finite(value: f64, argument: &'static str) -> Result<f64, Error> {
+    if value.is_finite() {
+        Ok(value)
+    } else {
+        Err(Error::NotFinite { argument })
+    }
+}
+
 fn gm_of(settings: &Settings, mass_msun: f64) -> f64 {
     settings.constants.solar_mass_parameter.value() * mass_msun
 }
@@ -562,7 +571,7 @@ fn energy_raw(a: f64, r: f64) -> f64 {
 /// Kind: derived; the method section gives the source or the derivation.
 pub fn orbit_specific_energy(spin: f64, radius_rg: f64) -> Result<f64, Error> {
     above_photon(spin, radius_rg)?;
-    Ok(energy_raw(spin, radius_rg))
+    finite(energy_raw(spin, radius_rg), "radius_rg")
 }
 
 fn d_energy(a: f64, r: f64) -> [f64; 2] {
@@ -761,7 +770,7 @@ pub fn orbital_frequency_hz_with(
 ) -> Result<f64, Error> {
     mass_ok(mass_msun)?;
     above_photon(spin, radius_rg)?;
-    Ok(orbital_raw(settings, mass_msun, spin, radius_rg))
+    finite(orbital_raw(settings, mass_msun, spin, radius_rg), "mass_msun")
 }
 
 fn d_orbital(s: &Settings, m: f64, a: f64, r: f64) -> [f64; 3] {
@@ -884,7 +893,7 @@ pub fn radial_epicyclic_frequency_hz_with(
         return Ok(0.0);
     }
     let q = radial_q(spin, radius_rg).max(0.0);
-    Ok(orbital_raw(settings, mass_msun, spin, radius_rg) * sqrt(q))
+    finite(orbital_raw(settings, mass_msun, spin, radius_rg) * sqrt(q), "mass_msun")
 }
 
 fn d_radial(s: &Settings, m: f64, a: f64, r: f64, v: f64) -> [f64; 3] {
@@ -1011,7 +1020,7 @@ pub fn vertical_epicyclic_frequency_hz_with(
     mass_ok(mass_msun)?;
     above_photon(spin, radius_rg)?;
     let q = vertical_q(spin, radius_rg).max(0.0);
-    Ok(orbital_raw(settings, mass_msun, spin, radius_rg) * sqrt(q))
+    finite(orbital_raw(settings, mass_msun, spin, radius_rg) * sqrt(q), "mass_msun")
 }
 
 fn d_vertical(s: &Settings, m: f64, a: f64, r: f64, v: f64) -> [f64; 3] {
