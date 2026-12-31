@@ -137,14 +137,14 @@ fn accretion_eddington_accretion_rate_msun_yr_ratio_example() {
         let before = out;
         let status = rm_blackhole_accretion_eddington_accretion_rate_msun_yr_ratio(
             RmRatio {
-                num: 100000000,
+                num: 100_000_000,
                 den: 1,
             },
             &mut out,
             null_mut(),
         );
         match ricemath_blackhole::accretion::eddington_accretion_rate_msun_yr_ratio((
-            100000000_i64,
+            100_000_000_i64,
             1_i64,
         )) {
             Ok(value) => {
@@ -159,7 +159,7 @@ fn accretion_eddington_accretion_rate_msun_yr_ratio_example() {
         assert_eq!(
             rm_blackhole_accretion_eddington_accretion_rate_msun_yr_ratio(
                 RmRatio {
-                    num: 100000000,
+                    num: 100_000_000,
                     den: 1
                 },
                 null_mut(),
@@ -179,11 +179,12 @@ fn accretion_eddington_accretion_rate_msun_yr_i64_example() {
         let mut out = 0.0_f64;
         let before = out;
         let status = rm_blackhole_accretion_eddington_accretion_rate_msun_yr_i64(
-            100000000_i64,
+            100_000_000_i64,
             &mut out,
             null_mut(),
         );
-        match ricemath_blackhole::accretion::eddington_accretion_rate_msun_yr_ratio(100000000_i64) {
+        match ricemath_blackhole::accretion::eddington_accretion_rate_msun_yr_ratio(100_000_000_i64)
+        {
             Ok(value) => {
                 assert_eq!(status, 0);
                 assert_eq!(out, value);
@@ -195,7 +196,7 @@ fn accretion_eddington_accretion_rate_msun_yr_i64_example() {
         }
         assert_eq!(
             rm_blackhole_accretion_eddington_accretion_rate_msun_yr_i64(
-                100000000_i64,
+                100_000_000_i64,
                 null_mut(),
                 null_mut()
             ),
@@ -258,7 +259,7 @@ fn accretion_thin_disc_flux_ratio_example() {
             RmRatio { num: 10, den: 1 },
             RmRatio {
                 num: 1,
-                den: 100000000,
+                den: 100_000_000,
             },
             RmRatio { num: 6, den: 1 },
             RmRatio { num: 6, den: 1 },
@@ -267,7 +268,7 @@ fn accretion_thin_disc_flux_ratio_example() {
         );
         match ricemath_blackhole::accretion::thin_disc_flux_ratio(
             (10_i64, 1_i64),
-            (1_i64, 100000000_i64),
+            (1_i64, 100_000_000_i64),
             (6_i64, 1_i64),
             (6_i64, 1_i64),
         ) {
@@ -285,7 +286,7 @@ fn accretion_thin_disc_flux_ratio_example() {
                 RmRatio { num: 10, den: 1 },
                 RmRatio {
                     num: 1,
-                    den: 100000000
+                    den: 100_000_000
                 },
                 RmRatio { num: 6, den: 1 },
                 RmRatio { num: 6, den: 1 },
@@ -391,7 +392,7 @@ fn accretion_thin_disc_temperature_ratio_example() {
             RmRatio { num: 10, den: 1 },
             RmRatio {
                 num: 1,
-                den: 100000000,
+                den: 100_000_000,
             },
             RmRatio { num: 6, den: 1 },
             RmRatio { num: 6, den: 1 },
@@ -400,7 +401,7 @@ fn accretion_thin_disc_temperature_ratio_example() {
         );
         match ricemath_blackhole::accretion::thin_disc_temperature_ratio(
             (10_i64, 1_i64),
-            (1_i64, 100000000_i64),
+            (1_i64, 100_000_000_i64),
             (6_i64, 1_i64),
             (6_i64, 1_i64),
         ) {
@@ -418,7 +419,7 @@ fn accretion_thin_disc_temperature_ratio_example() {
                 RmRatio { num: 10, den: 1 },
                 RmRatio {
                     num: 1,
-                    den: 100000000
+                    den: 100_000_000
                 },
                 RmRatio { num: 6, den: 1 },
                 RmRatio { num: 6, den: 1 },
@@ -652,19 +653,22 @@ fn accretion_toomre_q_gas_ratio_example() {
         let mut out = 0.0_f64;
         let before = out;
         let status = rm_blackhole_accretion_toomre_q_gas_ratio(
-            RmRatio { num: 10000, den: 1 },
+            RmRatio {
+                num: 10_000,
+                den: 1,
+            },
             RmRatio {
                 num: 1,
-                den: 10000000000,
+                den: 10_000_000_000,
             },
-            RmRatio { num: 1000, den: 1 },
+            RmRatio { num: 1_000, den: 1 },
             &mut out,
             null_mut(),
         );
         match ricemath_blackhole::accretion::toomre_q_gas_ratio(
-            (10000_i64, 1_i64),
-            (1_i64, 10000000000_i64),
-            (1000_i64, 1_i64),
+            (10_000_i64, 1_i64),
+            (1_i64, 10_000_000_000_i64),
+            (1_000_i64, 1_i64),
         ) {
             Ok(value) => {
                 assert_eq!(status, 0);
@@ -677,12 +681,15 @@ fn accretion_toomre_q_gas_ratio_example() {
         }
         assert_eq!(
             rm_blackhole_accretion_toomre_q_gas_ratio(
-                RmRatio { num: 10000, den: 1 },
+                RmRatio {
+                    num: 10_000,
+                    den: 1
+                },
                 RmRatio {
                     num: 1,
-                    den: 10000000000
+                    den: 10_000_000_000
                 },
-                RmRatio { num: 1000, den: 1 },
+                RmRatio { num: 1_000, den: 1 },
                 null_mut(),
                 null_mut()
             ),
@@ -700,13 +707,13 @@ fn accretion_toomre_q_gas_i64_example() {
         let mut out = 0.0_f64;
         let before = out;
         let status = rm_blackhole_accretion_toomre_q_gas_i64(
-            10000_i64,
+            10_000_i64,
             0_i64,
-            1000_i64,
+            1_000_i64,
             &mut out,
             null_mut(),
         );
-        match ricemath_blackhole::accretion::toomre_q_gas_ratio(10000_i64, 0_i64, 1000_i64) {
+        match ricemath_blackhole::accretion::toomre_q_gas_ratio(10_000_i64, 0_i64, 1_000_i64) {
             Ok(value) => {
                 assert_eq!(status, 0);
                 assert_eq!(out, value);
@@ -718,9 +725,9 @@ fn accretion_toomre_q_gas_i64_example() {
         }
         assert_eq!(
             rm_blackhole_accretion_toomre_q_gas_i64(
-                10000_i64,
+                10_000_i64,
                 0_i64,
-                1000_i64,
+                1_000_i64,
                 null_mut(),
                 null_mut()
             ),
@@ -775,19 +782,19 @@ fn accretion_bondi_radius_ratio_example() {
         let before = out;
         let status = rm_blackhole_accretion_bondi_radius_ratio(
             RmRatio {
-                num: 1000000,
+                num: 1_000_000,
                 den: 1,
             },
             RmRatio {
-                num: 100000,
+                num: 100_000,
                 den: 1,
             },
             &mut out,
             null_mut(),
         );
         match ricemath_blackhole::accretion::bondi_radius_ratio(
-            (1000000_i64, 1_i64),
-            (100000_i64, 1_i64),
+            (1_000_000_i64, 1_i64),
+            (100_000_i64, 1_i64),
         ) {
             Ok(value) => {
                 assert_eq!(status, 0);
@@ -801,11 +808,11 @@ fn accretion_bondi_radius_ratio_example() {
         assert_eq!(
             rm_blackhole_accretion_bondi_radius_ratio(
                 RmRatio {
-                    num: 1000000,
+                    num: 1_000_000,
                     den: 1
                 },
                 RmRatio {
-                    num: 100000,
+                    num: 100_000,
                     den: 1
                 },
                 null_mut(),
@@ -824,9 +831,13 @@ fn accretion_bondi_radius_i64_example() {
         assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
         let mut out = 0.0_f64;
         let before = out;
-        let status =
-            rm_blackhole_accretion_bondi_radius_i64(1000000_i64, 100000_i64, &mut out, null_mut());
-        match ricemath_blackhole::accretion::bondi_radius_ratio(1000000_i64, 100000_i64) {
+        let status = rm_blackhole_accretion_bondi_radius_i64(
+            1_000_000_i64,
+            100_000_i64,
+            &mut out,
+            null_mut(),
+        );
+        match ricemath_blackhole::accretion::bondi_radius_ratio(1_000_000_i64, 100_000_i64) {
             Ok(value) => {
                 assert_eq!(status, 0);
                 assert_eq!(out, value);
@@ -838,8 +849,8 @@ fn accretion_bondi_radius_i64_example() {
         }
         assert_eq!(
             rm_blackhole_accretion_bondi_radius_i64(
-                1000000_i64,
-                100000_i64,
+                1_000_000_i64,
+                100_000_i64,
                 null_mut(),
                 null_mut()
             ),
@@ -989,15 +1000,15 @@ fn accretion_bondi_accretion_rate_msun_yr_ratio_example() {
         let before = out;
         let status = rm_blackhole_accretion_bondi_accretion_rate_msun_yr_ratio(
             RmRatio {
-                num: 1000000,
+                num: 1_000_000,
                 den: 1,
             },
             RmRatio {
                 num: 1,
-                den: 1000000000000000000,
+                den: 1_000_000_000_000_000_000,
             },
             RmRatio {
-                num: 100000,
+                num: 100_000,
                 den: 1,
             },
             RmRatio { num: 1, den: 1 },
@@ -1005,9 +1016,9 @@ fn accretion_bondi_accretion_rate_msun_yr_ratio_example() {
             null_mut(),
         );
         match ricemath_blackhole::accretion::bondi_accretion_rate_msun_yr_ratio(
-            (1000000_i64, 1_i64),
-            (1_i64, 1000000000000000000_i64),
-            (100000_i64, 1_i64),
+            (1_000_000_i64, 1_i64),
+            (1_i64, 1_000_000_000_000_000_000_i64),
+            (100_000_i64, 1_i64),
             (1_i64, 1_i64),
         ) {
             Ok(value) => {
@@ -1022,15 +1033,15 @@ fn accretion_bondi_accretion_rate_msun_yr_ratio_example() {
         assert_eq!(
             rm_blackhole_accretion_bondi_accretion_rate_msun_yr_ratio(
                 RmRatio {
-                    num: 1000000,
+                    num: 1_000_000,
                     den: 1
                 },
                 RmRatio {
                     num: 1,
-                    den: 1000000000000000000
+                    den: 1_000_000_000_000_000_000
                 },
                 RmRatio {
-                    num: 100000,
+                    num: 100_000,
                     den: 1
                 },
                 RmRatio { num: 1, den: 1 },
@@ -1051,17 +1062,17 @@ fn accretion_bondi_accretion_rate_msun_yr_i64_example() {
         let mut out = 0.0_f64;
         let before = out;
         let status = rm_blackhole_accretion_bondi_accretion_rate_msun_yr_i64(
-            1000000_i64,
+            1_000_000_i64,
             0_i64,
-            100000_i64,
+            100_000_i64,
             1_i64,
             &mut out,
             null_mut(),
         );
         match ricemath_blackhole::accretion::bondi_accretion_rate_msun_yr_ratio(
-            1000000_i64,
+            1_000_000_i64,
             0_i64,
-            100000_i64,
+            100_000_i64,
             1_i64,
         ) {
             Ok(value) => {
@@ -1075,9 +1086,9 @@ fn accretion_bondi_accretion_rate_msun_yr_i64_example() {
         }
         assert_eq!(
             rm_blackhole_accretion_bondi_accretion_rate_msun_yr_i64(
-                1000000_i64,
+                1_000_000_i64,
                 0_i64,
-                100000_i64,
+                100_000_i64,
                 1_i64,
                 null_mut(),
                 null_mut()
@@ -1142,15 +1153,15 @@ fn accretion_bondi_hoyle_lyttleton_rate_msun_yr_ratio_example() {
         let before = out;
         let status = rm_blackhole_accretion_bondi_hoyle_lyttleton_rate_msun_yr_ratio(
             RmRatio {
-                num: 1000000,
+                num: 1_000_000,
                 den: 1,
             },
             RmRatio {
                 num: 1,
-                den: 1000000000000000000,
+                den: 1_000_000_000_000_000_000,
             },
             RmRatio {
-                num: 100000,
+                num: 100_000,
                 den: 1,
             },
             RmRatio { num: 0, den: 1 },
@@ -1158,9 +1169,9 @@ fn accretion_bondi_hoyle_lyttleton_rate_msun_yr_ratio_example() {
             null_mut(),
         );
         match ricemath_blackhole::accretion::bondi_hoyle_lyttleton_rate_msun_yr_ratio(
-            (1000000_i64, 1_i64),
-            (1_i64, 1000000000000000000_i64),
-            (100000_i64, 1_i64),
+            (1_000_000_i64, 1_i64),
+            (1_i64, 1_000_000_000_000_000_000_i64),
+            (100_000_i64, 1_i64),
             (0_i64, 1_i64),
         ) {
             Ok(value) => {
@@ -1175,15 +1186,15 @@ fn accretion_bondi_hoyle_lyttleton_rate_msun_yr_ratio_example() {
         assert_eq!(
             rm_blackhole_accretion_bondi_hoyle_lyttleton_rate_msun_yr_ratio(
                 RmRatio {
-                    num: 1000000,
+                    num: 1_000_000,
                     den: 1
                 },
                 RmRatio {
                     num: 1,
-                    den: 1000000000000000000
+                    den: 1_000_000_000_000_000_000
                 },
                 RmRatio {
-                    num: 100000,
+                    num: 100_000,
                     den: 1
                 },
                 RmRatio { num: 0, den: 1 },
@@ -1204,17 +1215,17 @@ fn accretion_bondi_hoyle_lyttleton_rate_msun_yr_i64_example() {
         let mut out = 0.0_f64;
         let before = out;
         let status = rm_blackhole_accretion_bondi_hoyle_lyttleton_rate_msun_yr_i64(
-            1000000_i64,
+            1_000_000_i64,
             0_i64,
-            100000_i64,
+            100_000_i64,
             0_i64,
             &mut out,
             null_mut(),
         );
         match ricemath_blackhole::accretion::bondi_hoyle_lyttleton_rate_msun_yr_ratio(
-            1000000_i64,
+            1_000_000_i64,
             0_i64,
-            100000_i64,
+            100_000_i64,
             0_i64,
         ) {
             Ok(value) => {
@@ -1228,9 +1239,9 @@ fn accretion_bondi_hoyle_lyttleton_rate_msun_yr_i64_example() {
         }
         assert_eq!(
             rm_blackhole_accretion_bondi_hoyle_lyttleton_rate_msun_yr_i64(
-                1000000_i64,
+                1_000_000_i64,
                 0_i64,
-                100000_i64,
+                100_000_i64,
                 0_i64,
                 null_mut(),
                 null_mut()
@@ -1287,19 +1298,19 @@ fn binary_chirp_mass_msun_ratio_example() {
         let before = out;
         let status = rm_blackhole_binary_chirp_mass_msun_ratio(
             RmRatio {
-                num: 100000000,
+                num: 100_000_000,
                 den: 1,
             },
             RmRatio {
-                num: 100000000,
+                num: 100_000_000,
                 den: 1,
             },
             &mut out,
             null_mut(),
         );
         match ricemath_blackhole::binary::chirp_mass_msun_ratio(
-            (100000000_i64, 1_i64),
-            (100000000_i64, 1_i64),
+            (100_000_000_i64, 1_i64),
+            (100_000_000_i64, 1_i64),
         ) {
             Ok(value) => {
                 assert_eq!(status, 0);
@@ -1313,11 +1324,11 @@ fn binary_chirp_mass_msun_ratio_example() {
         assert_eq!(
             rm_blackhole_binary_chirp_mass_msun_ratio(
                 RmRatio {
-                    num: 100000000,
+                    num: 100_000_000,
                     den: 1
                 },
                 RmRatio {
-                    num: 100000000,
+                    num: 100_000_000,
                     den: 1
                 },
                 null_mut(),
@@ -1337,12 +1348,12 @@ fn binary_chirp_mass_msun_i64_example() {
         let mut out = 0.0_f64;
         let before = out;
         let status = rm_blackhole_binary_chirp_mass_msun_i64(
-            100000000_i64,
-            100000000_i64,
+            100_000_000_i64,
+            100_000_000_i64,
             &mut out,
             null_mut(),
         );
-        match ricemath_blackhole::binary::chirp_mass_msun_ratio(100000000_i64, 100000000_i64) {
+        match ricemath_blackhole::binary::chirp_mass_msun_ratio(100_000_000_i64, 100_000_000_i64) {
             Ok(value) => {
                 assert_eq!(status, 0);
                 assert_eq!(out, value);
@@ -1354,8 +1365,8 @@ fn binary_chirp_mass_msun_i64_example() {
         }
         assert_eq!(
             rm_blackhole_binary_chirp_mass_msun_i64(
-                100000000_i64,
-                100000000_i64,
+                100_000_000_i64,
+                100_000_000_i64,
                 null_mut(),
                 null_mut()
             ),
@@ -1506,11 +1517,11 @@ fn binary_merger_time_yr_ratio_example() {
         let before = out;
         let status = rm_blackhole_binary_merger_time_yr_ratio(
             RmRatio {
-                num: 100000000,
+                num: 100_000_000,
                 den: 1,
             },
             RmRatio {
-                num: 100000000,
+                num: 100_000_000,
                 den: 1,
             },
             RmRatio { num: 1, den: 100 },
@@ -1519,8 +1530,8 @@ fn binary_merger_time_yr_ratio_example() {
             null_mut(),
         );
         match ricemath_blackhole::binary::merger_time_yr_ratio(
-            (100000000_i64, 1_i64),
-            (100000000_i64, 1_i64),
+            (100_000_000_i64, 1_i64),
+            (100_000_000_i64, 1_i64),
             (1_i64, 100_i64),
             (0_i64, 1_i64),
         ) {
@@ -1536,11 +1547,11 @@ fn binary_merger_time_yr_ratio_example() {
         assert_eq!(
             rm_blackhole_binary_merger_time_yr_ratio(
                 RmRatio {
-                    num: 100000000,
+                    num: 100_000_000,
                     den: 1
                 },
                 RmRatio {
-                    num: 100000000,
+                    num: 100_000_000,
                     den: 1
                 },
                 RmRatio { num: 1, den: 100 },
@@ -1562,16 +1573,16 @@ fn binary_merger_time_yr_i64_example() {
         let mut out = 0.0_f64;
         let before = out;
         let status = rm_blackhole_binary_merger_time_yr_i64(
-            100000000_i64,
-            100000000_i64,
+            100_000_000_i64,
+            100_000_000_i64,
             0_i64,
             0_i64,
             &mut out,
             null_mut(),
         );
         match ricemath_blackhole::binary::merger_time_yr_ratio(
-            100000000_i64,
-            100000000_i64,
+            100_000_000_i64,
+            100_000_000_i64,
             0_i64,
             0_i64,
         ) {
@@ -1586,8 +1597,8 @@ fn binary_merger_time_yr_i64_example() {
         }
         assert_eq!(
             rm_blackhole_binary_merger_time_yr_i64(
-                100000000_i64,
-                100000000_i64,
+                100_000_000_i64,
+                100_000_000_i64,
                 0_i64,
                 0_i64,
                 null_mut(),
@@ -1657,11 +1668,11 @@ fn binary_merger_time_yr_with_ratio_example() {
         let status = rm_blackhole_binary_merger_time_yr_with_ratio(
             settings,
             RmRatio {
-                num: 100000000,
+                num: 100_000_000,
                 den: 1,
             },
             RmRatio {
-                num: 100000000,
+                num: 100_000_000,
                 den: 1,
             },
             RmRatio { num: 1, den: 100 },
@@ -1671,8 +1682,8 @@ fn binary_merger_time_yr_with_ratio_example() {
         );
         match ricemath_blackhole::binary::merger_time_yr_with_ratio(
             &Settings::DEFAULT,
-            (100000000_i64, 1_i64),
-            (100000000_i64, 1_i64),
+            (100_000_000_i64, 1_i64),
+            (100_000_000_i64, 1_i64),
             (1_i64, 100_i64),
             (0_i64, 1_i64),
         ) {
@@ -1689,11 +1700,11 @@ fn binary_merger_time_yr_with_ratio_example() {
             rm_blackhole_binary_merger_time_yr_with_ratio(
                 settings,
                 RmRatio {
-                    num: 100000000,
+                    num: 100_000_000,
                     den: 1
                 },
                 RmRatio {
-                    num: 100000000,
+                    num: 100_000_000,
                     den: 1
                 },
                 RmRatio { num: 1, den: 100 },
@@ -1716,8 +1727,8 @@ fn binary_merger_time_yr_with_i64_example() {
         let before = out;
         let status = rm_blackhole_binary_merger_time_yr_with_i64(
             settings,
-            100000000_i64,
-            100000000_i64,
+            100_000_000_i64,
+            100_000_000_i64,
             0_i64,
             0_i64,
             &mut out,
@@ -1725,8 +1736,8 @@ fn binary_merger_time_yr_with_i64_example() {
         );
         match ricemath_blackhole::binary::merger_time_yr_with_ratio(
             &Settings::DEFAULT,
-            100000000_i64,
-            100000000_i64,
+            100_000_000_i64,
+            100_000_000_i64,
             0_i64,
             0_i64,
         ) {
@@ -1742,8 +1753,8 @@ fn binary_merger_time_yr_with_i64_example() {
         assert_eq!(
             rm_blackhole_binary_merger_time_yr_with_i64(
                 settings,
-                100000000_i64,
-                100000000_i64,
+                100_000_000_i64,
+                100_000_000_i64,
                 0_i64,
                 0_i64,
                 null_mut(),
@@ -1810,7 +1821,7 @@ fn binary_stellar_hardening_time_yr_ratio_example() {
         let status = rm_blackhole_binary_stellar_hardening_time_yr_ratio(
             RmRatio { num: 1, den: 1 },
             RmRatio {
-                num: 100000,
+                num: 100_000,
                 den: 1,
             },
             RmRatio { num: 200, den: 1 },
@@ -1820,7 +1831,7 @@ fn binary_stellar_hardening_time_yr_ratio_example() {
         );
         match ricemath_blackhole::binary::stellar_hardening_time_yr_ratio(
             (1_i64, 1_i64),
-            (100000_i64, 1_i64),
+            (100_000_i64, 1_i64),
             (200_i64, 1_i64),
             (16_i64, 1_i64),
         ) {
@@ -1837,7 +1848,7 @@ fn binary_stellar_hardening_time_yr_ratio_example() {
             rm_blackhole_binary_stellar_hardening_time_yr_ratio(
                 RmRatio { num: 1, den: 1 },
                 RmRatio {
-                    num: 100000,
+                    num: 100_000,
                     den: 1
                 },
                 RmRatio { num: 200, den: 1 },
@@ -1860,14 +1871,17 @@ fn binary_stellar_hardening_time_yr_i64_example() {
         let before = out;
         let status = rm_blackhole_binary_stellar_hardening_time_yr_i64(
             1_i64,
-            100000_i64,
+            100_000_i64,
             200_i64,
             16_i64,
             &mut out,
             null_mut(),
         );
         match ricemath_blackhole::binary::stellar_hardening_time_yr_ratio(
-            1_i64, 100000_i64, 200_i64, 16_i64,
+            1_i64,
+            100_000_i64,
+            200_i64,
+            16_i64,
         ) {
             Ok(value) => {
                 assert_eq!(status, 0);
@@ -1881,7 +1895,7 @@ fn binary_stellar_hardening_time_yr_i64_example() {
         assert_eq!(
             rm_blackhole_binary_stellar_hardening_time_yr_i64(
                 1_i64,
-                100000_i64,
+                100_000_i64,
                 200_i64,
                 16_i64,
                 null_mut(),
@@ -2032,20 +2046,20 @@ fn gw_strain_amplitude_face_on_ratio_example() {
         let before = out;
         let status = rm_blackhole_gw_strain_amplitude_face_on_ratio(
             RmRatio {
-                num: 1000000000,
+                num: 1_000_000_000,
                 den: 1,
             },
             RmRatio {
                 num: 1,
-                den: 100000000,
+                den: 100_000_000,
             },
             RmRatio { num: 100, den: 1 },
             &mut out,
             null_mut(),
         );
         match ricemath_blackhole::gw::strain_amplitude_face_on_ratio(
-            (1000000000_i64, 1_i64),
-            (1_i64, 100000000_i64),
+            (1_000_000_000_i64, 1_i64),
+            (1_i64, 100_000_000_i64),
             (100_i64, 1_i64),
         ) {
             Ok(value) => {
@@ -2060,12 +2074,12 @@ fn gw_strain_amplitude_face_on_ratio_example() {
         assert_eq!(
             rm_blackhole_gw_strain_amplitude_face_on_ratio(
                 RmRatio {
-                    num: 1000000000,
+                    num: 1_000_000_000,
                     den: 1
                 },
                 RmRatio {
                     num: 1,
-                    den: 100000000
+                    den: 100_000_000
                 },
                 RmRatio { num: 100, den: 1 },
                 null_mut(),
@@ -2085,14 +2099,17 @@ fn gw_strain_amplitude_face_on_i64_example() {
         let mut out = 0.0_f64;
         let before = out;
         let status = rm_blackhole_gw_strain_amplitude_face_on_i64(
-            1000000000_i64,
+            1_000_000_000_i64,
             0_i64,
             100_i64,
             &mut out,
             null_mut(),
         );
-        match ricemath_blackhole::gw::strain_amplitude_face_on_ratio(1000000000_i64, 0_i64, 100_i64)
-        {
+        match ricemath_blackhole::gw::strain_amplitude_face_on_ratio(
+            1_000_000_000_i64,
+            0_i64,
+            100_i64,
+        ) {
             Ok(value) => {
                 assert_eq!(status, 0);
                 assert_eq!(out, value);
@@ -2104,7 +2121,7 @@ fn gw_strain_amplitude_face_on_i64_example() {
         }
         assert_eq!(
             rm_blackhole_gw_strain_amplitude_face_on_i64(
-                1000000000_i64,
+                1_000_000_000_i64,
                 0_i64,
                 100_i64,
                 null_mut(),
@@ -2171,24 +2188,24 @@ fn gw_background_characteristic_strain_ratio_example() {
         let status = rm_blackhole_gw_background_characteristic_strain_ratio(
             RmRatio {
                 num: 1,
-                den: 100000000,
+                den: 100_000_000,
             },
             RmRatio {
                 num: 1,
-                den: 1000000000000000,
+                den: 1_000_000_000_000_000,
             },
             RmRatio {
                 num: 3,
-                den: 100000000,
+                den: 100_000_000,
             },
             RmRatio { num: -1, den: 2 },
             &mut out,
             null_mut(),
         );
         match ricemath_blackhole::gw::background_characteristic_strain_ratio(
-            (1_i64, 100000000_i64),
-            (1_i64, 1000000000000000_i64),
-            (3_i64, 100000000_i64),
+            (1_i64, 100_000_000_i64),
+            (1_i64, 1_000_000_000_000_000_i64),
+            (3_i64, 100_000_000_i64),
             (-1_i64, 2_i64),
         ) {
             Ok(value) => {
@@ -2204,15 +2221,15 @@ fn gw_background_characteristic_strain_ratio_example() {
             rm_blackhole_gw_background_characteristic_strain_ratio(
                 RmRatio {
                     num: 1,
-                    den: 100000000
+                    den: 100_000_000
                 },
                 RmRatio {
                     num: 1,
-                    den: 1000000000000000
+                    den: 1_000_000_000_000_000
                 },
                 RmRatio {
                     num: 3,
-                    den: 100000000
+                    den: 100_000_000
                 },
                 RmRatio { num: -1, den: 2 },
                 null_mut(),
@@ -4571,17 +4588,17 @@ fn orbit_schwarzschild_precession_rad_ratio_example() {
         let before = out;
         let status = rm_blackhole_orbit_schwarzschild_precession_rad_ratio(
             RmRatio {
-                num: 4000000,
+                num: 4_000_000,
                 den: 1,
             },
-            RmRatio { num: 1000, den: 1 },
+            RmRatio { num: 1_000, den: 1 },
             RmRatio { num: 0, den: 1 },
             &mut out,
             null_mut(),
         );
         match ricemath_blackhole::orbit::schwarzschild_precession_rad_ratio(
-            (4000000_i64, 1_i64),
-            (1000_i64, 1_i64),
+            (4_000_000_i64, 1_i64),
+            (1_000_i64, 1_i64),
             (0_i64, 1_i64),
         ) {
             Ok(value) => {
@@ -4596,10 +4613,10 @@ fn orbit_schwarzschild_precession_rad_ratio_example() {
         assert_eq!(
             rm_blackhole_orbit_schwarzschild_precession_rad_ratio(
                 RmRatio {
-                    num: 4000000,
+                    num: 4_000_000,
                     den: 1
                 },
-                RmRatio { num: 1000, den: 1 },
+                RmRatio { num: 1_000, den: 1 },
                 RmRatio { num: 0, den: 1 },
                 null_mut(),
                 null_mut()
@@ -4618,15 +4635,15 @@ fn orbit_schwarzschild_precession_rad_i64_example() {
         let mut out = 0.0_f64;
         let before = out;
         let status = rm_blackhole_orbit_schwarzschild_precession_rad_i64(
-            4000000_i64,
-            1000_i64,
+            4_000_000_i64,
+            1_000_i64,
             0_i64,
             &mut out,
             null_mut(),
         );
         match ricemath_blackhole::orbit::schwarzschild_precession_rad_ratio(
-            4000000_i64,
-            1000_i64,
+            4_000_000_i64,
+            1_000_i64,
             0_i64,
         ) {
             Ok(value) => {
@@ -4640,8 +4657,8 @@ fn orbit_schwarzschild_precession_rad_i64_example() {
         }
         assert_eq!(
             rm_blackhole_orbit_schwarzschild_precession_rad_i64(
-                4000000_i64,
-                1000_i64,
+                4_000_000_i64,
+                1_000_i64,
                 0_i64,
                 null_mut(),
                 null_mut()
@@ -4706,18 +4723,18 @@ fn orbit_relativistic_redshift_ratio_example() {
         let before = out;
         let status = rm_blackhole_orbit_relativistic_redshift_ratio(
             RmRatio {
-                num: 4000000,
+                num: 4_000_000,
                 den: 1,
             },
-            RmRatio { num: 1000, den: 1 },
+            RmRatio { num: 1_000, den: 1 },
             RmRatio { num: 1, den: 2 },
             RmRatio { num: 0, den: 1 },
             &mut out,
             null_mut(),
         );
         match ricemath_blackhole::orbit::relativistic_redshift_ratio(
-            (4000000_i64, 1_i64),
-            (1000_i64, 1_i64),
+            (4_000_000_i64, 1_i64),
+            (1_000_i64, 1_i64),
             (1_i64, 2_i64),
             (0_i64, 1_i64),
         ) {
@@ -4733,10 +4750,10 @@ fn orbit_relativistic_redshift_ratio_example() {
         assert_eq!(
             rm_blackhole_orbit_relativistic_redshift_ratio(
                 RmRatio {
-                    num: 4000000,
+                    num: 4_000_000,
                     den: 1
                 },
-                RmRatio { num: 1000, den: 1 },
+                RmRatio { num: 1_000, den: 1 },
                 RmRatio { num: 1, den: 2 },
                 RmRatio { num: 0, den: 1 },
                 null_mut(),
@@ -4756,16 +4773,16 @@ fn orbit_relativistic_redshift_i64_example() {
         let mut out = 0.0_f64;
         let before = out;
         let status = rm_blackhole_orbit_relativistic_redshift_i64(
-            4000000_i64,
-            1000_i64,
+            4_000_000_i64,
+            1_000_i64,
             0_i64,
             0_i64,
             &mut out,
             null_mut(),
         );
         match ricemath_blackhole::orbit::relativistic_redshift_ratio(
-            4000000_i64,
-            1000_i64,
+            4_000_000_i64,
+            1_000_i64,
             0_i64,
             0_i64,
         ) {
@@ -4780,8 +4797,8 @@ fn orbit_relativistic_redshift_i64_example() {
         }
         assert_eq!(
             rm_blackhole_orbit_relativistic_redshift_i64(
-                4000000_i64,
-                1000_i64,
+                4_000_000_i64,
+                1_000_i64,
                 0_i64,
                 0_i64,
                 null_mut(),
@@ -4984,7 +5001,7 @@ fn orbit_shapiro_delay_s_ratio_example() {
         let before = out;
         let status = rm_blackhole_orbit_shapiro_delay_s_ratio(
             RmRatio {
-                num: 4000000,
+                num: 4_000_000,
                 den: 1,
             },
             RmRatio { num: 0, den: 1 },
@@ -4995,7 +5012,7 @@ fn orbit_shapiro_delay_s_ratio_example() {
             null_mut(),
         );
         match ricemath_blackhole::orbit::shapiro_delay_s_ratio(
-            (4000000_i64, 1_i64),
+            (4_000_000_i64, 1_i64),
             (0_i64, 1_i64),
             (0_i64, 1_i64),
             (0_i64, 1_i64),
@@ -5013,7 +5030,7 @@ fn orbit_shapiro_delay_s_ratio_example() {
         assert_eq!(
             rm_blackhole_orbit_shapiro_delay_s_ratio(
                 RmRatio {
-                    num: 4000000,
+                    num: 4_000_000,
                     den: 1
                 },
                 RmRatio { num: 0, den: 1 },
@@ -5037,7 +5054,7 @@ fn orbit_shapiro_delay_s_i64_example() {
         let mut out = 0.0_f64;
         let before = out;
         let status = rm_blackhole_orbit_shapiro_delay_s_i64(
-            4000000_i64,
+            4_000_000_i64,
             0_i64,
             0_i64,
             0_i64,
@@ -5046,7 +5063,7 @@ fn orbit_shapiro_delay_s_i64_example() {
             null_mut(),
         );
         match ricemath_blackhole::orbit::shapiro_delay_s_ratio(
-            4000000_i64,
+            4_000_000_i64,
             0_i64,
             0_i64,
             0_i64,
@@ -5063,7 +5080,7 @@ fn orbit_shapiro_delay_s_i64_example() {
         }
         assert_eq!(
             rm_blackhole_orbit_shapiro_delay_s_i64(
-                4000000_i64,
+                4_000_000_i64,
                 0_i64,
                 0_i64,
                 0_i64,
@@ -6652,15 +6669,15 @@ fn subgrid_capped_bondi_rate_msun_yr_ratio_example() {
         let before = out;
         let status = rm_blackhole_subgrid_capped_bondi_rate_msun_yr_ratio(
             RmRatio {
-                num: 1000000,
+                num: 1_000_000,
                 den: 1,
             },
             RmRatio {
                 num: 1,
-                den: 1000000000000000000,
+                den: 1_000_000_000_000_000_000,
             },
             RmRatio {
-                num: 100000,
+                num: 100_000,
                 den: 1,
             },
             RmRatio { num: 0, den: 1 },
@@ -6669,9 +6686,9 @@ fn subgrid_capped_bondi_rate_msun_yr_ratio_example() {
             null_mut(),
         );
         match ricemath_blackhole::subgrid::capped_bondi_rate_msun_yr_ratio(
-            (1000000_i64, 1_i64),
-            (1_i64, 1000000000000000000_i64),
-            (100000_i64, 1_i64),
+            (1_000_000_i64, 1_i64),
+            (1_i64, 1_000_000_000_000_000_000_i64),
+            (100_000_i64, 1_i64),
             (0_i64, 1_i64),
             (1_i64, 1_i64),
         ) {
@@ -6687,15 +6704,15 @@ fn subgrid_capped_bondi_rate_msun_yr_ratio_example() {
         assert_eq!(
             rm_blackhole_subgrid_capped_bondi_rate_msun_yr_ratio(
                 RmRatio {
-                    num: 1000000,
+                    num: 1_000_000,
                     den: 1
                 },
                 RmRatio {
                     num: 1,
-                    den: 1000000000000000000
+                    den: 1_000_000_000_000_000_000
                 },
                 RmRatio {
-                    num: 100000,
+                    num: 100_000,
                     den: 1
                 },
                 RmRatio { num: 0, den: 1 },
@@ -6717,18 +6734,18 @@ fn subgrid_capped_bondi_rate_msun_yr_i64_example() {
         let mut out = 0.0_f64;
         let before = out;
         let status = rm_blackhole_subgrid_capped_bondi_rate_msun_yr_i64(
-            1000000_i64,
+            1_000_000_i64,
             0_i64,
-            100000_i64,
+            100_000_i64,
             0_i64,
             1_i64,
             &mut out,
             null_mut(),
         );
         match ricemath_blackhole::subgrid::capped_bondi_rate_msun_yr_ratio(
-            1000000_i64,
+            1_000_000_i64,
             0_i64,
-            100000_i64,
+            100_000_i64,
             0_i64,
             1_i64,
         ) {
@@ -6743,9 +6760,9 @@ fn subgrid_capped_bondi_rate_msun_yr_i64_example() {
         }
         assert_eq!(
             rm_blackhole_subgrid_capped_bondi_rate_msun_yr_i64(
-                1000000_i64,
+                1_000_000_i64,
                 0_i64,
-                100000_i64,
+                100_000_i64,
                 0_i64,
                 1_i64,
                 null_mut(),
@@ -6818,15 +6835,15 @@ fn subgrid_capped_bondi_rate_msun_yr_with_ratio_example() {
         let status = rm_blackhole_subgrid_capped_bondi_rate_msun_yr_with_ratio(
             settings,
             RmRatio {
-                num: 1000000,
+                num: 1_000_000,
                 den: 1,
             },
             RmRatio {
                 num: 1,
-                den: 1000000000000000000,
+                den: 1_000_000_000_000_000_000,
             },
             RmRatio {
-                num: 100000,
+                num: 100_000,
                 den: 1,
             },
             RmRatio { num: 0, den: 1 },
@@ -6836,9 +6853,9 @@ fn subgrid_capped_bondi_rate_msun_yr_with_ratio_example() {
         );
         match ricemath_blackhole::subgrid::capped_bondi_rate_msun_yr_with_ratio(
             &Settings::DEFAULT,
-            (1000000_i64, 1_i64),
-            (1_i64, 1000000000000000000_i64),
-            (100000_i64, 1_i64),
+            (1_000_000_i64, 1_i64),
+            (1_i64, 1_000_000_000_000_000_000_i64),
+            (100_000_i64, 1_i64),
             (0_i64, 1_i64),
             (1_i64, 1_i64),
         ) {
@@ -6855,15 +6872,15 @@ fn subgrid_capped_bondi_rate_msun_yr_with_ratio_example() {
             rm_blackhole_subgrid_capped_bondi_rate_msun_yr_with_ratio(
                 settings,
                 RmRatio {
-                    num: 1000000,
+                    num: 1_000_000,
                     den: 1
                 },
                 RmRatio {
                     num: 1,
-                    den: 1000000000000000000
+                    den: 1_000_000_000_000_000_000
                 },
                 RmRatio {
-                    num: 100000,
+                    num: 100_000,
                     den: 1
                 },
                 RmRatio { num: 0, den: 1 },
@@ -6886,9 +6903,9 @@ fn subgrid_capped_bondi_rate_msun_yr_with_i64_example() {
         let before = out;
         let status = rm_blackhole_subgrid_capped_bondi_rate_msun_yr_with_i64(
             settings,
-            1000000_i64,
+            1_000_000_i64,
             0_i64,
-            100000_i64,
+            100_000_i64,
             0_i64,
             1_i64,
             &mut out,
@@ -6896,9 +6913,9 @@ fn subgrid_capped_bondi_rate_msun_yr_with_i64_example() {
         );
         match ricemath_blackhole::subgrid::capped_bondi_rate_msun_yr_with_ratio(
             &Settings::DEFAULT,
-            1000000_i64,
+            1_000_000_i64,
             0_i64,
-            100000_i64,
+            100_000_i64,
             0_i64,
             1_i64,
         ) {
@@ -6914,9 +6931,9 @@ fn subgrid_capped_bondi_rate_msun_yr_with_i64_example() {
         assert_eq!(
             rm_blackhole_subgrid_capped_bondi_rate_msun_yr_with_i64(
                 settings,
-                1000000_i64,
+                1_000_000_i64,
                 0_i64,
-                100000_i64,
+                100_000_i64,
                 0_i64,
                 1_i64,
                 null_mut(),
@@ -6979,17 +6996,17 @@ fn subgrid_rotation_limited_accretion_factor_ratio_example() {
         let before = out;
         let status = rm_blackhole_subgrid_rotation_limited_accretion_factor_ratio(
             RmRatio {
-                num: 1000000,
+                num: 1_000_000,
                 den: 1,
             },
-            RmRatio { num: 1000, den: 1 },
+            RmRatio { num: 1_000, den: 1 },
             RmRatio { num: 1, den: 1 },
             &mut out,
             null_mut(),
         );
         match ricemath_blackhole::subgrid::rotation_limited_accretion_factor_ratio(
-            (1000000_i64, 1_i64),
-            (1000_i64, 1_i64),
+            (1_000_000_i64, 1_i64),
+            (1_000_i64, 1_i64),
             (1_i64, 1_i64),
         ) {
             Ok(value) => {
@@ -7004,10 +7021,10 @@ fn subgrid_rotation_limited_accretion_factor_ratio_example() {
         assert_eq!(
             rm_blackhole_subgrid_rotation_limited_accretion_factor_ratio(
                 RmRatio {
-                    num: 1000000,
+                    num: 1_000_000,
                     den: 1
                 },
-                RmRatio { num: 1000, den: 1 },
+                RmRatio { num: 1_000, den: 1 },
                 RmRatio { num: 1, den: 1 },
                 null_mut(),
                 null_mut()
@@ -7026,15 +7043,15 @@ fn subgrid_rotation_limited_accretion_factor_i64_example() {
         let mut out = 0.0_f64;
         let before = out;
         let status = rm_blackhole_subgrid_rotation_limited_accretion_factor_i64(
-            1000000_i64,
-            1000_i64,
+            1_000_000_i64,
+            1_000_i64,
             1_i64,
             &mut out,
             null_mut(),
         );
         match ricemath_blackhole::subgrid::rotation_limited_accretion_factor_ratio(
-            1000000_i64,
-            1000_i64,
+            1_000_000_i64,
+            1_000_i64,
             1_i64,
         ) {
             Ok(value) => {
@@ -7048,8 +7065,8 @@ fn subgrid_rotation_limited_accretion_factor_i64_example() {
         }
         assert_eq!(
             rm_blackhole_subgrid_rotation_limited_accretion_factor_i64(
-                1000000_i64,
-                1000_i64,
+                1_000_000_i64,
+                1_000_i64,
                 1_i64,
                 null_mut(),
                 null_mut()
@@ -7304,14 +7321,14 @@ fn subgrid_thermal_feedback_power_erg_s_ratio_example() {
         let status = rm_blackhole_subgrid_thermal_feedback_power_erg_s_ratio(
             RmRatio {
                 num: 1,
-                den: 100000000,
+                den: 100_000_000,
             },
             &mut out,
             null_mut(),
         );
         match ricemath_blackhole::subgrid::thermal_feedback_power_erg_s_ratio((
             1_i64,
-            100000000_i64,
+            100_000_000_i64,
         )) {
             Ok(value) => {
                 assert_eq!(status, 0);
@@ -7326,7 +7343,7 @@ fn subgrid_thermal_feedback_power_erg_s_ratio_example() {
             rm_blackhole_subgrid_thermal_feedback_power_erg_s_ratio(
                 RmRatio {
                     num: 1,
-                    den: 100000000
+                    den: 100_000_000
                 },
                 null_mut(),
                 null_mut()
@@ -7503,7 +7520,7 @@ fn tde_tidal_radius_ratio_example() {
         let before = out;
         let status = rm_blackhole_tde_tidal_radius_ratio(
             RmRatio {
-                num: 1000000,
+                num: 1_000_000,
                 den: 1,
             },
             RmRatio { num: 1, den: 1 },
@@ -7512,7 +7529,7 @@ fn tde_tidal_radius_ratio_example() {
             null_mut(),
         );
         match ricemath_blackhole::tde::tidal_radius_ratio(
-            (1000000_i64, 1_i64),
+            (1_000_000_i64, 1_i64),
             (1_i64, 1_i64),
             (1_i64, 1_i64),
         ) {
@@ -7528,7 +7545,7 @@ fn tde_tidal_radius_ratio_example() {
         assert_eq!(
             rm_blackhole_tde_tidal_radius_ratio(
                 RmRatio {
-                    num: 1000000,
+                    num: 1_000_000,
                     den: 1
                 },
                 RmRatio { num: 1, den: 1 },
@@ -7550,8 +7567,8 @@ fn tde_tidal_radius_i64_example() {
         let mut out = 0.0_f64;
         let before = out;
         let status =
-            rm_blackhole_tde_tidal_radius_i64(1000000_i64, 1_i64, 1_i64, &mut out, null_mut());
-        match ricemath_blackhole::tde::tidal_radius_ratio(1000000_i64, 1_i64, 1_i64) {
+            rm_blackhole_tde_tidal_radius_i64(1_000_000_i64, 1_i64, 1_i64, &mut out, null_mut());
+        match ricemath_blackhole::tde::tidal_radius_ratio(1_000_000_i64, 1_i64, 1_i64) {
             Ok(value) => {
                 assert_eq!(status, 0);
                 assert_eq!(out, value);
@@ -7562,7 +7579,7 @@ fn tde_tidal_radius_i64_example() {
             }
         }
         assert_eq!(
-            rm_blackhole_tde_tidal_radius_i64(1000000_i64, 1_i64, 1_i64, null_mut(), null_mut()),
+            rm_blackhole_tde_tidal_radius_i64(1_000_000_i64, 1_i64, 1_i64, null_mut(), null_mut()),
             RM_BLACKHOLE_NULL_POINTER
         );
     }
@@ -7616,7 +7633,7 @@ fn tde_tidal_radius_rg_ratio_example() {
         let before = out;
         let status = rm_blackhole_tde_tidal_radius_rg_ratio(
             RmRatio {
-                num: 1000000,
+                num: 1_000_000,
                 den: 1,
             },
             RmRatio { num: 1, den: 1 },
@@ -7625,7 +7642,7 @@ fn tde_tidal_radius_rg_ratio_example() {
             null_mut(),
         );
         match ricemath_blackhole::tde::tidal_radius_rg_ratio(
-            (1000000_i64, 1_i64),
+            (1_000_000_i64, 1_i64),
             (1_i64, 1_i64),
             (1_i64, 1_i64),
         ) {
@@ -7641,7 +7658,7 @@ fn tde_tidal_radius_rg_ratio_example() {
         assert_eq!(
             rm_blackhole_tde_tidal_radius_rg_ratio(
                 RmRatio {
-                    num: 1000000,
+                    num: 1_000_000,
                     den: 1
                 },
                 RmRatio { num: 1, den: 1 },
@@ -7663,8 +7680,8 @@ fn tde_tidal_radius_rg_i64_example() {
         let mut out = 0.0_f64;
         let before = out;
         let status =
-            rm_blackhole_tde_tidal_radius_rg_i64(1000000_i64, 1_i64, 1_i64, &mut out, null_mut());
-        match ricemath_blackhole::tde::tidal_radius_rg_ratio(1000000_i64, 1_i64, 1_i64) {
+            rm_blackhole_tde_tidal_radius_rg_i64(1_000_000_i64, 1_i64, 1_i64, &mut out, null_mut());
+        match ricemath_blackhole::tde::tidal_radius_rg_ratio(1_000_000_i64, 1_i64, 1_i64) {
             Ok(value) => {
                 assert_eq!(status, 0);
                 assert_eq!(out, value);
@@ -7675,7 +7692,13 @@ fn tde_tidal_radius_rg_i64_example() {
             }
         }
         assert_eq!(
-            rm_blackhole_tde_tidal_radius_rg_i64(1000000_i64, 1_i64, 1_i64, null_mut(), null_mut()),
+            rm_blackhole_tde_tidal_radius_rg_i64(
+                1_000_000_i64,
+                1_i64,
+                1_i64,
+                null_mut(),
+                null_mut()
+            ),
             RM_BLACKHOLE_NULL_POINTER
         );
     }
@@ -7736,7 +7759,7 @@ fn tde_penetration_factor_ratio_example() {
         let before = out;
         let status = rm_blackhole_tde_penetration_factor_ratio(
             RmRatio {
-                num: 1000000,
+                num: 1_000_000,
                 den: 1,
             },
             RmRatio { num: 1, den: 1 },
@@ -7746,7 +7769,7 @@ fn tde_penetration_factor_ratio_example() {
             null_mut(),
         );
         match ricemath_blackhole::tde::penetration_factor_ratio(
-            (1000000_i64, 1_i64),
+            (1_000_000_i64, 1_i64),
             (1_i64, 1_i64),
             (1_i64, 1_i64),
             (1_i64, 1_i64),
@@ -7763,7 +7786,7 @@ fn tde_penetration_factor_ratio_example() {
         assert_eq!(
             rm_blackhole_tde_penetration_factor_ratio(
                 RmRatio {
-                    num: 1000000,
+                    num: 1_000_000,
                     den: 1
                 },
                 RmRatio { num: 1, den: 1 },
@@ -7786,14 +7809,15 @@ fn tde_penetration_factor_i64_example() {
         let mut out = 0.0_f64;
         let before = out;
         let status = rm_blackhole_tde_penetration_factor_i64(
-            1000000_i64,
+            1_000_000_i64,
             1_i64,
             1_i64,
             1_i64,
             &mut out,
             null_mut(),
         );
-        match ricemath_blackhole::tde::penetration_factor_ratio(1000000_i64, 1_i64, 1_i64, 1_i64) {
+        match ricemath_blackhole::tde::penetration_factor_ratio(1_000_000_i64, 1_i64, 1_i64, 1_i64)
+        {
             Ok(value) => {
                 assert_eq!(status, 0);
                 assert_eq!(out, value);
@@ -7805,7 +7829,7 @@ fn tde_penetration_factor_i64_example() {
         }
         assert_eq!(
             rm_blackhole_tde_penetration_factor_i64(
-                1000000_i64,
+                1_000_000_i64,
                 1_i64,
                 1_i64,
                 1_i64,
@@ -7953,7 +7977,7 @@ fn tde_debris_energy_spread_ratio_example() {
         let before = out;
         let status = rm_blackhole_tde_debris_energy_spread_ratio(
             RmRatio {
-                num: 1000000,
+                num: 1_000_000,
                 den: 1,
             },
             RmRatio { num: 1, den: 1 },
@@ -7962,7 +7986,7 @@ fn tde_debris_energy_spread_ratio_example() {
             null_mut(),
         );
         match ricemath_blackhole::tde::debris_energy_spread_ratio(
-            (1000000_i64, 1_i64),
+            (1_000_000_i64, 1_i64),
             (1_i64, 1_i64),
             (1_i64, 1_i64),
         ) {
@@ -7978,7 +8002,7 @@ fn tde_debris_energy_spread_ratio_example() {
         assert_eq!(
             rm_blackhole_tde_debris_energy_spread_ratio(
                 RmRatio {
-                    num: 1000000,
+                    num: 1_000_000,
                     den: 1
                 },
                 RmRatio { num: 1, den: 1 },
@@ -8000,13 +8024,13 @@ fn tde_debris_energy_spread_i64_example() {
         let mut out = 0.0_f64;
         let before = out;
         let status = rm_blackhole_tde_debris_energy_spread_i64(
-            1000000_i64,
+            1_000_000_i64,
             1_i64,
             1_i64,
             &mut out,
             null_mut(),
         );
-        match ricemath_blackhole::tde::debris_energy_spread_ratio(1000000_i64, 1_i64, 1_i64) {
+        match ricemath_blackhole::tde::debris_energy_spread_ratio(1_000_000_i64, 1_i64, 1_i64) {
             Ok(value) => {
                 assert_eq!(status, 0);
                 assert_eq!(out, value);
@@ -8018,7 +8042,7 @@ fn tde_debris_energy_spread_i64_example() {
         }
         assert_eq!(
             rm_blackhole_tde_debris_energy_spread_i64(
-                1000000_i64,
+                1_000_000_i64,
                 1_i64,
                 1_i64,
                 null_mut(),
@@ -8077,7 +8101,7 @@ fn tde_fallback_time_yr_ratio_example() {
         let before = out;
         let status = rm_blackhole_tde_fallback_time_yr_ratio(
             RmRatio {
-                num: 1000000,
+                num: 1_000_000,
                 den: 1,
             },
             RmRatio { num: 1, den: 1 },
@@ -8086,7 +8110,7 @@ fn tde_fallback_time_yr_ratio_example() {
             null_mut(),
         );
         match ricemath_blackhole::tde::fallback_time_yr_ratio(
-            (1000000_i64, 1_i64),
+            (1_000_000_i64, 1_i64),
             (1_i64, 1_i64),
             (1_i64, 1_i64),
         ) {
@@ -8102,7 +8126,7 @@ fn tde_fallback_time_yr_ratio_example() {
         assert_eq!(
             rm_blackhole_tde_fallback_time_yr_ratio(
                 RmRatio {
-                    num: 1000000,
+                    num: 1_000_000,
                     den: 1
                 },
                 RmRatio { num: 1, den: 1 },
@@ -8123,9 +8147,14 @@ fn tde_fallback_time_yr_i64_example() {
         assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
         let mut out = 0.0_f64;
         let before = out;
-        let status =
-            rm_blackhole_tde_fallback_time_yr_i64(1000000_i64, 1_i64, 1_i64, &mut out, null_mut());
-        match ricemath_blackhole::tde::fallback_time_yr_ratio(1000000_i64, 1_i64, 1_i64) {
+        let status = rm_blackhole_tde_fallback_time_yr_i64(
+            1_000_000_i64,
+            1_i64,
+            1_i64,
+            &mut out,
+            null_mut(),
+        );
+        match ricemath_blackhole::tde::fallback_time_yr_ratio(1_000_000_i64, 1_i64, 1_i64) {
             Ok(value) => {
                 assert_eq!(status, 0);
                 assert_eq!(out, value);
@@ -8137,7 +8166,7 @@ fn tde_fallback_time_yr_i64_example() {
         }
         assert_eq!(
             rm_blackhole_tde_fallback_time_yr_i64(
-                1000000_i64,
+                1_000_000_i64,
                 1_i64,
                 1_i64,
                 null_mut(),
@@ -8200,7 +8229,7 @@ fn tde_peak_fallback_rate_msun_yr_ratio_example() {
         let before = out;
         let status = rm_blackhole_tde_peak_fallback_rate_msun_yr_ratio(
             RmRatio {
-                num: 1000000,
+                num: 1_000_000,
                 den: 1,
             },
             RmRatio { num: 1, den: 1 },
@@ -8209,7 +8238,7 @@ fn tde_peak_fallback_rate_msun_yr_ratio_example() {
             null_mut(),
         );
         match ricemath_blackhole::tde::peak_fallback_rate_msun_yr_ratio(
-            (1000000_i64, 1_i64),
+            (1_000_000_i64, 1_i64),
             (1_i64, 1_i64),
             (1_i64, 1_i64),
         ) {
@@ -8225,7 +8254,7 @@ fn tde_peak_fallback_rate_msun_yr_ratio_example() {
         assert_eq!(
             rm_blackhole_tde_peak_fallback_rate_msun_yr_ratio(
                 RmRatio {
-                    num: 1000000,
+                    num: 1_000_000,
                     den: 1
                 },
                 RmRatio { num: 1, den: 1 },
@@ -8247,13 +8276,14 @@ fn tde_peak_fallback_rate_msun_yr_i64_example() {
         let mut out = 0.0_f64;
         let before = out;
         let status = rm_blackhole_tde_peak_fallback_rate_msun_yr_i64(
-            1000000_i64,
+            1_000_000_i64,
             1_i64,
             1_i64,
             &mut out,
             null_mut(),
         );
-        match ricemath_blackhole::tde::peak_fallback_rate_msun_yr_ratio(1000000_i64, 1_i64, 1_i64) {
+        match ricemath_blackhole::tde::peak_fallback_rate_msun_yr_ratio(1_000_000_i64, 1_i64, 1_i64)
+        {
             Ok(value) => {
                 assert_eq!(status, 0);
                 assert_eq!(out, value);
@@ -8265,7 +8295,7 @@ fn tde_peak_fallback_rate_msun_yr_i64_example() {
         }
         assert_eq!(
             rm_blackhole_tde_peak_fallback_rate_msun_yr_i64(
-                1000000_i64,
+                1_000_000_i64,
                 1_i64,
                 1_i64,
                 null_mut(),
@@ -8332,7 +8362,7 @@ fn tde_fallback_rate_msun_yr_ratio_example() {
         let status = rm_blackhole_tde_fallback_rate_msun_yr_ratio(
             RmRatio { num: 1, den: 1 },
             RmRatio {
-                num: 1000000,
+                num: 1_000_000,
                 den: 1,
             },
             RmRatio { num: 1, den: 1 },
@@ -8342,7 +8372,7 @@ fn tde_fallback_rate_msun_yr_ratio_example() {
         );
         match ricemath_blackhole::tde::fallback_rate_msun_yr_ratio(
             (1_i64, 1_i64),
-            (1000000_i64, 1_i64),
+            (1_000_000_i64, 1_i64),
             (1_i64, 1_i64),
             (1_i64, 1_i64),
         ) {
@@ -8359,7 +8389,7 @@ fn tde_fallback_rate_msun_yr_ratio_example() {
             rm_blackhole_tde_fallback_rate_msun_yr_ratio(
                 RmRatio { num: 1, den: 1 },
                 RmRatio {
-                    num: 1000000,
+                    num: 1_000_000,
                     den: 1
                 },
                 RmRatio { num: 1, den: 1 },
@@ -8382,14 +8412,18 @@ fn tde_fallback_rate_msun_yr_i64_example() {
         let before = out;
         let status = rm_blackhole_tde_fallback_rate_msun_yr_i64(
             1_i64,
-            1000000_i64,
+            1_000_000_i64,
             1_i64,
             1_i64,
             &mut out,
             null_mut(),
         );
-        match ricemath_blackhole::tde::fallback_rate_msun_yr_ratio(1_i64, 1000000_i64, 1_i64, 1_i64)
-        {
+        match ricemath_blackhole::tde::fallback_rate_msun_yr_ratio(
+            1_i64,
+            1_000_000_i64,
+            1_i64,
+            1_i64,
+        ) {
             Ok(value) => {
                 assert_eq!(status, 0);
                 assert_eq!(out, value);
@@ -8402,7 +8436,7 @@ fn tde_fallback_rate_msun_yr_i64_example() {
         assert_eq!(
             rm_blackhole_tde_fallback_rate_msun_yr_i64(
                 1_i64,
-                1000000_i64,
+                1_000_000_i64,
                 1_i64,
                 1_i64,
                 null_mut(),
@@ -8473,7 +8507,7 @@ fn tde_fallback_rate_msun_yr_with_ratio_example() {
             settings,
             RmRatio { num: 1, den: 1 },
             RmRatio {
-                num: 1000000,
+                num: 1_000_000,
                 den: 1,
             },
             RmRatio { num: 1, den: 1 },
@@ -8484,7 +8518,7 @@ fn tde_fallback_rate_msun_yr_with_ratio_example() {
         match ricemath_blackhole::tde::fallback_rate_msun_yr_with_ratio(
             &Settings::DEFAULT,
             (1_i64, 1_i64),
-            (1000000_i64, 1_i64),
+            (1_000_000_i64, 1_i64),
             (1_i64, 1_i64),
             (1_i64, 1_i64),
         ) {
@@ -8502,7 +8536,7 @@ fn tde_fallback_rate_msun_yr_with_ratio_example() {
                 settings,
                 RmRatio { num: 1, den: 1 },
                 RmRatio {
-                    num: 1000000,
+                    num: 1_000_000,
                     den: 1
                 },
                 RmRatio { num: 1, den: 1 },
@@ -8526,7 +8560,7 @@ fn tde_fallback_rate_msun_yr_with_i64_example() {
         let status = rm_blackhole_tde_fallback_rate_msun_yr_with_i64(
             settings,
             1_i64,
-            1000000_i64,
+            1_000_000_i64,
             1_i64,
             1_i64,
             &mut out,
@@ -8535,7 +8569,7 @@ fn tde_fallback_rate_msun_yr_with_i64_example() {
         match ricemath_blackhole::tde::fallback_rate_msun_yr_with_ratio(
             &Settings::DEFAULT,
             1_i64,
-            1000000_i64,
+            1_000_000_i64,
             1_i64,
             1_i64,
         ) {
@@ -8552,7 +8586,7 @@ fn tde_fallback_rate_msun_yr_with_i64_example() {
             rm_blackhole_tde_fallback_rate_msun_yr_with_i64(
                 settings,
                 1_i64,
-                1000000_i64,
+                1_000_000_i64,
                 1_i64,
                 1_i64,
                 null_mut(),
@@ -8615,7 +8649,7 @@ fn tde_peak_fallback_eddington_ratio_ratio_example() {
         let before = out;
         let status = rm_blackhole_tde_peak_fallback_eddington_ratio_ratio(
             RmRatio {
-                num: 1000000,
+                num: 1_000_000,
                 den: 1,
             },
             RmRatio { num: 1, den: 1 },
@@ -8624,7 +8658,7 @@ fn tde_peak_fallback_eddington_ratio_ratio_example() {
             null_mut(),
         );
         match ricemath_blackhole::tde::peak_fallback_eddington_ratio_ratio(
-            (1000000_i64, 1_i64),
+            (1_000_000_i64, 1_i64),
             (1_i64, 1_i64),
             (1_i64, 1_i64),
         ) {
@@ -8640,7 +8674,7 @@ fn tde_peak_fallback_eddington_ratio_ratio_example() {
         assert_eq!(
             rm_blackhole_tde_peak_fallback_eddington_ratio_ratio(
                 RmRatio {
-                    num: 1000000,
+                    num: 1_000_000,
                     den: 1
                 },
                 RmRatio { num: 1, den: 1 },
@@ -8662,14 +8696,14 @@ fn tde_peak_fallback_eddington_ratio_i64_example() {
         let mut out = 0.0_f64;
         let before = out;
         let status = rm_blackhole_tde_peak_fallback_eddington_ratio_i64(
-            1000000_i64,
+            1_000_000_i64,
             1_i64,
             1_i64,
             &mut out,
             null_mut(),
         );
         match ricemath_blackhole::tde::peak_fallback_eddington_ratio_ratio(
-            1000000_i64,
+            1_000_000_i64,
             1_i64,
             1_i64,
         ) {
@@ -8684,7 +8718,7 @@ fn tde_peak_fallback_eddington_ratio_i64_example() {
         }
         assert_eq!(
             rm_blackhole_tde_peak_fallback_eddington_ratio_i64(
-                1000000_i64,
+                1_000_000_i64,
                 1_i64,
                 1_i64,
                 null_mut(),
@@ -8747,7 +8781,7 @@ fn tde_super_eddington_end_time_yr_ratio_example() {
         let before = out;
         let status = rm_blackhole_tde_super_eddington_end_time_yr_ratio(
             RmRatio {
-                num: 1000000,
+                num: 1_000_000,
                 den: 1,
             },
             RmRatio { num: 1, den: 1 },
@@ -8756,7 +8790,7 @@ fn tde_super_eddington_end_time_yr_ratio_example() {
             null_mut(),
         );
         match ricemath_blackhole::tde::super_eddington_end_time_yr_ratio(
-            (1000000_i64, 1_i64),
+            (1_000_000_i64, 1_i64),
             (1_i64, 1_i64),
             (1_i64, 1_i64),
         ) {
@@ -8772,7 +8806,7 @@ fn tde_super_eddington_end_time_yr_ratio_example() {
         assert_eq!(
             rm_blackhole_tde_super_eddington_end_time_yr_ratio(
                 RmRatio {
-                    num: 1000000,
+                    num: 1_000_000,
                     den: 1
                 },
                 RmRatio { num: 1, den: 1 },
@@ -8794,14 +8828,17 @@ fn tde_super_eddington_end_time_yr_i64_example() {
         let mut out = 0.0_f64;
         let before = out;
         let status = rm_blackhole_tde_super_eddington_end_time_yr_i64(
-            1000000_i64,
+            1_000_000_i64,
             1_i64,
             1_i64,
             &mut out,
             null_mut(),
         );
-        match ricemath_blackhole::tde::super_eddington_end_time_yr_ratio(1000000_i64, 1_i64, 1_i64)
-        {
+        match ricemath_blackhole::tde::super_eddington_end_time_yr_ratio(
+            1_000_000_i64,
+            1_i64,
+            1_i64,
+        ) {
             Ok(value) => {
                 assert_eq!(status, 0);
                 assert_eq!(out, value);
@@ -8813,7 +8850,7 @@ fn tde_super_eddington_end_time_yr_i64_example() {
         }
         assert_eq!(
             rm_blackhole_tde_super_eddington_end_time_yr_i64(
-                1000000_i64,
+                1_000_000_i64,
                 1_i64,
                 1_i64,
                 null_mut(),

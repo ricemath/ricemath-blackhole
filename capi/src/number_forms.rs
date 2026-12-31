@@ -19,8 +19,7 @@ pub(super) fn ratio_input(
     detail: *mut RmBlackholeDetail,
 ) -> Result<Fraction, i32> {
     let error = || status_of_error(Error::OutOfRange { argument }, detail);
-    let fraction = Fraction::new(i128::from(value.num), i128::from(value.den))
-        .ok_or_else(error)?;
+    let fraction = Fraction::new(i128::from(value.num), i128::from(value.den)).ok_or_else(error)?;
     if rounded && fraction.denom() == 1 {
         let integer = i64::try_from(fraction.numer()).map_err(|_| error())?;
         integer.to_f64().ok_or_else(error)?;
@@ -29,7 +28,9 @@ pub(super) fn ratio_input(
 }
 
 pub(super) fn ratio_output(value: Fraction) -> Result<RmRatio, Error> {
-    let error = || Error::OutOfRange { argument: "exact ratio result" };
+    let error = || Error::OutOfRange {
+        argument: "exact ratio result",
+    };
     Ok(RmRatio {
         num: i64::try_from(value.numer()).map_err(|_| error())?,
         den: i64::try_from(value.denom()).map_err(|_| error())?,

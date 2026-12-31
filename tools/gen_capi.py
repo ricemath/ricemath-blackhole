@@ -6,7 +6,6 @@ Usage: gen_capi.py          write the header
 import csv
 import re
 import runpy
-import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -17,7 +16,6 @@ TABLE = ROOT / "capi" / "src" / "uncertain_table.rs"
 BATCH = ROOT / "capi" / "src" / "batch.rs"
 UNCERTAIN = ROOT / "capi" / "src" / "uncertain.rs"
 HEADER = ROOT / "capi" / "include" / "ricemath_blackhole.h"
-FORMAT_COMMAND = (shutil.which("rustfmt"), "--edition", "2024", "--emit", "stdout")
 
 SCALARS = {"i32": "int32_t", "u32": "uint32_t", "i64": "int64_t", "u64": "uint64_t",
            "usize": "size_t", "f64": "double", "f32": "float", "u8": "uint8_t"}
@@ -262,14 +260,14 @@ def form_parameters(f, examples, suffix, exact, helpers):
             elif suffix == "ratio":
                 checks.append(f'let {arg} = tri!(ratio_input({arg}, "{arg}", {str(not exact).lower()}, detail));')
                 args.append(arg)
-                testargs.append(f"RmRatio {{ num: {value.numerator}, den: {value.denominator} }}")
-                rustargs.append(f"({value.numerator}_i64, {value.denominator}_i64)")
+                testargs.append(f"RmRatio {{ num: {value.numerator:_}, den: {value.denominator:_} }}")
+                rustargs.append(f"({value.numerator:_}_i64, {value.denominator:_}_i64)")
             else:
                 args.append(arg)
                 # Integer examples use the integral part; compare with the same Rust call,
                 # including its domain error when that part lies outside the range.
-                testargs.append(f"{int(value)}_i64")
-                rustargs.append(f"{int(value)}_i64")
+                testargs.append(f"{int(value):_}_i64")
+                rustargs.append(f"{int(value):_}_i64")
     return params, args, checks, testargs, rustargs
 
 
@@ -339,7 +337,7 @@ def number_forms():
     test = ROOT / "capi/tests/number_forms_generated.rs"
     for path, lines in ((source, code), (test, tests)):
         text = "\n".join(lines) + "\n"
-        formatted = subprocess.run(FORMAT_COMMAND,
+        formatted = subprocess.run(["/usr/bin/env", "rustfmt", "--edition", "2024", "--emit", "stdout"],
                                    input=text, text=True, capture_output=True, check=True).stdout
         if "--check" in sys.argv:
             if not path.exists() or path.read_text() != formatted:

@@ -1735,5 +1735,5 @@ pub use uncertain::*;
 mod number_forms;
 mod number_forms_generated;
 pub use number_forms::RmRatio;
-pub use number_forms_generated::*;
 use number_forms::ratio_input;
+pub use number_forms_generated::*;

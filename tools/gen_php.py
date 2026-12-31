@@ -102,7 +102,8 @@ def functions() -> list[Func]:
     text = HEADER.read_text(encoding="utf-8")
     found = []
     for name, params in re.findall(r"^int32_t rm_blackhole_(\w+)\((.*?)\);", text, re.MULTILINE):
-        if (name.endswith(("_f32", "_ratio", "_i64")) and any(t in params for t in ("float", "rm_ratio", "int64_t"))):
+        if (name.endswith(("_f32", "_ratio", "_i64"))
+                and any(t in params for t in ("float", "rm_ratio", "int64_t"))):
             continue
         parts = tuple(parse_param(p) for p in params.split(", "))
         found.append(Func(name, parts))
