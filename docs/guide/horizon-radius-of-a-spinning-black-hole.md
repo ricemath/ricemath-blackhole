@@ -5,11 +5,14 @@ To find the radius of the event horizon of a spinning (Kerr) black hole, call `k
 ## Rust
 
 ```rust
-use ricemath_blackhole::kerr;
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    use ricemath_blackhole::kerr;
 
-let spin = 0.9; // no unit, from -1 to 1
-let radius = kerr::horizon_radius_rg(spin).unwrap(); // in G M / c^2
-println!("horizon radius: {radius:.4} rg");
+    let spin = 0.9; // no unit, from -1 to 1
+    let radius = kerr::horizon_radius_rg(spin)?; // in G M / c^2
+    println!("horizon radius: {radius:.4} rg");
+    Ok(())
+}
 ```
 
 ```text

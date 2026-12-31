@@ -5,11 +5,14 @@ To find the chirp mass of two black holes, the mass that sets the gravitational-
 ## Rust
 
 ```rust
-use ricemath_blackhole::binary;
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    use ricemath_blackhole::binary;
 
-let (mass1_msun, mass2_msun) = (30.0, 20.0); // solar masses, each greater than 0
-let chirp = binary::chirp_mass_msun(mass1_msun, mass2_msun).unwrap(); // in solar masses
-println!("chirp mass: {chirp:.4} msun");
+    let (mass1_msun, mass2_msun) = (30.0, 20.0); // solar masses, each greater than 0
+    let chirp = binary::chirp_mass_msun(mass1_msun, mass2_msun)?; // in solar masses
+    println!("chirp mass: {chirp:.4} msun");
+    Ok(())
+}
 ```
 
 ```text

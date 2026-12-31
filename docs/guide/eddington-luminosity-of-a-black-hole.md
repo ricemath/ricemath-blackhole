@@ -5,11 +5,14 @@ To find the luminosity at which radiation pressure balances gravity for a black 
 ## Rust
 
 ```rust
-use ricemath_blackhole::accretion;
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    use ricemath_blackhole::accretion;
 
-let mass_msun = 10.0; // solar masses, greater than 0
-let luminosity = accretion::eddington_luminosity_erg_s(mass_msun).unwrap(); // in erg/s
-println!("eddington luminosity: {luminosity:.4e} erg/s");
+    let mass_msun = 10.0; // solar masses, greater than 0
+    let luminosity = accretion::eddington_luminosity_erg_s(mass_msun)?; // in erg/s
+    println!("eddington luminosity: {luminosity:.4e} erg/s");
+    Ok(())
+}
 ```
 
 ```text

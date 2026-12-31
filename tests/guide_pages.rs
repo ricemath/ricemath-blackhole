@@ -7,9 +7,7 @@ mod guide;
 
 use std::path::PathBuf;
 
-const EXAMPLE: &str = include_str!("../examples/guide_tasks.rs");
-
-type Run = fn(&mut String);
+type Run = fn(&mut String) -> Result<(), Box<dyn std::error::Error>>;
 
 const PAGES: [(&str, &str, Run); 5] = [
     (
@@ -49,13 +47,18 @@ fn guide_dir() -> Option<PathBuf> {
 fn region(name: &str) -> String {
     let begin = format!("    // begin: {name}\n");
     let end = format!("    // end: {name}\n");
-    let rest = EXAMPLE.split_once(&begin).expect("begin marker").1;
+    let example = std::fs::read_to_string(
+        PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("examples/guide_tasks.rs"),
+    )
+    .expect("example file");
+    let rest = example.split_once(&begin).expect("begin marker").1;
     let body = rest.split_once(&end).expect("end marker").0;
-    let mut text = String::new();
+    let mut text = String::from("fn main() -> Result<(), Box<dyn std::error::Error>> {\n");
     for line in body.lines() {
-        text.push_str(line.strip_prefix("    ").unwrap_or(line));
+        text.push_str(line);
         text.push('\n');
     }
+    text.push_str("    Ok(())\n}\n");
     text
 }
 
@@ -73,7 +76,7 @@ fn rust_and_output_blocks_are_the_example() {
         let page = std::fs::read_to_string(dir.join(format!("{slug}.md"))).expect("page");
         assert_eq!(block(&page, "rust"), region(name), "Rust block of {slug}");
         let mut out = String::new();
-        run(&mut out);
+        run(&mut out).expect("valid example inputs");
         assert_eq!(block(&page, "text"), out, "output block of {slug}");
     }
 }
@@ -99,7 +102,8 @@ fn pages_have_the_sections_and_a_python_call() {
         // The Python block calls the function that the Rust block calls.
         let function = call
             .lines()
-            .filter(|l| !l.starts_with("use "))
+            .map(str::trim)
+            .filter(|l| !l.starts_with("use ") && !l.starts_with("fn "))
             .find_map(|l| l.split_once("::").map(|(_, r)| r))
             .and_then(|r| r.split('(').next())
             .expect("function name");
@@ -123,4 +127,27 @@ fn index_links_every_page() {
         assert!(dir.join(format!("{slug}.md")).is_file());
     }
     assert!(index.contains("](numbers-with-an-uncertainty.md)"));
+}
+
+/// Given a wrong result, when the output check runs, then it rejects the page.
+#[test]
+fn changed_result_is_rejected() {
+    let Some(dir) = guide_dir() else { return };
+    for (slug, _, run) in PAGES {
+        let page = std::fs::read_to_string(dir.join(format!("{slug}.md"))).expect("page");
+        let mut expected = String::new();
+        run(&mut expected).expect("valid example inputs");
+        let changed_output: String = expected
+            .chars()
+            .map(|c| if c.is_ascii_digit() { '0' } else { c })
+            .collect();
+        assert_ne!(changed_output, expected);
+        let changed_page = page.replacen(&expected, &changed_output, 1);
+        assert_ne!(block(&changed_page, "text"), expected, "{slug}");
+    }
+}
+
+#[test]
+fn complete_example_runs() {
+    guide::main().expect("valid example inputs");
 }

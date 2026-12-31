@@ -5,13 +5,16 @@ To find the innermost stable circular orbit (ISCO) of a spinning black hole and 
 ## Rust
 
 ```rust
-use ricemath_blackhole::kerr;
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    use ricemath_blackhole::kerr;
 
-let spin = 0.9; // no unit, from -1 to 1 (negative: retrograde orbit)
-let radius = kerr::isco_radius_rg(spin).unwrap(); // in G M / c^2
-let efficiency = kerr::isco_efficiency(spin).unwrap(); // no unit
-println!("isco radius: {radius:.4} rg");
-println!("efficiency: {efficiency:.4}");
+    let spin = 0.9; // no unit, from -1 to 1 (negative: retrograde orbit)
+    let radius = kerr::isco_radius_rg(spin)?; // in G M / c^2
+    let efficiency = kerr::isco_efficiency(spin)?; // no unit
+    println!("isco radius: {radius:.4} rg");
+    println!("efficiency: {efficiency:.4}");
+    Ok(())
+}
 ```
 
 ```text
