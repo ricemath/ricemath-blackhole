@@ -43,3 +43,4 @@ Final rerun has passed R, COBOL, Fortran and Perl again and is continuing throug
 C# is the current full-gate step; earlier sandbox fixes are in place for Ada and Swift. All completed steps of this final rerun are green.
 Waiting for the final rerun to finish C# and proceed through the remaining cached checks. The working tree still contains only the authorized assistant-task changes.
 C# and Go passed in the final rerun; Java and Ada are next. Full gate completion is the only remaining acceptance check.
+Final rerun passed Java, all 29 Ada tests, Kotlin, and PHP. Swift is now running with the previously verified writable-cache wrapper.
