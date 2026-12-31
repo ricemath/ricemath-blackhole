@@ -22,7 +22,7 @@
     reason = "the signatures are the public API"
 )]
 
-use crate::accretion::{Eval, finite, forms, positive, svar, unc};
+use crate::accretion::{Eval, finite, measured_forms, positive, svar, unc};
 use crate::binary::forms_plain;
 use crate::kerr::combine;
 use crate::{Error, Measured, Propagated, Settings, Uncertain, UncertainError};
@@ -70,7 +70,7 @@ pub fn gw_frequency_hz(orbital_period_yr: f64, redshift: f64) -> Result<f64, Err
     gw_frequency_hz_with(&Settings::DEFAULT, orbital_period_yr, redshift)
 }
 
-forms! {
+measured_forms! {
     plain gw_frequency_hz, with gw_frequency_hz_with, u gw_frequency_hz_u, propagate gw_frequency_hz_propagate,
     eval eval_freq, n 2, args (orbital_period_yr, redshift)
 }
@@ -150,7 +150,7 @@ pub fn strain_amplitude_face_on(
     )
 }
 
-forms! {
+measured_forms! {
     plain strain_amplitude_face_on, with strain_amplitude_face_on_with, u strain_amplitude_face_on_u, propagate strain_amplitude_face_on_propagate,
     eval eval_strain, n 3, args (chirp_mass_msun, gw_frequency_hz, distance_mpc)
 }

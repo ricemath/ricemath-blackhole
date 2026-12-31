@@ -1675,4 +1675,3 @@ pub fn named_set_value(set_key: &str, coefficient: &str) -> Option<Measured<f64>
     let slot = find_value(parent, coefficient, false)?;
     Some((SLOTS[slot].get)(&probe))
 }
-

@@ -38,7 +38,7 @@
     reason = "the written form of a formula must stay as in its paper; fused forms change the bits"
 )]
 
-use crate::accretion::{Eval, finite, forms, positive, svar, unc};
+use crate::accretion::{Eval, finite, measured_forms, positive, svar, unc};
 use crate::binary::forms_plain;
 use crate::kerr::{Limit, combine};
 use crate::{Error, Measured, Propagated, Settings, Uncertain, UncertainError};
@@ -214,7 +214,7 @@ pub fn orbital_period_yr(mass_msun: f64, semi_major_axis_au: f64) -> Result<f64,
     orbital_period_yr_with(&Settings::DEFAULT, mass_msun, semi_major_axis_au)
 }
 
-forms! {
+measured_forms! {
     plain orbital_period_yr, with orbital_period_yr_with, u orbital_period_yr_u,
     propagate orbital_period_yr_propagate,
     eval eval_period, n 2, args (mass_msun, semi_major_axis_au)
@@ -556,7 +556,7 @@ pub fn radial_velocity_km_s(
     )
 }
 
-forms! {
+measured_forms! {
     plain radial_velocity_km_s, with radial_velocity_km_s_with, u radial_velocity_km_s_u,
     propagate radial_velocity_km_s_propagate,
     eval eval_rv, n 6, args (mass_msun, semi_major_axis_au, eccentricity, inclination_rad,
@@ -625,7 +625,7 @@ pub fn schwarzschild_precession_rad(
     )
 }
 
-forms! {
+measured_forms! {
     plain schwarzschild_precession_rad, with schwarzschild_precession_rad_with,
     u schwarzschild_precession_rad_u, propagate schwarzschild_precession_rad_propagate,
     eval eval_precession, n 3, args (mass_msun, semi_major_axis_au, eccentricity)
@@ -706,7 +706,7 @@ pub fn relativistic_redshift(
     )
 }
 
-forms! {
+measured_forms! {
     plain relativistic_redshift, with relativistic_redshift_with, u relativistic_redshift_u,
     propagate relativistic_redshift_propagate,
     eval eval_redshift, n 4, args (mass_msun, semi_major_axis_au, eccentricity, eccentric_anomaly_rad)
@@ -777,7 +777,7 @@ pub fn roemer_delay_s(
     )
 }
 
-forms! {
+measured_forms! {
     plain roemer_delay_s, with roemer_delay_s_with, u roemer_delay_s_u,
     propagate roemer_delay_s_propagate,
     eval eval_roemer, n 5, args (semi_major_axis_au, eccentricity, inclination_rad, pericentre_rad,
@@ -875,7 +875,7 @@ pub fn shapiro_delay_s(
     )
 }
 
-forms! {
+measured_forms! {
     plain shapiro_delay_s, with shapiro_delay_s_with, u shapiro_delay_s_u,
     propagate shapiro_delay_s_propagate,
     eval eval_shapiro, n 5, args (mass_msun, eccentricity, inclination_rad, pericentre_rad,

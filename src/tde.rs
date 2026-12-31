@@ -28,7 +28,7 @@
     reason = "the loop index is also a coefficient order"
 )]
 
-use crate::accretion::{Eval, finite, forms, positive, unc};
+use crate::accretion::{Eval, finite, measured_forms, positive, unc};
 use crate::kerr::{Limit, combine};
 use crate::{
     Error, Measured, Propagated, Settings, Unavailable, Uncertain, UncertainError, Warning,
@@ -353,7 +353,7 @@ pub fn tidal_radius(
     )
 }
 
-forms! {
+measured_forms! {
     plain tidal_radius, with tidal_radius_with, u tidal_radius_u, propagate tidal_radius_propagate,
     eval eval_tidal, n 3, args (mass_msun, star_mass_msun, star_radius_rsun)
 }
@@ -400,7 +400,7 @@ pub fn tidal_radius_rg(
     )
 }
 
-forms! {
+measured_forms! {
     plain tidal_radius_rg, with tidal_radius_rg_with, u tidal_radius_rg_u, propagate tidal_radius_rg_propagate,
     eval eval_tidal_rg, n 3, args (mass_msun, star_mass_msun, star_radius_rsun)
 }
@@ -456,7 +456,7 @@ pub fn penetration_factor(
     )
 }
 
-forms! {
+measured_forms! {
     plain penetration_factor, with penetration_factor_with, u penetration_factor_u, propagate penetration_factor_propagate,
     eval eval_beta, n 4, args (mass_msun, star_mass_msun, star_radius_rsun, pericentre_radius)
 }
@@ -513,7 +513,7 @@ pub fn hills_mass_msun(star_mass_msun: f64, star_radius_rsun: f64) -> Result<f64
     hills_mass_msun_with(&Settings::DEFAULT, star_mass_msun, star_radius_rsun)
 }
 
-forms! {
+measured_forms! {
     plain hills_mass_msun, with hills_mass_msun_with, u hills_mass_msun_u, propagate hills_mass_msun_propagate,
     eval eval_hills, n 2, args (star_mass_msun, star_radius_rsun)
 }
@@ -558,7 +558,7 @@ pub fn debris_energy_spread(
     )
 }
 
-forms! {
+measured_forms! {
     plain debris_energy_spread, with debris_energy_spread_with, u debris_energy_spread_u, propagate debris_energy_spread_propagate,
     eval eval_spread, n 3, args (mass_msun, star_mass_msun, star_radius_rsun)
 }
@@ -603,7 +603,7 @@ pub fn fallback_time_yr(
     )
 }
 
-forms! {
+measured_forms! {
     plain fallback_time_yr, with fallback_time_yr_with, u fallback_time_yr_u, propagate fallback_time_yr_propagate,
     eval eval_tfb, n 3, args (mass_msun, star_mass_msun, star_radius_rsun)
 }
@@ -649,7 +649,7 @@ pub fn peak_fallback_rate_msun_yr(
     )
 }
 
-forms! {
+measured_forms! {
     plain peak_fallback_rate_msun_yr, with peak_fallback_rate_msun_yr_with, u peak_fallback_rate_msun_yr_u, propagate peak_fallback_rate_msun_yr_propagate,
     eval eval_peak, n 3, args (mass_msun, star_mass_msun, star_radius_rsun)
 }
@@ -877,7 +877,7 @@ pub fn peak_fallback_eddington_ratio(
     )
 }
 
-forms! {
+measured_forms! {
     plain peak_fallback_eddington_ratio, with peak_fallback_eddington_ratio_with, u peak_fallback_eddington_ratio_u, propagate peak_fallback_eddington_ratio_propagate,
     eval eval_ratio, n 3, args (mass_msun, star_mass_msun, star_radius_rsun)
 }
@@ -931,7 +931,7 @@ pub fn super_eddington_end_time_yr(
     )
 }
 
-forms! {
+measured_forms! {
     plain super_eddington_end_time_yr, with super_eddington_end_time_yr_with, u super_eddington_end_time_yr_u, propagate super_eddington_end_time_yr_propagate,
     eval eval_tedd, n 3, args (mass_msun, star_mass_msun, star_radius_rsun)
 }
