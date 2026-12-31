@@ -515,8 +515,9 @@ static void settings_updates(void)
     rmx_xl_free(edited);
     /* Use equal large integers: the oracle is the exact identity n/n = 1. */
     LPXLOPER12 integer = rmx_make_str("9223372036854775807");
-    edited = rmx_xl_settings_update(1, key, integer, integer, NULL);
-    got = rmx_xl_settings_get(key, edited);
+    LPXLOPER12 fraction_key = rmx_make_str("constants.speed_of_light");
+    edited = rmx_xl_settings_update(1, fraction_key, integer, integer, NULL);
+    got = rmx_xl_settings_get(fraction_key, edited);
     CHECK(num(got) == 1, "64-bit fraction text retains exact integers");
     rmx_xl_free(got);
     rmx_xl_free(edited);
@@ -529,6 +530,7 @@ static void settings_updates(void)
     CHECK(is_err(edited, -1), "zero fraction denominator");
     rmx_xl_free(edited);
     rmx_xl_free(integer);
+    rmx_xl_free(fraction_key);
     LPXLOPER12 named_key = rmx_make_str("constants"), named = rmx_make_str("codata2022_iau2015");
     edited = rmx_xl_settings_update(2, named_key, named, NULL, NULL);
     CHECK(edited && (edited->xltype & 0xFFFu) == xltypeStr, "named setter returns YAML");

@@ -188,7 +188,7 @@ fn settings_and_batch_gaps_have_worksheet_exports_or_documented_names() {
         let Some(rest) = line.strip_prefix("int32_t rm_blackhole_") else {
             continue;
         };
-        let name = rest.split('(').next().expect("header function name");
+        let name = rest.split('(').next().unwrap_or("");
         if !(name.ends_with("_with")
             || name.starts_with("batch_")
             || [
@@ -201,6 +201,17 @@ fn settings_and_batch_gaps_have_worksheet_exports_or_documented_names() {
             .contains(&name))
         {
             continue;
+        }
+        if let Some(base) = name
+            .strip_suffix("_with")
+            .filter(|n| !n.starts_with("batch_"))
+        {
+            assert!(coverage.contains(&format!(
+                "| excel-xll | {name} | the name is BLACKHOLE_{} |",
+                base.to_uppercase()
+            )));
+            assert!(wrappers.contains(&format!("RMX_CALL rmx_{base}(")));
+            assert!(wrappers.contains(&format!("rmx_xl_plain(RMX_IDX_{base}, a, settings)")));
         }
         assert!(
             coverage.contains(&format!("| excel-xll | {name} | the name is BLACKHOLE_"))
