@@ -91,6 +91,9 @@ def header_names() -> list[str]:
 
 def reason_for(name: str, java_names: set[str]) -> str | None:
     """Return why the Java package has no call for this name, or None when it has one."""
+    if name.endswith(("_f32", "_ratio", "_i64")) and name not in java_names:
+        return "the forms of this language come with its own task"
+
     if name.startswith("settings_"):
         return "Use the class Settings: it makes this call for you."
     if name.startswith("batch_"):

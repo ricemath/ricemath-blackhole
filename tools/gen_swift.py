@@ -90,6 +90,9 @@ def parse() -> tuple[list[Func], list[Batch]]:
     batches = []
     pattern = re.compile(r"^int32_t rm_blackhole_(\w+)\((.*?)\);", re.MULTILINE)
     for name, params in pattern.findall(header_text()):
+        if (name.endswith(("_f32", "_ratio", "_i64"))
+                and any(t in params for t in ("float", "rm_ratio", "int64_t"))):
+            continue
         plist = tuple(params.split(", "))
         if name.startswith("batch_"):
             base, form = split_name(name[6:])
