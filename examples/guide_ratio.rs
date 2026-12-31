@@ -8,7 +8,7 @@ use ricemath_blackhole::{Measured, Settings, kerr};
 ///
 /// # Errors
 /// Returns an error if a library call rejects the example inputs.
-pub(crate) fn ratio_output() -> Result<String, Box<dyn std::error::Error>> {
+pub(crate) fn ratio_output() -> Result<String, Box<dyn core::error::Error>> {
     let a = kerr::gravitational_radius_u(&Settings::DEFAULT, Measured::new(10.0, 0.5)?)?;
     let b = kerr::gravitational_radius_u(&Settings::DEFAULT, Measured::new(6.0, 0.3)?)?;
     let ratio = a.value / b.value;
@@ -25,7 +25,7 @@ pub(crate) fn ratio_output() -> Result<String, Box<dyn std::error::Error>> {
 }
 
 #[cfg(not(test))]
-fn main() -> Result<(), Box<dyn std::error::Error>> {
+fn main() -> Result<(), Box<dyn core::error::Error>> {
     use std::io::Write;
     std::io::stdout()
         .lock()
