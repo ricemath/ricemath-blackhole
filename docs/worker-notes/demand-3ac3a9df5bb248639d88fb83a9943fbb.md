@@ -30,3 +30,4 @@ All repeated checks through Excel passed; C# validation is running again. The te
 The full gate is still active. All task-specific acceptance checks passed before this run; waiting for C#, Ada, and the remaining shared gate steps.
 C# and Go passed again, and Java replay passed. The rerun is approaching the Ada step that previously hit the sandbox temporary-directory restriction.
 The writable runtime directory resolved the Ada failure. Ada now builds successfully far enough to compile its library and tests; the full gate is continuing beyond the former blocker.
+Ada passed all 29 tests and both README example checks. Full gate is now beyond all binding packages and is running the remaining documentation, language and shared checks.
