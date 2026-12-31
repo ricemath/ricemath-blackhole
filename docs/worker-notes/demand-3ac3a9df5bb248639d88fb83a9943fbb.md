@@ -13,3 +13,4 @@ Full gate continues through remaining language checks; waiting for its final sta
 Full gate continues through remaining language checks; waiting for its final status.
 Full gate stopped at Swift: sandbox denied user cache/configuration writes, and Swift gate rejects those warnings. All preceding tests passed. Checking supported Swift cache options before rerunning.
 Final validation window: rerunning the unchanged full gate with supported Swift cache/config/security paths redirected to /tmp by a temporary launcher; no repository gate changes or check suppression.
+Full gate rerun continues with writable temporary Swift caches; waiting for final status.
