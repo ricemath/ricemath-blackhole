@@ -50,13 +50,13 @@ fn eval_freq(s: &Settings, x: &[f64; 2]) -> Result<Eval<2>, Error> {
 /// assert!((f * 31_557_600.0 / 2.0 - 1.0).abs() < 1e-12);
 /// ```
 ///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
+///
 /// # References
 ///
 /// Method: `docs/methods/gw.md#gw_frequency_hz`.
 /// Kind: definition; the method section gives the source or the derivation.
-///
-/// # Errors
-/// Returns an error when an input or a setting is outside its supported range.
 pub fn gw_frequency_hz(orbital_period_yr: f64, redshift: f64) -> Result<f64, Error> {
     gw_frequency_hz_with(&Settings::DEFAULT, orbital_period_yr, redshift)
 }
@@ -124,13 +124,13 @@ fn eval_strain(s: &Settings, x: &[f64; 3]) -> Result<Eval<3>, Error> {
 /// assert!(h > 0.0 && h < 1.0e-10);
 /// ```
 ///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
+///
 /// # References
 ///
 /// Method: `docs/methods/gw.md#strain_amplitude_face_on`.
 /// Kind: derived; the method section gives the source or the derivation.
-///
-/// # Errors
-/// Returns an error when an input or a setting is outside its supported range.
 pub fn strain_amplitude_face_on(
     chirp_mass_msun: f64,
     gw_frequency_hz: f64,
@@ -193,13 +193,13 @@ fn eval_hc(_s: &Settings, x: &[f64; 4]) -> Result<Eval<4>, Error> {
 /// assert!(h > 1.0e-15);
 /// ```
 ///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
+///
 /// # References
 ///
 /// Method: `docs/methods/gw.md#background_characteristic_strain`.
 /// Kind: definition; the method section gives the source or the derivation.
-///
-/// # Errors
-/// Returns an error when an input or a setting is outside its supported range.
 pub fn background_characteristic_strain(
     frequency_hz: f64,
     amplitude: f64,
@@ -272,13 +272,13 @@ fn eval_hd(_s: &Settings, x: impl core::borrow::Borrow<[f64; 1]>) -> Result<Eval
 /// assert_eq!(ricemath_blackhole::gw::hellings_downs(0.0).unwrap(), 0.5);
 /// ```
 ///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
+///
 /// # References
 ///
 /// Method: `docs/methods/gw.md#hellings_downs`.
 /// - Romano and Allen 2024, Eq. (48), p. 18 of the arXiv PDF; formula; read: direct.
-///
-/// # Errors
-/// Returns an error when an input or a setting is outside its supported range.
 pub fn hellings_downs(separation_rad: f64) -> Result<f64, Error> {
     finite(eval_hd(&Settings::DEFAULT, [separation_rad])?.value)
 }

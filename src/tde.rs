@@ -327,14 +327,14 @@ fn eval_tidal(s: &Settings, x: &[f64; 3]) -> Result<Eval<3>, Error> {
 /// assert!(r > 6.0e10 && r < 8.0e10);
 /// ```
 ///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
+///
 /// # References
 ///
 /// Method: `docs/methods/tde.md#tidal_radius`.
 /// - Stone and Metzger 2015, Eq. (7), p. 3 of the arXiv PDF; formula; read: direct.
 /// - Gezari 2021, missing; see-also; read: none.
-///
-/// # Errors
-/// Returns an error when an input or a setting is outside its supported range.
 pub fn tidal_radius(
     mass_msun: f64,
     star_mass_msun: f64,
@@ -378,13 +378,13 @@ fn eval_tidal_rg(s: &Settings, x: &[f64; 3]) -> Result<Eval<3>, Error> {
 /// assert!(r > 40.0 && r < 60.0);
 /// ```
 ///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
+///
 /// # References
 ///
 /// Method: `docs/methods/tde.md#tidal_radius_rg`.
 /// Kind: derived; the method section gives the source or the derivation.
-///
-/// # Errors
-/// Returns an error when an input or a setting is outside its supported range.
 pub fn tidal_radius_rg(
     mass_msun: f64,
     star_mass_msun: f64,
@@ -435,13 +435,13 @@ fn eval_beta(s: &Settings, x: &[f64; 4]) -> Result<Eval<4>, Error> {
 /// assert!((b - 1.0).abs() < 1e-12);
 /// ```
 ///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
+///
 /// # References
 ///
 /// Method: `docs/methods/tde.md#penetration_factor`.
 /// - Stone and Metzger 2015, Eq. (7) and the text after it, p. 3 of the arXiv PDF; formula; read: direct.
-///
-/// # Errors
-/// Returns an error when an input or a setting is outside its supported range.
 pub fn penetration_factor(
     mass_msun: f64,
     star_mass_msun: f64,
@@ -506,13 +506,13 @@ fn eval_hills(s: &Settings, x: &[f64; 2]) -> Result<Eval<2>, Error> {
 /// assert!(m > 5.0e7 && m < 2.0e8);
 /// ```
 ///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
+///
 /// # References
 ///
 /// Method: `docs/methods/tde.md#hills_mass_msun`.
 /// - Stone and Metzger 2015, Section 2.2, text before footnote 2, p. 3 of the arXiv PDF; formula; read: direct.
-///
-/// # Errors
-/// Returns an error when an input or a setting is outside its supported range.
 pub fn hills_mass_msun(star_mass_msun: f64, star_radius_rsun: f64) -> Result<f64, Error> {
     hills_mass_msun_with(&Settings::DEFAULT, star_mass_msun, star_radius_rsun)
 }
@@ -545,13 +545,13 @@ fn eval_spread(s: &Settings, x: &[f64; 3]) -> Result<Eval<3>, Error> {
 /// assert!(e > 1.0e12 && e < 1.0e14);
 /// ```
 ///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
+///
 /// # References
 ///
 /// Method: `docs/methods/tde.md#debris_energy_spread`.
 /// - Stone and Metzger 2015, Eq. (22), p. 6 of the arXiv PDF; formula; read: direct.
-///
-/// # Errors
-/// Returns an error when an input or a setting is outside its supported range.
 pub fn debris_energy_spread(
     mass_msun: f64,
     star_mass_msun: f64,
@@ -593,13 +593,13 @@ fn eval_tfb(s: &Settings, x: &[f64; 3]) -> Result<Eval<3>, Error> {
 /// assert!(t > 0.1 && t < 0.12);
 /// ```
 ///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
+///
 /// # References
 ///
 /// Method: `docs/methods/tde.md#fallback_time_yr`.
 /// - Stone and Metzger 2015, missing; see-also; read: none.
-///
-/// # Errors
-/// Returns an error when an input or a setting is outside its supported range.
 pub fn fallback_time_yr(
     mass_msun: f64,
     star_mass_msun: f64,
@@ -642,13 +642,13 @@ fn eval_peak(s: &Settings, x: &[f64; 3]) -> Result<Eval<3>, Error> {
 /// assert!(r > 2.0 && r < 4.0);
 /// ```
 ///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
+///
 /// # References
 ///
 /// Method: `docs/methods/tde.md#peak_fallback_rate_msun_yr`.
 /// Kind: derived; the method section gives the source or the derivation.
-///
-/// # Errors
-/// Returns an error when an input or a setting is outside its supported range.
 pub fn peak_fallback_rate_msun_yr(
     mass_msun: f64,
     star_mass_msun: f64,
@@ -715,13 +715,13 @@ fn eval_rate(s: &Settings, x: &[f64; 4]) -> Result<Eval<4>, Error> {
 /// assert!((r / p - 1.0).abs() < 1e-12);
 /// ```
 ///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
+///
 /// # References
 ///
 /// Method: `docs/methods/tde.md#fallback_rate_msun_yr`.
 /// - Lodato et al. 2009, Abstract and introduction, p. 1 of the arXiv PDF; formula; read: direct.
-///
-/// # Errors
-/// Returns an error when an input or a setting is outside its supported range.
 pub fn fallback_rate_msun_yr(
     time_yr: f64,
     mass_msun: f64,
@@ -739,12 +739,12 @@ pub fn fallback_rate_msun_yr(
 
 /// `fallback_rate_msun_yr` with the settings of the caller. Same units, range and errors.
 ///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
+///
 /// # References
 ///
 /// Same as `fallback_rate_msun_yr` in value, units, range and errors; see its method and sources.
-///
-/// # Errors
-/// Returns an error when an input or a setting is outside its supported range.
 pub fn fallback_rate_msun_yr_with(
     settings: &Settings,
     time_yr: f64,
@@ -765,12 +765,12 @@ pub fn fallback_rate_msun_yr_with(
 /// with the seam rule at `t = t_fb` (the time and `t_fb` are taken as independent; the standard deviation of
 /// `t_fb` comes from the star arguments and the settings).
 ///
+/// # Errors
+/// Returns an error for invalid inputs, settings, standard deviations or correlations, or when uncertainty is unavailable.
+///
 /// # References
 ///
 /// Same as `fallback_rate_msun_yr` in value, units, range and errors; see its method and sources.
-///
-/// # Errors
-/// Returns an error for invalid inputs, settings, standard deviations or correlations, or when uncertainty is unavailable.
 pub fn fallback_rate_msun_yr_u(
     settings: &Settings,
     time_yr: Measured<f64>,
@@ -800,12 +800,12 @@ pub fn fallback_rate_msun_yr_u(
 /// The low-level form of `fallback_rate_msun_yr`: values, standard deviations and an optional correlation
 /// matrix; gives the exact gradient (0 before `t_fb`), with the seam rule at `t = t_fb`.
 ///
+/// # Errors
+/// Returns an error for invalid inputs, settings, standard deviations or correlations, or when uncertainty is unavailable.
+///
 /// # References
 ///
 /// Same as `fallback_rate_msun_yr` in value, units, range and errors; see its method and sources.
-///
-/// # Errors
-/// Returns an error for invalid inputs, settings, standard deviations or correlations, or when uncertainty is unavailable.
 pub fn fallback_rate_msun_yr_propagate(
     settings: &Settings,
     values: &[f64; 4],
@@ -885,13 +885,13 @@ fn eval_ratio(s: &Settings, x: &[f64; 3]) -> Result<Eval<3>, Error> {
 /// assert!(r > 130.0 && r < 138.0);
 /// ```
 ///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
+///
 /// # References
 ///
 /// Method: `docs/methods/tde.md#peak_fallback_eddington_ratio`.
 /// - Stone and Metzger 2015, missing; see-also; read: none.
-///
-/// # Errors
-/// Returns an error when an input or a setting is outside its supported range.
 pub fn peak_fallback_eddington_ratio(
     mass_msun: f64,
     star_mass_msun: f64,
@@ -942,13 +942,13 @@ fn eval_tedd(s: &Settings, x: &[f64; 3]) -> Result<Eval<3>, Error> {
 /// assert!(t > 1.5 && t < 3.0);
 /// ```
 ///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
+///
 /// # References
 ///
 /// Method: `docs/methods/tde.md#super_eddington_end_time_yr`.
 /// - Stone and Metzger 2015, missing; see-also; read: none.
-///
-/// # Errors
-/// Returns an error when an input or a setting is outside its supported range.
 pub fn super_eddington_end_time_yr(
     mass_msun: f64,
     star_mass_msun: f64,

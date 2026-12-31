@@ -243,13 +243,13 @@ fn unc<const N: usize>(p: Propagated<f64, N>) -> Uncertain<f64> {
 /// assert!((r / 1476.625 - 1.0).abs() < 1e-5);
 /// ```
 ///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
+///
 /// # References
 ///
 /// Method: `docs/methods/kerr.md#gravitational_radius`.
 /// Kind: definition; the method section gives the source or the derivation.
-///
-/// # Errors
-/// Returns an error when an input or a setting is outside its supported range.
 pub fn gravitational_radius(mass_msun: f64) -> Result<f64, Error> {
     gravitational_radius_with(&Settings::DEFAULT, mass_msun)
 }
@@ -261,12 +261,12 @@ pub fn gravitational_radius(mass_msun: f64) -> Result<f64, Error> {
 /// assert!(kerr::gravitational_radius_with(&Settings::DEFAULT, 2.0).unwrap() > 2900.0);
 /// ```
 ///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
+///
 /// # References
 ///
 /// Same as `gravitational_radius` in value, units, range and errors; see its method and sources.
-///
-/// # Errors
-/// Returns an error when an input or a setting is outside its supported range.
 pub fn gravitational_radius_with(settings: &Settings, mass_msun: f64) -> Result<f64, Error> {
     mass_ok(mass_msun)?;
     let c = settings.constants.speed_of_light.value();
@@ -283,12 +283,12 @@ pub fn gravitational_radius_with(settings: &Settings, mass_msun: f64) -> Result<
 /// assert!(u.std_dev > 0.0);
 /// ```
 ///
+/// # Errors
+/// Returns an error for invalid inputs, settings, standard deviations or correlations, or when uncertainty is unavailable.
+///
 /// # References
 ///
 /// Same as `gravitational_radius` in value, units, range and errors; see its method and sources.
-///
-/// # Errors
-/// Returns an error for invalid inputs, settings, standard deviations or correlations, or when uncertainty is unavailable.
 pub fn gravitational_radius_u(
     settings: &Settings,
     mass_msun: Measured<f64>,
@@ -305,12 +305,12 @@ pub fn gravitational_radius_u(
 /// assert!((p.gradient[0] * 2.0 / p.output.value - 1.0).abs() < 1e-15);
 /// ```
 ///
+/// # Errors
+/// Returns an error for invalid inputs, settings, standard deviations or correlations, or when uncertainty is unavailable.
+///
 /// # References
 ///
 /// Same as `gravitational_radius` in value, units, range and errors; see its method and sources.
-///
-/// # Errors
-/// Returns an error for invalid inputs, settings, standard deviations or correlations, or when uncertainty is unavailable.
 pub fn gravitational_radius_propagate(
     settings: &Settings,
     values: &[f64; 1],
@@ -342,13 +342,13 @@ pub fn gravitational_radius_propagate(
 /// assert_eq!(ricemath_blackhole::kerr::horizon_radius_rg(0.0).unwrap(), 2.0);
 /// ```
 ///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
+///
 /// # References
 ///
 /// Method: `docs/methods/kerr.md#horizon_radius_rg`.
 /// Kind: derived; the method section gives the source or the derivation.
-///
-/// # Errors
-/// Returns an error when an input or a setting is outside its supported range.
 pub fn horizon_radius_rg(spin: f64) -> Result<f64, Error> {
     spin_ok(spin)?;
     Ok(1.0 + sqrt((1.0 - spin) * (1.0 + spin)))
@@ -363,12 +363,12 @@ pub fn horizon_radius_rg(spin: f64) -> Result<f64, Error> {
 /// assert!(u.std_dev > 0.0);
 /// ```
 ///
+/// # Errors
+/// Returns an error for invalid inputs, settings, standard deviations or correlations, or when uncertainty is unavailable.
+///
 /// # References
 ///
 /// Same as `horizon_radius_rg` in value, units, range and errors; see its method and sources.
-///
-/// # Errors
-/// Returns an error for invalid inputs, settings, standard deviations or correlations, or when uncertainty is unavailable.
 pub fn horizon_radius_rg_u(spin: Measured<f64>) -> Result<Uncertain<f64>, UncertainError> {
     horizon_radius_rg_propagate(&[spin.value()], &[spin.std_dev()], None).map(unc)
 }
@@ -380,12 +380,12 @@ pub fn horizon_radius_rg_u(spin: Measured<f64>) -> Result<Uncertain<f64>, Uncert
 /// assert_eq!(p.gradient[0], 0.0);
 /// ```
 ///
+/// # Errors
+/// Returns an error for invalid inputs, settings, standard deviations or correlations, or when uncertainty is unavailable.
+///
 /// # References
 ///
 /// Same as `horizon_radius_rg` in value, units, range and errors; see its method and sources.
-///
-/// # Errors
-/// Returns an error for invalid inputs, settings, standard deviations or correlations, or when uncertainty is unavailable.
 pub fn horizon_radius_rg_propagate(
     values: &[f64; 1],
     std_devs: &[f64; 1],
@@ -435,13 +435,13 @@ fn isco_raw(a: f64) -> f64 {
 /// assert!((ricemath_blackhole::kerr::isco_radius_rg(0.0).unwrap() - 6.0).abs() < 1e-14);
 /// ```
 ///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
+///
 /// # References
 ///
 /// Method: `docs/methods/kerr.md#isco_radius_rg`.
 /// - Abramowicz and Fragile 2013, Eq. (32) and the line after Eq. (34), p. 16 of the arXiv PDF; formula; read: direct.
-///
-/// # Errors
-/// Returns an error when an input or a setting is outside its supported range.
 pub fn isco_radius_rg(spin: f64) -> Result<f64, Error> {
     spin_ok(spin)?;
     Ok(isco_raw(spin))
@@ -464,12 +464,12 @@ fn d_isco(a: f64) -> f64 {
 /// assert!(u.std_dev > 0.0);
 /// ```
 ///
+/// # Errors
+/// Returns an error for invalid inputs, settings, standard deviations or correlations, or when uncertainty is unavailable.
+///
 /// # References
 ///
 /// Same as `isco_radius_rg` in value, units, range and errors; see its method and sources.
-///
-/// # Errors
-/// Returns an error for invalid inputs, settings, standard deviations or correlations, or when uncertainty is unavailable.
 pub fn isco_radius_rg_u(spin: Measured<f64>) -> Result<Uncertain<f64>, UncertainError> {
     isco_radius_rg_propagate(&[spin.value()], &[spin.std_dev()], None).map(unc)
 }
@@ -481,12 +481,12 @@ pub fn isco_radius_rg_u(spin: Measured<f64>) -> Result<Uncertain<f64>, Uncertain
 /// assert!(p.gradient[0] < 0.0);
 /// ```
 ///
+/// # Errors
+/// Returns an error for invalid inputs, settings, standard deviations or correlations, or when uncertainty is unavailable.
+///
 /// # References
 ///
 /// Same as `isco_radius_rg` in value, units, range and errors; see its method and sources.
-///
-/// # Errors
-/// Returns an error for invalid inputs, settings, standard deviations or correlations, or when uncertainty is unavailable.
 pub fn isco_radius_rg_propagate(
     values: &[f64; 1],
     std_devs: &[f64; 1],
@@ -516,13 +516,13 @@ pub fn isco_radius_rg_propagate(
 /// assert!((ricemath_blackhole::kerr::photon_orbit_radius_rg(0.0).unwrap() - 3.0).abs() < 1e-14);
 /// ```
 ///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
+///
 /// # References
 ///
 /// Method: `docs/methods/kerr.md#photon_orbit_radius_rg`.
 /// - Abramowicz and Fragile 2013, Eq. (30), p. 16 of the arXiv PDF; formula; read: direct.
-///
-/// # Errors
-/// Returns an error when an input or a setting is outside its supported range.
 pub fn photon_orbit_radius_rg(spin: f64) -> Result<f64, Error> {
     spin_ok(spin)?;
     if spin.to_bits() == 1.0_f64.to_bits() {
@@ -549,12 +549,12 @@ fn d_photon(a: f64) -> f64 {
 /// assert!(u.std_dev > 0.0);
 /// ```
 ///
+/// # Errors
+/// Returns an error for invalid inputs, settings, standard deviations or correlations, or when uncertainty is unavailable.
+///
 /// # References
 ///
 /// Same as `photon_orbit_radius_rg` in value, units, range and errors; see its method and sources.
-///
-/// # Errors
-/// Returns an error for invalid inputs, settings, standard deviations or correlations, or when uncertainty is unavailable.
 pub fn photon_orbit_radius_rg_u(spin: Measured<f64>) -> Result<Uncertain<f64>, UncertainError> {
     photon_orbit_radius_rg_propagate(&[spin.value()], &[spin.std_dev()], None).map(unc)
 }
@@ -566,12 +566,12 @@ pub fn photon_orbit_radius_rg_u(spin: Measured<f64>) -> Result<Uncertain<f64>, U
 /// assert!((p.gradient[0] + 8.0 / 9.0).abs() < 1e-15);
 /// ```
 ///
+/// # Errors
+/// Returns an error for invalid inputs, settings, standard deviations or correlations, or when uncertainty is unavailable.
+///
 /// # References
 ///
 /// Same as `photon_orbit_radius_rg` in value, units, range and errors; see its method and sources.
-///
-/// # Errors
-/// Returns an error for invalid inputs, settings, standard deviations or correlations, or when uncertainty is unavailable.
 pub fn photon_orbit_radius_rg_propagate(
     values: &[f64; 1],
     std_devs: &[f64; 1],
@@ -610,13 +610,13 @@ fn energy_raw(a: f64, r: f64) -> f64 {
 /// assert!((e - 1.0).abs() < 1e-14);
 /// ```
 ///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
+///
 /// # References
 ///
 /// Method: `docs/methods/kerr.md#orbit_specific_energy`.
 /// Kind: derived; the method section gives the source or the derivation.
-///
-/// # Errors
-/// Returns an error when an input or a setting is outside its supported range.
 pub fn orbit_specific_energy(spin: f64, radius_rg: f64) -> Result<f64, Error> {
     above_photon(spin, radius_rg)?;
     finite(energy_raw(spin, radius_rg), "radius_rg")
@@ -644,12 +644,12 @@ fn d_energy(a: f64, r: f64) -> [f64; 2] {
 /// assert!(kerr::orbit_specific_energy_u(s, r).unwrap().std_dev > 0.0);
 /// ```
 ///
+/// # Errors
+/// Returns an error for invalid inputs, settings, standard deviations or correlations, or when uncertainty is unavailable.
+///
 /// # References
 ///
 /// Same as `orbit_specific_energy` in value, units, range and errors; see its method and sources.
-///
-/// # Errors
-/// Returns an error for invalid inputs, settings, standard deviations or correlations, or when uncertainty is unavailable.
 pub fn orbit_specific_energy_u(
     spin: Measured<f64>,
     radius_rg: Measured<f64>,
@@ -669,12 +669,12 @@ pub fn orbit_specific_energy_u(
 /// assert!(p.gradient[1] > 0.0);
 /// ```
 ///
+/// # Errors
+/// Returns an error for invalid inputs, settings, standard deviations or correlations, or when uncertainty is unavailable.
+///
 /// # References
 ///
 /// Same as `orbit_specific_energy` in value, units, range and errors; see its method and sources.
-///
-/// # Errors
-/// Returns an error for invalid inputs, settings, standard deviations or correlations, or when uncertainty is unavailable.
 pub fn orbit_specific_energy_propagate(
     values: &[f64; 2],
     std_devs: &[f64; 2],
@@ -712,13 +712,13 @@ fn efficiency_raw(a: f64) -> f64 {
 /// assert!((e - (1.0 - (8.0_f64 / 9.0).sqrt())).abs() < 1e-15);
 /// ```
 ///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
+///
 /// # References
 ///
 /// Method: `docs/methods/kerr.md#isco_efficiency`.
 /// Kind: derived; the method section gives the source or the derivation.
-///
-/// # Errors
-/// Returns an error when an input or a setting is outside its supported range.
 pub fn isco_efficiency(spin: f64) -> Result<f64, Error> {
     spin_ok(spin)?;
     Ok(efficiency_raw(spin))
@@ -740,12 +740,12 @@ fn d_efficiency(a: f64) -> f64 {
 /// assert!(kerr::isco_efficiency_u(Measured::new(0.5, 0.01).unwrap()).unwrap().std_dev > 0.0);
 /// ```
 ///
+/// # Errors
+/// Returns an error for invalid inputs, settings, standard deviations or correlations, or when uncertainty is unavailable.
+///
 /// # References
 ///
 /// Same as `isco_efficiency` in value, units, range and errors; see its method and sources.
-///
-/// # Errors
-/// Returns an error for invalid inputs, settings, standard deviations or correlations, or when uncertainty is unavailable.
 pub fn isco_efficiency_u(spin: Measured<f64>) -> Result<Uncertain<f64>, UncertainError> {
     isco_efficiency_propagate(&[spin.value()], &[spin.std_dev()], None).map(unc)
 }
@@ -757,12 +757,12 @@ pub fn isco_efficiency_u(spin: Measured<f64>) -> Result<Uncertain<f64>, Uncertai
 /// assert!(p.gradient[0] > 0.0);
 /// ```
 ///
+/// # Errors
+/// Returns an error for invalid inputs, settings, standard deviations or correlations, or when uncertainty is unavailable.
+///
 /// # References
 ///
 /// Same as `isco_efficiency` in value, units, range and errors; see its method and sources.
-///
-/// # Errors
-/// Returns an error for invalid inputs, settings, standard deviations or correlations, or when uncertainty is unavailable.
 pub fn isco_efficiency_propagate(
     values: &[f64; 1],
     std_devs: &[f64; 1],
@@ -807,13 +807,13 @@ fn vertical_q(a: f64, r: f64) -> f64 {
 /// assert!((f / 220.0 - 1.0).abs() < 0.01);
 /// ```
 ///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
+///
 /// # References
 ///
 /// Method: `docs/methods/kerr.md#orbital_frequency_hz`.
 /// - Abramowicz and Fragile 2013, Eq. (36), p. 16 of the arXiv PDF; formula; read: direct.
-///
-/// # Errors
-/// Returns an error when an input or a setting is outside its supported range.
 pub fn orbital_frequency_hz(mass_msun: f64, spin: f64, radius_rg: f64) -> Result<f64, Error> {
     orbital_frequency_hz_with(&Settings::DEFAULT, mass_msun, spin, radius_rg)
 }
@@ -825,12 +825,12 @@ pub fn orbital_frequency_hz(mass_msun: f64, spin: f64, radius_rg: f64) -> Result
 /// assert!(kerr::orbital_frequency_hz_with(&Settings::DEFAULT, 10.0, 0.5, 8.0).unwrap() > 0.0);
 /// ```
 ///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
+///
 /// # References
 ///
 /// Same as `orbital_frequency_hz` in value, units, range and errors; see its method and sources.
-///
-/// # Errors
-/// Returns an error when an input or a setting is outside its supported range.
 pub fn orbital_frequency_hz_with(
     settings: &Settings,
     mass_msun: f64,
@@ -859,12 +859,12 @@ fn d_orbital(s: &Settings, m: f64, a: f64, r: f64) -> [f64; 3] {
 /// assert!(kerr::orbital_frequency_hz_u(&Settings::DEFAULT, m, a, r).unwrap().std_dev > 0.0);
 /// ```
 ///
+/// # Errors
+/// Returns an error for invalid inputs, settings, standard deviations or correlations, or when uncertainty is unavailable.
+///
 /// # References
 ///
 /// Same as `orbital_frequency_hz` in value, units, range and errors; see its method and sources.
-///
-/// # Errors
-/// Returns an error for invalid inputs, settings, standard deviations or correlations, or when uncertainty is unavailable.
 pub fn orbital_frequency_hz_u(
     settings: &Settings,
     mass_msun: Measured<f64>,
@@ -888,12 +888,12 @@ pub fn orbital_frequency_hz_u(
 /// assert!(p.gradient[2] < 0.0);
 /// ```
 ///
+/// # Errors
+/// Returns an error for invalid inputs, settings, standard deviations or correlations, or when uncertainty is unavailable.
+///
 /// # References
 ///
 /// Same as `orbital_frequency_hz` in value, units, range and errors; see its method and sources.
-///
-/// # Errors
-/// Returns an error for invalid inputs, settings, standard deviations or correlations, or when uncertainty is unavailable.
 pub fn orbital_frequency_hz_propagate(
     settings: &Settings,
     values: &[f64; 3],
@@ -931,13 +931,13 @@ pub fn orbital_frequency_hz_propagate(
 /// assert!(f > 0.0);
 /// ```
 ///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
+///
 /// # References
 ///
 /// Method: `docs/methods/kerr.md#radial_epicyclic_frequency_hz`.
 /// - Abramowicz and Fragile 2013, Eq. (39), p. 16 of the arXiv PDF; formula; read: direct.
-///
-/// # Errors
-/// Returns an error when an input or a setting is outside its supported range.
 pub fn radial_epicyclic_frequency_hz(
     mass_msun: f64,
     spin: f64,
@@ -953,12 +953,12 @@ pub fn radial_epicyclic_frequency_hz(
 /// assert_eq!(kerr::radial_epicyclic_frequency_hz_with(&Settings::DEFAULT, 10.0, 0.0, 6.0).unwrap(), 0.0);
 /// ```
 ///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
+///
 /// # References
 ///
 /// Same as `radial_epicyclic_frequency_hz` in value, units, range and errors; see its method and sources.
-///
-/// # Errors
-/// Returns an error when an input or a setting is outside its supported range.
 pub fn radial_epicyclic_frequency_hz_with(
     settings: &Settings,
     mass_msun: f64,
@@ -1011,12 +1011,12 @@ fn d_radial(s: &Settings, m: f64, a: f64, r: f64, v: f64) -> [f64; 3] {
 /// assert!(kerr::radial_epicyclic_frequency_hz_u(&Settings::DEFAULT, m, a, r).unwrap().std_dev > 0.0);
 /// ```
 ///
+/// # Errors
+/// Returns an error for invalid inputs, settings, standard deviations or correlations, or when uncertainty is unavailable.
+///
 /// # References
 ///
 /// Same as `radial_epicyclic_frequency_hz` in value, units, range and errors; see its method and sources.
-///
-/// # Errors
-/// Returns an error for invalid inputs, settings, standard deviations or correlations, or when uncertainty is unavailable.
 pub fn radial_epicyclic_frequency_hz_u(
     settings: &Settings,
     mass_msun: Measured<f64>,
@@ -1041,12 +1041,12 @@ pub fn radial_epicyclic_frequency_hz_u(
 /// assert!(p.gradient[0] < 0.0);
 /// ```
 ///
+/// # Errors
+/// Returns an error for invalid inputs, settings, standard deviations or correlations, or when uncertainty is unavailable.
+///
 /// # References
 ///
 /// Same as `radial_epicyclic_frequency_hz` in value, units, range and errors; see its method and sources.
-///
-/// # Errors
-/// Returns an error for invalid inputs, settings, standard deviations or correlations, or when uncertainty is unavailable.
 pub fn radial_epicyclic_frequency_hz_propagate(
     settings: &Settings,
     values: &[f64; 3],
@@ -1083,13 +1083,13 @@ pub fn radial_epicyclic_frequency_hz_propagate(
 /// assert_eq!(f, g);
 /// ```
 ///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
+///
 /// # References
 ///
 /// Method: `docs/methods/kerr.md#vertical_epicyclic_frequency_hz`.
 /// - Abramowicz and Fragile 2013, Eq. (40), p. 16 of the arXiv PDF; formula; read: direct.
-///
-/// # Errors
-/// Returns an error when an input or a setting is outside its supported range.
 pub fn vertical_epicyclic_frequency_hz(
     mass_msun: f64,
     spin: f64,
@@ -1105,12 +1105,12 @@ pub fn vertical_epicyclic_frequency_hz(
 /// assert!(kerr::vertical_epicyclic_frequency_hz_with(&Settings::DEFAULT, 10.0, 0.5, 8.0).unwrap() > 0.0);
 /// ```
 ///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
+///
 /// # References
 ///
 /// Same as `vertical_epicyclic_frequency_hz` in value, units, range and errors; see its method and sources.
-///
-/// # Errors
-/// Returns an error when an input or a setting is outside its supported range.
 pub fn vertical_epicyclic_frequency_hz_with(
     settings: &Settings,
     mass_msun: f64,
@@ -1151,12 +1151,12 @@ fn d_vertical(s: &Settings, m: f64, a: f64, r: f64, v: f64) -> [f64; 3] {
 /// assert!(kerr::vertical_epicyclic_frequency_hz_u(&Settings::DEFAULT, m, a, r).unwrap().std_dev > 0.0);
 /// ```
 ///
+/// # Errors
+/// Returns an error for invalid inputs, settings, standard deviations or correlations, or when uncertainty is unavailable.
+///
 /// # References
 ///
 /// Same as `vertical_epicyclic_frequency_hz` in value, units, range and errors; see its method and sources.
-///
-/// # Errors
-/// Returns an error for invalid inputs, settings, standard deviations or correlations, or when uncertainty is unavailable.
 pub fn vertical_epicyclic_frequency_hz_u(
     settings: &Settings,
     mass_msun: Measured<f64>,
@@ -1181,12 +1181,12 @@ pub fn vertical_epicyclic_frequency_hz_u(
 /// assert!(p.gradient[2] < 0.0);
 /// ```
 ///
+/// # Errors
+/// Returns an error for invalid inputs, settings, standard deviations or correlations, or when uncertainty is unavailable.
+///
 /// # References
 ///
 /// Same as `vertical_epicyclic_frequency_hz` in value, units, range and errors; see its method and sources.
-///
-/// # Errors
-/// Returns an error for invalid inputs, settings, standard deviations or correlations, or when uncertainty is unavailable.
 pub fn vertical_epicyclic_frequency_hz_propagate(
     settings: &Settings,
     values: &[f64; 3],
@@ -1234,13 +1234,13 @@ fn efficiency_bounds() -> (f64, f64) {
 /// assert!((kerr::spin_from_isco_efficiency(eta).unwrap() - 0.7).abs() < 1e-12);
 /// ```
 ///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
+///
 /// # References
 ///
 /// Method: `docs/methods/kerr.md#spin_from_isco_efficiency`.
 /// Kind: derived; the method section gives the source or the derivation.
-///
-/// # Errors
-/// Returns an error when an input or a setting is outside its supported range.
 pub fn spin_from_isco_efficiency(efficiency: f64) -> Result<f64, Error> {
     let (lo, hi) = efficiency_bounds();
     if !(efficiency.is_finite() && efficiency >= lo && efficiency <= hi) {
@@ -1268,12 +1268,12 @@ fn d_spin_from_efficiency(eta: f64) -> f64 {
 /// assert!(u.std_dev > 0.0);
 /// ```
 ///
+/// # Errors
+/// Returns an error for invalid inputs, settings, standard deviations or correlations, or when uncertainty is unavailable.
+///
 /// # References
 ///
 /// Same as `spin_from_isco_efficiency` in value, units, range and errors; see its method and sources.
-///
-/// # Errors
-/// Returns an error for invalid inputs, settings, standard deviations or correlations, or when uncertainty is unavailable.
 pub fn spin_from_isco_efficiency_u(
     efficiency: Measured<f64>,
 ) -> Result<Uncertain<f64>, UncertainError> {
@@ -1288,12 +1288,12 @@ pub fn spin_from_isco_efficiency_u(
 /// assert!(p.gradient[0] > 0.0);
 /// ```
 ///
+/// # Errors
+/// Returns an error for invalid inputs, settings, standard deviations or correlations, or when uncertainty is unavailable.
+///
 /// # References
 ///
 /// Same as `spin_from_isco_efficiency` in value, units, range and errors; see its method and sources.
-///
-/// # Errors
-/// Returns an error for invalid inputs, settings, standard deviations or correlations, or when uncertainty is unavailable.
 pub fn spin_from_isco_efficiency_propagate(
     values: &[f64; 1],
     std_devs: &[f64; 1],

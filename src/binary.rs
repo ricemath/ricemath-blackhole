@@ -98,13 +98,13 @@ fn eval_chirp(_s: &Settings, x: &[f64; 2]) -> Result<Eval<2>, Error> {
 /// assert!((mc / 8.706e7 - 1.0).abs() < 1e-3);
 /// ```
 ///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
+///
 /// # References
 ///
 /// Method: `docs/methods/binary.md#chirp_mass_msun`.
 /// Kind: definition; the method section gives the source or the derivation.
-///
-/// # Errors
-/// Returns an error when an input or a setting is outside its supported range.
 pub fn chirp_mass_msun(mass1_msun: f64, mass2_msun: f64) -> Result<f64, Error> {
     finite(eval_chirp(&Settings::DEFAULT, &[mass1_msun, mass2_msun])?.value)
 }
@@ -149,13 +149,13 @@ fn eval_enhancement(
 /// assert_eq!(ricemath_blackhole::binary::eccentricity_enhancement(0.0).unwrap(), 1.0);
 /// ```
 ///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
+///
 /// # References
 ///
 /// Method: `docs/methods/binary.md#eccentricity_enhancement`.
 /// - Enoki and Nagashima 2007, Eq. (2.3), p. 3 of the arXiv PDF; formula; read: direct.
-///
-/// # Errors
-/// Returns an error when an input or a setting is outside its supported range.
 pub fn eccentricity_enhancement(eccentricity: f64) -> Result<f64, Error> {
     finite(eval_enhancement(&Settings::DEFAULT, [eccentricity])?.value)
 }
@@ -269,13 +269,13 @@ fn eval_merger(s: &Settings, x: &[f64; 4]) -> Result<Eval<4>, Error> {
 /// assert!(t > 2.90e6 && t < 2.92e6);
 /// ```
 ///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
+///
 /// # References
 ///
 /// Method: `docs/methods/binary.md#merger_time_yr`.
 /// - Mandel 2021, Eq. 5; formula; read: direct.
-///
-/// # Errors
-/// Returns an error when an input or a setting is outside its supported range.
 pub fn merger_time_yr(
     mass1_msun: f64,
     mass2_msun: f64,
@@ -293,12 +293,12 @@ pub fn merger_time_yr(
 
 /// `merger_time_yr` with the settings of the caller. Same units, range and errors.
 ///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
+///
 /// # References
 ///
 /// Same as `merger_time_yr` in value, units, range and errors; see its method and sources.
-///
-/// # Errors
-/// Returns an error when an input or a setting is outside its supported range.
 pub fn merger_time_yr_with(
     settings: &Settings,
     mass1_msun: f64,
@@ -319,12 +319,12 @@ pub fn merger_time_yr_with(
 /// constants and coefficients of the set), with the warning `outside_calibration` for an eccentricity
 /// outside the range of the set, or `near_limit`.
 ///
+/// # Errors
+/// Returns an error for invalid inputs, settings, standard deviations or correlations, or when uncertainty is unavailable.
+///
 /// # References
 ///
 /// Same as `merger_time_yr` in value, units, range and errors; see its method and sources.
-///
-/// # Errors
-/// Returns an error for invalid inputs, settings, standard deviations or correlations, or when uncertainty is unavailable.
 pub fn merger_time_yr_u(
     settings: &Settings,
     mass1_msun: Measured<f64>,
@@ -354,12 +354,12 @@ pub fn merger_time_yr_u(
 /// The low-level form of `merger_time_yr`: values, standard deviations, an optional correlation matrix;
 /// gives the exact gradient.
 ///
+/// # Errors
+/// Returns an error for invalid inputs, settings, standard deviations or correlations, or when uncertainty is unavailable.
+///
 /// # References
 ///
 /// Same as `merger_time_yr` in value, units, range and errors; see its method and sources.
-///
-/// # Errors
-/// Returns an error for invalid inputs, settings, standard deviations or correlations, or when uncertainty is unavailable.
 pub fn merger_time_yr_propagate(
     settings: &Settings,
     values: &[f64; 4],
@@ -437,13 +437,13 @@ fn eval_hardening(s: &Settings, x: &[f64; 4]) -> Result<Eval<4>, Error> {
 /// assert!(t > 0.0);
 /// ```
 ///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
+///
 /// # References
 ///
 /// Method: `docs/methods/binary.md#stellar_hardening_time_yr`.
 /// Kind: derived; the method section gives the source or the derivation.
-///
-/// # Errors
-/// Returns an error when an input or a setting is outside its supported range.
 pub fn stellar_hardening_time_yr(
     semi_major_axis_pc: f64,
     stellar_density_msun_pc3: f64,
