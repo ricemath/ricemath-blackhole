@@ -7,6 +7,7 @@ import csv
 import re
 import runpy
 import subprocess
+import struct
 import sys
 from pathlib import Path
 
@@ -302,8 +303,8 @@ def render_number_form(row, f, suffix, helpers):
               "assert_eq!(c_call!(rm_blackhole_settings_default(settings, null_mut())), 0);",
               f"let mut out = {initial};", "let before = out;",
               f"let status = c_call!({export}({', '.join(testargs)}, &raw mut out, null_mut()));",
-              f"match {expected} {{", "Ok(value) => { assert_eq!(status, 0); assert_eq!(out, value); }",
-              "Err(_) => { assert_ne!(status, 0); assert_eq!(out, before); }", "}",
+              f"if let Ok(value) = {expected} {{ assert_eq!(status, 0); assert_eq!(out, value); }}",
+              "else { assert_ne!(status, 0); assert_eq!(out, before); }",
               f"assert_eq!(c_call!({export}({', '.join(testargs)}, null_mut(), null_mut())), RM_BLACKHOLE_NULL_POINTER);",
               "}"]
     return code, tests

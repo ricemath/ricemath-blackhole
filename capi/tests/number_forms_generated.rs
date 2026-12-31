@@ -25,15 +25,12 @@ fn accretion_eddington_luminosity_erg_s_f32_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::accretion::eddington_luminosity_erg_s_f32(1.0_f32) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+    if let Ok(value) = ricemath_blackhole::accretion::eddington_luminosity_erg_s_f32(1.0_f32) {
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_accretion_eddington_luminosity_erg_s_f32(
@@ -60,15 +57,14 @@ fn accretion_eddington_luminosity_erg_s_ratio_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::accretion::eddington_luminosity_erg_s_ratio((1_i64, 1_i64)) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+    if let Ok(value) =
+        ricemath_blackhole::accretion::eddington_luminosity_erg_s_ratio((1_i64, 1_i64))
+    {
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_accretion_eddington_luminosity_erg_s_ratio(
@@ -95,15 +91,12 @@ fn accretion_eddington_luminosity_erg_s_i64_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::accretion::eddington_luminosity_erg_s_ratio(1_i64) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+    if let Ok(value) = ricemath_blackhole::accretion::eddington_luminosity_erg_s_ratio(1_i64) {
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_accretion_eddington_luminosity_erg_s_i64(
@@ -130,15 +123,14 @@ fn accretion_eddington_accretion_rate_msun_yr_f32_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::accretion::eddington_accretion_rate_msun_yr_f32(100_000_000.0_f32) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+    if let Ok(value) =
+        ricemath_blackhole::accretion::eddington_accretion_rate_msun_yr_f32(100_000_000.0_f32)
+    {
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_accretion_eddington_accretion_rate_msun_yr_f32(
@@ -170,18 +162,15 @@ fn accretion_eddington_accretion_rate_msun_yr_ratio_example() {
             null_mut()
         )
     );
-    match ricemath_blackhole::accretion::eddington_accretion_rate_msun_yr_ratio((
+    if let Ok(value) = ricemath_blackhole::accretion::eddington_accretion_rate_msun_yr_ratio((
         100_000_000_i64,
         1_i64,
     )) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(
@@ -213,15 +202,14 @@ fn accretion_eddington_accretion_rate_msun_yr_i64_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::accretion::eddington_accretion_rate_msun_yr_ratio(100_000_000_i64) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+    if let Ok(value) =
+        ricemath_blackhole::accretion::eddington_accretion_rate_msun_yr_ratio(100_000_000_i64)
+    {
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_accretion_eddington_accretion_rate_msun_yr_i64(
@@ -251,16 +239,14 @@ fn accretion_thin_disc_flux_f32_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::accretion::thin_disc_flux_f32(10.0_f32, 1.0e-8_f32, 6.0_f32, 6.0_f32)
+    if let Ok(value) =
+        ricemath_blackhole::accretion::thin_disc_flux_f32(10.0_f32, 1.0e-8_f32, 6.0_f32, 6.0_f32)
     {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_accretion_thin_disc_flux_f32(
@@ -296,20 +282,17 @@ fn accretion_thin_disc_flux_ratio_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::accretion::thin_disc_flux_ratio(
+    if let Ok(value) = ricemath_blackhole::accretion::thin_disc_flux_ratio(
         (10_i64, 1_i64),
         (1_i64, 100_000_000_i64),
         (6_i64, 1_i64),
         (6_i64, 1_i64),
     ) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_accretion_thin_disc_flux_ratio(
@@ -345,15 +328,14 @@ fn accretion_thin_disc_flux_i64_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::accretion::thin_disc_flux_ratio(10_i64, 0_i64, 6_i64, 6_i64) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+    if let Ok(value) =
+        ricemath_blackhole::accretion::thin_disc_flux_ratio(10_i64, 0_i64, 6_i64, 6_i64)
+    {
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_accretion_thin_disc_flux_i64(
@@ -386,17 +368,14 @@ fn accretion_thin_disc_temperature_f32_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::accretion::thin_disc_temperature_f32(
+    if let Ok(value) = ricemath_blackhole::accretion::thin_disc_temperature_f32(
         10.0_f32, 1.0e-8_f32, 6.0_f32, 6.0_f32,
     ) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_accretion_thin_disc_temperature_f32(
@@ -432,20 +411,17 @@ fn accretion_thin_disc_temperature_ratio_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::accretion::thin_disc_temperature_ratio(
+    if let Ok(value) = ricemath_blackhole::accretion::thin_disc_temperature_ratio(
         (10_i64, 1_i64),
         (1_i64, 100_000_000_i64),
         (6_i64, 1_i64),
         (6_i64, 1_i64),
     ) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_accretion_thin_disc_temperature_ratio(
@@ -481,15 +457,14 @@ fn accretion_thin_disc_temperature_i64_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::accretion::thin_disc_temperature_ratio(10_i64, 0_i64, 6_i64, 6_i64) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+    if let Ok(value) =
+        ricemath_blackhole::accretion::thin_disc_temperature_ratio(10_i64, 0_i64, 6_i64, 6_i64)
+    {
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_accretion_thin_disc_temperature_i64(
@@ -522,17 +497,14 @@ fn accretion_disc_viscous_time_yr_f32_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::accretion::disc_viscous_time_yr_f32(
+    if let Ok(value) = ricemath_blackhole::accretion::disc_viscous_time_yr_f32(
         10.0_f32, 100.0_f32, 1.0_f32, 1.0_f32,
     ) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_accretion_disc_viscous_time_yr_f32(
@@ -565,20 +537,17 @@ fn accretion_disc_viscous_time_yr_ratio_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::accretion::disc_viscous_time_yr_ratio(
+    if let Ok(value) = ricemath_blackhole::accretion::disc_viscous_time_yr_ratio(
         (10_i64, 1_i64),
         (100_i64, 1_i64),
         (1_i64, 1_i64),
         (1_i64, 1_i64),
     ) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_accretion_disc_viscous_time_yr_ratio(
@@ -611,15 +580,14 @@ fn accretion_disc_viscous_time_yr_i64_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::accretion::disc_viscous_time_yr_ratio(10_i64, 100_i64, 1_i64, 1_i64) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+    if let Ok(value) =
+        ricemath_blackhole::accretion::disc_viscous_time_yr_ratio(10_i64, 100_i64, 1_i64, 1_i64)
+    {
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_accretion_disc_viscous_time_yr_i64(
@@ -651,15 +619,14 @@ fn accretion_toomre_q_gas_f32_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::accretion::toomre_q_gas_f32(10_000.0_f32, 1.0e-10_f32, 1_000.0_f32) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+    if let Ok(value) =
+        ricemath_blackhole::accretion::toomre_q_gas_f32(10_000.0_f32, 1.0e-10_f32, 1_000.0_f32)
+    {
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_accretion_toomre_q_gas_f32(
@@ -696,19 +663,16 @@ fn accretion_toomre_q_gas_ratio_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::accretion::toomre_q_gas_ratio(
+    if let Ok(value) = ricemath_blackhole::accretion::toomre_q_gas_ratio(
         (10_000_i64, 1_i64),
         (1_i64, 10_000_000_000_i64),
         (1_000_i64, 1_i64),
     ) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_accretion_toomre_q_gas_ratio(
@@ -745,15 +709,14 @@ fn accretion_toomre_q_gas_i64_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::accretion::toomre_q_gas_ratio(10_000_i64, 0_i64, 1_000_i64) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+    if let Ok(value) =
+        ricemath_blackhole::accretion::toomre_q_gas_ratio(10_000_i64, 0_i64, 1_000_i64)
+    {
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_accretion_toomre_q_gas_i64(
@@ -783,15 +746,14 @@ fn accretion_bondi_radius_f32_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::accretion::bondi_radius_f32(1_000_000.0_f32, 100_000.0_f32) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+    if let Ok(value) =
+        ricemath_blackhole::accretion::bondi_radius_f32(1_000_000.0_f32, 100_000.0_f32)
+    {
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_accretion_bondi_radius_f32(
@@ -826,18 +788,15 @@ fn accretion_bondi_radius_ratio_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::accretion::bondi_radius_ratio(
+    if let Ok(value) = ricemath_blackhole::accretion::bondi_radius_ratio(
         (1_000_000_i64, 1_i64),
         (100_000_i64, 1_i64),
     ) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_accretion_bondi_radius_ratio(
@@ -872,15 +831,13 @@ fn accretion_bondi_radius_i64_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::accretion::bondi_radius_ratio(1_000_000_i64, 100_000_i64) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+    if let Ok(value) = ricemath_blackhole::accretion::bondi_radius_ratio(1_000_000_i64, 100_000_i64)
+    {
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_accretion_bondi_radius_i64(
@@ -908,15 +865,12 @@ fn accretion_bondi_eigenvalue_f32_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::accretion::bondi_eigenvalue_f32(1.5_f32) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+    if let Ok(value) = ricemath_blackhole::accretion::bondi_eigenvalue_f32(1.5_f32) {
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_accretion_bondi_eigenvalue_f32(
@@ -943,15 +897,12 @@ fn accretion_bondi_eigenvalue_ratio_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::accretion::bondi_eigenvalue_ratio((3_i64, 2_i64)) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+    if let Ok(value) = ricemath_blackhole::accretion::bondi_eigenvalue_ratio((3_i64, 2_i64)) {
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_accretion_bondi_eigenvalue_ratio(
@@ -978,15 +929,12 @@ fn accretion_bondi_eigenvalue_i64_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::accretion::bondi_eigenvalue_ratio(1_i64) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+    if let Ok(value) = ricemath_blackhole::accretion::bondi_eigenvalue_ratio(1_i64) {
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_accretion_bondi_eigenvalue_i64(
@@ -1016,20 +964,17 @@ fn accretion_bondi_accretion_rate_msun_yr_f32_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::accretion::bondi_accretion_rate_msun_yr_f32(
+    if let Ok(value) = ricemath_blackhole::accretion::bondi_accretion_rate_msun_yr_f32(
         1_000_000.0_f32,
         1.0e-18_f32,
         100_000.0_f32,
         1.0_f32,
     ) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_accretion_bondi_accretion_rate_msun_yr_f32(
@@ -1071,20 +1016,17 @@ fn accretion_bondi_accretion_rate_msun_yr_ratio_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::accretion::bondi_accretion_rate_msun_yr_ratio(
+    if let Ok(value) = ricemath_blackhole::accretion::bondi_accretion_rate_msun_yr_ratio(
         (1_000_000_i64, 1_i64),
         (1_i64, 1_000_000_000_000_000_000_i64),
         (100_000_i64, 1_i64),
         (1_i64, 1_i64),
     ) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_accretion_bondi_accretion_rate_msun_yr_ratio(
@@ -1126,20 +1068,17 @@ fn accretion_bondi_accretion_rate_msun_yr_i64_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::accretion::bondi_accretion_rate_msun_yr_ratio(
+    if let Ok(value) = ricemath_blackhole::accretion::bondi_accretion_rate_msun_yr_ratio(
         1_000_000_i64,
         0_i64,
         100_000_i64,
         1_i64,
     ) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_accretion_bondi_accretion_rate_msun_yr_i64(
@@ -1174,20 +1113,17 @@ fn accretion_bondi_hoyle_lyttleton_rate_msun_yr_f32_example() {
             null_mut()
         )
     );
-    match ricemath_blackhole::accretion::bondi_hoyle_lyttleton_rate_msun_yr_f32(
+    if let Ok(value) = ricemath_blackhole::accretion::bondi_hoyle_lyttleton_rate_msun_yr_f32(
         1_000_000.0_f32,
         1.0e-18_f32,
         100_000.0_f32,
         0.0_f32,
     ) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(
@@ -1233,20 +1169,17 @@ fn accretion_bondi_hoyle_lyttleton_rate_msun_yr_ratio_example() {
             null_mut()
         )
     );
-    match ricemath_blackhole::accretion::bondi_hoyle_lyttleton_rate_msun_yr_ratio(
+    if let Ok(value) = ricemath_blackhole::accretion::bondi_hoyle_lyttleton_rate_msun_yr_ratio(
         (1_000_000_i64, 1_i64),
         (1_i64, 1_000_000_000_000_000_000_i64),
         (100_000_i64, 1_i64),
         (0_i64, 1_i64),
     ) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(
@@ -1292,20 +1225,17 @@ fn accretion_bondi_hoyle_lyttleton_rate_msun_yr_i64_example() {
             null_mut()
         )
     );
-    match ricemath_blackhole::accretion::bondi_hoyle_lyttleton_rate_msun_yr_ratio(
+    if let Ok(value) = ricemath_blackhole::accretion::bondi_hoyle_lyttleton_rate_msun_yr_ratio(
         1_000_000_i64,
         0_i64,
         100_000_i64,
         0_i64,
     ) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(
@@ -1338,15 +1268,14 @@ fn binary_chirp_mass_msun_f32_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::binary::chirp_mass_msun_f32(100_000_000.0_f32, 100_000_000.0_f32) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+    if let Ok(value) =
+        ricemath_blackhole::binary::chirp_mass_msun_f32(100_000_000.0_f32, 100_000_000.0_f32)
+    {
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_binary_chirp_mass_msun_f32(
@@ -1381,18 +1310,15 @@ fn binary_chirp_mass_msun_ratio_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::binary::chirp_mass_msun_ratio(
+    if let Ok(value) = ricemath_blackhole::binary::chirp_mass_msun_ratio(
         (100_000_000_i64, 1_i64),
         (100_000_000_i64, 1_i64),
     ) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_binary_chirp_mass_msun_ratio(
@@ -1427,15 +1353,14 @@ fn binary_chirp_mass_msun_i64_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::binary::chirp_mass_msun_ratio(100_000_000_i64, 100_000_000_i64) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+    if let Ok(value) =
+        ricemath_blackhole::binary::chirp_mass_msun_ratio(100_000_000_i64, 100_000_000_i64)
+    {
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_binary_chirp_mass_msun_i64(
@@ -1463,15 +1388,12 @@ fn binary_eccentricity_enhancement_f32_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::binary::eccentricity_enhancement_f32(0.0_f32) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+    if let Ok(value) = ricemath_blackhole::binary::eccentricity_enhancement_f32(0.0_f32) {
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_binary_eccentricity_enhancement_f32(
@@ -1498,15 +1420,12 @@ fn binary_eccentricity_enhancement_ratio_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::binary::eccentricity_enhancement_ratio((0_i64, 1_i64)) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+    if let Ok(value) = ricemath_blackhole::binary::eccentricity_enhancement_ratio((0_i64, 1_i64)) {
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_binary_eccentricity_enhancement_ratio(
@@ -1533,15 +1452,12 @@ fn binary_eccentricity_enhancement_i64_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::binary::eccentricity_enhancement_ratio(0_i64) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+    if let Ok(value) = ricemath_blackhole::binary::eccentricity_enhancement_ratio(0_i64) {
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_binary_eccentricity_enhancement_i64(
@@ -1571,20 +1487,17 @@ fn binary_merger_time_yr_f32_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::binary::merger_time_yr_f32(
+    if let Ok(value) = ricemath_blackhole::binary::merger_time_yr_f32(
         100_000_000.0_f32,
         100_000_000.0_f32,
         0.01_f32,
         0.0_f32,
     ) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_binary_merger_time_yr_f32(
@@ -1623,20 +1536,17 @@ fn binary_merger_time_yr_ratio_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::binary::merger_time_yr_ratio(
+    if let Ok(value) = ricemath_blackhole::binary::merger_time_yr_ratio(
         (100_000_000_i64, 1_i64),
         (100_000_000_i64, 1_i64),
         (1_i64, 100_i64),
         (0_i64, 1_i64),
     ) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_binary_merger_time_yr_ratio(
@@ -1675,20 +1585,17 @@ fn binary_merger_time_yr_i64_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::binary::merger_time_yr_ratio(
+    if let Ok(value) = ricemath_blackhole::binary::merger_time_yr_ratio(
         100_000_000_i64,
         100_000_000_i64,
         0_i64,
         0_i64,
     ) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_binary_merger_time_yr_i64(
@@ -1722,21 +1629,18 @@ fn binary_merger_time_yr_with_f32_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::binary::merger_time_yr_with_f32(
+    if let Ok(value) = ricemath_blackhole::binary::merger_time_yr_with_f32(
         &Settings::DEFAULT,
         100_000_000.0_f32,
         100_000_000.0_f32,
         0.01_f32,
         0.0_f32,
     ) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_binary_merger_time_yr_with_f32(
@@ -1777,21 +1681,18 @@ fn binary_merger_time_yr_with_ratio_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::binary::merger_time_yr_with_ratio(
+    if let Ok(value) = ricemath_blackhole::binary::merger_time_yr_with_ratio(
         &Settings::DEFAULT,
         (100_000_000_i64, 1_i64),
         (100_000_000_i64, 1_i64),
         (1_i64, 100_i64),
         (0_i64, 1_i64),
     ) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_binary_merger_time_yr_with_ratio(
@@ -1832,21 +1733,18 @@ fn binary_merger_time_yr_with_i64_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::binary::merger_time_yr_with_ratio(
+    if let Ok(value) = ricemath_blackhole::binary::merger_time_yr_with_ratio(
         &Settings::DEFAULT,
         100_000_000_i64,
         100_000_000_i64,
         0_i64,
         0_i64,
     ) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_binary_merger_time_yr_with_i64(
@@ -1880,20 +1778,17 @@ fn binary_stellar_hardening_time_yr_f32_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::binary::stellar_hardening_time_yr_f32(
+    if let Ok(value) = ricemath_blackhole::binary::stellar_hardening_time_yr_f32(
         1.0_f32,
         100_000.0_f32,
         200.0_f32,
         16.0_f32,
     ) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_binary_stellar_hardening_time_yr_f32(
@@ -1929,20 +1824,17 @@ fn binary_stellar_hardening_time_yr_ratio_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::binary::stellar_hardening_time_yr_ratio(
+    if let Ok(value) = ricemath_blackhole::binary::stellar_hardening_time_yr_ratio(
         (1_i64, 1_i64),
         (100_000_i64, 1_i64),
         (200_i64, 1_i64),
         (16_i64, 1_i64),
     ) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_binary_stellar_hardening_time_yr_ratio(
@@ -1978,20 +1870,17 @@ fn binary_stellar_hardening_time_yr_i64_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::binary::stellar_hardening_time_yr_ratio(
+    if let Ok(value) = ricemath_blackhole::binary::stellar_hardening_time_yr_ratio(
         1_i64,
         100_000_i64,
         200_i64,
         16_i64,
     ) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_binary_stellar_hardening_time_yr_i64(
@@ -2022,15 +1911,12 @@ fn gw_gw_frequency_hz_f32_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::gw::gw_frequency_hz_f32(1.0_f32, 0.0_f32) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+    if let Ok(value) = ricemath_blackhole::gw::gw_frequency_hz_f32(1.0_f32, 0.0_f32) {
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_gw_gw_frequency_hz_f32(
@@ -2059,15 +1945,13 @@ fn gw_gw_frequency_hz_ratio_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::gw::gw_frequency_hz_ratio((1_i64, 1_i64), (0_i64, 1_i64)) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+    if let Ok(value) = ricemath_blackhole::gw::gw_frequency_hz_ratio((1_i64, 1_i64), (0_i64, 1_i64))
+    {
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_gw_gw_frequency_hz_ratio(
@@ -2096,15 +1980,12 @@ fn gw_gw_frequency_hz_i64_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::gw::gw_frequency_hz_ratio(1_i64, 0_i64) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+    if let Ok(value) = ricemath_blackhole::gw::gw_frequency_hz_ratio(1_i64, 0_i64) {
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_gw_gw_frequency_hz_i64(
@@ -2134,19 +2015,16 @@ fn gw_strain_amplitude_face_on_f32_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::gw::strain_amplitude_face_on_f32(
+    if let Ok(value) = ricemath_blackhole::gw::strain_amplitude_face_on_f32(
         1_000_000_000.0_f32,
         1.0e-8_f32,
         100.0_f32,
     ) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_gw_strain_amplitude_face_on_f32(
@@ -2183,19 +2061,16 @@ fn gw_strain_amplitude_face_on_ratio_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::gw::strain_amplitude_face_on_ratio(
+    if let Ok(value) = ricemath_blackhole::gw::strain_amplitude_face_on_ratio(
         (1_000_000_000_i64, 1_i64),
         (1_i64, 100_000_000_i64),
         (100_i64, 1_i64),
     ) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_gw_strain_amplitude_face_on_ratio(
@@ -2232,16 +2107,14 @@ fn gw_strain_amplitude_face_on_i64_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::gw::strain_amplitude_face_on_ratio(1_000_000_000_i64, 0_i64, 100_i64)
+    if let Ok(value) =
+        ricemath_blackhole::gw::strain_amplitude_face_on_ratio(1_000_000_000_i64, 0_i64, 100_i64)
     {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_gw_strain_amplitude_face_on_i64(
@@ -2273,20 +2146,17 @@ fn gw_background_characteristic_strain_f32_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::gw::background_characteristic_strain_f32(
+    if let Ok(value) = ricemath_blackhole::gw::background_characteristic_strain_f32(
         1.0e-8_f32,
         1.0e-15_f32,
         3.0e-8_f32,
         -0.5_f32,
     ) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_gw_background_characteristic_strain_f32(
@@ -2328,20 +2198,17 @@ fn gw_background_characteristic_strain_ratio_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::gw::background_characteristic_strain_ratio(
+    if let Ok(value) = ricemath_blackhole::gw::background_characteristic_strain_ratio(
         (1_i64, 100_000_000_i64),
         (1_i64, 1_000_000_000_000_000_i64),
         (3_i64, 100_000_000_i64),
         (-1_i64, 2_i64),
     ) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_gw_background_characteristic_strain_ratio(
@@ -2383,16 +2250,14 @@ fn gw_background_characteristic_strain_i64_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::gw::background_characteristic_strain_ratio(0_i64, 0_i64, 0_i64, 0_i64)
+    if let Ok(value) =
+        ricemath_blackhole::gw::background_characteristic_strain_ratio(0_i64, 0_i64, 0_i64, 0_i64)
     {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_gw_background_characteristic_strain_i64(
@@ -2422,15 +2287,12 @@ fn gw_hellings_downs_f32_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::gw::hellings_downs_f32(0.0_f32) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+    if let Ok(value) = ricemath_blackhole::gw::hellings_downs_f32(0.0_f32) {
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_gw_hellings_downs_f32(
@@ -2457,15 +2319,12 @@ fn gw_hellings_downs_ratio_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::gw::hellings_downs_ratio((0_i64, 1_i64)) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+    if let Ok(value) = ricemath_blackhole::gw::hellings_downs_ratio((0_i64, 1_i64)) {
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_gw_hellings_downs_ratio(
@@ -2492,15 +2351,12 @@ fn gw_hellings_downs_i64_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::gw::hellings_downs_ratio(0_i64) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+    if let Ok(value) = ricemath_blackhole::gw::hellings_downs_ratio(0_i64) {
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_gw_hellings_downs_i64(
@@ -2527,15 +2383,12 @@ fn kerr_gravitational_radius_f32_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::kerr::gravitational_radius_f32(1.0_f32) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+    if let Ok(value) = ricemath_blackhole::kerr::gravitational_radius_f32(1.0_f32) {
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_kerr_gravitational_radius_f32(
@@ -2562,15 +2415,12 @@ fn kerr_gravitational_radius_ratio_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::kerr::gravitational_radius_ratio((1_i64, 1_i64)) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+    if let Ok(value) = ricemath_blackhole::kerr::gravitational_radius_ratio((1_i64, 1_i64)) {
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_kerr_gravitational_radius_ratio(
@@ -2597,15 +2447,12 @@ fn kerr_gravitational_radius_i64_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::kerr::gravitational_radius_ratio(1_i64) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+    if let Ok(value) = ricemath_blackhole::kerr::gravitational_radius_ratio(1_i64) {
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_kerr_gravitational_radius_i64(
@@ -2633,15 +2480,14 @@ fn kerr_gravitational_radius_with_f32_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::kerr::gravitational_radius_with_f32(&Settings::DEFAULT, 1.0_f32) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+    if let Ok(value) =
+        ricemath_blackhole::kerr::gravitational_radius_with_f32(&Settings::DEFAULT, 1.0_f32)
+    {
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_kerr_gravitational_radius_with_f32(
@@ -2670,18 +2516,15 @@ fn kerr_gravitational_radius_with_ratio_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::kerr::gravitational_radius_with_ratio(
+    if let Ok(value) = ricemath_blackhole::kerr::gravitational_radius_with_ratio(
         &Settings::DEFAULT,
         (1_i64, 1_i64),
     ) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_kerr_gravitational_radius_with_ratio(
@@ -2710,15 +2553,14 @@ fn kerr_gravitational_radius_with_i64_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::kerr::gravitational_radius_with_ratio(&Settings::DEFAULT, 1_i64) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+    if let Ok(value) =
+        ricemath_blackhole::kerr::gravitational_radius_with_ratio(&Settings::DEFAULT, 1_i64)
+    {
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_kerr_gravitational_radius_with_i64(
@@ -2746,15 +2588,12 @@ fn kerr_horizon_radius_rg_f32_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::kerr::horizon_radius_rg_f32(0.0_f32) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+    if let Ok(value) = ricemath_blackhole::kerr::horizon_radius_rg_f32(0.0_f32) {
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_kerr_horizon_radius_rg_f32(
@@ -2781,15 +2620,12 @@ fn kerr_horizon_radius_rg_ratio_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::kerr::horizon_radius_rg_ratio((0_i64, 1_i64)) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+    if let Ok(value) = ricemath_blackhole::kerr::horizon_radius_rg_ratio((0_i64, 1_i64)) {
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_kerr_horizon_radius_rg_ratio(
@@ -2816,15 +2652,12 @@ fn kerr_horizon_radius_rg_i64_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::kerr::horizon_radius_rg_ratio(0_i64) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+    if let Ok(value) = ricemath_blackhole::kerr::horizon_radius_rg_ratio(0_i64) {
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_kerr_horizon_radius_rg_i64(
@@ -2851,15 +2684,12 @@ fn kerr_isco_radius_rg_f32_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::kerr::isco_radius_rg_f32(0.0_f32) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+    if let Ok(value) = ricemath_blackhole::kerr::isco_radius_rg_f32(0.0_f32) {
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_kerr_isco_radius_rg_f32(
@@ -2886,15 +2716,12 @@ fn kerr_isco_radius_rg_ratio_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::kerr::isco_radius_rg_ratio((0_i64, 1_i64)) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+    if let Ok(value) = ricemath_blackhole::kerr::isco_radius_rg_ratio((0_i64, 1_i64)) {
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_kerr_isco_radius_rg_ratio(
@@ -2921,15 +2748,12 @@ fn kerr_isco_radius_rg_i64_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::kerr::isco_radius_rg_ratio(0_i64) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+    if let Ok(value) = ricemath_blackhole::kerr::isco_radius_rg_ratio(0_i64) {
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_kerr_isco_radius_rg_i64(
@@ -2956,15 +2780,12 @@ fn kerr_photon_orbit_radius_rg_f32_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::kerr::photon_orbit_radius_rg_f32(0.0_f32) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+    if let Ok(value) = ricemath_blackhole::kerr::photon_orbit_radius_rg_f32(0.0_f32) {
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_kerr_photon_orbit_radius_rg_f32(
@@ -2991,15 +2812,12 @@ fn kerr_photon_orbit_radius_rg_ratio_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::kerr::photon_orbit_radius_rg_ratio((0_i64, 1_i64)) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+    if let Ok(value) = ricemath_blackhole::kerr::photon_orbit_radius_rg_ratio((0_i64, 1_i64)) {
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_kerr_photon_orbit_radius_rg_ratio(
@@ -3026,15 +2844,12 @@ fn kerr_photon_orbit_radius_rg_i64_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::kerr::photon_orbit_radius_rg_ratio(0_i64) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+    if let Ok(value) = ricemath_blackhole::kerr::photon_orbit_radius_rg_ratio(0_i64) {
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_kerr_photon_orbit_radius_rg_i64(
@@ -3062,15 +2877,12 @@ fn kerr_orbit_specific_energy_f32_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::kerr::orbit_specific_energy_f32(0.0_f32, 4.0_f32) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+    if let Ok(value) = ricemath_blackhole::kerr::orbit_specific_energy_f32(0.0_f32, 4.0_f32) {
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_kerr_orbit_specific_energy_f32(
@@ -3099,15 +2911,14 @@ fn kerr_orbit_specific_energy_ratio_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::kerr::orbit_specific_energy_ratio((0_i64, 1_i64), (4_i64, 1_i64)) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+    if let Ok(value) =
+        ricemath_blackhole::kerr::orbit_specific_energy_ratio((0_i64, 1_i64), (4_i64, 1_i64))
+    {
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_kerr_orbit_specific_energy_ratio(
@@ -3136,15 +2947,12 @@ fn kerr_orbit_specific_energy_i64_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::kerr::orbit_specific_energy_ratio(0_i64, 4_i64) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+    if let Ok(value) = ricemath_blackhole::kerr::orbit_specific_energy_ratio(0_i64, 4_i64) {
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_kerr_orbit_specific_energy_i64(
@@ -3172,15 +2980,12 @@ fn kerr_isco_efficiency_f32_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::kerr::isco_efficiency_f32(0.0_f32) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+    if let Ok(value) = ricemath_blackhole::kerr::isco_efficiency_f32(0.0_f32) {
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_kerr_isco_efficiency_f32(
@@ -3207,15 +3012,12 @@ fn kerr_isco_efficiency_ratio_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::kerr::isco_efficiency_ratio((0_i64, 1_i64)) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+    if let Ok(value) = ricemath_blackhole::kerr::isco_efficiency_ratio((0_i64, 1_i64)) {
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_kerr_isco_efficiency_ratio(
@@ -3242,15 +3044,12 @@ fn kerr_isco_efficiency_i64_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::kerr::isco_efficiency_ratio(0_i64) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+    if let Ok(value) = ricemath_blackhole::kerr::isco_efficiency_ratio(0_i64) {
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_kerr_isco_efficiency_i64(
@@ -3279,15 +3078,14 @@ fn kerr_orbital_frequency_hz_f32_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::kerr::orbital_frequency_hz_f32(10.0_f32, 0.0_f32, 6.0_f32) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+    if let Ok(value) =
+        ricemath_blackhole::kerr::orbital_frequency_hz_f32(10.0_f32, 0.0_f32, 6.0_f32)
+    {
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_kerr_orbital_frequency_hz_f32(
@@ -3318,19 +3116,16 @@ fn kerr_orbital_frequency_hz_ratio_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::kerr::orbital_frequency_hz_ratio(
+    if let Ok(value) = ricemath_blackhole::kerr::orbital_frequency_hz_ratio(
         (10_i64, 1_i64),
         (0_i64, 1_i64),
         (6_i64, 1_i64),
     ) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_kerr_orbital_frequency_hz_ratio(
@@ -3361,15 +3156,12 @@ fn kerr_orbital_frequency_hz_i64_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::kerr::orbital_frequency_hz_ratio(10_i64, 0_i64, 6_i64) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+    if let Ok(value) = ricemath_blackhole::kerr::orbital_frequency_hz_ratio(10_i64, 0_i64, 6_i64) {
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_kerr_orbital_frequency_hz_i64(
@@ -3401,20 +3193,17 @@ fn kerr_orbital_frequency_hz_with_f32_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::kerr::orbital_frequency_hz_with_f32(
+    if let Ok(value) = ricemath_blackhole::kerr::orbital_frequency_hz_with_f32(
         &Settings::DEFAULT,
         10.0_f32,
         0.0_f32,
         6.0_f32,
     ) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_kerr_orbital_frequency_hz_with_f32(
@@ -3447,20 +3236,17 @@ fn kerr_orbital_frequency_hz_with_ratio_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::kerr::orbital_frequency_hz_with_ratio(
+    if let Ok(value) = ricemath_blackhole::kerr::orbital_frequency_hz_with_ratio(
         &Settings::DEFAULT,
         (10_i64, 1_i64),
         (0_i64, 1_i64),
         (6_i64, 1_i64),
     ) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_kerr_orbital_frequency_hz_with_ratio(
@@ -3493,20 +3279,17 @@ fn kerr_orbital_frequency_hz_with_i64_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::kerr::orbital_frequency_hz_with_ratio(
+    if let Ok(value) = ricemath_blackhole::kerr::orbital_frequency_hz_with_ratio(
         &Settings::DEFAULT,
         10_i64,
         0_i64,
         6_i64,
     ) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_kerr_orbital_frequency_hz_with_i64(
@@ -3538,15 +3321,14 @@ fn kerr_radial_epicyclic_frequency_hz_f32_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::kerr::radial_epicyclic_frequency_hz_f32(10.0_f32, 0.0_f32, 12.0_f32) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+    if let Ok(value) =
+        ricemath_blackhole::kerr::radial_epicyclic_frequency_hz_f32(10.0_f32, 0.0_f32, 12.0_f32)
+    {
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_kerr_radial_epicyclic_frequency_hz_f32(
@@ -3577,19 +3359,16 @@ fn kerr_radial_epicyclic_frequency_hz_ratio_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::kerr::radial_epicyclic_frequency_hz_ratio(
+    if let Ok(value) = ricemath_blackhole::kerr::radial_epicyclic_frequency_hz_ratio(
         (10_i64, 1_i64),
         (0_i64, 1_i64),
         (12_i64, 1_i64),
     ) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_kerr_radial_epicyclic_frequency_hz_ratio(
@@ -3620,15 +3399,14 @@ fn kerr_radial_epicyclic_frequency_hz_i64_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::kerr::radial_epicyclic_frequency_hz_ratio(10_i64, 0_i64, 12_i64) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+    if let Ok(value) =
+        ricemath_blackhole::kerr::radial_epicyclic_frequency_hz_ratio(10_i64, 0_i64, 12_i64)
+    {
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_kerr_radial_epicyclic_frequency_hz_i64(
@@ -3660,20 +3438,17 @@ fn kerr_radial_epicyclic_frequency_hz_with_f32_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::kerr::radial_epicyclic_frequency_hz_with_f32(
+    if let Ok(value) = ricemath_blackhole::kerr::radial_epicyclic_frequency_hz_with_f32(
         &Settings::DEFAULT,
         10.0_f32,
         0.0_f32,
         12.0_f32,
     ) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_kerr_radial_epicyclic_frequency_hz_with_f32(
@@ -3706,20 +3481,17 @@ fn kerr_radial_epicyclic_frequency_hz_with_ratio_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::kerr::radial_epicyclic_frequency_hz_with_ratio(
+    if let Ok(value) = ricemath_blackhole::kerr::radial_epicyclic_frequency_hz_with_ratio(
         &Settings::DEFAULT,
         (10_i64, 1_i64),
         (0_i64, 1_i64),
         (12_i64, 1_i64),
     ) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_kerr_radial_epicyclic_frequency_hz_with_ratio(
@@ -3752,20 +3524,17 @@ fn kerr_radial_epicyclic_frequency_hz_with_i64_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::kerr::radial_epicyclic_frequency_hz_with_ratio(
+    if let Ok(value) = ricemath_blackhole::kerr::radial_epicyclic_frequency_hz_with_ratio(
         &Settings::DEFAULT,
         10_i64,
         0_i64,
         12_i64,
     ) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_kerr_radial_epicyclic_frequency_hz_with_i64(
@@ -3797,16 +3566,14 @@ fn kerr_vertical_epicyclic_frequency_hz_f32_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::kerr::vertical_epicyclic_frequency_hz_f32(10.0_f32, 0.0_f32, 6.0_f32)
+    if let Ok(value) =
+        ricemath_blackhole::kerr::vertical_epicyclic_frequency_hz_f32(10.0_f32, 0.0_f32, 6.0_f32)
     {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_kerr_vertical_epicyclic_frequency_hz_f32(
@@ -3837,19 +3604,16 @@ fn kerr_vertical_epicyclic_frequency_hz_ratio_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::kerr::vertical_epicyclic_frequency_hz_ratio(
+    if let Ok(value) = ricemath_blackhole::kerr::vertical_epicyclic_frequency_hz_ratio(
         (10_i64, 1_i64),
         (0_i64, 1_i64),
         (6_i64, 1_i64),
     ) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_kerr_vertical_epicyclic_frequency_hz_ratio(
@@ -3880,15 +3644,14 @@ fn kerr_vertical_epicyclic_frequency_hz_i64_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::kerr::vertical_epicyclic_frequency_hz_ratio(10_i64, 0_i64, 6_i64) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+    if let Ok(value) =
+        ricemath_blackhole::kerr::vertical_epicyclic_frequency_hz_ratio(10_i64, 0_i64, 6_i64)
+    {
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_kerr_vertical_epicyclic_frequency_hz_i64(
@@ -3920,20 +3683,17 @@ fn kerr_vertical_epicyclic_frequency_hz_with_f32_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::kerr::vertical_epicyclic_frequency_hz_with_f32(
+    if let Ok(value) = ricemath_blackhole::kerr::vertical_epicyclic_frequency_hz_with_f32(
         &Settings::DEFAULT,
         10.0_f32,
         0.0_f32,
         6.0_f32,
     ) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_kerr_vertical_epicyclic_frequency_hz_with_f32(
@@ -3968,20 +3728,17 @@ fn kerr_vertical_epicyclic_frequency_hz_with_ratio_example() {
             null_mut()
         )
     );
-    match ricemath_blackhole::kerr::vertical_epicyclic_frequency_hz_with_ratio(
+    if let Ok(value) = ricemath_blackhole::kerr::vertical_epicyclic_frequency_hz_with_ratio(
         &Settings::DEFAULT,
         (10_i64, 1_i64),
         (0_i64, 1_i64),
         (6_i64, 1_i64),
     ) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(
@@ -4016,20 +3773,17 @@ fn kerr_vertical_epicyclic_frequency_hz_with_i64_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::kerr::vertical_epicyclic_frequency_hz_with_ratio(
+    if let Ok(value) = ricemath_blackhole::kerr::vertical_epicyclic_frequency_hz_with_ratio(
         &Settings::DEFAULT,
         10_i64,
         0_i64,
         6_i64,
     ) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_kerr_vertical_epicyclic_frequency_hz_with_i64(
@@ -4059,15 +3813,12 @@ fn kerr_spin_from_isco_efficiency_f32_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::kerr::spin_from_isco_efficiency_f32(0.1_f32) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+    if let Ok(value) = ricemath_blackhole::kerr::spin_from_isco_efficiency_f32(0.1_f32) {
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_kerr_spin_from_isco_efficiency_f32(
@@ -4094,15 +3845,12 @@ fn kerr_spin_from_isco_efficiency_ratio_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::kerr::spin_from_isco_efficiency_ratio((1_i64, 10_i64)) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+    if let Ok(value) = ricemath_blackhole::kerr::spin_from_isco_efficiency_ratio((1_i64, 10_i64)) {
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_kerr_spin_from_isco_efficiency_ratio(
@@ -4129,15 +3877,12 @@ fn kerr_spin_from_isco_efficiency_i64_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::kerr::spin_from_isco_efficiency_ratio(0_i64) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+    if let Ok(value) = ricemath_blackhole::kerr::spin_from_isco_efficiency_ratio(0_i64) {
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_kerr_spin_from_isco_efficiency_i64(
@@ -4165,15 +3910,12 @@ fn orbit_orbital_period_yr_f32_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::orbit::orbital_period_yr_f32(1.0_f32, 1.0_f32) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+    if let Ok(value) = ricemath_blackhole::orbit::orbital_period_yr_f32(1.0_f32, 1.0_f32) {
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_orbit_orbital_period_yr_f32(
@@ -4202,15 +3944,14 @@ fn orbit_orbital_period_yr_ratio_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::orbit::orbital_period_yr_ratio((1_i64, 1_i64), (1_i64, 1_i64)) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+    if let Ok(value) =
+        ricemath_blackhole::orbit::orbital_period_yr_ratio((1_i64, 1_i64), (1_i64, 1_i64))
+    {
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_orbit_orbital_period_yr_ratio(
@@ -4239,15 +3980,12 @@ fn orbit_orbital_period_yr_i64_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::orbit::orbital_period_yr_ratio(1_i64, 1_i64) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+    if let Ok(value) = ricemath_blackhole::orbit::orbital_period_yr_ratio(1_i64, 1_i64) {
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_orbit_orbital_period_yr_i64(
@@ -4276,15 +4014,12 @@ fn orbit_eccentric_anomaly_rad_f32_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::orbit::eccentric_anomaly_rad_f32(1.0_f32, 0.0_f32) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+    if let Ok(value) = ricemath_blackhole::orbit::eccentric_anomaly_rad_f32(1.0_f32, 0.0_f32) {
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_orbit_eccentric_anomaly_rad_f32(
@@ -4313,15 +4048,14 @@ fn orbit_eccentric_anomaly_rad_ratio_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::orbit::eccentric_anomaly_rad_ratio((1_i64, 1_i64), (0_i64, 1_i64)) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+    if let Ok(value) =
+        ricemath_blackhole::orbit::eccentric_anomaly_rad_ratio((1_i64, 1_i64), (0_i64, 1_i64))
+    {
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_orbit_eccentric_anomaly_rad_ratio(
@@ -4350,15 +4084,12 @@ fn orbit_eccentric_anomaly_rad_i64_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::orbit::eccentric_anomaly_rad_ratio(1_i64, 0_i64) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+    if let Ok(value) = ricemath_blackhole::orbit::eccentric_anomaly_rad_ratio(1_i64, 0_i64) {
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_orbit_eccentric_anomaly_rad_i64(
@@ -4387,15 +4118,12 @@ fn orbit_true_anomaly_rad_f32_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::orbit::true_anomaly_rad_f32(0.7_f32, 0.0_f32) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+    if let Ok(value) = ricemath_blackhole::orbit::true_anomaly_rad_f32(0.7_f32, 0.0_f32) {
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_orbit_true_anomaly_rad_f32(
@@ -4424,15 +4152,14 @@ fn orbit_true_anomaly_rad_ratio_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::orbit::true_anomaly_rad_ratio((7_i64, 10_i64), (0_i64, 1_i64)) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+    if let Ok(value) =
+        ricemath_blackhole::orbit::true_anomaly_rad_ratio((7_i64, 10_i64), (0_i64, 1_i64))
+    {
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_orbit_true_anomaly_rad_ratio(
@@ -4461,15 +4188,12 @@ fn orbit_true_anomaly_rad_i64_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::orbit::true_anomaly_rad_ratio(0_i64, 0_i64) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+    if let Ok(value) = ricemath_blackhole::orbit::true_anomaly_rad_ratio(0_i64, 0_i64) {
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_orbit_true_anomaly_rad_i64(
@@ -4502,17 +4226,14 @@ fn orbit_sky_offset_north_arcsec_f32_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::orbit::sky_offset_north_arcsec_f32(
+    if let Ok(value) = ricemath_blackhole::orbit::sky_offset_north_arcsec_f32(
         0.1_f32, 0.0_f32, 0.0_f32, 0.0_f32, 0.0_f32, 0.0_f32,
     ) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_orbit_sky_offset_north_arcsec_f32(
@@ -4549,7 +4270,7 @@ fn orbit_sky_offset_north_arcsec_ratio_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::orbit::sky_offset_north_arcsec_ratio(
+    if let Ok(value) = ricemath_blackhole::orbit::sky_offset_north_arcsec_ratio(
         (1_i64, 10_i64),
         (0_i64, 1_i64),
         (0_i64, 1_i64),
@@ -4557,14 +4278,11 @@ fn orbit_sky_offset_north_arcsec_ratio_example() {
         (0_i64, 1_i64),
         (0_i64, 1_i64),
     ) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_orbit_sky_offset_north_arcsec_ratio(
@@ -4601,17 +4319,14 @@ fn orbit_sky_offset_north_arcsec_i64_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::orbit::sky_offset_north_arcsec_ratio(
+    if let Ok(value) = ricemath_blackhole::orbit::sky_offset_north_arcsec_ratio(
         0_i64, 0_i64, 0_i64, 0_i64, 0_i64, 0_i64,
     ) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_orbit_sky_offset_north_arcsec_i64(
@@ -4648,17 +4363,14 @@ fn orbit_sky_offset_east_arcsec_f32_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::orbit::sky_offset_east_arcsec_f32(
+    if let Ok(value) = ricemath_blackhole::orbit::sky_offset_east_arcsec_f32(
         0.1_f32, 0.0_f32, 0.0_f32, 0.0_f32, 0.0_f32, 0.0_f32,
     ) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_orbit_sky_offset_east_arcsec_f32(
@@ -4695,7 +4407,7 @@ fn orbit_sky_offset_east_arcsec_ratio_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::orbit::sky_offset_east_arcsec_ratio(
+    if let Ok(value) = ricemath_blackhole::orbit::sky_offset_east_arcsec_ratio(
         (1_i64, 10_i64),
         (0_i64, 1_i64),
         (0_i64, 1_i64),
@@ -4703,14 +4415,11 @@ fn orbit_sky_offset_east_arcsec_ratio_example() {
         (0_i64, 1_i64),
         (0_i64, 1_i64),
     ) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_orbit_sky_offset_east_arcsec_ratio(
@@ -4747,17 +4456,14 @@ fn orbit_sky_offset_east_arcsec_i64_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::orbit::sky_offset_east_arcsec_ratio(
+    if let Ok(value) = ricemath_blackhole::orbit::sky_offset_east_arcsec_ratio(
         0_i64, 0_i64, 0_i64, 0_i64, 0_i64, 0_i64,
     ) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_orbit_sky_offset_east_arcsec_i64(
@@ -4794,17 +4500,14 @@ fn orbit_radial_velocity_km_s_f32_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::orbit::radial_velocity_km_s_f32(
+    if let Ok(value) = ricemath_blackhole::orbit::radial_velocity_km_s_f32(
         1.0_f32, 1.0_f32, 0.0_f32, 1.0_f32, 0.0_f32, 0.0_f32,
     ) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_orbit_radial_velocity_km_s_f32(
@@ -4841,7 +4544,7 @@ fn orbit_radial_velocity_km_s_ratio_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::orbit::radial_velocity_km_s_ratio(
+    if let Ok(value) = ricemath_blackhole::orbit::radial_velocity_km_s_ratio(
         (1_i64, 1_i64),
         (1_i64, 1_i64),
         (0_i64, 1_i64),
@@ -4849,14 +4552,11 @@ fn orbit_radial_velocity_km_s_ratio_example() {
         (0_i64, 1_i64),
         (0_i64, 1_i64),
     ) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_orbit_radial_velocity_km_s_ratio(
@@ -4893,17 +4593,14 @@ fn orbit_radial_velocity_km_s_i64_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::orbit::radial_velocity_km_s_ratio(
+    if let Ok(value) = ricemath_blackhole::orbit::radial_velocity_km_s_ratio(
         1_i64, 1_i64, 0_i64, 1_i64, 0_i64, 0_i64,
     ) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_orbit_radial_velocity_km_s_i64(
@@ -4937,19 +4634,16 @@ fn orbit_schwarzschild_precession_rad_f32_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::orbit::schwarzschild_precession_rad_f32(
+    if let Ok(value) = ricemath_blackhole::orbit::schwarzschild_precession_rad_f32(
         4_000_000.0_f32,
         1_000.0_f32,
         0.0_f32,
     ) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_orbit_schwarzschild_precession_rad_f32(
@@ -4983,19 +4677,16 @@ fn orbit_schwarzschild_precession_rad_ratio_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::orbit::schwarzschild_precession_rad_ratio(
+    if let Ok(value) = ricemath_blackhole::orbit::schwarzschild_precession_rad_ratio(
         (4_000_000_i64, 1_i64),
         (1_000_i64, 1_i64),
         (0_i64, 1_i64),
     ) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_orbit_schwarzschild_precession_rad_ratio(
@@ -5029,19 +4720,16 @@ fn orbit_schwarzschild_precession_rad_i64_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::orbit::schwarzschild_precession_rad_ratio(
+    if let Ok(value) = ricemath_blackhole::orbit::schwarzschild_precession_rad_ratio(
         4_000_000_i64,
         1_000_i64,
         0_i64,
     ) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_orbit_schwarzschild_precession_rad_i64(
@@ -5073,20 +4761,17 @@ fn orbit_relativistic_redshift_f32_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::orbit::relativistic_redshift_f32(
+    if let Ok(value) = ricemath_blackhole::orbit::relativistic_redshift_f32(
         4_000_000.0_f32,
         1_000.0_f32,
         0.5_f32,
         0.0_f32,
     ) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_orbit_relativistic_redshift_f32(
@@ -5122,20 +4807,17 @@ fn orbit_relativistic_redshift_ratio_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::orbit::relativistic_redshift_ratio(
+    if let Ok(value) = ricemath_blackhole::orbit::relativistic_redshift_ratio(
         (4_000_000_i64, 1_i64),
         (1_000_i64, 1_i64),
         (1_i64, 2_i64),
         (0_i64, 1_i64),
     ) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_orbit_relativistic_redshift_ratio(
@@ -5171,20 +4853,17 @@ fn orbit_relativistic_redshift_i64_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::orbit::relativistic_redshift_ratio(
+    if let Ok(value) = ricemath_blackhole::orbit::relativistic_redshift_ratio(
         4_000_000_i64,
         1_000_i64,
         0_i64,
         0_i64,
     ) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_orbit_relativistic_redshift_i64(
@@ -5218,16 +4897,14 @@ fn orbit_roemer_delay_s_f32_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::orbit::roemer_delay_s_f32(1.0_f32, 0.0_f32, 1.0_f32, 1.0_f32, 0.0_f32)
+    if let Ok(value) =
+        ricemath_blackhole::orbit::roemer_delay_s_f32(1.0_f32, 0.0_f32, 1.0_f32, 1.0_f32, 0.0_f32)
     {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_orbit_roemer_delay_s_f32(
@@ -5262,21 +4939,18 @@ fn orbit_roemer_delay_s_ratio_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::orbit::roemer_delay_s_ratio(
+    if let Ok(value) = ricemath_blackhole::orbit::roemer_delay_s_ratio(
         (1_i64, 1_i64),
         (0_i64, 1_i64),
         (1_i64, 1_i64),
         (1_i64, 1_i64),
         (0_i64, 1_i64),
     ) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_orbit_roemer_delay_s_ratio(
@@ -5311,15 +4985,14 @@ fn orbit_roemer_delay_s_i64_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::orbit::roemer_delay_s_ratio(1_i64, 0_i64, 1_i64, 1_i64, 0_i64) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+    if let Ok(value) =
+        ricemath_blackhole::orbit::roemer_delay_s_ratio(1_i64, 0_i64, 1_i64, 1_i64, 0_i64)
+    {
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_orbit_roemer_delay_s_i64(
@@ -5354,21 +5027,18 @@ fn orbit_shapiro_delay_s_f32_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::orbit::shapiro_delay_s_f32(
+    if let Ok(value) = ricemath_blackhole::orbit::shapiro_delay_s_f32(
         4_000_000.0_f32,
         0.0_f32,
         0.0_f32,
         0.0_f32,
         1.0_f32,
     ) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_orbit_shapiro_delay_s_f32(
@@ -5406,21 +5076,18 @@ fn orbit_shapiro_delay_s_ratio_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::orbit::shapiro_delay_s_ratio(
+    if let Ok(value) = ricemath_blackhole::orbit::shapiro_delay_s_ratio(
         (4_000_000_i64, 1_i64),
         (0_i64, 1_i64),
         (0_i64, 1_i64),
         (0_i64, 1_i64),
         (1_i64, 1_i64),
     ) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_orbit_shapiro_delay_s_ratio(
@@ -5458,21 +5125,14 @@ fn orbit_shapiro_delay_s_i64_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::orbit::shapiro_delay_s_ratio(
-        4_000_000_i64,
-        0_i64,
-        0_i64,
-        0_i64,
-        1_i64,
-    ) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+    if let Ok(value) =
+        ricemath_blackhole::orbit::shapiro_delay_s_ratio(4_000_000_i64, 0_i64, 0_i64, 0_i64, 1_i64)
+    {
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_orbit_shapiro_delay_s_i64(
@@ -5505,15 +5165,14 @@ fn remnant_final_spin_aligned_f32_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::remnant::final_spin_aligned_f32(1.0_f32, 0.0_f32, 0.0_f32) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+    if let Ok(value) =
+        ricemath_blackhole::remnant::final_spin_aligned_f32(1.0_f32, 0.0_f32, 0.0_f32)
+    {
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_remnant_final_spin_aligned_f32(
@@ -5544,19 +5203,16 @@ fn remnant_final_spin_aligned_ratio_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::remnant::final_spin_aligned_ratio(
+    if let Ok(value) = ricemath_blackhole::remnant::final_spin_aligned_ratio(
         (1_i64, 1_i64),
         (0_i64, 1_i64),
         (0_i64, 1_i64),
     ) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_remnant_final_spin_aligned_ratio(
@@ -5587,15 +5243,12 @@ fn remnant_final_spin_aligned_i64_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::remnant::final_spin_aligned_ratio(1_i64, 0_i64, 0_i64) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+    if let Ok(value) = ricemath_blackhole::remnant::final_spin_aligned_ratio(1_i64, 0_i64, 0_i64) {
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_remnant_final_spin_aligned_i64(
@@ -5627,20 +5280,17 @@ fn remnant_final_spin_aligned_with_f32_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::remnant::final_spin_aligned_with_f32(
+    if let Ok(value) = ricemath_blackhole::remnant::final_spin_aligned_with_f32(
         &Settings::DEFAULT,
         1.0_f32,
         0.0_f32,
         0.0_f32,
     ) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_remnant_final_spin_aligned_with_f32(
@@ -5673,20 +5323,17 @@ fn remnant_final_spin_aligned_with_ratio_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::remnant::final_spin_aligned_with_ratio(
+    if let Ok(value) = ricemath_blackhole::remnant::final_spin_aligned_with_ratio(
         &Settings::DEFAULT,
         (1_i64, 1_i64),
         (0_i64, 1_i64),
         (0_i64, 1_i64),
     ) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_remnant_final_spin_aligned_with_ratio(
@@ -5719,20 +5366,17 @@ fn remnant_final_spin_aligned_with_i64_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::remnant::final_spin_aligned_with_ratio(
+    if let Ok(value) = ricemath_blackhole::remnant::final_spin_aligned_with_ratio(
         &Settings::DEFAULT,
         1_i64,
         0_i64,
         0_i64,
     ) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_remnant_final_spin_aligned_with_i64(
@@ -5767,17 +5411,14 @@ fn remnant_final_spin_f32_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::remnant::final_spin_f32(
+    if let Ok(value) = ricemath_blackhole::remnant::final_spin_f32(
         1.0_f32, 0.0_f32, 0.0_f32, 0.0_f32, 0.0_f32, 0.0_f32,
     ) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_remnant_final_spin_f32(
@@ -5814,7 +5455,7 @@ fn remnant_final_spin_ratio_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::remnant::final_spin_ratio(
+    if let Ok(value) = ricemath_blackhole::remnant::final_spin_ratio(
         (1_i64, 1_i64),
         (0_i64, 1_i64),
         (0_i64, 1_i64),
@@ -5822,14 +5463,11 @@ fn remnant_final_spin_ratio_example() {
         (0_i64, 1_i64),
         (0_i64, 1_i64),
     ) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_remnant_final_spin_ratio(
@@ -5866,15 +5504,14 @@ fn remnant_final_spin_i64_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::remnant::final_spin_ratio(1_i64, 0_i64, 0_i64, 0_i64, 0_i64, 0_i64) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+    if let Ok(value) =
+        ricemath_blackhole::remnant::final_spin_ratio(1_i64, 0_i64, 0_i64, 0_i64, 0_i64, 0_i64)
+    {
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_remnant_final_spin_i64(
@@ -5912,7 +5549,7 @@ fn remnant_final_spin_with_f32_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::remnant::final_spin_with_f32(
+    if let Ok(value) = ricemath_blackhole::remnant::final_spin_with_f32(
         &Settings::DEFAULT,
         1.0_f32,
         0.0_f32,
@@ -5921,14 +5558,11 @@ fn remnant_final_spin_with_f32_example() {
         0.0_f32,
         0.0_f32,
     ) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_remnant_final_spin_with_f32(
@@ -5967,7 +5601,7 @@ fn remnant_final_spin_with_ratio_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::remnant::final_spin_with_ratio(
+    if let Ok(value) = ricemath_blackhole::remnant::final_spin_with_ratio(
         &Settings::DEFAULT,
         (1_i64, 1_i64),
         (0_i64, 1_i64),
@@ -5976,14 +5610,11 @@ fn remnant_final_spin_with_ratio_example() {
         (0_i64, 1_i64),
         (0_i64, 1_i64),
     ) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_remnant_final_spin_with_ratio(
@@ -6022,7 +5653,7 @@ fn remnant_final_spin_with_i64_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::remnant::final_spin_with_ratio(
+    if let Ok(value) = ricemath_blackhole::remnant::final_spin_with_ratio(
         &Settings::DEFAULT,
         1_i64,
         0_i64,
@@ -6031,14 +5662,11 @@ fn remnant_final_spin_with_i64_example() {
         0_i64,
         0_i64,
     ) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_remnant_final_spin_with_i64(
@@ -6073,15 +5701,14 @@ fn remnant_final_mass_fraction_f32_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::remnant::final_mass_fraction_f32(1.0_f32, 0.0_f32, 0.0_f32) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+    if let Ok(value) =
+        ricemath_blackhole::remnant::final_mass_fraction_f32(1.0_f32, 0.0_f32, 0.0_f32)
+    {
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_remnant_final_mass_fraction_f32(
@@ -6112,19 +5739,16 @@ fn remnant_final_mass_fraction_ratio_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::remnant::final_mass_fraction_ratio(
+    if let Ok(value) = ricemath_blackhole::remnant::final_mass_fraction_ratio(
         (1_i64, 1_i64),
         (0_i64, 1_i64),
         (0_i64, 1_i64),
     ) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_remnant_final_mass_fraction_ratio(
@@ -6155,15 +5779,12 @@ fn remnant_final_mass_fraction_i64_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::remnant::final_mass_fraction_ratio(1_i64, 0_i64, 0_i64) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+    if let Ok(value) = ricemath_blackhole::remnant::final_mass_fraction_ratio(1_i64, 0_i64, 0_i64) {
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_remnant_final_mass_fraction_i64(
@@ -6195,20 +5816,17 @@ fn remnant_final_mass_fraction_with_f32_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::remnant::final_mass_fraction_with_f32(
+    if let Ok(value) = ricemath_blackhole::remnant::final_mass_fraction_with_f32(
         &Settings::DEFAULT,
         1.0_f32,
         0.0_f32,
         0.0_f32,
     ) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_remnant_final_mass_fraction_with_f32(
@@ -6241,20 +5859,17 @@ fn remnant_final_mass_fraction_with_ratio_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::remnant::final_mass_fraction_with_ratio(
+    if let Ok(value) = ricemath_blackhole::remnant::final_mass_fraction_with_ratio(
         &Settings::DEFAULT,
         (1_i64, 1_i64),
         (0_i64, 1_i64),
         (0_i64, 1_i64),
     ) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_remnant_final_mass_fraction_with_ratio(
@@ -6287,20 +5902,17 @@ fn remnant_final_mass_fraction_with_i64_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::remnant::final_mass_fraction_with_ratio(
+    if let Ok(value) = ricemath_blackhole::remnant::final_mass_fraction_with_ratio(
         &Settings::DEFAULT,
         1_i64,
         0_i64,
         0_i64,
     ) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_remnant_final_mass_fraction_with_i64(
@@ -6336,17 +5948,14 @@ fn remnant_recoil_speed_km_s_f32_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::remnant::recoil_speed_km_s_f32(
+    if let Ok(value) = ricemath_blackhole::remnant::recoil_speed_km_s_f32(
         0.36_f32, 0.0_f32, 0.0_f32, 0.0_f32, 0.0_f32, 0.0_f32, 0.0_f32,
     ) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_remnant_recoil_speed_km_s_f32(
@@ -6385,7 +5994,7 @@ fn remnant_recoil_speed_km_s_ratio_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::remnant::recoil_speed_km_s_ratio(
+    if let Ok(value) = ricemath_blackhole::remnant::recoil_speed_km_s_ratio(
         (9_i64, 25_i64),
         (0_i64, 1_i64),
         (0_i64, 1_i64),
@@ -6394,14 +6003,11 @@ fn remnant_recoil_speed_km_s_ratio_example() {
         (0_i64, 1_i64),
         (0_i64, 1_i64),
     ) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_remnant_recoil_speed_km_s_ratio(
@@ -6440,17 +6046,14 @@ fn remnant_recoil_speed_km_s_i64_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::remnant::recoil_speed_km_s_ratio(
+    if let Ok(value) = ricemath_blackhole::remnant::recoil_speed_km_s_ratio(
         0_i64, 0_i64, 0_i64, 0_i64, 0_i64, 0_i64, 0_i64,
     ) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_remnant_recoil_speed_km_s_i64(
@@ -6490,7 +6093,7 @@ fn remnant_recoil_speed_km_s_with_f32_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::remnant::recoil_speed_km_s_with_f32(
+    if let Ok(value) = ricemath_blackhole::remnant::recoil_speed_km_s_with_f32(
         &Settings::DEFAULT,
         0.36_f32,
         0.0_f32,
@@ -6500,14 +6103,11 @@ fn remnant_recoil_speed_km_s_with_f32_example() {
         0.0_f32,
         0.0_f32,
     ) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_remnant_recoil_speed_km_s_with_f32(
@@ -6548,7 +6148,7 @@ fn remnant_recoil_speed_km_s_with_ratio_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::remnant::recoil_speed_km_s_with_ratio(
+    if let Ok(value) = ricemath_blackhole::remnant::recoil_speed_km_s_with_ratio(
         &Settings::DEFAULT,
         (9_i64, 25_i64),
         (0_i64, 1_i64),
@@ -6558,14 +6158,11 @@ fn remnant_recoil_speed_km_s_with_ratio_example() {
         (0_i64, 1_i64),
         (0_i64, 1_i64),
     ) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_remnant_recoil_speed_km_s_with_ratio(
@@ -6606,7 +6203,7 @@ fn remnant_recoil_speed_km_s_with_i64_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::remnant::recoil_speed_km_s_with_ratio(
+    if let Ok(value) = ricemath_blackhole::remnant::recoil_speed_km_s_with_ratio(
         &Settings::DEFAULT,
         0_i64,
         0_i64,
@@ -6616,14 +6213,11 @@ fn remnant_recoil_speed_km_s_with_i64_example() {
         0_i64,
         0_i64,
     ) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_remnant_recoil_speed_km_s_with_i64(
@@ -6660,19 +6254,16 @@ fn remnant_qnm_frequency_hz_f32_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::remnant::qnm_frequency_hz_f32(
+    if let Ok(value) = ricemath_blackhole::remnant::qnm_frequency_hz_f32(
         &Settings::DEFAULT.quasinormal_mode,
         10.0_f32,
         0.0_f32,
     ) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_remnant_qnm_frequency_hz_f32(
@@ -6705,19 +6296,16 @@ fn remnant_qnm_frequency_hz_ratio_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::remnant::qnm_frequency_hz_ratio(
+    if let Ok(value) = ricemath_blackhole::remnant::qnm_frequency_hz_ratio(
         &Settings::DEFAULT.quasinormal_mode,
         (10_i64, 1_i64),
         (0_i64, 1_i64),
     ) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_remnant_qnm_frequency_hz_ratio(
@@ -6750,19 +6338,16 @@ fn remnant_qnm_frequency_hz_i64_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::remnant::qnm_frequency_hz_ratio(
+    if let Ok(value) = ricemath_blackhole::remnant::qnm_frequency_hz_ratio(
         &Settings::DEFAULT.quasinormal_mode,
         10_i64,
         0_i64,
     ) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_remnant_qnm_frequency_hz_i64(
@@ -6796,20 +6381,17 @@ fn remnant_qnm_frequency_hz_with_f32_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::remnant::qnm_frequency_hz_with_f32(
+    if let Ok(value) = ricemath_blackhole::remnant::qnm_frequency_hz_with_f32(
         &Settings::DEFAULT,
         &Settings::DEFAULT.quasinormal_mode,
         10.0_f32,
         0.0_f32,
     ) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_remnant_qnm_frequency_hz_with_f32(
@@ -6844,20 +6426,17 @@ fn remnant_qnm_frequency_hz_with_ratio_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::remnant::qnm_frequency_hz_with_ratio(
+    if let Ok(value) = ricemath_blackhole::remnant::qnm_frequency_hz_with_ratio(
         &Settings::DEFAULT,
         &Settings::DEFAULT.quasinormal_mode,
         (10_i64, 1_i64),
         (0_i64, 1_i64),
     ) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_remnant_qnm_frequency_hz_with_ratio(
@@ -6892,20 +6471,17 @@ fn remnant_qnm_frequency_hz_with_i64_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::remnant::qnm_frequency_hz_with_ratio(
+    if let Ok(value) = ricemath_blackhole::remnant::qnm_frequency_hz_with_ratio(
         &Settings::DEFAULT,
         &Settings::DEFAULT.quasinormal_mode,
         10_i64,
         0_i64,
     ) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_remnant_qnm_frequency_hz_with_i64(
@@ -6938,18 +6514,15 @@ fn remnant_qnm_quality_factor_f32_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::remnant::qnm_quality_factor_f32(
+    if let Ok(value) = ricemath_blackhole::remnant::qnm_quality_factor_f32(
         &Settings::DEFAULT.quasinormal_mode,
         0.0_f32,
     ) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_remnant_qnm_quality_factor_f32(
@@ -6980,18 +6553,15 @@ fn remnant_qnm_quality_factor_ratio_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::remnant::qnm_quality_factor_ratio(
+    if let Ok(value) = ricemath_blackhole::remnant::qnm_quality_factor_ratio(
         &Settings::DEFAULT.quasinormal_mode,
         (0_i64, 1_i64),
     ) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_remnant_qnm_quality_factor_ratio(
@@ -7022,18 +6592,15 @@ fn remnant_qnm_quality_factor_i64_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::remnant::qnm_quality_factor_ratio(
+    if let Ok(value) = ricemath_blackhole::remnant::qnm_quality_factor_ratio(
         &Settings::DEFAULT.quasinormal_mode,
         0_i64,
     ) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_remnant_qnm_quality_factor_i64(
@@ -7066,21 +6633,18 @@ fn subgrid_capped_bondi_rate_msun_yr_f32_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::subgrid::capped_bondi_rate_msun_yr_f32(
+    if let Ok(value) = ricemath_blackhole::subgrid::capped_bondi_rate_msun_yr_f32(
         1_000_000.0_f32,
         1.0e-18_f32,
         100_000.0_f32,
         0.0_f32,
         1.0_f32,
     ) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_subgrid_capped_bondi_rate_msun_yr_f32(
@@ -7124,21 +6688,18 @@ fn subgrid_capped_bondi_rate_msun_yr_ratio_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::subgrid::capped_bondi_rate_msun_yr_ratio(
+    if let Ok(value) = ricemath_blackhole::subgrid::capped_bondi_rate_msun_yr_ratio(
         (1_000_000_i64, 1_i64),
         (1_i64, 1_000_000_000_000_000_000_i64),
         (100_000_i64, 1_i64),
         (0_i64, 1_i64),
         (1_i64, 1_i64),
     ) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_subgrid_capped_bondi_rate_msun_yr_ratio(
@@ -7182,21 +6743,18 @@ fn subgrid_capped_bondi_rate_msun_yr_i64_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::subgrid::capped_bondi_rate_msun_yr_ratio(
+    if let Ok(value) = ricemath_blackhole::subgrid::capped_bondi_rate_msun_yr_ratio(
         1_000_000_i64,
         0_i64,
         100_000_i64,
         0_i64,
         1_i64,
     ) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_subgrid_capped_bondi_rate_msun_yr_i64(
@@ -7232,7 +6790,7 @@ fn subgrid_capped_bondi_rate_msun_yr_with_f32_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::subgrid::capped_bondi_rate_msun_yr_with_f32(
+    if let Ok(value) = ricemath_blackhole::subgrid::capped_bondi_rate_msun_yr_with_f32(
         &Settings::DEFAULT,
         1_000_000.0_f32,
         1.0e-18_f32,
@@ -7240,14 +6798,11 @@ fn subgrid_capped_bondi_rate_msun_yr_with_f32_example() {
         0.0_f32,
         1.0_f32,
     ) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_subgrid_capped_bondi_rate_msun_yr_with_f32(
@@ -7293,7 +6848,7 @@ fn subgrid_capped_bondi_rate_msun_yr_with_ratio_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::subgrid::capped_bondi_rate_msun_yr_with_ratio(
+    if let Ok(value) = ricemath_blackhole::subgrid::capped_bondi_rate_msun_yr_with_ratio(
         &Settings::DEFAULT,
         (1_000_000_i64, 1_i64),
         (1_i64, 1_000_000_000_000_000_000_i64),
@@ -7301,14 +6856,11 @@ fn subgrid_capped_bondi_rate_msun_yr_with_ratio_example() {
         (0_i64, 1_i64),
         (1_i64, 1_i64),
     ) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_subgrid_capped_bondi_rate_msun_yr_with_ratio(
@@ -7354,7 +6906,7 @@ fn subgrid_capped_bondi_rate_msun_yr_with_i64_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::subgrid::capped_bondi_rate_msun_yr_with_ratio(
+    if let Ok(value) = ricemath_blackhole::subgrid::capped_bondi_rate_msun_yr_with_ratio(
         &Settings::DEFAULT,
         1_000_000_i64,
         0_i64,
@@ -7362,14 +6914,11 @@ fn subgrid_capped_bondi_rate_msun_yr_with_i64_example() {
         0_i64,
         1_i64,
     ) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_subgrid_capped_bondi_rate_msun_yr_with_i64(
@@ -7403,19 +6952,16 @@ fn subgrid_rotation_limited_accretion_factor_f32_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::subgrid::rotation_limited_accretion_factor_f32(
+    if let Ok(value) = ricemath_blackhole::subgrid::rotation_limited_accretion_factor_f32(
         1_000_000.0_f32,
         1_000.0_f32,
         1.0_f32,
     ) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_subgrid_rotation_limited_accretion_factor_f32(
@@ -7451,19 +6997,16 @@ fn subgrid_rotation_limited_accretion_factor_ratio_example() {
             null_mut()
         )
     );
-    match ricemath_blackhole::subgrid::rotation_limited_accretion_factor_ratio(
+    if let Ok(value) = ricemath_blackhole::subgrid::rotation_limited_accretion_factor_ratio(
         (1_000_000_i64, 1_i64),
         (1_000_i64, 1_i64),
         (1_i64, 1_i64),
     ) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(
@@ -7499,19 +7042,16 @@ fn subgrid_rotation_limited_accretion_factor_i64_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::subgrid::rotation_limited_accretion_factor_ratio(
+    if let Ok(value) = ricemath_blackhole::subgrid::rotation_limited_accretion_factor_ratio(
         1_000_000_i64,
         1_000_i64,
         1_i64,
     ) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_subgrid_rotation_limited_accretion_factor_i64(
@@ -7540,15 +7080,12 @@ fn subgrid_density_boost_factor_f32_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::subgrid::density_boost_factor_f32(1.0_f32) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+    if let Ok(value) = ricemath_blackhole::subgrid::density_boost_factor_f32(1.0_f32) {
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_subgrid_density_boost_factor_f32(
@@ -7575,15 +7112,12 @@ fn subgrid_density_boost_factor_ratio_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::subgrid::density_boost_factor_ratio((1_i64, 1_i64)) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+    if let Ok(value) = ricemath_blackhole::subgrid::density_boost_factor_ratio((1_i64, 1_i64)) {
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_subgrid_density_boost_factor_ratio(
@@ -7610,15 +7144,12 @@ fn subgrid_density_boost_factor_i64_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::subgrid::density_boost_factor_ratio(1_i64) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+    if let Ok(value) = ricemath_blackhole::subgrid::density_boost_factor_ratio(1_i64) {
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_subgrid_density_boost_factor_i64(
@@ -7646,15 +7177,14 @@ fn subgrid_density_boost_factor_with_f32_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::subgrid::density_boost_factor_with_f32(&Settings::DEFAULT, 1.0_f32) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+    if let Ok(value) =
+        ricemath_blackhole::subgrid::density_boost_factor_with_f32(&Settings::DEFAULT, 1.0_f32)
+    {
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_subgrid_density_boost_factor_with_f32(
@@ -7683,18 +7213,15 @@ fn subgrid_density_boost_factor_with_ratio_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::subgrid::density_boost_factor_with_ratio(
+    if let Ok(value) = ricemath_blackhole::subgrid::density_boost_factor_with_ratio(
         &Settings::DEFAULT,
         (1_i64, 1_i64),
     ) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_subgrid_density_boost_factor_with_ratio(
@@ -7723,15 +7250,14 @@ fn subgrid_density_boost_factor_with_i64_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::subgrid::density_boost_factor_with_ratio(&Settings::DEFAULT, 1_i64) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+    if let Ok(value) =
+        ricemath_blackhole::subgrid::density_boost_factor_with_ratio(&Settings::DEFAULT, 1_i64)
+    {
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_subgrid_density_boost_factor_with_i64(
@@ -7759,15 +7285,12 @@ fn subgrid_thermal_feedback_power_erg_s_f32_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::subgrid::thermal_feedback_power_erg_s_f32(1.0e-8_f32) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+    if let Ok(value) = ricemath_blackhole::subgrid::thermal_feedback_power_erg_s_f32(1.0e-8_f32) {
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_subgrid_thermal_feedback_power_erg_s_f32(
@@ -7797,16 +7320,14 @@ fn subgrid_thermal_feedback_power_erg_s_ratio_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::subgrid::thermal_feedback_power_erg_s_ratio((1_i64, 100_000_000_i64))
+    if let Ok(value) =
+        ricemath_blackhole::subgrid::thermal_feedback_power_erg_s_ratio((1_i64, 100_000_000_i64))
     {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_subgrid_thermal_feedback_power_erg_s_ratio(
@@ -7836,15 +7357,12 @@ fn subgrid_thermal_feedback_power_erg_s_i64_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::subgrid::thermal_feedback_power_erg_s_ratio(0_i64) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+    if let Ok(value) = ricemath_blackhole::subgrid::thermal_feedback_power_erg_s_ratio(0_i64) {
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_subgrid_thermal_feedback_power_erg_s_i64(
@@ -7871,15 +7389,12 @@ fn subgrid_black_hole_growth_rate_msun_yr_f32_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::subgrid::black_hole_growth_rate_msun_yr_f32(2.0_f32) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+    if let Ok(value) = ricemath_blackhole::subgrid::black_hole_growth_rate_msun_yr_f32(2.0_f32) {
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_subgrid_black_hole_growth_rate_msun_yr_f32(
@@ -7906,15 +7421,14 @@ fn subgrid_black_hole_growth_rate_msun_yr_ratio_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::subgrid::black_hole_growth_rate_msun_yr_ratio((2_i64, 1_i64)) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+    if let Ok(value) =
+        ricemath_blackhole::subgrid::black_hole_growth_rate_msun_yr_ratio((2_i64, 1_i64))
+    {
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_subgrid_black_hole_growth_rate_msun_yr_ratio(
@@ -7941,15 +7455,12 @@ fn subgrid_black_hole_growth_rate_msun_yr_i64_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::subgrid::black_hole_growth_rate_msun_yr_ratio(2_i64) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+    if let Ok(value) = ricemath_blackhole::subgrid::black_hole_growth_rate_msun_yr_ratio(2_i64) {
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_subgrid_black_hole_growth_rate_msun_yr_i64(
@@ -7978,15 +7489,13 @@ fn tde_tidal_radius_f32_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::tde::tidal_radius_f32(1_000_000.0_f32, 1.0_f32, 1.0_f32) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+    if let Ok(value) = ricemath_blackhole::tde::tidal_radius_f32(1_000_000.0_f32, 1.0_f32, 1.0_f32)
+    {
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_tde_tidal_radius_f32(
@@ -8020,19 +7529,16 @@ fn tde_tidal_radius_ratio_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::tde::tidal_radius_ratio(
+    if let Ok(value) = ricemath_blackhole::tde::tidal_radius_ratio(
         (1_000_000_i64, 1_i64),
         (1_i64, 1_i64),
         (1_i64, 1_i64),
     ) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_tde_tidal_radius_ratio(
@@ -8066,15 +7572,12 @@ fn tde_tidal_radius_i64_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::tde::tidal_radius_ratio(1_000_000_i64, 1_i64, 1_i64) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+    if let Ok(value) = ricemath_blackhole::tde::tidal_radius_ratio(1_000_000_i64, 1_i64, 1_i64) {
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_tde_tidal_radius_i64(
@@ -8105,15 +7608,14 @@ fn tde_tidal_radius_rg_f32_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::tde::tidal_radius_rg_f32(1_000_000.0_f32, 1.0_f32, 1.0_f32) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+    if let Ok(value) =
+        ricemath_blackhole::tde::tidal_radius_rg_f32(1_000_000.0_f32, 1.0_f32, 1.0_f32)
+    {
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_tde_tidal_radius_rg_f32(
@@ -8147,19 +7649,16 @@ fn tde_tidal_radius_rg_ratio_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::tde::tidal_radius_rg_ratio(
+    if let Ok(value) = ricemath_blackhole::tde::tidal_radius_rg_ratio(
         (1_000_000_i64, 1_i64),
         (1_i64, 1_i64),
         (1_i64, 1_i64),
     ) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_tde_tidal_radius_rg_ratio(
@@ -8193,15 +7692,12 @@ fn tde_tidal_radius_rg_i64_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::tde::tidal_radius_rg_ratio(1_000_000_i64, 1_i64, 1_i64) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+    if let Ok(value) = ricemath_blackhole::tde::tidal_radius_rg_ratio(1_000_000_i64, 1_i64, 1_i64) {
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_tde_tidal_radius_rg_i64(
@@ -8233,20 +7729,14 @@ fn tde_penetration_factor_f32_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::tde::penetration_factor_f32(
-        1_000_000.0_f32,
-        1.0_f32,
-        1.0_f32,
-        1.0_f32,
-    ) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+    if let Ok(value) =
+        ricemath_blackhole::tde::penetration_factor_f32(1_000_000.0_f32, 1.0_f32, 1.0_f32, 1.0_f32)
+    {
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_tde_penetration_factor_f32(
@@ -8282,20 +7772,17 @@ fn tde_penetration_factor_ratio_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::tde::penetration_factor_ratio(
+    if let Ok(value) = ricemath_blackhole::tde::penetration_factor_ratio(
         (1_000_000_i64, 1_i64),
         (1_i64, 1_i64),
         (1_i64, 1_i64),
         (1_i64, 1_i64),
     ) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_tde_penetration_factor_ratio(
@@ -8331,15 +7818,14 @@ fn tde_penetration_factor_i64_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::tde::penetration_factor_ratio(1_000_000_i64, 1_i64, 1_i64, 1_i64) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+    if let Ok(value) =
+        ricemath_blackhole::tde::penetration_factor_ratio(1_000_000_i64, 1_i64, 1_i64, 1_i64)
+    {
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_tde_penetration_factor_i64(
@@ -8370,15 +7856,12 @@ fn tde_hills_mass_msun_f32_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::tde::hills_mass_msun_f32(1.0_f32, 1.0_f32) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+    if let Ok(value) = ricemath_blackhole::tde::hills_mass_msun_f32(1.0_f32, 1.0_f32) {
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_tde_hills_mass_msun_f32(
@@ -8407,15 +7890,14 @@ fn tde_hills_mass_msun_ratio_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::tde::hills_mass_msun_ratio((1_i64, 1_i64), (1_i64, 1_i64)) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+    if let Ok(value) =
+        ricemath_blackhole::tde::hills_mass_msun_ratio((1_i64, 1_i64), (1_i64, 1_i64))
+    {
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_tde_hills_mass_msun_ratio(
@@ -8444,15 +7926,12 @@ fn tde_hills_mass_msun_i64_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::tde::hills_mass_msun_ratio(1_i64, 1_i64) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+    if let Ok(value) = ricemath_blackhole::tde::hills_mass_msun_ratio(1_i64, 1_i64) {
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_tde_hills_mass_msun_i64(
@@ -8482,15 +7961,14 @@ fn tde_debris_energy_spread_f32_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::tde::debris_energy_spread_f32(1_000_000.0_f32, 1.0_f32, 1.0_f32) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+    if let Ok(value) =
+        ricemath_blackhole::tde::debris_energy_spread_f32(1_000_000.0_f32, 1.0_f32, 1.0_f32)
+    {
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_tde_debris_energy_spread_f32(
@@ -8524,19 +8002,16 @@ fn tde_debris_energy_spread_ratio_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::tde::debris_energy_spread_ratio(
+    if let Ok(value) = ricemath_blackhole::tde::debris_energy_spread_ratio(
         (1_000_000_i64, 1_i64),
         (1_i64, 1_i64),
         (1_i64, 1_i64),
     ) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_tde_debris_energy_spread_ratio(
@@ -8570,15 +8045,14 @@ fn tde_debris_energy_spread_i64_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::tde::debris_energy_spread_ratio(1_000_000_i64, 1_i64, 1_i64) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+    if let Ok(value) =
+        ricemath_blackhole::tde::debris_energy_spread_ratio(1_000_000_i64, 1_i64, 1_i64)
+    {
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_tde_debris_energy_spread_i64(
@@ -8609,15 +8083,14 @@ fn tde_fallback_time_yr_f32_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::tde::fallback_time_yr_f32(1_000_000.0_f32, 1.0_f32, 1.0_f32) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+    if let Ok(value) =
+        ricemath_blackhole::tde::fallback_time_yr_f32(1_000_000.0_f32, 1.0_f32, 1.0_f32)
+    {
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_tde_fallback_time_yr_f32(
@@ -8651,19 +8124,16 @@ fn tde_fallback_time_yr_ratio_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::tde::fallback_time_yr_ratio(
+    if let Ok(value) = ricemath_blackhole::tde::fallback_time_yr_ratio(
         (1_000_000_i64, 1_i64),
         (1_i64, 1_i64),
         (1_i64, 1_i64),
     ) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_tde_fallback_time_yr_ratio(
@@ -8697,15 +8167,13 @@ fn tde_fallback_time_yr_i64_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::tde::fallback_time_yr_ratio(1_000_000_i64, 1_i64, 1_i64) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+    if let Ok(value) = ricemath_blackhole::tde::fallback_time_yr_ratio(1_000_000_i64, 1_i64, 1_i64)
+    {
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_tde_fallback_time_yr_i64(
@@ -8736,16 +8204,14 @@ fn tde_peak_fallback_rate_msun_yr_f32_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::tde::peak_fallback_rate_msun_yr_f32(1_000_000.0_f32, 1.0_f32, 1.0_f32)
+    if let Ok(value) =
+        ricemath_blackhole::tde::peak_fallback_rate_msun_yr_f32(1_000_000.0_f32, 1.0_f32, 1.0_f32)
     {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_tde_peak_fallback_rate_msun_yr_f32(
@@ -8779,19 +8245,16 @@ fn tde_peak_fallback_rate_msun_yr_ratio_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::tde::peak_fallback_rate_msun_yr_ratio(
+    if let Ok(value) = ricemath_blackhole::tde::peak_fallback_rate_msun_yr_ratio(
         (1_000_000_i64, 1_i64),
         (1_i64, 1_i64),
         (1_i64, 1_i64),
     ) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_tde_peak_fallback_rate_msun_yr_ratio(
@@ -8825,15 +8288,14 @@ fn tde_peak_fallback_rate_msun_yr_i64_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::tde::peak_fallback_rate_msun_yr_ratio(1_000_000_i64, 1_i64, 1_i64) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+    if let Ok(value) =
+        ricemath_blackhole::tde::peak_fallback_rate_msun_yr_ratio(1_000_000_i64, 1_i64, 1_i64)
+    {
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_tde_peak_fallback_rate_msun_yr_i64(
@@ -8865,20 +8327,17 @@ fn tde_fallback_rate_msun_yr_f32_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::tde::fallback_rate_msun_yr_f32(
+    if let Ok(value) = ricemath_blackhole::tde::fallback_rate_msun_yr_f32(
         1.0_f32,
         1_000_000.0_f32,
         1.0_f32,
         1.0_f32,
     ) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_tde_fallback_rate_msun_yr_f32(
@@ -8914,20 +8373,17 @@ fn tde_fallback_rate_msun_yr_ratio_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::tde::fallback_rate_msun_yr_ratio(
+    if let Ok(value) = ricemath_blackhole::tde::fallback_rate_msun_yr_ratio(
         (1_i64, 1_i64),
         (1_000_000_i64, 1_i64),
         (1_i64, 1_i64),
         (1_i64, 1_i64),
     ) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_tde_fallback_rate_msun_yr_ratio(
@@ -8963,15 +8419,14 @@ fn tde_fallback_rate_msun_yr_i64_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::tde::fallback_rate_msun_yr_ratio(1_i64, 1_000_000_i64, 1_i64, 1_i64) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+    if let Ok(value) =
+        ricemath_blackhole::tde::fallback_rate_msun_yr_ratio(1_i64, 1_000_000_i64, 1_i64, 1_i64)
+    {
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_tde_fallback_rate_msun_yr_i64(
@@ -9005,21 +8460,18 @@ fn tde_fallback_rate_msun_yr_with_f32_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::tde::fallback_rate_msun_yr_with_f32(
+    if let Ok(value) = ricemath_blackhole::tde::fallback_rate_msun_yr_with_f32(
         &Settings::DEFAULT,
         1.0_f32,
         1_000_000.0_f32,
         1.0_f32,
         1.0_f32,
     ) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_tde_fallback_rate_msun_yr_with_f32(
@@ -9057,21 +8509,18 @@ fn tde_fallback_rate_msun_yr_with_ratio_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::tde::fallback_rate_msun_yr_with_ratio(
+    if let Ok(value) = ricemath_blackhole::tde::fallback_rate_msun_yr_with_ratio(
         &Settings::DEFAULT,
         (1_i64, 1_i64),
         (1_000_000_i64, 1_i64),
         (1_i64, 1_i64),
         (1_i64, 1_i64),
     ) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_tde_fallback_rate_msun_yr_with_ratio(
@@ -9109,21 +8558,18 @@ fn tde_fallback_rate_msun_yr_with_i64_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::tde::fallback_rate_msun_yr_with_ratio(
+    if let Ok(value) = ricemath_blackhole::tde::fallback_rate_msun_yr_with_ratio(
         &Settings::DEFAULT,
         1_i64,
         1_000_000_i64,
         1_i64,
         1_i64,
     ) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_tde_fallback_rate_msun_yr_with_i64(
@@ -9156,19 +8602,16 @@ fn tde_peak_fallback_eddington_ratio_f32_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::tde::peak_fallback_eddington_ratio_f32(
+    if let Ok(value) = ricemath_blackhole::tde::peak_fallback_eddington_ratio_f32(
         1_000_000.0_f32,
         1.0_f32,
         1.0_f32,
     ) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_tde_peak_fallback_eddington_ratio_f32(
@@ -9202,19 +8645,16 @@ fn tde_peak_fallback_eddington_ratio_ratio_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::tde::peak_fallback_eddington_ratio_ratio(
+    if let Ok(value) = ricemath_blackhole::tde::peak_fallback_eddington_ratio_ratio(
         (1_000_000_i64, 1_i64),
         (1_i64, 1_i64),
         (1_i64, 1_i64),
     ) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_tde_peak_fallback_eddington_ratio_ratio(
@@ -9248,16 +8688,14 @@ fn tde_peak_fallback_eddington_ratio_i64_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::tde::peak_fallback_eddington_ratio_ratio(1_000_000_i64, 1_i64, 1_i64)
+    if let Ok(value) =
+        ricemath_blackhole::tde::peak_fallback_eddington_ratio_ratio(1_000_000_i64, 1_i64, 1_i64)
     {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_tde_peak_fallback_eddington_ratio_i64(
@@ -9288,19 +8726,14 @@ fn tde_super_eddington_end_time_yr_f32_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::tde::super_eddington_end_time_yr_f32(
-        1_000_000.0_f32,
-        1.0_f32,
-        1.0_f32,
-    ) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+    if let Ok(value) =
+        ricemath_blackhole::tde::super_eddington_end_time_yr_f32(1_000_000.0_f32, 1.0_f32, 1.0_f32)
+    {
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_tde_super_eddington_end_time_yr_f32(
@@ -9334,19 +8767,16 @@ fn tde_super_eddington_end_time_yr_ratio_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::tde::super_eddington_end_time_yr_ratio(
+    if let Ok(value) = ricemath_blackhole::tde::super_eddington_end_time_yr_ratio(
         (1_000_000_i64, 1_i64),
         (1_i64, 1_i64),
         (1_i64, 1_i64),
     ) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_tde_super_eddington_end_time_yr_ratio(
@@ -9380,15 +8810,14 @@ fn tde_super_eddington_end_time_yr_i64_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::tde::super_eddington_end_time_yr_ratio(1_000_000_i64, 1_i64, 1_i64) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+    if let Ok(value) =
+        ricemath_blackhole::tde::super_eddington_end_time_yr_ratio(1_000_000_i64, 1_i64, 1_i64)
+    {
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_tde_super_eddington_end_time_yr_i64(
@@ -9418,15 +8847,14 @@ fn winds_momentum_driven_critical_mass_msun_f32_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::winds::momentum_driven_critical_mass_msun_f32(200.0_f32, 0.16_f32) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+    if let Ok(value) =
+        ricemath_blackhole::winds::momentum_driven_critical_mass_msun_f32(200.0_f32, 0.16_f32)
+    {
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_winds_momentum_driven_critical_mass_msun_f32(
@@ -9455,18 +8883,15 @@ fn winds_momentum_driven_critical_mass_msun_ratio_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::winds::momentum_driven_critical_mass_msun_ratio(
+    if let Ok(value) = ricemath_blackhole::winds::momentum_driven_critical_mass_msun_ratio(
         (200_i64, 1_i64),
         (4_i64, 25_i64),
     ) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_winds_momentum_driven_critical_mass_msun_ratio(
@@ -9495,15 +8920,14 @@ fn winds_momentum_driven_critical_mass_msun_i64_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::winds::momentum_driven_critical_mass_msun_ratio(200_i64, 0_i64) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+    if let Ok(value) =
+        ricemath_blackhole::winds::momentum_driven_critical_mass_msun_ratio(200_i64, 0_i64)
+    {
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_winds_momentum_driven_critical_mass_msun_i64(
@@ -9533,16 +8957,14 @@ fn winds_energy_driven_shell_speed_km_s_f32_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::winds::energy_driven_shell_speed_km_s_f32(200.0_f32, 1.0_f32, 1.0_f32)
+    if let Ok(value) =
+        ricemath_blackhole::winds::energy_driven_shell_speed_km_s_f32(200.0_f32, 1.0_f32, 1.0_f32)
     {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_winds_energy_driven_shell_speed_km_s_f32(
@@ -9573,19 +8995,16 @@ fn winds_energy_driven_shell_speed_km_s_ratio_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::winds::energy_driven_shell_speed_km_s_ratio(
+    if let Ok(value) = ricemath_blackhole::winds::energy_driven_shell_speed_km_s_ratio(
         (200_i64, 1_i64),
         (1_i64, 1_i64),
         (1_i64, 1_i64),
     ) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_winds_energy_driven_shell_speed_km_s_ratio(
@@ -9616,15 +9035,14 @@ fn winds_energy_driven_shell_speed_km_s_i64_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::winds::energy_driven_shell_speed_km_s_ratio(200_i64, 1_i64, 1_i64) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+    if let Ok(value) =
+        ricemath_blackhole::winds::energy_driven_shell_speed_km_s_ratio(200_i64, 1_i64, 1_i64)
+    {
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_winds_energy_driven_shell_speed_km_s_i64(
@@ -9656,20 +9074,17 @@ fn winds_energy_driven_outflow_speed_km_s_f32_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::winds::energy_driven_outflow_speed_km_s_f32(
+    if let Ok(value) = ricemath_blackhole::winds::energy_driven_outflow_speed_km_s_f32(
         200.0_f32,
         1.0_f32,
         1.0_f32,
         1.666_666_666_666_666_7_f32,
     ) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_winds_energy_driven_outflow_speed_km_s_f32(
@@ -9702,20 +9117,17 @@ fn winds_energy_driven_outflow_speed_km_s_ratio_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::winds::energy_driven_outflow_speed_km_s_ratio(
+    if let Ok(value) = ricemath_blackhole::winds::energy_driven_outflow_speed_km_s_ratio(
         (200_i64, 1_i64),
         (1_i64, 1_i64),
         (1_i64, 1_i64),
         (5_i64, 3_i64),
     ) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_winds_energy_driven_outflow_speed_km_s_ratio(
@@ -9748,17 +9160,14 @@ fn winds_energy_driven_outflow_speed_km_s_i64_example() {
         &raw mut out,
         null_mut()
     ));
-    match ricemath_blackhole::winds::energy_driven_outflow_speed_km_s_ratio(
+    if let Ok(value) = ricemath_blackhole::winds::energy_driven_outflow_speed_km_s_ratio(
         200_i64, 1_i64, 1_i64, 1_i64,
     ) {
-        Ok(value) => {
-            assert_eq!(status, 0);
-            assert_eq!(out, value);
-        }
-        Err(_) => {
-            assert_ne!(status, 0);
-            assert_eq!(out, before);
-        }
+        assert_eq!(status, 0);
+        assert_eq!(out, value);
+    } else {
+        assert_ne!(status, 0);
+        assert_eq!(out, before);
     }
     assert_eq!(
         c_call!(rm_blackhole_winds_energy_driven_outflow_speed_km_s_i64(
