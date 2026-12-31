@@ -66,6 +66,8 @@ def reference_rows():
     """The first row of each function in tests/data: {name: (inputs, value)}."""
     rows = {}
     for path in sorted((ROOT / "tests" / "data").glob("*.tsv")):
+        if path.stem == "plain_api":  # the pins of tests/plain_api.rs
+            continue
         for line in path.read_text().splitlines():
             cells = line.split("\t")
             rows.setdefault(cells[0], [c for c in cells[1:] if c != ""])

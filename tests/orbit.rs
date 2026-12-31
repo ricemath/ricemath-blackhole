@@ -21,6 +21,9 @@
 use core::f64::consts::{FRAC_PI_2, PI};
 use ricemath_blackhole::{Error, Measured, Settings, orbit as o};
 
+#[path = "support/validation.rs"]
+mod validation;
+
 const DATA: &str = include_str!("data/orbit.tsv");
 
 fn close(got: f64, want: f64, rel: f64) -> bool {
@@ -132,6 +135,7 @@ fn fixtures_values_and_derivatives() {
             continue;
         }
         let (value, grad) = run(&name, &x);
+        validation::note(&name, value, want, 1e-12);
         assert!(close(value, want, 1e-12), "{name} {x:?}: {value} vs {want}");
         assert_eq!(grad.len(), ders.len());
         let scale = ders.iter().fold(0.0_f64, |m, d| m.max(d.abs()));

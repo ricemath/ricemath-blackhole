@@ -1,0 +1,505 @@
+{
+  "entries": [],
+  "gaps": [
+    {
+      "function": "ConfigErrorKind::text",
+      "reason": "settings or measured-number call: compared in tests/settings_data.rs, tests/config_text.rs and pinned in tests/plain_api.rs"
+    },
+    {
+      "function": "Constants::by_key",
+      "reason": "settings or measured-number call: compared in tests/settings_data.rs, tests/config_text.rs and pinned in tests/plain_api.rs"
+    },
+    {
+      "function": "Constants::solar_mass",
+      "reason": "settings or measured-number call: compared in tests/settings_data.rs, tests/config_text.rs and pinned in tests/plain_api.rs"
+    },
+    {
+      "function": "DensityBoost::by_key",
+      "reason": "settings or measured-number call: compared in tests/settings_data.rs, tests/config_text.rs and pinned in tests/plain_api.rs"
+    },
+    {
+      "function": "EccentricMergerTime::by_key",
+      "reason": "settings or measured-number call: compared in tests/settings_data.rs, tests/config_text.rs and pinned in tests/plain_api.rs"
+    },
+    {
+      "function": "QuasinormalMode::by_key",
+      "reason": "settings or measured-number call: compared in tests/settings_data.rs, tests/config_text.rs and pinned in tests/plain_api.rs"
+    },
+    {
+      "function": "RadiatedEnergy::by_key",
+      "reason": "settings or measured-number call: compared in tests/settings_data.rs, tests/config_text.rs and pinned in tests/plain_api.rs"
+    },
+    {
+      "function": "Recoil::by_key",
+      "reason": "settings or measured-number call: compared in tests/settings_data.rs, tests/config_text.rs and pinned in tests/plain_api.rs"
+    },
+    {
+      "function": "RemnantSpin::by_key",
+      "reason": "settings or measured-number call: compared in tests/settings_data.rs, tests/config_text.rs and pinned in tests/plain_api.rs"
+    },
+    {
+      "function": "Settings::apply_env_text",
+      "reason": "settings or measured-number call: compared in tests/settings_data.rs, tests/config_text.rs and pinned in tests/plain_api.rs"
+    },
+    {
+      "function": "Settings::apply_env_var",
+      "reason": "settings or measured-number call: compared in tests/settings_data.rs, tests/config_text.rs and pinned in tests/plain_api.rs"
+    },
+    {
+      "function": "Settings::apply_yaml",
+      "reason": "settings or measured-number call: compared in tests/settings_data.rs, tests/config_text.rs and pinned in tests/plain_api.rs"
+    },
+    {
+      "function": "Settings::fingerprint",
+      "reason": "settings or measured-number call: compared in tests/settings_data.rs, tests/config_text.rs and pinned in tests/plain_api.rs"
+    },
+    {
+      "function": "Settings::from_yaml",
+      "reason": "settings or measured-number call: compared in tests/settings_data.rs, tests/config_text.rs and pinned in tests/plain_api.rs"
+    },
+    {
+      "function": "Settings::get",
+      "reason": "settings or measured-number call: compared in tests/settings_data.rs, tests/config_text.rs and pinned in tests/plain_api.rs"
+    },
+    {
+      "function": "Settings::info",
+      "reason": "settings or measured-number call: compared in tests/settings_data.rs, tests/config_text.rs and pinned in tests/plain_api.rs"
+    },
+    {
+      "function": "Settings::set",
+      "reason": "settings or measured-number call: compared in tests/settings_data.rs, tests/config_text.rs and pinned in tests/plain_api.rs"
+    },
+    {
+      "function": "Settings::set_fraction",
+      "reason": "settings or measured-number call: compared in tests/settings_data.rs, tests/config_text.rs and pinned in tests/plain_api.rs"
+    },
+    {
+      "function": "Settings::set_named",
+      "reason": "settings or measured-number call: compared in tests/settings_data.rs, tests/config_text.rs and pinned in tests/plain_api.rs"
+    },
+    {
+      "function": "Settings::validate",
+      "reason": "settings or measured-number call: compared in tests/settings_data.rs, tests/config_text.rs and pinned in tests/plain_api.rs"
+    },
+    {
+      "function": "Settings::yaml",
+      "reason": "settings or measured-number call: compared in tests/settings_data.rs, tests/config_text.rs and pinned in tests/plain_api.rs"
+    },
+    {
+      "function": "ThermalFeedback::by_key",
+      "reason": "settings or measured-number call: compared in tests/settings_data.rs, tests/config_text.rs and pinned in tests/plain_api.rs"
+    },
+    {
+      "function": "apply_env_text",
+      "reason": "settings or measured-number call: compared in tests/settings_data.rs, tests/config_text.rs and pinned in tests/plain_api.rs"
+    },
+    {
+      "function": "apply_env_var",
+      "reason": "settings or measured-number call: compared in tests/settings_data.rs, tests/config_text.rs and pinned in tests/plain_api.rs"
+    },
+    {
+      "function": "apply_yaml",
+      "reason": "settings or measured-number call: compared in tests/settings_data.rs, tests/config_text.rs and pinned in tests/plain_api.rs"
+    },
+    {
+      "function": "background_characteristic_strain",
+      "reason": "checked against generated reference data in tests/gw.rs and pinned in tests/plain_api.rs"
+    },
+    {
+      "function": "batch_kernel",
+      "reason": "returns the name of the active batch kernel, no number: checked in tests/batch.rs and tests/batch_simd.rs"
+    },
+    {
+      "function": "black_hole_growth_rate_msun_yr",
+      "reason": "checked against generated reference data in tests/subgrid.rs and pinned in tests/plain_api.rs"
+    },
+    {
+      "function": "bondi_accretion_rate_msun_yr",
+      "reason": "checked against generated reference data in tests/accretion.rs and pinned in tests/plain_api.rs"
+    },
+    {
+      "function": "bondi_eigenvalue",
+      "reason": "checked against generated reference data in tests/accretion.rs and pinned in tests/plain_api.rs"
+    },
+    {
+      "function": "bondi_hoyle_lyttleton_rate_msun_yr",
+      "reason": "checked against generated reference data in tests/accretion.rs and pinned in tests/plain_api.rs"
+    },
+    {
+      "function": "bondi_radius",
+      "reason": "checked against generated reference data in tests/accretion.rs and pinned in tests/plain_api.rs"
+    },
+    {
+      "function": "capped_bondi_rate_msun_yr",
+      "reason": "checked against generated reference data in tests/subgrid.rs and pinned in tests/plain_api.rs"
+    },
+    {
+      "function": "chirp_mass_msun",
+      "reason": "checked against generated reference data in tests/binary.rs and pinned in tests/plain_api.rs"
+    },
+    {
+      "function": "debris_energy_spread",
+      "reason": "checked against generated reference data in tests/tde.rs and pinned in tests/plain_api.rs"
+    },
+    {
+      "function": "density_boost_factor",
+      "reason": "checked against generated reference data in tests/subgrid.rs and pinned in tests/plain_api.rs"
+    },
+    {
+      "function": "disc_viscous_time_yr",
+      "reason": "checked against generated reference data in tests/accretion.rs and pinned in tests/plain_api.rs"
+    },
+    {
+      "function": "eccentric_anomaly_rad",
+      "reason": "checked against generated reference data in tests/orbit.rs and pinned in tests/plain_api.rs"
+    },
+    {
+      "function": "eccentricity_enhancement",
+      "reason": "checked against generated reference data in tests/binary.rs and pinned in tests/plain_api.rs"
+    },
+    {
+      "function": "eddington_accretion_rate_msun_yr",
+      "reason": "checked against generated reference data in tests/accretion.rs and pinned in tests/plain_api.rs"
+    },
+    {
+      "function": "eddington_luminosity_erg_s",
+      "reason": "checked against generated reference data in tests/accretion.rs and pinned in tests/plain_api.rs"
+    },
+    {
+      "function": "energy_driven_outflow_speed_km_s",
+      "reason": "checked against generated reference data in tests/winds.rs and pinned in tests/plain_api.rs"
+    },
+    {
+      "function": "energy_driven_shell_speed_km_s",
+      "reason": "checked against generated reference data in tests/winds.rs and pinned in tests/plain_api.rs"
+    },
+    {
+      "function": "fallback_rate_msun_yr",
+      "reason": "checked against generated reference data in tests/tde.rs and pinned in tests/plain_api.rs"
+    },
+    {
+      "function": "fallback_time_yr",
+      "reason": "checked against generated reference data in tests/tde.rs and pinned in tests/plain_api.rs"
+    },
+    {
+      "function": "final_mass_fraction",
+      "reason": "checked against generated reference data in tests/remnant.rs and pinned in tests/plain_api.rs"
+    },
+    {
+      "function": "final_spin",
+      "reason": "checked against generated reference data in tests/remnant.rs and pinned in tests/plain_api.rs"
+    },
+    {
+      "function": "final_spin_aligned",
+      "reason": "checked against generated reference data in tests/remnant.rs and pinned in tests/plain_api.rs"
+    },
+    {
+      "function": "fingerprint",
+      "reason": "settings or measured-number call: compared in tests/settings_data.rs, tests/config_text.rs and pinned in tests/plain_api.rs"
+    },
+    {
+      "function": "force_scalar_kernel",
+      "reason": "switches the batch kernel, no number: checked in tests/batch_simd.rs"
+    },
+    {
+      "function": "fraction",
+      "reason": "checked against generated reference data in tests/exact.rs and pinned in tests/plain_api.rs"
+    },
+    {
+      "function": "from_yaml",
+      "reason": "settings or measured-number call: compared in tests/settings_data.rs, tests/config_text.rs and pinned in tests/plain_api.rs"
+    },
+    {
+      "function": "get",
+      "reason": "settings or measured-number call: compared in tests/settings_data.rs, tests/config_text.rs and pinned in tests/plain_api.rs"
+    },
+    {
+      "function": "gravitational_radius",
+      "reason": "checked against generated reference data in tests/kerr.rs and pinned in tests/plain_api.rs"
+    },
+    {
+      "function": "gw_frequency_hz",
+      "reason": "checked against generated reference data in tests/gw.rs and pinned in tests/plain_api.rs"
+    },
+    {
+      "function": "gw_frequency_hz_batch",
+      "reason": "batch form: compared bit for bit with the scalar fixture rows in tests/batch.rs"
+    },
+    {
+      "function": "hellings_downs",
+      "reason": "checked against generated reference data in tests/gw.rs and pinned in tests/plain_api.rs"
+    },
+    {
+      "function": "hills_mass_msun",
+      "reason": "checked against generated reference data in tests/tde.rs and pinned in tests/plain_api.rs"
+    },
+    {
+      "function": "horizon_radius_rg",
+      "reason": "checked against generated reference data in tests/kerr.rs and pinned in tests/plain_api.rs"
+    },
+    {
+      "function": "horizon_radius_rg_batch",
+      "reason": "batch form: compared bit for bit with the scalar fixture rows in tests/batch.rs"
+    },
+    {
+      "function": "info",
+      "reason": "settings or measured-number call: compared in tests/settings_data.rs, tests/config_text.rs and pinned in tests/plain_api.rs"
+    },
+    {
+      "function": "isco_efficiency",
+      "reason": "checked against generated reference data in tests/kerr.rs and pinned in tests/plain_api.rs"
+    },
+    {
+      "function": "isco_efficiency_batch",
+      "reason": "batch form: compared bit for bit with the scalar fixture rows in tests/batch.rs"
+    },
+    {
+      "function": "isco_radius_rg",
+      "reason": "checked against generated reference data in tests/kerr.rs and pinned in tests/plain_api.rs"
+    },
+    {
+      "function": "isco_radius_rg_batch",
+      "reason": "batch form: compared bit for bit with the scalar fixture rows in tests/batch.rs"
+    },
+    {
+      "function": "linear_from_log10",
+      "reason": "exact conversion with exp10 (libm): checked by round trip and fixed values in tests/config_text.rs"
+    },
+    {
+      "function": "log10_from_linear",
+      "reason": "exact conversion with log10 (libm): checked by round trip and fixed values in tests/config_text.rs"
+    },
+    {
+      "function": "merger_time_yr",
+      "reason": "checked against generated reference data in tests/binary.rs and pinned in tests/plain_api.rs"
+    },
+    {
+      "function": "momentum_driven_critical_mass_msun",
+      "reason": "checked against generated reference data in tests/winds.rs and pinned in tests/plain_api.rs"
+    },
+    {
+      "function": "named_set_value",
+      "reason": "reads a shipped calibration field, no computation: compared with fixed values in tests/binary.rs and tests/remnant.rs"
+    },
+    {
+      "function": "orbit_specific_energy",
+      "reason": "checked against generated reference data in tests/kerr.rs and pinned in tests/plain_api.rs"
+    },
+    {
+      "function": "orbital_frequency_hz",
+      "reason": "checked against generated reference data in tests/kerr.rs and pinned in tests/plain_api.rs"
+    },
+    {
+      "function": "orbital_frequency_hz_batch",
+      "reason": "batch form: compared bit for bit with the scalar fixture rows in tests/batch.rs"
+    },
+    {
+      "function": "orbital_period_yr",
+      "reason": "checked against generated reference data in tests/orbit.rs and pinned in tests/plain_api.rs"
+    },
+    {
+      "function": "peak_fallback_eddington_ratio",
+      "reason": "checked against generated reference data in tests/tde.rs and pinned in tests/plain_api.rs"
+    },
+    {
+      "function": "peak_fallback_rate_msun_yr",
+      "reason": "checked against generated reference data in tests/tde.rs and pinned in tests/plain_api.rs"
+    },
+    {
+      "function": "penetration_factor",
+      "reason": "checked against generated reference data in tests/tde.rs and pinned in tests/plain_api.rs"
+    },
+    {
+      "function": "photon_orbit_radius_rg",
+      "reason": "checked against generated reference data in tests/kerr.rs and pinned in tests/plain_api.rs"
+    },
+    {
+      "function": "photon_orbit_radius_rg_batch",
+      "reason": "batch form: compared bit for bit with the scalar fixture rows in tests/batch.rs"
+    },
+    {
+      "function": "qnm_frequency_hz",
+      "reason": "checked against generated reference data in tests/remnant.rs and pinned in tests/plain_api.rs"
+    },
+    {
+      "function": "qnm_quality_factor",
+      "reason": "checked against generated reference data in tests/remnant.rs and pinned in tests/plain_api.rs"
+    },
+    {
+      "function": "radial_epicyclic_frequency_hz",
+      "reason": "checked against generated reference data in tests/kerr.rs and pinned in tests/plain_api.rs"
+    },
+    {
+      "function": "radial_velocity_km_s",
+      "reason": "checked against generated reference data in tests/orbit.rs and pinned in tests/plain_api.rs"
+    },
+    {
+      "function": "recoil_speed_km_s",
+      "reason": "checked against generated reference data in tests/remnant.rs and pinned in tests/plain_api.rs"
+    },
+    {
+      "function": "relativistic_redshift",
+      "reason": "checked against generated reference data in tests/orbit.rs and pinned in tests/plain_api.rs"
+    },
+    {
+      "function": "roemer_delay_s",
+      "reason": "checked against generated reference data in tests/orbit.rs and pinned in tests/plain_api.rs"
+    },
+    {
+      "function": "rotation_limited_accretion_factor",
+      "reason": "checked against generated reference data in tests/subgrid.rs and pinned in tests/plain_api.rs"
+    },
+    {
+      "function": "schwarzschild_precession_rad",
+      "reason": "checked against generated reference data in tests/orbit.rs and pinned in tests/plain_api.rs"
+    },
+    {
+      "function": "set",
+      "reason": "settings or measured-number call: compared in tests/settings_data.rs, tests/config_text.rs and pinned in tests/plain_api.rs"
+    },
+    {
+      "function": "set_fraction",
+      "reason": "settings or measured-number call: compared in tests/settings_data.rs, tests/config_text.rs and pinned in tests/plain_api.rs"
+    },
+    {
+      "function": "set_named",
+      "reason": "settings or measured-number call: compared in tests/settings_data.rs, tests/config_text.rs and pinned in tests/plain_api.rs"
+    },
+    {
+      "function": "settings_align",
+      "reason": "C name of a settings call: tested in tests/settings_data.rs and tests/config_text.rs"
+    },
+    {
+      "function": "settings_apply_env_text",
+      "reason": "C name of a settings call: tested in tests/settings_data.rs and tests/config_text.rs"
+    },
+    {
+      "function": "settings_apply_env_var",
+      "reason": "C name of a settings call: tested in tests/settings_data.rs and tests/config_text.rs"
+    },
+    {
+      "function": "settings_apply_yaml",
+      "reason": "C name of a settings call: tested in tests/settings_data.rs and tests/config_text.rs"
+    },
+    {
+      "function": "settings_default",
+      "reason": "C name of a settings call: tested in tests/settings_data.rs and tests/config_text.rs"
+    },
+    {
+      "function": "settings_fingerprint",
+      "reason": "C name of a settings call: tested in tests/settings_data.rs and tests/config_text.rs"
+    },
+    {
+      "function": "settings_get",
+      "reason": "C name of a settings call: tested in tests/settings_data.rs and tests/config_text.rs"
+    },
+    {
+      "function": "settings_info",
+      "reason": "C name of a settings call: tested in tests/settings_data.rs and tests/config_text.rs"
+    },
+    {
+      "function": "settings_info_count",
+      "reason": "C name of a settings call: tested in tests/settings_data.rs and tests/config_text.rs"
+    },
+    {
+      "function": "settings_set",
+      "reason": "C name of a settings call: tested in tests/settings_data.rs and tests/config_text.rs"
+    },
+    {
+      "function": "settings_set_fraction",
+      "reason": "C name of a settings call: tested in tests/settings_data.rs and tests/config_text.rs"
+    },
+    {
+      "function": "settings_set_named",
+      "reason": "C name of a settings call: tested in tests/settings_data.rs and tests/config_text.rs"
+    },
+    {
+      "function": "settings_size",
+      "reason": "C name of a settings call: tested in tests/settings_data.rs and tests/config_text.rs"
+    },
+    {
+      "function": "settings_validate",
+      "reason": "C name of a settings call: tested in tests/settings_data.rs and tests/config_text.rs"
+    },
+    {
+      "function": "settings_yaml",
+      "reason": "C name of a settings call: tested in tests/settings_data.rs and tests/config_text.rs"
+    },
+    {
+      "function": "shapiro_delay_s",
+      "reason": "checked against generated reference data in tests/orbit.rs and pinned in tests/plain_api.rs"
+    },
+    {
+      "function": "sky_offset_east_arcsec",
+      "reason": "checked against generated reference data in tests/orbit.rs and pinned in tests/plain_api.rs"
+    },
+    {
+      "function": "sky_offset_north_arcsec",
+      "reason": "checked against generated reference data in tests/orbit.rs and pinned in tests/plain_api.rs"
+    },
+    {
+      "function": "solar_mass",
+      "reason": "settings or measured-number call: compared in tests/settings_data.rs, tests/config_text.rs and pinned in tests/plain_api.rs"
+    },
+    {
+      "function": "spin_from_isco_efficiency",
+      "reason": "checked against generated reference data in tests/kerr.rs and pinned in tests/plain_api.rs"
+    },
+    {
+      "function": "stellar_hardening_time_yr",
+      "reason": "checked against generated reference data in tests/binary.rs and pinned in tests/plain_api.rs"
+    },
+    {
+      "function": "strain_amplitude_face_on",
+      "reason": "checked against generated reference data in tests/gw.rs and pinned in tests/plain_api.rs"
+    },
+    {
+      "function": "strain_amplitude_face_on_batch",
+      "reason": "batch form: compared bit for bit with the scalar fixture rows in tests/batch.rs"
+    },
+    {
+      "function": "super_eddington_end_time_yr",
+      "reason": "checked against generated reference data in tests/tde.rs and pinned in tests/plain_api.rs"
+    },
+    {
+      "function": "thermal_feedback_power_erg_s",
+      "reason": "checked against generated reference data in tests/subgrid.rs and pinned in tests/plain_api.rs"
+    },
+    {
+      "function": "thin_disc_flux",
+      "reason": "checked against generated reference data in tests/accretion.rs and pinned in tests/plain_api.rs"
+    },
+    {
+      "function": "thin_disc_temperature",
+      "reason": "checked against generated reference data in tests/accretion.rs and pinned in tests/plain_api.rs"
+    },
+    {
+      "function": "tidal_radius",
+      "reason": "checked against generated reference data in tests/tde.rs and pinned in tests/plain_api.rs"
+    },
+    {
+      "function": "tidal_radius_rg",
+      "reason": "checked against generated reference data in tests/tde.rs and pinned in tests/plain_api.rs"
+    },
+    {
+      "function": "toomre_q_gas",
+      "reason": "checked against generated reference data in tests/accretion.rs and pinned in tests/plain_api.rs"
+    },
+    {
+      "function": "true_anomaly_rad",
+      "reason": "checked against generated reference data in tests/orbit.rs and pinned in tests/plain_api.rs"
+    },
+    {
+      "function": "validate",
+      "reason": "settings or measured-number call: compared in tests/settings_data.rs, tests/config_text.rs and pinned in tests/plain_api.rs"
+    },
+    {
+      "function": "vertical_epicyclic_frequency_hz",
+      "reason": "checked against generated reference data in tests/kerr.rs and pinned in tests/plain_api.rs"
+    },
+    {
+      "function": "yaml",
+      "reason": "settings or measured-number call: compared in tests/settings_data.rs, tests/config_text.rs and pinned in tests/plain_api.rs"
+    }
+  ]
+}

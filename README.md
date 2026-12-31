@@ -47,6 +47,7 @@ horizon radius at spin 0.9: 1.4359 rg
 ## Functions
 
 See [docs/pages/functions.md](docs/pages/functions.md) for each function, its units and its range.
+The [validation report](docs/validation-report.md) shows how each function was checked: the source of the expected values, the number of points and the largest difference.
 
 ## Why
 

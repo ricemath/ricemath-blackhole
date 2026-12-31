@@ -8,6 +8,7 @@ edition = "2024"
 rust-version = "1.85"
 description = "Formulas of black hole theory with cited, settable constants and uncertainty."
 license = "MIT OR Apache-2.0"
+repository = "https://github.com/ricemath/ricemath-blackhole"
 readme = "README.md"
 keywords = ["astronomy", "astrophysics", "black-hole", "kerr", "gravitational-waves"]
 categories = ["science", "mathematics", "no-std"]
@@ -21,7 +22,7 @@ include = [
     "!/tests/settings_data.rs", "!/tests/exact_numbers.rs", "!/tests/benchmarks_doc.rs", "!/tests/cobol_coverage.rs",
     "!/tests/ada_page.rs", "!/tests/bibliography.rs", "!/tests/check_pages.rs", "!/tests/excel_xll_coverage.rs",
     "!/tests/gitattributes.rs", "!/tests/guide_numbers.rs", "!/tests/guide_ratio.rs", "!/tests/lint_standard.rs",
-    "!/tests/workflows.rs", "!/tests/c_release_levels.rs", "!/tests/wheels_publish.rs",
+    "!/tests/workflows.rs", "!/tests/wheels_publish.rs",
     # Support files that only those tests use.
     "!/tests/tool_present/**", "!/tests/bibliography/**",
 ]
@@ -38,7 +39,7 @@ std = []
 simd = []
 
 [dependencies]
-libm = { version = "0.2", default-features = false }
+libm = { version = "=0.2.16", default-features = false }
 num_core = { package = "ricemath-core", version = "0.1.3" }
 
 [patch.crates-io]

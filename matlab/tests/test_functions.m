@@ -8,6 +8,7 @@ function test_functions()
   files = dir(fullfile(root, 'tests', 'data', '*.tsv'));
   for f = 1:numel(files)
     stem = files(f).name(1:end - 4);
+    if strcmp(stem, 'plain_api'), continue; end  % the pins of tests/plain_api.rs
     rows = read_tsv_(fullfile(root, 'tests', 'data', files(f).name));
     for r = 1:numel(rows)
       cells = rows{r};

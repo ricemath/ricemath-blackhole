@@ -12,6 +12,7 @@ my %names = map { $_ => 1 } keys %Math::RiceMath::Blackhole::FN;
 my ($total, $checked) = (0, 0);
 for my $path (sort glob File::Spec->catfile(repo_root(), 'tests', 'data', '*.tsv')) {
     my ($stem) = $path =~ m{([^/]+)\.tsv\z};
+    next if $stem eq 'plain_api';    # the pins of tests/plain_api.rs
     for my $cells (read_tsv($path)) {
         my @c  = @{$cells};
         my $id = shift @c;

@@ -14,7 +14,7 @@ final class ReplayTests: XCTestCase {
         var rows = 0
         var skipped = 0
         var seen = Set<String>()
-        for file in try Root.files("tests/data", ending: ".tsv") {
+        for file in try Root.files("tests/data", ending: ".tsv") where file != "plain_api.tsv" {
             for line in try Root.read("tests/data/\(file)").split(separator: "\n") {
                 let cells = line.split(separator: "\t", omittingEmptySubsequences: false).map(String.init)
                 if cells[0] == "function" || cells[0].hasPrefix("check_") { continue }
