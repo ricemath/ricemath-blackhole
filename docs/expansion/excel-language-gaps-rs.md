@@ -18,6 +18,9 @@ New worksheet signatures (all inputs named `settings` are optional YAML text):
 The replay checks every settings-capable formula against existing oracle rows with relative tolerance 1e-6
 and checks each batch alias against the identical scalar bits. Configuration cases replay the YAML, get,
 set and validate operations; fingerprint results match the backend without conversion to floating point.
+The focused Node run passed 1103 oracle rows and 41 shared configuration cases. Type checking,
+generator consistency, the language checker, and the Rust coverage regression also passed.
+Flat numeric settings are serialized from keys generated from `spec/settings.tsv`, so edits survive copies.
 No mathematical implementation or reference data changes.
 
 The backend exposes no settings metadata accessor. `settings_info` and `settings_info_count` remain unavailable

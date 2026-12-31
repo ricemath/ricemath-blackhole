@@ -18,6 +18,7 @@ const close = (a: number, b: number, rel: number) => a === b || Math.abs(a - b) 
 
 // 1. reference data, read in place
 let rows = 0;
+let replaySpin: number | undefined;
 const withReplayed = new Set<string>();
 const rangeReplayed = new Set<string>();
 const defaults = await call("SETTINGS_DEFAULT");
@@ -32,6 +33,7 @@ for (const file of fs.readdirSync(path.join(root, "tests", "data")).filter((f) =
     if (!e) continue;
     const n = e.args.length;
     const inputs = cells.slice(1, n + 1).map(num);
+    if (e.id === "KERR_ISCO_RADIUS_RG" && inputs[0] > 0 && inputs[0] < 1) replaySpin ??= inputs[0];
     const want = num(cells.slice(n + 1).find((c: string) => c !== "") ?? "nan");
     let got: number;
     try {
@@ -106,6 +108,14 @@ for (const line of fs.readFileSync(path.join(root, "spec", "config_cases.tsv"), 
     const table: unknown[][] = await call("DESCRIBE_SETTINGS", yaml);
     if (form === "yaml") assert.equal(await call("SETTINGS_APPLY_YAML", unescape(raw), defaults), yaml, `${id}: apply YAML`);
     assert.equal(await call("SETTINGS_VALIDATE", yaml), true, `${id}: validate`);
+    // Replay fraction inputs already supplied by the shared configuration cases.
+    if (form === "yaml") {
+      for (const match of unescape(raw).matchAll(/^  ([\w.]+): ["']?(-?\d+)\/(\d+)["']?$/gm)) {
+        const [, fractionKey, numerator, denominator] = match;
+        const changed = await call("SETTINGS_SET_FRACTION", fractionKey, Number(numerator), Number(denominator), defaults);
+        assert.deepEqual(await call("SETTINGS_GET", fractionKey, changed), await call("SETTINGS_GET", fractionKey, yaml), `${id}: fraction`);
+      }
+    }
     for (const pair of checks.split(";").filter(Boolean)) {
       const [key, rest] = pair.split("=");
       const [value, sd] = rest.split(" ").map(Number);
@@ -137,11 +147,16 @@ await assert.rejects(() => call("ACCRETION_EDDINGTON_LUMINOSITY_ERG_S", 1e6, "bl
 // Given existing settings, When copied and edited, Then the original, cache and default stay intact.
 const key = "bondi_radius_factor";
 const original = await call("SETTINGS_GET", key, defaults);
-const fraction = await call("SETTINGS_SET_FRACTION", key, 3, 2, defaults);
-assert.deepEqual(await call("SETTINGS_GET", key, fraction), [[3 / 2, 0]]);
+assert.ok(replaySpin !== undefined, "oracle spin available for a changed flat setting");
+const changedFlat = original[0][0] + replaySpin;
+const flat = await call("SETTINGS_SET", key, changedFlat, undefined, defaults);
+assert.deepEqual(await call("SETTINGS_GET", key, flat), [[changedFlat, 0]], "flat field survives serialization");
+const appliedFlat = await call("SETTINGS_APPLY_YAML", `blackhole:\n  ${key}: ${changedFlat}\n`, defaults);
+assert.equal(appliedFlat, flat, "flat edit through YAML agrees");
+assert.equal(await call("SETTINGS_YAML", flat), flat, "flat field survives a second round trip");
 assert.deepEqual(await call("SETTINGS_GET", key, defaults), original);
-const named = await call("SETTINGS_SET_NAMED", "constants", "codata2022_iau2015", defaults);
-assert.equal(named, defaults);
+const named = await call("SETTINGS_SET_NAMED", "constants", "codata2022_iau2015", await call("SETTINGS_FROM_YAML", custom));
+assert.equal(named, defaults, "selecting the set restores its changed coefficients");
 const referenceSettings = bh.Settings.fromYaml(defaults);
 try {
   assert.equal(await call("SETTINGS_FINGERPRINT", defaults), referenceSettings.fingerprint().toString());
