@@ -6,7 +6,12 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 MARK = "<!-- user-page -->"
-NEEDED = ("README.md", "docs/pages/functions.md", "docs/pages/under-construction.md")
+NEEDED = (
+    "README.md",
+    "docs/pages/functions.md",
+    "docs/pages/under-construction.md",
+    "docs/pages/examples.md",
+)
 FOLDERS = {
     "capi": ("docs/c-api.md",),
     "wasm": ("wasm/js/README.md",),
@@ -62,7 +67,7 @@ def main() -> None:
     for folder, names in FOLDERS.items():
         if (ROOT / folder).is_dir():
             here = [name for name in names if (ROOT / name).is_file()]
-            pages += here[:1]
+            pages += here
             if not here:
                 out.append(f"{names[0]}: missing: the page of {folder}/")
     for name in pages:

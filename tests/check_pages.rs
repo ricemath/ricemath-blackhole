@@ -74,3 +74,46 @@ fn check_pages_self_test_runs() {
         .unwrap();
     assert!(out.status.success(), "{out:?}");
 }
+
+#[test]
+fn perl_and_excel_pages_require_each_shared_page_part() {
+    let root = std::env::temp_dir().join(format!("page_parts_{}", std::process::id()));
+    let manifest = Path::new(env!("CARGO_MANIFEST_DIR"));
+    for folder in ["tools", "docs/pages", "perl", "excel"] {
+        std::fs::create_dir_all(root.join(folder)).unwrap();
+    }
+    std::fs::copy(
+        manifest.join("tools/check_pages.py"),
+        root.join("tools/check_pages.py"),
+    )
+    .unwrap();
+    let good = std::fs::read_to_string(manifest.join("README.md")).unwrap();
+    for name in [
+        "README.md",
+        "docs/pages/functions.md",
+        "docs/pages/under-construction.md",
+        "docs/pages/examples.md",
+        "docs/perl.md",
+        "docs/excel.md",
+    ] {
+        std::fs::write(root.join(name), &good).unwrap();
+    }
+    let (ok, text) = run(&root);
+    assert!(ok, "{text}");
+    for page in ["docs/perl.md", "docs/excel.md"] {
+        for part in [
+            "<!-- user-page -->",
+            "**Languages:**",
+            "justanyone.com",
+            "LICENSE-MIT",
+            "LICENSE-APACHE",
+        ] {
+            std::fs::write(root.join(page), good.replace(part, "")).unwrap();
+            let (ok, text) = run(&root);
+            assert!(!ok, "{page} passed without {part}");
+            assert!(text.contains(&format!("{page}: missing: {part}")), "{text}");
+            std::fs::write(root.join(page), &good).unwrap();
+        }
+    }
+    std::fs::remove_dir_all(root).unwrap();
+}
