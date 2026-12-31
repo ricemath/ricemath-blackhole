@@ -3,7 +3,7 @@ use std::{fs, path::PathBuf};
 
 #[test]
 fn manual_runs_cannot_publish_and_tags_require_a_checked_build() {
-    let root = PathBuf::from(env!("CARGO_MANIFEST_DIR"));
+    let root = PathBuf::from(std::env::var("CARGO_MANIFEST_DIR").expect("cargo manifest directory"));
     if !root.join(".github").is_dir() {
         eprintln!("npm workflow check skipped: .github is absent from this package");
         return;

@@ -50,7 +50,7 @@ console.log(`js tests: ${have.size} JavaScript names match the Rust functions`);
 // 3. the example
 const readme = fs.readFileSync(path.join(js, "README.md"), "utf8");
 assert.ok(readme.includes("<!-- user-page -->"), "user page mark");
-const code = /```js\n(import \{ readFileSync \}[\s\S]*?)```/.exec(readme);
+const code = /```js\n(import \{ load,[\s\S]*?)```/.exec(readme);
 const want = /Output:\n\n```text\n([\s\S]*?)```/.exec(readme);
 assert.ok(code && want, "example and output block");
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), "blackhole-js-"));

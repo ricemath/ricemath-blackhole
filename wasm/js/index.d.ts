@@ -35,8 +35,10 @@ export class ConfigError extends BlackholeError {
   readonly end: number;
 }
 /** Starts the module. The argument is the bytes of the wasm file, a `WebAssembly.Module` or a `Response`
- * (or a promise of one of them). The package reads no file. */
-export function init(source: BufferSource | WebAssembly.Module | Response | Promise<BufferSource | WebAssembly.Module | Response>): Promise<void>;
+ * (or a promise of one of them). With no argument, loads the bundled wasm file. */
+export function init(source?: BufferSource | WebAssembly.Module | Response | Promise<BufferSource | WebAssembly.Module | Response>): Promise<void>;
+/** Loads the bundled wasm file, or the bytes/module/response provided by the caller. */
+export const load: typeof init;
 /** The size of the wasm memory in bytes. */
 export function memoryBytes(): number;
 /** Settings: a handle in the wasm memory. Call `free()` when done (a collected object frees itself). */

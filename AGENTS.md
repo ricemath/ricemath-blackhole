@@ -79,9 +79,9 @@ builds the file, which is never in git. The gate builds it and `tools/wasm_repla
 
 ## The JavaScript package (wasm/js/)
 
-`wasm/js/` is the package `@ricemath/blackhole` (`"private": true`; never published). `tools/gen_js.py` writes
+`wasm/js/` is the package `@ricemath/blackhole`; only the npm tag workflow publishes it. `tools/gen_js.py` writes
 `wasm/js/functions.js` and `wasm/js/index.d.ts` from `wasm/src/generated.rs`; the gate fails when they differ.
-`index.js` reads no file and no environment. The gate runs `tsc --strict` on `index.d.ts` and `test/api.test.js`,
+`load()` reads the bundled WebAssembly file (Node) or fetches it (browser); explicit bytes also work. The gate runs `tsc --strict` on `index.d.ts` and `test/api.test.js`,
 runs `test/run.mjs` (tests, names against the Rust functions, the example of `wasm/js/README.md`).
 
 ## The Fortran package (fortran/)
