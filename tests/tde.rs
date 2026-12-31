@@ -254,7 +254,9 @@ fn a_setting_changes_only_its_users() {
         let mut s = base;
         s.set(key, Measured::exact(v)).unwrap();
         let c = all(&s);
-        (0..10).map(|i| c[i].partial_cmp(&b[i]) != Some(core::cmp::Ordering::Equal)).collect::<Vec<_>>()
+        (0..10)
+            .map(|i| c[i].partial_cmp(&b[i]) != Some(core::cmp::Ordering::Equal))
+            .collect::<Vec<_>>()
     };
     let f = false;
     let tr = true;
