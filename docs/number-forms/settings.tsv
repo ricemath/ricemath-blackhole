@@ -1,2 +1,2 @@
 function	f64	f32	uncertain	ratio	integer	formula	example	reason
-named_set_value	yes	rounded	-	-	-		"codata2022_iau2015", "gravitational_constant"	f32: generated lookup has no numeric input and does not compile cleanly; ratio and integer: lookup takes text keys; uncertain: result already carries uncertainty
+named_set_value	yes	-	-	-	-		"codata2022_iau2015", "gravitational_constant"	f32: generated wrapper has an unused crate import under -D warnings; ratio and integer: lookup takes text keys; uncertain: result already carries uncertainty
