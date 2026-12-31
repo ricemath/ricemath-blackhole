@@ -83,8 +83,8 @@ def simple(value: object) -> object:
     if hasattr(value, "_asdict"):
         return {k: simple(v) for k, v in value._asdict().items()}
     # Settings is a public result of resolve/load_env_file, not a named tuple.
-    if hasattr(value, "to_yaml"):
-        return value.to_yaml()
+    if hasattr(value, "yaml"):
+        return value.yaml()
     if isinstance(value, dict):
         return {k: simple(v) for k, v in value.items()}
     if isinstance(value, list | tuple):
@@ -140,7 +140,9 @@ def check_entry(entry: Entry, functions: dict[str, Function], groups: set[str]) 
         return [f"{name}: {'field ' + ', '.join(wrong) if wrong else 'the package lacks it'}"]
     out = []
     if not 0 < len(entry["summary"]) <= SUMMARY or entry["summary"].startswith("Compute"):
-        out.append(f"{name}: the summary has 1 to {SUMMARY} characters and starts with the quantity")
+        out.append(
+            f"{name}: the summary has 1 to {SUMMARY} characters and starts with the quantity"
+        )
     if len(entry["other_names"]) not in OTHER_NAMES:
         out.append(f"{name}: 2 to 8 other names")
     if entry["group"] not in groups:
@@ -161,7 +163,9 @@ def check(data: Entry, questions: list[list[str]], functions: dict[str, Function
     """Return all faults of the entries and of the questions."""
     entries = data["functions"]
     names = [e.get("function", "?") for e in entries]
-    out = [] if names == sorted(set(names)) else ["the entries are not sorted, or one is there twice"]
+    out = (
+        [] if names == sorted(set(names)) else ["the entries are not sorted, or one is there twice"]
+    )
     out += [f"{n}: no entry" for n in sorted(functions.keys() - set(names))]
     groups = {g["id"] for g in data["groups"]}
     out += [x for e in entries for x in check_entry(e, functions, groups)]
