@@ -396,13 +396,13 @@ fn eval_temperature(st: &Settings, x: &[f64; 4]) -> Result<Eval<4>, Error> {
     let t = sqrt(sqrt(f.flux / k.stefan_boltzmann_constant.value()));
     let mut grad = [0.0; 4];
     if f.flux > 0.0 {
-        for i in 0..4 {
-            grad[i] = t / (4.0 * f.flux) * f.grad[i];
+        for (target, source) in grad.iter_mut().zip(f.grad) {
+            *target = t / (4.0 * f.flux) * source;
         }
     } else {
         // T is 0 and goes as the fourth root of (rate) and of (r - r_in): no finite derivative there.
         grad[1] = if x[1] == 0.0 { INF } else { 0.0 };
-        if x[2] == x[3] {
+        if x[2].partial_cmp(&x[3]) == Some(core::cmp::Ordering::Equal) {
             grad[2] = INF;
             grad[3] = -INF;
         }

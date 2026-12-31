@@ -66,8 +66,8 @@ fn seam<const N: usize>(
         b.limits,
     )?;
     let mut gd = [0.0; N];
-    for (i, g) in gd.iter_mut().enumerate() {
-        *g = a.grad[i] - b.grad[i];
+    for ((g, left), right) in gd.iter_mut().zip(a.grad).zip(b.grad) {
+        *g = left - right;
     }
     let pd = combine(
         a.value - b.value,

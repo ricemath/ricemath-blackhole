@@ -80,42 +80,56 @@ pub(crate) type Limit = (&'static str, f64, f64);
 // exact-ok-begin: rounding tolerances of the correlation check, not physical numbers
 fn check_correlation<const N: usize>(r: &[[f64; N]; N]) -> Result<(), UncertainError> {
     let bad = |reason| Err(UncertainError::BadCorrelation { reason });
-    for i in 0..N {
-        if !((r[i][i] - 1.0).abs() <= 1e-12) {
+    for (i, row) in r.iter().enumerate() {
+        let Some(diagonal) = row.get(i) else { return bad("has a diagonal other than 1"); };
+        let delta = (*diagonal - 1.0).abs();
+        if delta.is_nan() || delta > 1e-12 {
             return bad("has a diagonal other than 1");
         }
-        for j in 0..i {
-            if !((r[i][j] - r[j][i]).abs() <= 1e-12) {
+        for (other, entry) in r.iter().zip(row).take(i) {
+            let Some(transposed) = other.get(i) else { return bad("is not symmetric"); };
+            let delta = (*entry - *transposed).abs();
+            if delta.is_nan() || delta > 1e-12 {
                 return bad("is not symmetric");
             }
         }
     }
-    // Cholesky with a tolerance: a negative pivot means the matrix is not positive semidefinite.
+    // Cholesky keeps the original subtraction order for each pivot and residual.
     let mut l = [[0.0_f64; N]; N];
-    for j in 0..N {
-        let mut d = r[j][j];
-        for k in 0..j {
-            d -= l[j][k] * l[j][k];
+    for (j, row) in r.iter().enumerate() {
+        let Some(diagonal) = row.get(j) else { return bad("is not positive semidefinite"); };
+        let Some(pivot) = l.get(j) else { return bad("is not positive semidefinite"); };
+        let mut pivot = *pivot;
+        let mut d = *diagonal;
+        for entry in pivot.iter().take(j) {
+            d -= entry * entry;
         }
         if d.is_nan() || d < -1e-9 {
             return bad("is not positive semidefinite");
         }
         if d > 1e-12 {
-            l[j][j] = sqrt(d);
-            for i in (j + 1)..N {
-                let mut s = r[i][j];
-                for k in 0..j {
-                    s -= l[i][k] * l[j][k];
+            let root = sqrt(d);
+            let Some(entry) = pivot.get_mut(j) else { return bad("is not positive semidefinite"); };
+            *entry = root;
+            let Some(target) = l.get_mut(j) else { return bad("is not positive semidefinite"); };
+            *target = pivot;
+            for (input, target) in r.iter().zip(l.iter_mut()).skip(j + 1) {
+                let Some(entry) = input.get(j) else { return bad("is not positive semidefinite"); };
+                let mut residual = *entry;
+                for (left, right) in target.iter().zip(pivot).take(j) {
+                    residual -= left * right;
                 }
-                l[i][j] = s / l[j][j];
+                let Some(entry) = target.get_mut(j) else { return bad("is not positive semidefinite"); };
+                *entry = residual / root;
             }
         } else {
-            for i in (j + 1)..N {
-                let mut s = r[i][j];
-                for k in 0..j {
-                    s -= l[i][k] * l[j][k];
+            for (input, target) in r.iter().zip(l.iter()).skip(j + 1) {
+                let Some(entry) = input.get(j) else { return bad("is not positive semidefinite"); };
+                let mut residual = *entry;
+                for (left, right) in target.iter().zip(pivot).take(j) {
+                    residual -= left * right;
                 }
-                if s.abs() > 1e-9 {
+                if residual.abs() > 1e-9 {
                     return bad("is not positive semidefinite");
                 }
             }
@@ -138,9 +152,9 @@ pub(crate) fn combine<const N: usize>(
     settings_var: f64,
     limits: [Limit; N],
 ) -> Result<Propagated<f64, N>, UncertainError> {
-    for i in 0..N {
-        if !(std_devs[i].is_finite() && std_devs[i] >= 0.0) {
-            return Err(UncertainError::BadStdDev { input: limits[i].0 });
+    for (sd, limit) in std_devs.iter().zip(&limits) {
+        if !(sd.is_finite() && *sd >= 0.0) {
+            return Err(UncertainError::BadStdDev { input: limit.0 });
         }
     }
     if let Some(r) = correlation {
@@ -148,37 +162,33 @@ pub(crate) fn combine<const N: usize>(
     }
     let mut g = gradient;
     let mut gradient = gradient;
-    for i in 0..N {
-        if !gradient[i].is_finite() {
-            if std_devs[i] > 0.0 {
+    for ((derivative, saved), sd) in g.iter_mut().zip(&mut gradient).zip(std_devs) {
+        if !derivative.is_finite() {
+            if *sd > 0.0 {
                 return Err(UncertainError::Unavailable(Unavailable {
                     reason: "no finite derivative",
                 }));
             }
-            g[i] = 0.0;
-            gradient[i] = 0.0;
+            *derivative = 0.0;
+            *saved = 0.0;
         }
     }
     let mut var = settings_var;
-    for i in 0..N {
-        for j in 0..N {
+    for (i, (gi, si)) in g.iter().zip(std_devs).enumerate() {
+        for (j, (gj, sj)) in g.iter().zip(std_devs).enumerate() {
             let r = match correlation {
-                Some(r) => r[i][j],
+                Some(matrix) => matrix.get(i).and_then(|row| row.get(j)).copied().unwrap_or(0.0),
                 None if i == j => 1.0,
                 None => 0.0,
             };
-            var += g[i] * g[j] * std_devs[i] * std_devs[j] * r;
+            var += gi * gj * si * sj * r;
         }
     }
     let mut warning = None;
-    for i in 0..N {
-        let (name, lo, hi) = limits[i];
-        let s2 = 2.0 * std_devs[i];
-        if values[i] - s2 < lo || values[i] + s2 > hi {
-            warning = Some(Warning {
-                kind: WarningKind::NearLimit,
-                input: name,
-            });
+    for ((value, sd), (name, lo, hi)) in values.iter().zip(std_devs).zip(limits) {
+        let s2 = 2.0 * sd;
+        if value - s2 < lo || value + s2 > hi {
+            warning = Some(Warning { kind: WarningKind::NearLimit, input: name });
             break;
         }
     }
@@ -491,7 +501,7 @@ pub fn isco_radius_rg_propagate(
 /// Returns an error when an input or a setting is outside its supported range.
 pub fn photon_orbit_radius_rg(spin: f64) -> Result<f64, Error> {
     spin_ok(spin)?;
-    if spin == 1.0 {
+    if spin.to_bits() == 1.0_f64.to_bits() {
         return Ok(1.0);
     }
     Ok(2.0 * (1.0 + cos(ratio(2, 3) * acos(-spin))))
@@ -958,12 +968,12 @@ fn d_radial(s: &Settings, m: f64, a: f64, r: f64, v: f64) -> [f64; 3] {
     }
     let den = r * sqrt(r) + a;
     let sq = sqrt(q);
-    let dq_da = 8.0 / (r * sqrt(r)) - 6.0 * a / (r * r);
-    let dq_dr = 6.0 / (r * r) - 12.0 * a / (r * r * sqrt(r)) + 6.0 * a * a / (r * r * r);
+    let spin_derivative = 8.0 / (r * sqrt(r)) - 6.0 * a / (r * r);
+    let radius_derivative = 6.0 / (r * r) - 12.0 * a / (r * r * sqrt(r)) + 6.0 * a * a / (r * r * r);
     [
         -v / m,
-        -g / den * sq + g * dq_da / (2.0 * sq),
-        -g * 1.5 * sqrt(r) / den * sq + g * dq_dr / (2.0 * sq),
+        -g / den * sq + g * spin_derivative / (2.0 * sq),
+        -g * 1.5 * sqrt(r) / den * sq + g * radius_derivative / (2.0 * sq),
     ]
 }
 
@@ -1099,12 +1109,12 @@ fn d_vertical(s: &Settings, m: f64, a: f64, r: f64, v: f64) -> [f64; 3] {
     let g = orbital_raw(s, m, a, r);
     let den = r * sqrt(r) + a;
     let sq = sqrt(q);
-    let dq_da = -4.0 / (r * sqrt(r)) + 6.0 * a / (r * r);
-    let dq_dr = 6.0 * a / (r * r * sqrt(r)) - 6.0 * a * a / (r * r * r);
+    let spin_derivative = -4.0 / (r * sqrt(r)) + 6.0 * a / (r * r);
+    let radius_derivative = 6.0 * a / (r * r * sqrt(r)) - 6.0 * a * a / (r * r * r);
     [
         -v / m,
-        -g / den * sq + g * dq_da / (2.0 * sq),
-        -g * 1.5 * sqrt(r) / den * sq + g * dq_dr / (2.0 * sq),
+        -g / den * sq + g * spin_derivative / (2.0 * sq),
+        -g * 1.5 * sqrt(r) / den * sq + g * radius_derivative / (2.0 * sq),
     ]
 }
 

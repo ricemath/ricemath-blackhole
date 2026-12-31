@@ -322,7 +322,7 @@ fn position(a: f64, e: f64, i: f64, node: f64, w: f64, ea: f64) -> [(f64, [f64; 
     let north = cn * cu - sn * su * ci;
     let east = sn * cu + cn * su * ci;
     let z = si * su;
-    let (dr_a, dr_e, dr_ea) = (q, -a * cos(ea), a * e * sin(ea));
+    let (dr_a, dr_e, anomaly_derivative) = (q, -a * cos(ea), a * e * sin(ea));
     let make = |x: f64, du: f64, di: f64, dnode: f64| {
         (
             r * x,
@@ -332,7 +332,7 @@ fn position(a: f64, e: f64, i: f64, node: f64, w: f64, ea: f64) -> [(f64, [f64; 
                 r * di,
                 r * dnode,
                 r * du,
-                dr_ea * x + r * du * df_dea,
+                anomaly_derivative * x + r * du * df_dea,
             ],
         )
     };

@@ -248,7 +248,7 @@ fn eval_hd(_s: &Settings, x: &[f64; 1]) -> Result<Eval<1>, Error> {
         let dx = sh * cos(t / 2.0);
         (
             0.5 - xx / 4.0 + 1.5 * xx * lnx,
-            if xx == 1.0 {
+            if xx.to_bits() == 1.0_f64.to_bits() {
                 0.0
             } else {
                 (-0.25 + 1.5 * (lnx + 1.0)) * dx

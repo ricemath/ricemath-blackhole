@@ -153,7 +153,7 @@ impl Pw {
     fn new(a: [f64; 3], terms: &[(usize, f64)]) -> Pw {
         let mut f = [0.0; NF];
         for (i, p) in terms {
-            f[*i] = *p;
+            if let Some(target) = f.get_mut(*i) { *target = *p; }
         }
         Pw { a, f }
     }
@@ -161,11 +161,11 @@ impl Pw {
     /// `self * other^p`.
     fn mul(&self, other: &Pw, p: f64) -> Pw {
         let mut r = *self;
-        for i in 0..3 {
-            r.a[i] += p * other.a[i];
+        for (target, source) in r.a.iter_mut().zip(other.a) {
+            *target += p * source;
         }
-        for i in 0..NF {
-            r.f[i] += p * other.f[i];
+        for (target, source) in r.f.iter_mut().zip(other.f) {
+            *target += p * source;
         }
         r
     }
@@ -218,7 +218,7 @@ fn pw_ratio() -> Pw {
         (G, -1.0),
         (YR, -1.0),
     ] {
-        r.f[i] += p;
+        if let Some(target) = r.f.get_mut(i) { *target += p; }
     }
     r
 }
@@ -236,13 +236,13 @@ fn fin<const N: usize>(
     limits: [Limit; N],
 ) -> Eval<N> {
     let mut grad = [0.0; N];
-    for i in 0..N {
-        grad[i] = value * ex[i] / xs[i];
+    for ((target, exponent), x) in grad.iter_mut().zip(ex).zip(xs) {
+        *target = value * exponent / x;
     }
     let mut sum = 0.0;
-    for i in 0..NF {
+    for (i, power) in pw.f.iter().enumerate() {
         let m = factor(s, i);
-        let t = pw.f[i] * m.std_dev() / m.value();
+        let t = power * m.std_dev() / m.value();
         sum += t * t;
     }
     let t = dn * s.fallback_decay_index.std_dev();
@@ -822,8 +822,8 @@ pub fn fallback_rate_msun_yr_propagate(
     let star_v = [values[1], values[2], values[3]];
     let tf = eval_tfb(settings, &star_v)?;
     let mut var = tf.svar + std_devs[0] * std_devs[0];
-    for i in 0..3 {
-        let g = tf.grad[i] * std_devs[i + 1];
+    for (derivative, sd) in tf.grad.iter().zip(std_devs.iter().skip(1)) {
+        let g = derivative * sd;
         var += g * g;
     }
     let half = 2.0 * sqrt(var);
