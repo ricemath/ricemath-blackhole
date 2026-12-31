@@ -46,12 +46,19 @@ fn page_has_three_examples_with_the_example_files() {
 #[test]
 fn output_blocks_are_the_output_of_the_examples() {
     let text = blocks("text");
-    assert_eq!(text, [ring::output(), orbit::output(), chirp::output()]);
+    assert_eq!(
+        text,
+        [
+            ring::output().unwrap(),
+            orbit::output().unwrap(),
+            chirp::output().unwrap()
+        ]
+    );
 }
 
 #[test]
 fn a_changed_number_is_found() {
     let changed = PAGE.replacen("728.5 Hz", "728.6 Hz", 1);
     assert_ne!(changed, PAGE);
-    assert!(!changed.contains(&orbit::output()));
+    assert!(!changed.contains(&orbit::output().unwrap()));
 }

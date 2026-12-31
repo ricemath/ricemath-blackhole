@@ -12,32 +12,24 @@ Program `examples/daily_ring_size.rs`:
 
 ```rust
 //! Example 1 of docs/pages/examples.md: the size of a black hole.
-#![cfg_attr(
-    not(test),
-    expect(
-        clippy::print_stdout,
-        clippy::unwrap_used,
-        reason = "an example prints and unwraps to stay short"
-    )
-)]
-
 use ricemath_blackhole::kerr;
 
 /// The text that the example prints.
-pub(crate) fn output() -> String {
+pub(crate) fn output() -> Result<String, ricemath_blackhole::Error> {
     let mass_msun = 4.3e6;
-    let rg_m = kerr::gravitational_radius(mass_msun).unwrap();
-    let horizon_rg = kerr::horizon_radius_rg(0.9).unwrap();
-    format!(
+    let rg_m = kerr::gravitational_radius(mass_msun)?;
+    let horizon_rg = kerr::horizon_radius_rg(0.9)?;
+    Ok(format!(
         "gravitational radius of {mass_msun:e} solar masses: {:.4e} m\nhorizon radius at spin 0.9: {:.4e} m\n",
         rg_m,
         horizon_rg * rg_m
-    )
+    ))
 }
 
 #[cfg(not(test))]
-fn main() {
-    print!("{}", output());
+fn main() -> Result<(), Box<dyn core::error::Error>> {
+    std::io::Write::write_all(&mut std::io::stdout(), output()?.as_bytes())?;
+    Ok(())
 }
 ```
 
@@ -56,33 +48,25 @@ Program `examples/daily_inner_orbit.rs`:
 
 ```rust
 //! Example 2 of docs/pages/examples.md: the innermost stable orbit of a spinning black hole.
-#![cfg_attr(
-    not(test),
-    expect(
-        clippy::print_stdout,
-        clippy::unwrap_used,
-        reason = "an example prints and unwraps to stay short"
-    )
-)]
-
 use ricemath_blackhole::kerr;
 
 /// The text that the example prints.
-pub(crate) fn output() -> String {
+pub(crate) fn output() -> Result<String, ricemath_blackhole::Error> {
     let mass_msun = 10.0;
     let spin = 0.9;
-    let isco_rg = kerr::isco_radius_rg(spin).unwrap();
-    let efficiency = kerr::isco_efficiency(spin).unwrap();
-    let frequency_hz = kerr::orbital_frequency_hz(mass_msun, spin, isco_rg).unwrap();
-    format!(
+    let isco_rg = kerr::isco_radius_rg(spin)?;
+    let efficiency = kerr::isco_efficiency(spin)?;
+    let frequency_hz = kerr::orbital_frequency_hz(mass_msun, spin, isco_rg)?;
+    Ok(format!(
         "isco radius at spin {spin}: {isco_rg:.4} rg\nefficiency: {:.2} %\norbital frequency at the isco of {mass_msun} solar masses: {frequency_hz:.1} Hz\n",
         efficiency * 100.0
-    )
+    ))
 }
 
 #[cfg(not(test))]
-fn main() {
-    print!("{}", output());
+fn main() -> Result<(), Box<dyn core::error::Error>> {
+    std::io::Write::write_all(&mut std::io::stdout(), output()?.as_bytes())?;
+    Ok(())
 }
 ```
 
@@ -102,30 +86,22 @@ Program `examples/daily_chirp_mass.rs`:
 
 ```rust
 //! Example 3 of docs/pages/examples.md: the chirp mass of a merging pair.
-#![cfg_attr(
-    not(test),
-    expect(
-        clippy::print_stdout,
-        clippy::unwrap_used,
-        reason = "an example prints and unwraps to stay short"
-    )
-)]
-
 use ricemath_blackhole::binary;
 
 /// The text that the example prints.
-pub(crate) fn output() -> String {
+pub(crate) fn output() -> Result<String, ricemath_blackhole::Error> {
     let (mass1_msun, mass2_msun) = (36.0, 29.0);
-    let chirp_msun = binary::chirp_mass_msun(mass1_msun, mass2_msun).unwrap();
+    let chirp_msun = binary::chirp_mass_msun(mass1_msun, mass2_msun)?;
     let detector_msun = chirp_msun * (1.0 + 0.09);
-    format!(
+    Ok(format!(
         "chirp mass of {mass1_msun} and {mass2_msun} solar masses: {chirp_msun:.3} solar masses\nmeasured at redshift 0.09: {detector_msun:.3} solar masses\n",
-    )
+    ))
 }
 
 #[cfg(not(test))]
-fn main() {
-    print!("{}", output());
+fn main() -> Result<(), Box<dyn core::error::Error>> {
+    std::io::Write::write_all(&mut std::io::stdout(), output()?.as_bytes())?;
+    Ok(())
 }
 ```
 
