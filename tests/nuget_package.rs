@@ -1,4 +1,4 @@
-//! Given the NuGet inputs, when packaging runs, then the package replays without an external library.
+//! Given the `NuGet` inputs, when packaging runs, then the package replays without an external library.
 use std::{fs, path::PathBuf};
 
 fn read(folder: &str, file: &str) -> Option<String> {

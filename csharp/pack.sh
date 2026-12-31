@@ -64,9 +64,9 @@ with zipfile.ZipFile(package) as archive:
     for key, value in {
         'id': 'RiceMath.Blackhole', 'version': version, 'authors': 'Kevin J. Rice',
         'license': 'MIT OR Apache-2.0', 'readme': 'README.md',
-        'projectUrl': 'https://ricemath.com',
     }.items():
         need(metadata.findtext('n:' + key, namespaces=ns) == value, key)
+    need(metadata.findtext('n:projectUrl', namespaces=ns).rstrip('/') == 'https://ricemath.com', 'project URL')
     need(metadata.find('n:license', ns).get('type') == 'expression', 'licence expression')
     need(metadata.find('n:repository', ns).get('url') == 'https://github.com/ricemath/ricemath-blackhole', 'repository')
     need(not spec.findall('.//n:dependency', ns), 'no package dependency')
