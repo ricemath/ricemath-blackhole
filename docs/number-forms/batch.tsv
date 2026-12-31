@@ -1,0 +1,10 @@
+function	f64	f32	uncertain	ratio	integer	formula	example	reason
+batch_kernel	-	-	-	-	-			no real number
+force_scalar_kernel	-	-	-	-	-			no real number
+horizon_radius_rg_batch	yes	-	-	-	-		&[0.0, 0.5], &mut [0.0; 2]	no scalar form: a slice is already the most direct interface
+isco_radius_rg_batch	yes	-	-	-	-		&[0.0, 0.5], &mut [0.0; 2]	no scalar form: a slice is already the most direct interface
+photon_orbit_radius_rg_batch	yes	-	-	-	-		&[0.0, 0.5], &mut [0.0; 2]	no scalar form: a slice is already the most direct interface
+isco_efficiency_batch	yes	-	-	-	-		&[0.0, 0.5], &mut [0.0; 2]	no scalar form: a slice is already the most direct interface
+orbital_frequency_hz_batch	yes	-	-	-	-		&[1.0, 2.0], &[1.0, 2.0], &mut [0.0; 2]	no scalar form: a slice is already the most direct interface
+gw_frequency_hz_batch	yes	-	-	-	-		&[1.0, 2.0], &mut [0.0; 2]	no scalar form: a slice is already the most direct interface
+strain_amplitude_face_on_batch	yes	-	-	-	-		&[1.0, 2.0], &[1.0, 2.0], &[1.0, 2.0], &mut [0.0; 2]	no scalar form: a slice is already the most direct interface

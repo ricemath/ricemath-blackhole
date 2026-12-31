@@ -1,0 +1,6 @@
+function	f64	f32	uncertain	ratio	integer	formula	example	reason
+chirp_mass_msun	yes	rounded	yes	rounded	yes		1.0e8, 1.0e8	all forms available
+eccentricity_enhancement	yes	rounded	yes	rounded	yes		0.0	all forms available
+merger_time_yr	yes	rounded	yes	rounded	yes		1.0e8, 1.0e8, 0.01, 0.0	all forms available
+merger_time_yr_with	yes	rounded	-	rounded	yes		&Settings::DEFAULT, 1.0e8, 1.0e8, 0.01, 0.0	uncertain: to do
+stellar_hardening_time_yr	yes	rounded	yes	rounded	yes		1.0, 1.0e5, 200.0, 16.0	all forms available

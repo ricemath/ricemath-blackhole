@@ -22,7 +22,7 @@
     reason = "the signatures are the public API"
 )]
 
-use crate::accretion::{Eval, finite, forms, positive, svar, unc};
+use crate::accretion::{Eval, finite, measured_forms, positive, svar, unc};
 use crate::kerr::{Limit, combine};
 use crate::{
     Error, Measured, Propagated, Settings, Uncertain, UncertainError, Warning, WarningKind,
@@ -436,7 +436,12 @@ pub fn stellar_hardening_time_yr(
     )
 }
 
-forms! {
+measured_forms! {
     plain stellar_hardening_time_yr, with stellar_hardening_time_yr_with, u stellar_hardening_time_yr_u, propagate stellar_hardening_time_yr_propagate,
     eval eval_hardening, n 4, args (semi_major_axis_pc, stellar_density_msun_pc3, velocity_dispersion_km_s, hardening_rate)
 }
+
+#[rustfmt::skip]
+#[path = "generated/binary.rs"]
+mod forms;
+pub use forms::*;

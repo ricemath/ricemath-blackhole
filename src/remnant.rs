@@ -1244,3 +1244,8 @@ pub fn qnm_quality_factor_propagate(
     mark_outside(mode, values[0], &mut p.output);
     Ok(p)
 }
+
+#[rustfmt::skip]
+#[path = "generated/remnant.rs"]
+mod forms;
+pub use forms::*;

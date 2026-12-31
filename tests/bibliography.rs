@@ -213,3 +213,20 @@ fn spec_citation_may_not_say_more_than_the_register() {
     );
     must_fail(&dir, &["gamma: spec citation names work nobody2000"]);
 }
+
+/// Given generated forms, when citations are scanned, then they inherit the plain source.
+#[test]
+fn generated_number_forms_use_the_plain_citation() {
+    let Some(dir) = sample("number_forms") else {
+        return;
+    };
+    put(
+        &dir,
+        "src/generated/forms.rs",
+        "pub fn alpha_f32(x: f32) -> f32 { x }\npub fn alpha_ratio(x: i32) -> i32 { x }\n",
+    );
+    let (ok, text) = run(&dir, "--check");
+    assert!(ok, "{text}");
+    put(&dir, "src/manual.rs", "pub fn beta_ratio() {}\n");
+    must_fail(&dir, &["beta_ratio: no entry"]);
+}

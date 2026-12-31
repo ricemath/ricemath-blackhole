@@ -73,6 +73,9 @@ def scan_source(root):
     found = {}
     types = set()
     for path in sorted((root / "src").rglob("*.rs")):
+        # Generated number forms inherit the citation of their plain function.
+        if path.is_relative_to(root / "src/generated"):
+            continue
         scan_file(path, root, found, types)
     return found, types
 

@@ -1,0 +1,2 @@
+- Add generated f32, integer and ratio input forms and completed module lists for the assigned scalar modules; preserve the existing plain calls and fixture results.
+- Let generated number forms inherit their plain function citations while retaining citation checks for hand-written code.

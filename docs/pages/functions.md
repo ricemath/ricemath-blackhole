@@ -150,7 +150,13 @@ Wikipedia links are reading aids, not sources for the formulas.
 
 ![The eccentric anomaly feeds the true anomaly, sky positions, radial velocity and light travel delays.](../images/blackhole-orbit-calls.svg)
 
-![The final mass fraction and final spin feed the ringing frequency and quality factor after a merger.](../images/blackhole-remnant-calls.svg)
+
+
+## Number types
+
+Each function `name` takes `f64`. `name_f32` takes `f32` and rounds once when converting the result. `name_u` takes measured numbers. `name_ratio` takes integers and exact ratios; its result is exact when the function has an exact rational formula, and otherwise it returns the `f64` result. A 64-bit integer that `f64` cannot hold is an error. The list is in `docs/number-forms.tsv`.
+
+For example, `kerr::horizon_radius_rg(0.5)` returns `1.8660254037844386`; `kerr::horizon_radius_rg_f32(0.5_f32)` returns `1.8660254_f32`; `kerr::horizon_radius_rg_u(Measured::exact(0.5))` returns a measured result with value `1.8660254037844386`; and `kerr::horizon_radius_rg_ratio((1, 2))` returns `1.8660254037844386`.
 
 ## Types and helpers
 
