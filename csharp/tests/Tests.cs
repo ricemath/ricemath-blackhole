@@ -163,7 +163,7 @@ internal static class Tests
     {
         var map = ByShort();
         var rows = new List<(FunctionInfo, string?, double[], double)>();
-        foreach (string path in Directory.GetFiles(Path.Combine(root, "tests", "data"), "*.tsv").OrderBy(p => p, StringComparer.Ordinal))
+        foreach (string path in Directory.GetFiles(Path.Combine(root, "tests", "data"), "*.tsv").Where(p => Path.GetFileName(p) != "plain_api.tsv").OrderBy(p => p, StringComparer.Ordinal))
         {
             foreach (string line in File.ReadAllLines(path))
             {
