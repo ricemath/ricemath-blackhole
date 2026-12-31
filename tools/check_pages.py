@@ -62,7 +62,7 @@ def main() -> None:
     for folder, names in FOLDERS.items():
         if (ROOT / folder).is_dir():
             here = [name for name in names if (ROOT / name).is_file()]
-            pages += here[:1]
+            pages += here
             if not here:
                 out.append(f"{names[0]}: missing: the page of {folder}/")
     for name in pages:
