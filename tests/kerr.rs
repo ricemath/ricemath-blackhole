@@ -24,6 +24,9 @@
 
 use ricemath_blackhole::{Error, Measured, Settings, UncertainError, WarningKind, kerr};
 
+#[path = "support/validation.rs"]
+mod validation;
+
 const DATA: &str = include_str!("data/kerr.tsv");
 
 fn num(text: &str) -> f64 {
@@ -143,6 +146,12 @@ fn fixtures_agree_with_the_oracle() {
         } else {
             0.0
         };
+        validation::note(
+            c[0],
+            value,
+            num(c[4]),
+            tol.max(slack / num(c[4]).abs().max(1e-300)),
+        );
         assert!(
             close(value, num(c[4]), tol) || (value - num(c[4])).abs() < slack,
             "{line}: value {value}"
