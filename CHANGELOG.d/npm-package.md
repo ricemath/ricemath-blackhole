@@ -1,0 +1,1 @@
+- Include WebAssembly in the npm package, add `load()` with no argument, and check offline archive installation before trusted publishing on npm version tags; manual workflow runs only dry-run publication.

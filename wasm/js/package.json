@@ -2,19 +2,46 @@
   "name": "@ricemath/blackhole",
   "version": "0.1.0",
   "description": "Formulas of black hole theory with settable constants and uncertain numbers, for JavaScript and TypeScript (WebAssembly).",
-  "repository": { "type": "git", "url": "git+https://github.com/ricemath/ricemath-blackhole.git" },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ricemath/ricemath-blackhole.git",
+    "directory": "wasm/js"
+  },
   "type": "module",
   "main": "index.js",
   "module": "index.js",
   "types": "index.d.ts",
   "exports": {
-    ".": { "types": "./index.d.ts", "default": "./index.js" },
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.js"
+    },
     "./blackhole.wasm": "./blackhole.wasm"
   },
-  "files": ["index.js", "functions.js", "index.d.ts", "blackhole.wasm", "README.md", "LICENSE-MIT", "LICENSE-APACHE", "NOTICE"],
+  "files": [
+    "index.js",
+    "functions.js",
+    "index.d.ts",
+    "blackhole.wasm",
+    "README.md",
+    "LICENSE-MIT",
+    "LICENSE-APACHE",
+    "NOTICE"
+  ],
   "license": "MIT OR Apache-2.0",
   "author": "Kevin J. Rice",
   "sideEffects": false,
-  "private": true,
-  "keywords": ["astronomy", "black-hole", "kerr", "gravitational-waves", "webassembly"]
+  "keywords": [
+    "astronomy",
+    "black-hole",
+    "kerr",
+    "gravitational-waves",
+    "webassembly"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=22"
+  }
 }

@@ -8,14 +8,22 @@ JavaScript values: no memory addresses.
 
 <!-- user-page -->
 
+## Install
+
+```sh
+npm install @ricemath/blackhole
+```
+
+Node.js 22 or later is required. The package includes WebAssembly; no build step is needed.
+In a browser, serve the package files together so `load()` can fetch `blackhole.wasm` next to `index.js`.
+`init(bytes)` and `load(bytes)` also accept bytes, a WebAssembly module or a Response (or a promise of one).
+
 ## Example
 
 ```js
-import { readFileSync } from "node:fs";
-import { init, kerr, remnant, Settings, BlackholeError } from "@ricemath/blackhole";
+import { load, kerr, remnant, Settings, BlackholeError } from "@ricemath/blackhole";
 
-// The package reads no file. Give it the bytes of the wasm file.
-await init(readFileSync(new URL(import.meta.resolve("@ricemath/blackhole/blackhole.wasm"))));
+await load();
 
 console.log(kerr.iscoRadiusRg(0.5).toFixed(6));
 console.log(kerr.iscoRadiusRg({ spin: 0.9 }).toFixed(6));
@@ -70,9 +78,10 @@ OutOfRange spin argument `spin` is outside its range
 `applyEnvText`, `applyEnvVar`, `yaml`, `fingerprint` (a `bigint`), `validate`, `reset` and `free`. The static
 methods `Settings.fromYaml(text)` and `Settings.fromEnvText(text)` make a new object.
 
-The package reads no file and no environment. In Node, two lines do it:
+Settings text and environment variables are supplied by the caller. In Node:
 
 ```js
+import { readFileSync } from "node:fs";
 const s = Settings.fromYaml(readFileSync("ricemath.yml", "utf8"));
 for (const [k, v] of Object.entries(process.env)) s.applyEnvVar(k, v ?? "");
 ```
