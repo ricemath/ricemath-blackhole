@@ -3,6 +3,7 @@ package blackhole
 import (
 	"errors"
 	"math"
+	"reflect"
 	"strings"
 	"testing"
 
@@ -45,7 +46,7 @@ func TestQnmReplayAndInvalidInput(t *testing.T) {
 				t.Fatal(err)
 			}
 			u, err := QnmFrequencyHzU(key, Measured{Value: x[0]}, Measured{Value: x[1]})
-			if err != nil || u != p.Output {
+			if err != nil || !reflect.DeepEqual(u, p.Output) {
 				t.Fatalf("%s %v: measured form %+v differs from propagated %+v: %v", r["function"], x, u, p.Output, err)
 			}
 			grad = p.Gradient
