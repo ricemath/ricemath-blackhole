@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 470" role="img" aria-labelledby="title desc">
+  <title id="title">From an orbital phase to positions and signals</title>
+  <desc id="desc">Mean anomaly and eccentricity enter eccentric_anomaly_rad. Its eccentric anomaly output feeds true_anomaly_rad, both sky offset calls, radial_velocity_km_s, relativistic_redshift, roemer_delay_s and shapiro_delay_s. Each later call also needs its other orbital inputs. Arrows show shared data, not the passage of time.</desc>
+  <rect width="760" height="470" rx="12" fill="#f8fafc"/>
+  <g font-family="sans-serif" font-size="16" fill="#172554">
+    <text x="28" y="34" font-size="22">Orbit: one solved angle, several outputs</text>
+    <text x="28" y="64">Mean anomaly + eccentricity</text>
+    <g stroke="#334155" stroke-width="2" fill="none">
+      <path d="M215 77V97 M208 89L215 97L222 89"/>
+      <rect x="28" y="99" width="375" height="55" rx="8" fill="#dbeafe"/>
+      <path d="M215 154V196H455 M80 196V224 M73 216L80 224L87 216 M455 196V224 M448 216L455 224L462 216"/>
+      <rect x="28" y="226" width="300" height="55" rx="8" fill="#e0f2fe"/>
+      <rect x="358" y="226" width="374" height="55" rx="8" fill="#e0f2fe"/>
+      <path d="M340 196V303H80V331 M340 303H455V331 M73 323L80 331L87 323 M448 323L455 331L462 323"/>
+      <rect x="28" y="333" width="300" height="68" rx="8" fill="#e0f2fe"/>
+      <rect x="358" y="333" width="374" height="68" rx="8" fill="#e0f2fe"/>
+    </g>
+    <text x="48" y="132">eccentric_anomaly_rad</text>
+    <text x="420" y="133">output: eccentric anomaly</text>
+    <text x="48" y="260">true_anomaly_rad</text>
+    <text x="378" y="250">sky_offset_north_arcsec</text>
+    <text x="378" y="271">sky_offset_east_arcsec</text>
+    <text x="48" y="359">radial_velocity_km_s</text>
+    <text x="48" y="385">relativistic_redshift</text>
+    <text x="378" y="359">roemer_delay_s</text>
+    <text x="378" y="385">shapiro_delay_s</text>
+    <text x="28" y="436">Each output call also needs its other orbital inputs.</text>
+    <text x="28" y="458">Arrows show data flow; illustration, not to scale.</text>
+  </g>
+</svg>
