@@ -5,3 +5,4 @@ Run focused Rust and Java tests, formatters and linters; leave the full gate to 
 Repository rules read; CodeGraph reports an empty index, so source inspection uses direct reads. Existing Java replay consumes repository fixtures.
 Failing Rust test added first; implementing a package-private resource loader and isolated jar replay. No mathematics or dependencies change.
 mw-test cannot collect Rust tests here (injects pytest flags); focused cargo test used instead. Added Maven metadata and offline jar step.
+Jar replay passed 789 checks plus error, coverage, settings and thread checks. README example subprocess still forwards a null library property; fixing it before rerun. Version mismatch regression passes; workflow regression fails as expected before implementation.
