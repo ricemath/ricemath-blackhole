@@ -881,3 +881,8 @@ forms! {
     plain bondi_hoyle_lyttleton_rate_msun_yr, with bondi_hoyle_lyttleton_rate_msun_yr_with, u bondi_hoyle_lyttleton_rate_msun_yr_u, propagate bondi_hoyle_lyttleton_rate_msun_yr_propagate,
     eval eval_bhl, n 4, args (mass_msun, density, sound_speed, relative_speed)
 }
+
+#[rustfmt::skip]
+#[path = "generated/accretion.rs"]
+mod forms;
+pub use forms::*;

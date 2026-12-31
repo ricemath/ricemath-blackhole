@@ -250,3 +250,8 @@ forms! {
     plain energy_driven_outflow_speed_km_s, with energy_driven_outflow_speed_km_s_with, u energy_driven_outflow_speed_km_s_u, propagate energy_driven_outflow_speed_km_s_propagate,
     eval eval_outflow, n 4, args (velocity_dispersion_km_s, eddington_ratio, gas_fraction_ratio, adiabatic_index)
 }
+
+#[rustfmt::skip]
+#[path = "generated/winds.rs"]
+mod forms;
+pub use forms::*;

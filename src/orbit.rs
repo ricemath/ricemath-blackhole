@@ -881,3 +881,8 @@ forms! {
     eval eval_shapiro, n 5, args (mass_msun, eccentricity, inclination_rad, pericentre_rad,
         eccentric_anomaly_rad)
 }
+
+#[rustfmt::skip]
+#[path = "generated/orbit.rs"]
+mod forms;
+pub use forms::*;

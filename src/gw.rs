@@ -286,3 +286,8 @@ forms_plain! {
     plain hellings_downs, u hellings_downs_u, propagate hellings_downs_propagate,
     eval eval_hd, n 1, args (separation_rad)
 }
+
+#[rustfmt::skip]
+#[path = "generated/gw.rs"]
+mod forms;
+pub use forms::*;

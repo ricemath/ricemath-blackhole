@@ -561,3 +561,8 @@ crate::accretion::forms! {
     plain black_hole_growth_rate_msun_yr, with black_hole_growth_rate_msun_yr_with, u black_hole_growth_rate_msun_yr_u, propagate black_hole_growth_rate_msun_yr_propagate,
     eval eval_growth, n 1, args (accretion_rate_msun_yr)
 }
+
+#[rustfmt::skip]
+#[path = "generated/subgrid.rs"]
+mod forms;
+pub use forms::*;

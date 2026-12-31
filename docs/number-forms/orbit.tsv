@@ -4,8 +4,8 @@ eccentric_anomaly_rad	yes	rounded	yes	rounded	yes		1.0, 0.0
 true_anomaly_rad	yes	rounded	yes	rounded	yes		0.7, 0.0	
 sky_offset_north_arcsec	yes	rounded	yes	rounded	yes		0.1, 0.0, 0.0, 0.0, 0.0, 0.0	
 sky_offset_east_arcsec	yes	rounded	yes	rounded	yes		0.1, 0.0, 0.0, 0.0, 0.0, 0.0	
-radial_velocity_km_s	yes	rounded	yes	rounded	yes		?	
+radial_velocity_km_s	yes	rounded	yes	rounded	yes		1.0, 1.0, 0.0, 1.0, 0.0, 0.0	
 schwarzschild_precession_rad	yes	rounded	yes	rounded	yes		4.0e6, 1000.0, 0.0	
 relativistic_redshift	yes	rounded	yes	rounded	yes		4.0e6, 1000.0, 0.5, 0.0	
-roemer_delay_s	yes	rounded	yes	rounded	yes		?	
+roemer_delay_s	yes	rounded	yes	rounded	yes		1.0, 0.0, 1.0, 1.0, 0.0	
 shapiro_delay_s	yes	rounded	yes	rounded	yes		4.0e6, 0.0, 0.0, 0.0, 1.0	

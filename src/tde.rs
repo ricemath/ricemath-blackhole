@@ -935,3 +935,8 @@ forms! {
     plain super_eddington_end_time_yr, with super_eddington_end_time_yr_with, u super_eddington_end_time_yr_u, propagate super_eddington_end_time_yr_propagate,
     eval eval_tedd, n 3, args (mass_msun, star_mass_msun, star_radius_rsun)
 }
+
+#[rustfmt::skip]
+#[path = "generated/tde.rs"]
+mod forms;
+pub use forms::*;

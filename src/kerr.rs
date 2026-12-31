@@ -1198,3 +1198,8 @@ pub fn spin_from_isco_efficiency_propagate(
         [("efficiency", lo, hi)],
     )
 }
+
+#[rustfmt::skip]
+#[path = "generated/kerr.rs"]
+mod forms;
+pub use forms::*;
