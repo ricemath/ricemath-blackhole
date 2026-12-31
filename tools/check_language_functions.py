@@ -37,6 +37,7 @@ SKIP = re.compile(r"(^|/)(tests?|t|examples?|package-tests|target|node_modules|b
 TEST = re.compile(r"_test\.go$|Test\.java$|(^|/)test_|\.test\.")
 NAME = re.compile(r"\b(rm_\w+)\s*\(")
 WORD = re.compile(r"[A-Za-z0-9_]+")
+PAIR = re.compile(r'"([a-z0-9]+)",\s*"([a-z0-9_]+)"')  # a table row: "module", "function"
 HELPER = re.compile(
     r"((status|detail|note|error)_?(message|text|name|kind|kind_name)|status|abi_version"
     r"|settings_(align|size|apply_env\w*)|(scratch|work)_len\w*|last_error\w*)$"
@@ -44,6 +45,7 @@ HELPER = re.compile(
 ENDINGS = {
     "_u": ("u", "uncertain", "uncertainty", "withuncertainty", "measured"),
     "_propagate": ("propagate", "propagated", "p"),
+    "_with": ("with", "withsettings"),
     "_f32": ("f32", "float32", "single", "f"),
 }
 BAD_REASON = re.compile(
@@ -107,6 +109,8 @@ def names(root: Path, language: str) -> set[str]:
         for word in {path.stem, *WORD.findall(path.read_text(encoding="utf-8", errors="replace"))}:
             pieces = word.split("_")
             found |= {plain("_".join(pieces[i:])) for i in range(min(len(pieces), 6))}
+        text = path.read_text(encoding="utf-8", errors="replace")
+        found |= {plain(module + "_" + function) for module, function in PAIR.findall(text)}
     return found
 
 
