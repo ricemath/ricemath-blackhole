@@ -180,7 +180,7 @@ fn unquote(v: &str) -> Option<&str> {
     match b.first() {
         Some(&q) if q == b'\'' || q == b'"' => {
             let inner = v.get(1..v.len().checked_sub(1)?)?;
-            if b.len() >= 2 && b[b.len() - 1] == q && !inner.as_bytes().contains(&q) {
+            if b.len() >= 2 && b.last() == Some(&q) && !inner.as_bytes().contains(&q) {
                 Some(inner)
             } else {
                 None
@@ -472,30 +472,32 @@ impl Settings {
         };
         match target {
             Target::Set(i) => {
+                let entry = SET_SLOTS.get(i).ok_or_else(|| fail(ConfigErrorKind::UnknownKey, it.key))?;
                 if (phase == Phase::All || phase == Phase::Set)
-                    && !(SET_SLOTS[i].select)(self, it.value)
+                    && !(entry.select)(self, it.value)
                 {
                     return Err(fail(ConfigErrorKind::UnknownSet, it.val));
                 }
             }
             Target::Value { slot, sd } => {
+                let entry = SLOTS.get(slot).ok_or_else(|| fail(ConfigErrorKind::UnknownKey, it.key))?;
                 let Some(v) = number(it.value) else {
                     return Err(fail(ConfigErrorKind::BadNumber, it.val));
                 };
-                let old = (SLOTS[slot].get)(self);
+                let old = (entry.get)(self);
                 if sd {
                     if v < 0.0 {
                         return Err(fail(ConfigErrorKind::NegativeStdDev, it.val));
                     }
                     if phase == Phase::All || phase == Phase::Sd {
-                        (SLOTS[slot].put)(self, crate::uncertain::raw(old.value(), v));
+                        (entry.put)(self, crate::uncertain::raw(old.value(), v));
                     }
                 } else {
-                    if !slot_ok(&SLOTS[slot], crate::uncertain::raw(v, 0.0)) {
+                    if !slot_ok(entry, crate::uncertain::raw(v, 0.0)) {
                         return Err(fail(ConfigErrorKind::OutOfRange, it.val));
                     }
                     if phase == Phase::All || phase == Phase::Value {
-                        (SLOTS[slot].put)(self, crate::uncertain::raw(v, 0.0));
+                        (entry.put)(self, crate::uncertain::raw(v, 0.0));
                     }
                 }
             }

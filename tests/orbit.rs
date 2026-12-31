@@ -1,10 +1,6 @@
 //! Tests of `orbit`: fixtures from tools/oracle/orbit.py, identities, invalid inputs, a changed speed of
 //! light, and Monte Carlo checks with a fixed seed.
 
-#![expect(
-    clippy::float_cmp,
-    reason = "fixture identities and zero uncertainty are compared exactly; computed results use tolerances"
-)]
 
 use core::f64::consts::{FRAC_PI_2, PI};
 use ricemath_blackhole::{Error, Measured, Settings, orbit as o};

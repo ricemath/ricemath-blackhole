@@ -52,7 +52,7 @@ impl<const N: usize> D<N> {
     }
     fn seed(v: f64, i: usize) -> Self {
         let mut d = [0.0; N];
-        d[i] = 1.0;
+        if let Some(target) = d.get_mut(i) { *target = 1.0; }
         D { v, d }
     }
     fn chain(self, v: f64, dv: f64) -> Self {
@@ -75,30 +75,31 @@ impl<const N: usize> D<N> {
         let v = pow(self.v, y.v);
         let lx = log(self.v);
         let mut d = [0.0; N];
-        for i in 0..N {
+        for ((target, derivative), exponent) in d.iter_mut().zip(self.d).zip(y.d) {
             let mut t = 0.0;
-            if self.d[i] != 0.0 {
-                t += y.v * self.d[i] / self.v;
+            if derivative != 0.0 {
+                t += y.v * derivative / self.v;
             }
-            if y.d[i] != 0.0 {
-                t += lx * y.d[i];
+            if exponent != 0.0 {
+                t += lx * exponent;
             }
-            d[i] = v * t;
+            *target = v * t;
         }
         D { v, d }
     }
 }
 
 macro_rules! dual_op {
-    ($tr:ident, $f:ident, |$a:ident, $b:ident| $v:expr, |$ai:ident, $bi:ident, $i:ident| $d:expr) => {
+    ($tr:ident, $f:ident, |$a:ident, $b:ident| $v:expr, |$ai:ident, $bi:ident, $ad:ident, $bd:ident| $d:expr) => {
         impl<const N: usize> $tr<D<N>> for D<N> {
             type Output = D<N>;
             fn $f(self, rhs: D<N>) -> D<N> {
                 let ($a, $b) = (self, rhs);
                 let mut d = [0.0; N];
-                for $i in 0..N {
+                for ((target, $ad), $bd) in d.iter_mut().zip($a.d).zip($b.d) {
                     let ($ai, $bi) = (&$a, &$b);
-                    d[$i] = $d;
+                    let _ = ($ai, $bi);
+                    *target = $d;
                 }
                 D { v: $v, d }
             }
@@ -112,25 +113,25 @@ macro_rules! dual_op {
     };
 }
 
-dual_op!(Add, add, |a, b| a.v + b.v, |a, b, i| a.d[i] + b.d[i]);
-dual_op!(Sub, sub, |a, b| a.v - b.v, |a, b, i| a.d[i] - b.d[i]);
-dual_op!(Mul, mul, |a, b| a.v * b.v, |a, b, i| {
+dual_op!(Add, add, |a, b| a.v + b.v, |a, b, ad, bd| ad + bd);
+dual_op!(Sub, sub, |a, b| a.v - b.v, |a, b, ad, bd| ad - bd);
+dual_op!(Mul, mul, |a, b| a.v * b.v, |a, b, ad, bd| {
     let mut t = 0.0;
-    if a.d[i] != 0.0 {
-        t += b.v * a.d[i];
+    if ad != 0.0 {
+        t += b.v * ad;
     }
-    if b.d[i] != 0.0 {
-        t += a.v * b.d[i];
+    if bd != 0.0 {
+        t += a.v * bd;
     }
     t
 });
-dual_op!(Div, div, |a, b| a.v / b.v, |a, b, i| {
+dual_op!(Div, div, |a, b| a.v / b.v, |a, b, ad, bd| {
     let mut t = 0.0;
-    if a.d[i] != 0.0 {
-        t += a.d[i] / b.v;
+    if ad != 0.0 {
+        t += ad / b.v;
     }
-    if b.d[i] != 0.0 {
-        t -= a.v * b.d[i] / (b.v * b.v);
+    if bd != 0.0 {
+        t -= a.v * bd / (b.v * b.v);
     }
     t
 });
@@ -151,18 +152,18 @@ fn norm<const N: usize>(parts: &[D<N>]) -> D<N> {
     }
     let v = sqrt(s);
     let mut d = [0.0; N];
-    for i in 0..N {
+    for (i, target) in d.iter_mut().enumerate() {
         if v == 0.0 {
-            let moved = parts.iter().any(|p| p.d[i] != 0.0);
-            d[i] = if moved { INF } else { 0.0 };
+            let moved = parts.iter().any(|p| p.d.get(i).copied().unwrap_or(0.0) != 0.0);
+            *target = if moved { INF } else { 0.0 };
         } else {
             let mut t = 0.0;
             for p in parts {
-                if p.d[i] != 0.0 {
-                    t += p.v * p.d[i];
+                if p.d.get(i).copied().unwrap_or(0.0) != 0.0 {
+                    t += p.v * p.d.get(i).copied().unwrap_or(0.0);
                 }
             }
-            d[i] = t / v;
+            *target = t / v;
         }
     }
     D { v, d }
@@ -172,9 +173,8 @@ fn norm<const N: usize>(parts: &[D<N>]) -> D<N> {
 /// deviation above 0 has no finite derivative.
 fn coefficient_var<const N: usize>(r: &D<N>, first: usize, sds: &[f64]) -> f64 {
     let mut var = 0.0;
-    for (k, sd) in sds.iter().enumerate() {
+    for (g, sd) in r.d.iter().skip(first).zip(sds) {
         if *sd > 0.0 {
-            let g = r.d[first + k];
             if !g.is_finite() {
                 return f64::NAN;
             }
@@ -186,22 +186,22 @@ fn coefficient_var<const N: usize>(r: &D<N>, first: usize, sds: &[f64]) -> f64 {
 
 fn grad_of<const N: usize, const M: usize>(r: &D<N>) -> [f64; M] {
     let mut g = [0.0; M];
-    g.copy_from_slice(&r.d[..M]);
+    for (target, source) in g.iter_mut().zip(r.d) { *target = source; }
     g
 }
 
 fn coeffs<const N: usize, const K: usize>(first: usize, set: [Measured<f64>; K]) -> [D<N>; K] {
     let mut out = [D::<N>::k(0.0); K];
-    for k in 0..K {
-        out[k] = D::seed(set[k].value(), first + k);
+    for (k, (target, coefficient)) in out.iter_mut().zip(set).enumerate() {
+        *target = D::seed(coefficient.value(), first + k);
     }
     out
 }
 
 fn sds<const K: usize>(set: [Measured<f64>; K]) -> [f64; K] {
     let mut out = [0.0; K];
-    for k in 0..K {
-        out[k] = set[k].std_dev();
+    for (target, coefficient) in out.iter_mut().zip(set) {
+        *target = coefficient.std_dev();
     }
     out
 }
@@ -1099,7 +1099,7 @@ fn eval_qnm_frequency(s: &Settings, mode: &QuasinormalMode, x: &[f64; 2]) -> Res
     let kv = [c.std_dev(), gm.std_dev()];
     for (i, sd) in kv.iter().enumerate() {
         if *sd > 0.0 {
-            var += value.d[5 + i] * value.d[5 + i] * sd * sd;
+            var += value.d.get(5 + i).copied().unwrap_or(0.0) * value.d.get(5 + i).copied().unwrap_or(0.0) * sd * sd;
         }
     }
     Ok(Ev {

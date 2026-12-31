@@ -17,31 +17,44 @@ use crate::uncertain::Measured;
 /// assert!(c.solar_mass().value() > 1.9e30);
 /// ```
 #[derive(Debug, Clone, Copy, PartialEq)]
-#[expect(
-    missing_docs,
-    reason = "the fields are the rows of `spec/constants.tsv`; unit and citation are there"
-)]
 pub struct Constants {
     /// The key of the set.
     pub key: &'static str,
     /// The citation of the set.
     pub citation: &'static str,
+    /// Gravitational constant in SI units; see `spec/constants.tsv` for its citation.
     pub gravitational_constant: Measured<f64>,
+    /// Speed of light in SI units; see `spec/constants.tsv` for its citation.
     pub speed_of_light: Measured<f64>,
+    /// Planck constant in SI units; see `spec/constants.tsv` for its citation.
     pub planck_constant: Measured<f64>,
+    /// Boltzmann constant in SI units; see `spec/constants.tsv` for its citation.
     pub boltzmann_constant: Measured<f64>,
+    /// Elementary charge in SI units; see `spec/constants.tsv` for its citation.
     pub elementary_charge: Measured<f64>,
+    /// Stefan boltzmann constant in SI units; see `spec/constants.tsv` for its citation.
     pub stefan_boltzmann_constant: Measured<f64>,
+    /// Proton mass in SI units; see `spec/constants.tsv` for its citation.
     pub proton_mass: Measured<f64>,
+    /// Electron mass in SI units; see `spec/constants.tsv` for its citation.
     pub electron_mass: Measured<f64>,
+    /// Atomic mass constant in SI units; see `spec/constants.tsv` for its citation.
     pub atomic_mass_constant: Measured<f64>,
+    /// Thomson cross section in SI units; see `spec/constants.tsv` for its citation.
     pub thomson_cross_section: Measured<f64>,
+    /// Solar mass parameter in SI units; see `spec/constants.tsv` for its citation.
     pub solar_mass_parameter: Measured<f64>,
+    /// Solar luminosity in SI units; see `spec/constants.tsv` for its citation.
     pub solar_luminosity: Measured<f64>,
+    /// Solar radius in SI units; see `spec/constants.tsv` for its citation.
     pub solar_radius: Measured<f64>,
+    /// Bolometric zero point luminosity in SI units; see `spec/constants.tsv` for its citation.
     pub bolometric_zero_point_luminosity: Measured<f64>,
+    /// Astronomical unit in SI units; see `spec/constants.tsv` for its citation.
     pub astronomical_unit: Measured<f64>,
+    /// Parsec in SI units; see `spec/constants.tsv` for its citation.
     pub parsec: Measured<f64>,
+    /// Julian year in SI units; see `spec/constants.tsv` for its citation.
     pub julian_year: Measured<f64>,
 }
 
@@ -1394,7 +1407,7 @@ pub(crate) fn joined_eq(parent: &str, child: &str, key: &str, fold: bool) -> boo
         return same(child, key, fold);
     }
     let kb = key.as_bytes();
-    if kb.len() != pl + 1 + cl || kb[pl] != b'.' {
+    if kb.len() != pl + 1 + cl || kb.get(pl) != Some(&b'.') {
         return false;
     }
     match (key.get(..pl), key.get(pl + 1..)) {
@@ -1498,9 +1511,9 @@ impl Settings {
     #[must_use]
     pub fn get(&self, key: &str) -> Option<Measured<f64>> {
         match resolve("", key, false)? {
-            Target::Value { slot, sd: false } => Some((SLOTS[slot].get)(self)),
+            Target::Value { slot, sd: false } => Some((SLOTS.get(slot)?.get)(self)),
             Target::Value { slot, sd: true } => {
-                Some(Measured::exact((SLOTS[slot].get)(self).std_dev()))
+                Some(Measured::exact((SLOTS.get(slot)?.get)(self).std_dev()))
             }
             Target::Set(_) => None,
         }
@@ -1526,19 +1539,21 @@ impl Settings {
     pub fn set(&mut self, key: &str, value: Measured<f64>) -> Result<(), ConfigError> {
         match resolve("", key, false) {
             Some(Target::Value { slot, sd: false }) => {
-                if !slot_ok(&SLOTS[slot], value) {
+                let entry = SLOTS.get(slot).ok_or_else(|| ConfigError::call(ConfigErrorKind::UnknownKey))?;
+                if !slot_ok(entry, value) {
                     return Err(ConfigError::call(ConfigErrorKind::OutOfRange));
                 }
-                (SLOTS[slot].put)(self, value);
+                (entry.put)(self, value);
                 Ok(())
             }
             Some(Target::Value { slot, sd: true }) => {
+                let entry = SLOTS.get(slot).ok_or_else(|| ConfigError::call(ConfigErrorKind::UnknownKey))?;
                 let sd = value.value();
                 if !(sd.is_finite() && sd >= 0.0) {
                     return Err(ConfigError::call(ConfigErrorKind::NegativeStdDev));
                 }
-                let old = (SLOTS[slot].get)(self);
-                (SLOTS[slot].put)(self, crate::uncertain::raw(old.value(), sd));
+                let old = (entry.get)(self);
+                (entry.put)(self, crate::uncertain::raw(old.value(), sd));
                 Ok(())
             }
             _ => Err(ConfigError::call(ConfigErrorKind::UnknownKey)),
@@ -1589,7 +1604,7 @@ impl Settings {
     pub fn set_named(&mut self, key: &str, set_key: &str) -> Result<(), ConfigError> {
         match resolve("", key, false) {
             Some(Target::Set(i)) => {
-                if (SET_SLOTS[i].select)(self, set_key) {
+                if (SET_SLOTS.get(i).ok_or_else(|| ConfigError::call(ConfigErrorKind::UnknownKey))?.select)(self, set_key) {
                     Ok(())
                 } else {
                     Err(ConfigError::call(ConfigErrorKind::UnknownSet))
@@ -1669,5 +1684,5 @@ pub fn named_set_value(set_key: &str, coefficient: &str) -> Option<Measured<f64>
         "quasinormal_mode"
     };
     let slot = find_value(parent, coefficient, false)?;
-    Some((SLOTS[slot].get)(&probe))
+    Some((SLOTS.get(slot)?.get)(&probe))
 }

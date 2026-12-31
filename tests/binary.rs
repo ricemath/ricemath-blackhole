@@ -1,10 +1,6 @@
 //! Tests of `binary` and `gw`: fixtures from tools/oracle/binary.py, identities, invalid inputs, settings,
 //! the warning `outside_calibration` and a Monte Carlo check with a fixed seed for each module.
 
-#![expect(
-    clippy::float_cmp,
-    reason = "fixture identities and zero uncertainty are compared exactly; computed results use tolerances"
-)]
 
 use ricemath_blackhole::{Error, Measured, Settings, WarningKind, binary as b, gw};
 

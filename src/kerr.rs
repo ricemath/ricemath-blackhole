@@ -424,7 +424,7 @@ pub fn isco_radius_rg(spin: f64) -> Result<f64, Error> {
 }
 
 fn d_isco(a: f64) -> f64 {
-    if a == 1.0 {
+    if a.partial_cmp(&(1.0)) == Some(core::cmp::Ordering::Equal) {
         return f64::NEG_INFINITY;
     }
     let r = isco_raw(a);
@@ -508,10 +508,10 @@ pub fn photon_orbit_radius_rg(spin: f64) -> Result<f64, Error> {
 }
 
 fn d_photon(a: f64) -> f64 {
-    if a == 1.0 {
+    if a.partial_cmp(&(1.0)) == Some(core::cmp::Ordering::Equal) {
         return f64::NEG_INFINITY;
     }
-    if a == -1.0 {
+    if a.partial_cmp(&(-1.0)) == Some(core::cmp::Ordering::Equal) {
         return ratio(-8, 9);
     }
     -ratio(4, 3) * sin(ratio(2, 3) * acos(-a)) / sqrt((1.0 - a) * (1.0 + a))
@@ -701,7 +701,7 @@ pub fn isco_efficiency(spin: f64) -> Result<f64, Error> {
 }
 
 fn d_efficiency(a: f64) -> f64 {
-    if a == 1.0 {
+    if a.partial_cmp(&(1.0)) == Some(core::cmp::Ordering::Equal) {
         return f64::INFINITY;
     }
     let r = isco_raw(a);
@@ -949,7 +949,7 @@ pub fn radial_epicyclic_frequency_hz_with(
             argument: "radius_rg",
         });
     }
-    if radius_rg == isco {
+    if radius_rg.partial_cmp(&(isco)) == Some(core::cmp::Ordering::Equal) {
         return Ok(0.0);
     }
     let q = radial_q(spin, radius_rg).max(0.0);
@@ -963,7 +963,7 @@ fn d_radial(s: &Settings, m: f64, a: f64, r: f64, v: f64) -> [f64; 3] {
     let isco = isco_raw(a);
     let q = radial_q(a, r);
     let g = orbital_raw(s, m, a, r);
-    if r == isco || q <= 0.0 {
+    if r.partial_cmp(&(isco)) == Some(core::cmp::Ordering::Equal) || q <= 0.0 {
         return [0.0, f64::INFINITY, f64::INFINITY];
     }
     let den = r * sqrt(r) + a;

@@ -1,10 +1,6 @@
 //! Tests of `tde`: fixtures from tools/oracle/tde.py, identities, invalid inputs, seams, settings and a
 //! Monte Carlo check with a fixed seed.
 
-#![expect(
-    clippy::float_cmp,
-    reason = "fixture identities and zero uncertainty are compared exactly; computed results use tolerances"
-)]
 
 use ricemath_blackhole::{
     Error, Measured, Settings, UncertainError, WarningKind, accretion, tde as t,

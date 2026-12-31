@@ -1,10 +1,6 @@
 //! Tests of `remnant`: fixtures from tools/oracle/remnant.py, identities, invalid inputs, settings, the
 //! warnings, the cases with no derivative and a Monte Carlo check with a fixed seed.
 
-#![expect(
-    clippy::float_cmp,
-    reason = "fixture identities and zero uncertainty are compared exactly; computed results use tolerances"
-)]
 
 use core::f64::consts::PI;
 use ricemath_blackhole::remnant as r;
