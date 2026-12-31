@@ -5,7 +5,7 @@ To find the luminosity at which radiation pressure balances gravity for a black 
 ## Rust
 
 ```rust
-fn main() -> Result<(), Box<dyn std::error::Error>> {
+fn main() -> Result<(), Box<dyn core::error::Error>> {
     use ricemath_blackhole::accretion;
 
     let mass_msun = 10.0; // solar masses, greater than 0

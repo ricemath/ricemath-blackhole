@@ -5,7 +5,7 @@ To find the innermost stable circular orbit (ISCO) of a spinning black hole and 
 ## Rust
 
 ```rust
-fn main() -> Result<(), Box<dyn std::error::Error>> {
+fn main() -> Result<(), Box<dyn core::error::Error>> {
     use ricemath_blackhole::kerr;
 
     let spin = 0.9; // no unit, from -1 to 1 (negative: retrograde orbit)

@@ -6,7 +6,7 @@ use core::fmt::Write;
 use std::io::Write as _;
 
 /// Horizon radius of a spinning black hole.
-pub(crate) fn horizon_radius(out: &mut String) -> Result<(), Box<dyn std::error::Error>> {
+pub(crate) fn horizon_radius(out: &mut String) -> Result<(), Box<dyn core::error::Error>> {
     macro_rules! println {
         ($($t:tt)*) => { writeln!(out, $($t)*)? };
     }
@@ -21,7 +21,7 @@ pub(crate) fn horizon_radius(out: &mut String) -> Result<(), Box<dyn std::error:
 }
 
 /// ISCO radius and efficiency.
-pub(crate) fn isco(out: &mut String) -> Result<(), Box<dyn std::error::Error>> {
+pub(crate) fn isco(out: &mut String) -> Result<(), Box<dyn core::error::Error>> {
     macro_rules! println {
         ($($t:tt)*) => { writeln!(out, $($t)*)? };
     }
@@ -38,7 +38,7 @@ pub(crate) fn isco(out: &mut String) -> Result<(), Box<dyn std::error::Error>> {
 }
 
 /// Gravitational radius of a mass.
-pub(crate) fn gravitational_radius(out: &mut String) -> Result<(), Box<dyn std::error::Error>> {
+pub(crate) fn gravitational_radius(out: &mut String) -> Result<(), Box<dyn core::error::Error>> {
     macro_rules! println {
         ($($t:tt)*) => { writeln!(out, $($t)*)? };
     }
@@ -53,7 +53,7 @@ pub(crate) fn gravitational_radius(out: &mut String) -> Result<(), Box<dyn std::
 }
 
 /// Eddington luminosity.
-pub(crate) fn eddington(out: &mut String) -> Result<(), Box<dyn std::error::Error>> {
+pub(crate) fn eddington(out: &mut String) -> Result<(), Box<dyn core::error::Error>> {
     macro_rules! println {
         ($($t:tt)*) => { writeln!(out, $($t)*)? };
     }
@@ -68,7 +68,7 @@ pub(crate) fn eddington(out: &mut String) -> Result<(), Box<dyn std::error::Erro
 }
 
 /// Chirp mass of a binary.
-pub(crate) fn chirp_mass(out: &mut String) -> Result<(), Box<dyn std::error::Error>> {
+pub(crate) fn chirp_mass(out: &mut String) -> Result<(), Box<dyn core::error::Error>> {
     macro_rules! println {
         ($($t:tt)*) => { writeln!(out, $($t)*)? };
     }
@@ -83,7 +83,7 @@ pub(crate) fn chirp_mass(out: &mut String) -> Result<(), Box<dyn std::error::Err
 }
 
 /// The text of all pages, in the order of the list in the test.
-pub(crate) fn main() -> Result<(), Box<dyn std::error::Error>> {
+pub(crate) fn main() -> Result<(), Box<dyn core::error::Error>> {
     let mut out = String::new();
     horizon_radius(&mut out)?;
     isco(&mut out)?;

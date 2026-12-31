@@ -7,7 +7,7 @@ mod guide;
 
 use std::path::PathBuf;
 
-type Run = fn(&mut String) -> Result<(), Box<dyn std::error::Error>>;
+type Run = fn(&mut String) -> Result<(), Box<dyn core::error::Error>>;
 
 const PAGES: [(&str, &str, Run); 5] = [
     (
@@ -53,7 +53,7 @@ fn region(name: &str) -> String {
     .expect("example file");
     let rest = example.split_once(&begin).expect("begin marker").1;
     let body = rest.split_once(&end).expect("end marker").0;
-    let mut text = String::from("fn main() -> Result<(), Box<dyn std::error::Error>> {\n");
+    let mut text = String::from("fn main() -> Result<(), Box<dyn core::error::Error>> {\n");
     for line in body.lines() {
         text.push_str(line);
         text.push('\n');

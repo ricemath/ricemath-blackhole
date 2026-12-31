@@ -5,7 +5,7 @@ To convert a mass in solar masses to the length `G M / c^2` in metres, call `ker
 ## Rust
 
 ```rust
-fn main() -> Result<(), Box<dyn std::error::Error>> {
+fn main() -> Result<(), Box<dyn core::error::Error>> {
     use ricemath_blackhole::kerr;
 
     let mass_msun = 10.0; // solar masses, greater than 0
