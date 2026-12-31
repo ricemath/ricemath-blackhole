@@ -4,3 +4,4 @@ I will verify the installed archive offline and run focused Rust and lint checks
 The full gate remains for merge testing, as required by the task.
 Inspection found init(bytes), an existing explicit package file list and a build script that only returns the target artifact; default loading and npm workflow are absent. Added the initial failing Rust workflow test.
 The Rust test failed because npm.yml does not exist, as expected. Implemented package metadata, optional bundled loading, generated types and the npm build script; preserving explicit init(bytes).
+Added the pinned tag-only OIDC workflow and a gate part that builds, replays Rust results, packs, installs offline outside the checkout and checks default loading plus explicit byte/module/Response inputs. Focused checks are now running.
