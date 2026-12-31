@@ -2,21 +2,29 @@
 use std::{fs, io::Write as _, path::PathBuf};
 
 #[test]
-fn manual_runs_cannot_publish_and_tags_require_a_checked_build() -> Result<(), Box<dyn std::error::Error>> {
+fn manual_runs_cannot_publish_and_tags_require_a_checked_build()
+-> Result<(), Box<dyn std::error::Error>> {
     let root = PathBuf::from(std::env::var("CARGO_MANIFEST_DIR")?);
     if !root.join(".github").is_dir() {
-        writeln!(std::io::stderr(), "npm workflow check skipped: .github is absent from this package")?;
+        writeln!(
+            std::io::stderr(),
+            "npm workflow check skipped: .github is absent from this package"
+        )?;
         return Ok(());
     }
     let text = fs::read_to_string(root.join(".github/workflows/npm.yml"))?;
-    let (build, publish) = text.split_once("\n  publish:\n").ok_or("publish job missing")?;
+    let (build, publish) = text
+        .split_once("\n  publish:\n")
+        .ok_or("publish job missing")?;
     assert!(text.contains("tags: ['npm-v*']"));
     assert!(text.contains("workflow_dispatch:"));
     assert!(build.contains("if: github.event_name == 'workflow_dispatch'"));
     assert!(build.contains("npm publish --dry-run --access public"));
     assert!(!build.contains("id-token: write"));
     assert!(publish.contains("needs: build"));
-    assert!(publish.contains("if: github.ref_type == 'tag' && startsWith(github.ref_name, 'npm-v')"));
+    assert!(
+        publish.contains("if: github.ref_type == 'tag' && startsWith(github.ref_name, 'npm-v')")
+    );
     assert!(publish.contains("environment: npm"));
     assert!(publish.contains("id-token: write"));
     assert!(publish.contains("npm publish --provenance --access public"));
