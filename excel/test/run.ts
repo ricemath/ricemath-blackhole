@@ -5,6 +5,7 @@ import path from "node:path";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { pathToFileURL } from "node:url";
+import * as bh from "../../wasm/js/index.js";
 import { FUNCTIONS, TABLE, ExcelError, useWasm } from "../src/index.ts";
 import { coverageGaps, headerFunctions } from "./coverage.ts";
 
@@ -17,6 +18,11 @@ const close = (a: number, b: number, rel: number) => a === b || Math.abs(a - b) 
 
 // 1. reference data, read in place
 let rows = 0;
+const withReplayed = new Set<string>();
+const rangeReplayed = new Set<string>();
+const defaults = await call("SETTINGS_DEFAULT");
+const batchIds = new Set(["KERR_HORIZON_RADIUS_RG", "KERR_ISCO_EFFICIENCY", "KERR_ISCO_RADIUS_RG",
+  "KERR_PHOTON_ORBIT_RADIUS_RG", "KERR_ORBITAL_FREQUENCY_HZ", "GW_GW_FREQUENCY_HZ", "GW_STRAIN_AMPLITUDE_FACE_ON"]);
 for (const file of fs.readdirSync(path.join(root, "tests", "data")).filter((f) => f.endsWith(".tsv")).sort()) {
   for (const line of fs.readFileSync(path.join(root, "tests", "data", file), "utf8").split("\n")) {
     const cells = line.split("\t");
@@ -35,9 +41,21 @@ for (const file of fs.readdirSync(path.join(root, "tests", "data")).filter((f) =
       continue; // a row outside the range of the function
     }
     assert.ok(close(got, want, 1e-6), `${e.id}(${inputs}) = ${got}, reference ${want}`);
+    // Given an oracle row, When explicit settings or a range is supplied, Then the same reference agrees.
+    if (e.with && !withReplayed.has(e.id)) {
+      assert.ok(close(await call(e.id, ...(mode ? [mode] : []), ...inputs, defaults), want, 1e-6), `${e.id}: explicit settings replay`);
+      withReplayed.add(e.id);
+    }
+    if (batchIds.has(e.id) && !rangeReplayed.has(e.id)) {
+      const range = await call(e.id, ...inputs.map((v) => [[v, v]]), ...(e.with ? [defaults] : []));
+      assert.deepEqual(range, [[got, got]], `${e.id}: range replay`);
+      rangeReplayed.add(e.id);
+    }
     rows += 1;
   }
 }
+assert.deepEqual([...withReplayed].sort(), TABLE.filter((e) => e.with).map((e) => e.id).sort(), "every settings alias replayed");
+assert.deepEqual([...rangeReplayed].sort(), [...batchIds].sort(), "every batch alias replayed");
 assert.ok(rows > 100, `reference rows replayed: ${rows}`);
 console.log(`excel tests: ${rows} reference rows agree`);
 
@@ -86,11 +104,16 @@ for (const line of fs.readFileSync(path.join(root, "spec", "config_cases.tsv"), 
   } else {
     const yaml: string = await call(fn, unescape(raw));
     const table: unknown[][] = await call("DESCRIBE_SETTINGS", yaml);
+    if (form === "yaml") assert.equal(await call("SETTINGS_APPLY_YAML", unescape(raw), defaults), yaml, `${id}: apply YAML`);
+    assert.equal(await call("SETTINGS_VALIDATE", yaml), true, `${id}: validate`);
     for (const pair of checks.split(";").filter(Boolean)) {
       const [key, rest] = pair.split("=");
       const [value, sd] = rest.split(" ").map(Number);
       const row = table.find((r) => r[0] === key);
       assert.ok(row, `${id}: key ${key} in the table`);
+      assert.deepEqual(await call("SETTINGS_GET", key, yaml), [[row[1], row[2]]], `${id}: get`);
+      const changed = await call("SETTINGS_SET", key, value, sd, defaults);
+      assert.deepEqual(await call("SETTINGS_GET", key, changed), [[value, sd]], `${id}: set`);
       assert.ok(close(row[1] as number, value, 1e-15) && close(row[2] as number, sd, 1e-15), `${id}: ${key}`);
     }
   }
@@ -111,6 +134,44 @@ assert.equal(await call("ACCRETION_EDDINGTON_LUMINOSITY_ERG_S", 1e6), base, "the
 assert.match(await call("SETTINGS_YAML"), /speed_of_light/);
 assert.ok(((await call("DESCRIBE_SETTINGS")) as unknown[][]).length > 5, "describe");
 await assert.rejects(() => call("ACCRETION_EDDINGTON_LUMINOSITY_ERG_S", 1e6, "blackhole:\n  constants.gravity: 1\n"), (err: ExcelError) => err.code === "#VALUE!");
+// Given existing settings, When copied and edited, Then the original, cache and default stay intact.
+const key = "bondi_radius_factor";
+const original = await call("SETTINGS_GET", key, defaults);
+const fraction = await call("SETTINGS_SET_FRACTION", key, 3, 2, defaults);
+assert.deepEqual(await call("SETTINGS_GET", key, fraction), [[3 / 2, 0]]);
+assert.deepEqual(await call("SETTINGS_GET", key, defaults), original);
+const named = await call("SETTINGS_SET_NAMED", "constants", "codata2022_iau2015", defaults);
+assert.equal(named, defaults);
+const referenceSettings = bh.Settings.fromYaml(defaults);
+try {
+  assert.equal(await call("SETTINGS_FINGERPRINT", defaults), referenceSettings.fingerprint().toString());
+} finally { referenceSettings.free(); }
+assert.match(await call("SETTINGS_FINGERPRINT", defaults), /^[0-9]+$/);
+await call("SETTINGS_SET_DEFAULT", custom);
+assert.equal(await call("SETTINGS_DEFAULT"), defaults, "built-in defaults ignore the worksheet default");
+assert.deepEqual(await call("SETTINGS_GET", key, await call("SETTINGS_SET", key, original[0][0])), original, "omitted deviation is zero");
+await call("SETTINGS_SET_DEFAULT", "");
+for (const [id, args] of [
+  ["SETTINGS_GET", ["unknown"]], ["SETTINGS_GET", [null]],
+  ["SETTINGS_SET", [key, "1"]], ["SETTINGS_SET", [key, Infinity]],
+  ["SETTINGS_SET", [key, original[0][0], -1]],
+  ["SETTINGS_SET_FRACTION", [key, 3, 0]], ["SETTINGS_SET_FRACTION", [key, 3, -2]],
+  ["SETTINGS_SET_FRACTION", [key, 3 / 2, 2]],
+  ["SETTINGS_SET_FRACTION", [key, Number.MAX_SAFE_INTEGER + 1, 2]],
+  ["SETTINGS_SET_NAMED", ["constants", "unknown"]],
+  ["SETTINGS_APPLY_YAML", ["blackhole:\n  unknown: 1\n", defaults]],
+  ["SETTINGS_APPLY_YAML", [null]],
+  ["SETTINGS_VALIDATE", ["blackhole:\n  unknown: 1\n"]],
+  ["SETTINGS_FINGERPRINT", [false]],
+] as [string, unknown[]][]) {
+  await assert.rejects(() => call(id, ...args), (err: ExcelError) => err instanceof ExcelError, `${id}: invalid input`);
+  assert.equal(await call("SETTINGS_DEFAULT"), defaults, `${id}: failure leaves defaults intact`);
+}
+assert.deepEqual(await call("SETTINGS_GET", key, defaults), original, "failed edits leave cached inputs intact");
+const settingsIds = JSON.parse(fs.readFileSync(path.join(excelDir, "generated", "functions.json"), "utf8")).functions
+  .filter((f: { id: string }) => f.id.startsWith("SETTINGS_") || f.id === "SETTINGS" || f.id === "DESCRIBE_SETTINGS")
+  .map((f: { id: string }) => f.id).sort();
+assert.deepEqual(settingsIds, Object.keys(FUNCTIONS).filter((id) => id.startsWith("SETTINGS_") || id === "SETTINGS" || id === "DESCRIBE_SETTINGS").sort(), "settings metadata matches the runtime");
 console.log("excel tests: settings agree");
 
 // 7. coverage of the C header
