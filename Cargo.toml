@@ -21,7 +21,7 @@ include = [
     # Tests of the repository (they read spec/ or tools/); not in the package.
     "!/tests/settings_data.rs", "!/tests/exact_numbers.rs", "!/tests/benchmarks_doc.rs", "!/tests/cobol_coverage.rs",
     "!/tests/ada_page.rs", "!/tests/bibliography.rs", "!/tests/check_pages.rs", "!/tests/excel_xll_coverage.rs",
-    "!/tests/gitattributes.rs", "!/tests/guide_numbers.rs", "!/tests/guide_ratio.rs", "!/tests/lint_standard.rs",
+    "!/tests/gitattributes.rs", "!/tests/examples_page.rs", "!/tests/guide_numbers.rs", "!/tests/guide_ratio.rs", "!/tests/lint_standard.rs",
     "!/tests/workflows.rs", "!/tests/wheels_publish.rs",
     # Support files that only those tests use.
     "!/tests/tool_present/**", "!/tests/bibliography/**",
