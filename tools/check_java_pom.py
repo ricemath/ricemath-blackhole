@@ -3,38 +3,21 @@
 import sys
 import tomllib
 from pathlib import Path
-from xml.parsers import expat
+from xml.etree.ElementTree import XMLParser
 
 
 def metadata(path: Path) -> dict[str, str]:
     """Read direct project fields, rejecting DTDs and package dependencies."""
-    parser = expat.ParserCreate(namespace_separator="}")
-    stack: list[str] = []
-    fields: dict[str, str] = {}
-
-    def start(name: str, _attributes: dict[str, str]) -> None:
-        stack.append(name.rsplit("}", 1)[-1])
-        if stack == ["project", "dependencies", "dependency"]:
-            sys.exit("Java package must have no dependency")
-
-    def end(_name: str) -> None:
-        stack.pop()
-
-    def text(value: str) -> None:
-        if len(stack) == 2 and stack[0] == "project":
-            key = stack[1]
-            fields[key] = fields.get(key, "") + value
-
-    def doctype(*_args: object) -> None:
+    source = path.read_text(encoding="utf-8")
+    if "<!DOCTYPE" in source:
         sys.exit("POM must not contain a document type declaration")
-
-    parser.StartElementHandler = start
-    parser.EndElementHandler = end
-    parser.CharacterDataHandler = text
-    parser.StartDoctypeDeclHandler = doctype
-    with path.open("rb") as source:
-        parser.ParseFile(source)
-    return {key: value.strip() for key, value in fields.items()}
+    parser = XMLParser()
+    parser.feed(source)
+    project = parser.close()
+    namespace = "{http://maven.apache.org/POM/4.0.0}"
+    if project.find(f"{namespace}dependencies/{namespace}dependency") is not None:
+        sys.exit("Java package must have no dependency")
+    return {field.tag.removeprefix(namespace): (field.text or "").strip() for field in project}
 
 
 def check(root: Path) -> str:
