@@ -22,3 +22,4 @@ MATLAB/Octave, Excel XLL, JavaScript, and Excel Office.js checks passed. The ful
 C# gate is still running without new output; no failure has been reported. Task-specific examples, search, strict lint, Rust packaging, and installed-wheel checks remain green.
 C# builds and all C# tests passed with zero warnings. The full gate has advanced to Go, whose lint reported zero issues.
 Full gate stopped at Ada because the inherited XDG runtime directory is outside the writable sandbox. All preceding gates passed. Rerunning with an ephemeral writable XDG runtime directory, without changing repository checks.
+The sandbox-adjusted full gate is running with the same checks and temporary writable runtime storage; no gate or library behavior was weakened.
