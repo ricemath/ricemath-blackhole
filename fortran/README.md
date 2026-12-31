@@ -222,6 +222,22 @@ Each function below has the three forms of "Use". The units of the arguments are
 - `orbit_sky_offset_north_arcsec(semi_major_axis_arcsec, eccentricity, inclination_rad, node_rad, pericentre_rad, eccentric_anomaly_rad)`: north = r (cos(node) cos u - sin(node) sin u cos i), u = w + f, r = a (1 - e cos E). Units: a and result in arcseconds, angles in radians. Range: a > 0, 0 <= e < 1, 0 <= i <= pi, other angles finite.
 - `orbit_true_anomaly_rad(eccentric_anomaly_rad, eccentricity)`: f = E + 2 atan(b sin E / (1 - b cos E)), b = e / (1 + sqrt(1 - e^2)). Units: radians. Range: E finite, 0 <= e < 1.
 
+### Batch calls
+
+Call these subroutines with one array per input and a caller-provided `out` array.
+All arrays must have the same length; empty arrays are accepted. A length error leaves
+`out` unchanged. An invalid element becomes NaN; valid elements are still evaluated.
+The first invalid element sets `stat` and `errmsg`, as for scalar calls.
+The `_with` calls take optional `settings`; omitting it uses the package settings.
+
+- `call batch_horizon_radius_rg(spin, out, stat, errmsg)`
+- `call batch_isco_radius_rg(spin, out, stat, errmsg)`
+- `call batch_photon_orbit_radius_rg(spin, out, stat, errmsg)`
+- `call batch_isco_efficiency(spin, out, stat, errmsg)`
+- `call batch_orbital_frequency_hz_with(mass_msun, spin, radius_rg, out, settings, stat, errmsg)`
+- `call batch_gw_frequency_hz_with(orbital_period_yr, redshift, out, settings, stat, errmsg)`
+- `call batch_strain_amplitude_face_on_with(chirp_mass_msun, gw_frequency_hz, distance_mpc, out, settings, stat, errmsg)`
+
 <!-- functions:end -->
 
 ## Release notes

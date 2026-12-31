@@ -170,6 +170,50 @@ def render_function(module, short, forms):
     return out
 
 
+def batch_functions():
+    """Read batch signatures directly from the C header."""
+    pattern = r"^int32_t rm_blackhole_(batch_\w+)\((.*?)\);"
+    return [(name, params.split(", ")) for name, params in
+            re.findall(pattern, pw.HEADER.read_text(), re.MULTILINE)]
+
+
+def render_batch(name, params):
+    """Render a C interface and a caller-buffer Fortran batch subroutine."""
+    has_settings = params[0].startswith("const rm_blackhole_settings*")
+    inputs = [p.split()[-1] for p in params if p.startswith("const double*")]
+    decls = [c_decl(p) for p in params]
+    interface = wrap(f"    function c_{name}(", [d[0] for d in decls],
+                     f') bind(c, name="rm_blackhole_{name}") result(st)')
+    interface.append("      import")
+    for param, (_, decl) in zip(params, decls, strict=True):
+        if param == "double* out":
+            decl = "real(c_double), intent(inout) :: out(*)"
+        interface.append("      " + decl)
+    interface += ["      integer(c_int32_t) :: st", f"    end function c_{name}"]
+    args = inputs + ["out"] + (["settings"] if has_settings else []) + ["stat", "errmsg"]
+    body = wrap(f"  subroutine {name}(", args, ")")
+    body += [f"    real(dp), intent(in) :: {a}(:)" for a in inputs]
+    body += ["    real(dp), intent(inout) :: out(:)"]
+    if has_settings:
+        body += ["    type(settings_t), intent(in), optional, target :: settings",
+                 "    integer(c_int64_t), pointer :: b(:)"]
+    body += ["    integer, intent(out), optional :: stat",
+             "    character(len=*), intent(out), optional :: errmsg",
+             "    type(c_detail) :: det", "    integer(c_int32_t) :: st"]
+    lengths = [f"size({a}) /= size({inputs[0]})" for a in inputs[1:] + ["out"]]
+    body += wrap("    if (", [" .or. ".join(lengths)], ") then")
+    body += ['      call fail_text(rmb_bad_argument, "length", &',
+             '        "all input and output arrays must have the same length", stat, errmsg)',
+             "      return", "    end if"]
+    if has_settings:
+        body += ["    b => pick(settings, stat, errmsg)", "    if (.not. associated(b)) return"]
+    call = (["b"] if has_settings else []) + inputs + [f"size({inputs[0]}, kind=c_size_t)",
+                                                      "out", "size(out, kind=c_size_t)", "det"]
+    body += wrap(f"    st = c_{name}(", call, ")")
+    body += ["    call report(st, det, stat, errmsg)", f"  end subroutine {name}", ""]
+    return interface, body
+
+
 def render_functions(found):
     out = [BANNER, "module rmb_functions", "  use, intrinsic :: iso_c_binding", "  use rmb_kinds",
            "  use rmb_core", "  implicit none", "  private", "  public :: measured, uncertain", ""]
@@ -183,6 +227,11 @@ def render_functions(found):
                     interfaces += c_interface(module, short, form, forms[form])
             bodies += render_function(module, short, forms)
             generics.append(base)
+    for name, params in batch_functions():
+        interface, body = render_batch(name, params)
+        interfaces += interface
+        bodies += body
+        out.append(f"  public :: {name}")
     out.append("  interface")
     out += interfaces
     out.append("  end interface")
@@ -249,6 +298,19 @@ def render_readme_block(found):
             if has_s:
                 line += " Takes `settings`."
             out.append(line)
+    out += ["", "### Batch calls", "",
+            "Call these subroutines with one array per input and a caller-provided `out` array.",
+            "All arrays must have the same length; empty arrays are accepted. A length error leaves",
+            "`out` unchanged. An invalid element becomes NaN; valid elements are still evaluated.",
+            "The first invalid element sets `stat` and `errmsg`, as for scalar calls.",
+            "The `_with` calls take optional `settings`; omitting it uses the package settings.", ""]
+    for name, params in batch_functions():
+        inputs = [p.split()[-1] for p in params if p.startswith("const double*")]
+        args = inputs + ["out"]
+        if name.endswith("_with"):
+            args += ["settings"]
+        args += ["stat", "errmsg"]
+        out.append(f"- `call {name}({', '.join(args)})`")
     out += ["", "<!-- functions:end -->"]
     return "\n".join(out)
 
