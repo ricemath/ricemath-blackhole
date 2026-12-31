@@ -81,3 +81,41 @@ test("Given an archive, when installed outside the repository, load() matches re
     rmSync(dir, { recursive: true, force: true });
   }
 });
+
+test("Given a browser module, when load() runs, it fetches adjacent wasm and reports HTTP errors", { timeout: 20000 }, () => {
+  const script = `
+    import assert from "node:assert/strict";
+    import { readFileSync } from "node:fs";
+    import { SourceTextModule, createContext } from "node:vm";
+    const base = new URL("https://example.invalid/index.js");
+    const bytes = readFileSync("wasm/js/blackhole.wasm");
+    let calls = 0;
+    let status = 200;
+    const context = createContext({
+      URL, Response, WebAssembly, TextEncoder, TextDecoder,
+      fetch: async (url) => {
+        calls += 1;
+        assert.equal(url.href, new URL("./blackhole.wasm", base).href);
+        return new Response(bytes, { status });
+      },
+    });
+    const functions = new SourceTextModule(readFileSync("wasm/js/functions.js", "utf8"), { context });
+    const module = new SourceTextModule(readFileSync("wasm/js/index.js", "utf8"), {
+      context,
+      initializeImportMeta: (meta) => { meta.url = base.href; },
+      importModuleDynamically: () => { throw new Error("browser must not import Node fs"); },
+    });
+    await module.link((name) => {
+      assert.equal(name, "./functions.js");
+      return functions;
+    });
+    await module.evaluate();
+    await module.namespace.load();
+    assert.equal(calls, 1);
+    assert.ok(module.namespace.memoryBytes() > 0);
+    status = 404;
+    await assert.rejects(module.namespace.load(), /HTTP 404/);
+    assert.equal(calls, 2);
+  `;
+  run(process.execPath, ["--experimental-vm-modules", "--input-type=module", "-e", script], root);
+});
