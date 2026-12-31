@@ -64,6 +64,10 @@ public final class ConfigCasesTest {
         Check.require(count > 20, "too few cases: " + count);
         // The calls of the page: defaults, file, variables, default settings, YAML, describe.
         Settings d = Settings.defaults();
+        Check.require(d.applyEnv(Map.of("RICEMATH_BLACKHOLE_LIB", "native-library-path")) == 0,
+            "the library path is not a settings key");
+        Check.require(Settings.fromEnv(Map.of("RICEMATH_BLACKHOLE_LIB", "native-library-path")).fingerprint()
+            == d.fingerprint(), "the library path leaves settings unchanged");
         Settings fromEnv = Settings.fromEnv(Map.of("RICEMATH_BLACKHOLE_CONSTANTS__SPEED_OF_LIGHT", "3e8"));
         Check.require(fromEnv.get("constants.speed_of_light").value() == 3e8, "fromEnv");
         Path file = Files.createTempFile("settings", ".yaml");
