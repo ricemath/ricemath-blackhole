@@ -7,3 +7,4 @@ XML documentation builds without warnings. The focused Rust checks and new gate 
 Package validation caught NuGet's normalized trailing slash on the project URL; accepted the equivalent URL. Fixed one documentation lint. mw-test does not support these Rust files, so focused cargo tests provide the executable evidence.
 Focused Clippy now passes, and generated documentation restores the prerequisite bibliography page. C# formatting passed its language lint; final package replay and metadata checks are in progress.
 The package's native library loaded automatically and all nine C# tests passed (each under a second). Metadata and byte-for-byte asset checks passed; rerunning the full new gate part and archive-absence checks before completion.
+Archive-absence checks passed without repository folders. All implementation is written; full tools/gate.sh and the four other platform replays remain for merge tests and CI, as instructed.
