@@ -1,0 +1,488 @@
+{
+  "entries": [
+    {
+      "function": "background_characteristic_strain",
+      "points": 3,
+      "source": "tools/oracle/binary.py -> tests/data/binary.tsv",
+      "largest_relative_difference": 0.0,
+      "limit": 1e-12
+    },
+    {
+      "function": "black_hole_growth_rate_msun_yr",
+      "points": 3,
+      "source": "tools/oracle/winds.py -> tests/data/winds.tsv",
+      "largest_relative_difference": 2.06e-16,
+      "limit": 1e-12
+    },
+    {
+      "function": "bondi_accretion_rate_msun_yr",
+      "points": 24,
+      "source": "tools/oracle/accretion.py -> tests/data/accretion.tsv",
+      "largest_relative_difference": 6.07e-16,
+      "limit": 1e-11
+    },
+    {
+      "function": "bondi_eigenvalue",
+      "points": 9,
+      "source": "tools/oracle/accretion.py -> tests/data/accretion.tsv",
+      "largest_relative_difference": 1.98e-16,
+      "limit": 1e-11
+    },
+    {
+      "function": "bondi_hoyle_lyttleton_rate_msun_yr",
+      "points": 24,
+      "source": "tools/oracle/accretion.py -> tests/data/accretion.tsv",
+      "largest_relative_difference": 4.29e-16,
+      "limit": 1e-11
+    },
+    {
+      "function": "bondi_radius",
+      "points": 3,
+      "source": "tools/oracle/accretion.py -> tests/data/accretion.tsv",
+      "largest_relative_difference": 1.18e-16,
+      "limit": 1e-11
+    },
+    {
+      "function": "capped_bondi_rate_msun_yr",
+      "points": 4,
+      "source": "tools/oracle/winds.py -> tests/data/winds.tsv",
+      "largest_relative_difference": 3.13e-16,
+      "limit": 1e-12
+    },
+    {
+      "function": "chirp_mass_msun",
+      "points": 3,
+      "source": "tools/oracle/binary.py -> tests/data/binary.tsv",
+      "largest_relative_difference": 1.14e-15,
+      "limit": 1e-12
+    },
+    {
+      "function": "debris_energy_spread",
+      "points": 4,
+      "source": "tools/oracle/tde.py -> tests/data/tde.tsv",
+      "largest_relative_difference": 3.62e-16,
+      "limit": 1e-12
+    },
+    {
+      "function": "density_boost_factor",
+      "points": 4,
+      "source": "tools/oracle/winds.py -> tests/data/winds.tsv",
+      "largest_relative_difference": 1.82e-16,
+      "limit": 1e-12
+    },
+    {
+      "function": "disc_viscous_time_yr",
+      "points": 36,
+      "source": "tools/oracle/accretion.py -> tests/data/accretion.tsv",
+      "largest_relative_difference": 3.06e-16,
+      "limit": 1e-11
+    },
+    {
+      "function": "eccentric_anomaly_rad",
+      "points": 9,
+      "source": "tools/oracle/orbit.py -> tests/data/orbit.tsv",
+      "largest_relative_difference": 2.05e-16,
+      "limit": 1e-12
+    },
+    {
+      "function": "eccentricity_enhancement",
+      "points": 3,
+      "source": "tools/oracle/binary.py -> tests/data/binary.tsv",
+      "largest_relative_difference": 3.66e-16,
+      "limit": 1e-12
+    },
+    {
+      "function": "eddington_accretion_rate_msun_yr",
+      "points": 3,
+      "source": "tools/oracle/accretion.py -> tests/data/accretion.tsv",
+      "largest_relative_difference": 2e-16,
+      "limit": 1e-11
+    },
+    {
+      "function": "eddington_luminosity_erg_s",
+      "points": 3,
+      "source": "tools/oracle/accretion.py -> tests/data/accretion.tsv",
+      "largest_relative_difference": 2.02e-16,
+      "limit": 1e-11
+    },
+    {
+      "function": "energy_driven_outflow_speed_km_s",
+      "points": 3,
+      "source": "tools/oracle/winds.py -> tests/data/winds.tsv",
+      "largest_relative_difference": 1.84e-16,
+      "limit": 1e-12
+    },
+    {
+      "function": "energy_driven_shell_speed_km_s",
+      "points": 3,
+      "source": "tools/oracle/winds.py -> tests/data/winds.tsv",
+      "largest_relative_difference": 0.0,
+      "limit": 1e-12
+    },
+    {
+      "function": "fallback_rate_msun_yr",
+      "points": 4,
+      "source": "tools/oracle/tde.py -> tests/data/tde.tsv",
+      "largest_relative_difference": 4.08e-16,
+      "limit": 1e-12
+    },
+    {
+      "function": "fallback_time_yr",
+      "points": 4,
+      "source": "tools/oracle/tde.py -> tests/data/tde.tsv",
+      "largest_relative_difference": 5.05e-16,
+      "limit": 1e-12
+    },
+    {
+      "function": "final_mass_fraction",
+      "points": 6,
+      "source": "tools/oracle/remnant.py -> tests/data/remnant.tsv",
+      "largest_relative_difference": 0.0,
+      "limit": 1e-12
+    },
+    {
+      "function": "final_spin",
+      "points": 4,
+      "source": "tools/oracle/remnant.py -> tests/data/remnant.tsv",
+      "largest_relative_difference": 1.43e-16,
+      "limit": 1e-12
+    },
+    {
+      "function": "final_spin_aligned",
+      "points": 4,
+      "source": "tools/oracle/remnant.py -> tests/data/remnant.tsv",
+      "largest_relative_difference": 3.04e-16,
+      "limit": 1e-12
+    },
+    {
+      "function": "gravitational_radius",
+      "points": 3,
+      "source": "tools/oracle/kerr.py -> tests/data/kerr.tsv",
+      "largest_relative_difference": 1.54e-16,
+      "limit": 1e-12
+    },
+    {
+      "function": "gw_frequency_hz",
+      "points": 3,
+      "source": "tools/oracle/binary.py -> tests/data/binary.tsv",
+      "largest_relative_difference": 0.0,
+      "limit": 1e-12
+    },
+    {
+      "function": "hellings_downs",
+      "points": 4,
+      "source": "tools/oracle/binary.py -> tests/data/binary.tsv",
+      "largest_relative_difference": 4.31e-16,
+      "limit": 1e-12
+    },
+    {
+      "function": "hills_mass_msun",
+      "points": 3,
+      "source": "tools/oracle/tde.py -> tests/data/tde.tsv",
+      "largest_relative_difference": 2.28e-16,
+      "limit": 1e-12
+    },
+    {
+      "function": "horizon_radius_rg",
+      "points": 16,
+      "source": "tools/oracle/kerr.py -> tests/data/kerr.tsv",
+      "largest_relative_difference": 0.0,
+      "limit": 1e-12
+    },
+    {
+      "function": "isco_efficiency",
+      "points": 16,
+      "source": "tools/oracle/kerr.py -> tests/data/kerr.tsv",
+      "largest_relative_difference": 3.78e-15,
+      "limit": 1e-12
+    },
+    {
+      "function": "isco_radius_rg",
+      "points": 16,
+      "source": "tools/oracle/kerr.py -> tests/data/kerr.tsv",
+      "largest_relative_difference": 3.36e-15,
+      "limit": 1e-14
+    },
+    {
+      "function": "merger_time_yr",
+      "points": 11,
+      "source": "tools/oracle/binary.py -> tests/data/binary.tsv",
+      "largest_relative_difference": 1.81e-15,
+      "limit": 1e-12
+    },
+    {
+      "function": "momentum_driven_critical_mass_msun",
+      "points": 3,
+      "source": "tools/oracle/winds.py -> tests/data/winds.tsv",
+      "largest_relative_difference": 1.63e-16,
+      "limit": 1e-12
+    },
+    {
+      "function": "orbit_specific_energy",
+      "points": 64,
+      "source": "tools/oracle/kerr.py -> tests/data/kerr.tsv",
+      "largest_relative_difference": 2.48e-16,
+      "limit": 1e-12
+    },
+    {
+      "function": "orbital_frequency_hz",
+      "points": 192,
+      "source": "tools/oracle/kerr.py -> tests/data/kerr.tsv",
+      "largest_relative_difference": 2.7e-16,
+      "limit": 1e-12
+    },
+    {
+      "function": "orbital_period_yr",
+      "points": 3,
+      "source": "tools/oracle/orbit.py -> tests/data/orbit.tsv",
+      "largest_relative_difference": 0.0,
+      "limit": 1e-12
+    },
+    {
+      "function": "peak_fallback_eddington_ratio",
+      "points": 4,
+      "source": "tools/oracle/tde.py -> tests/data/tde.tsv",
+      "largest_relative_difference": 1.95e-16,
+      "limit": 1e-12
+    },
+    {
+      "function": "peak_fallback_rate_msun_yr",
+      "points": 4,
+      "source": "tools/oracle/tde.py -> tests/data/tde.tsv",
+      "largest_relative_difference": 4.39e-16,
+      "limit": 1e-12
+    },
+    {
+      "function": "penetration_factor",
+      "points": 3,
+      "source": "tools/oracle/tde.py -> tests/data/tde.tsv",
+      "largest_relative_difference": 1.96e-16,
+      "limit": 1e-12
+    },
+    {
+      "function": "photon_orbit_radius_rg",
+      "points": 16,
+      "source": "tools/oracle/kerr.py -> tests/data/kerr.tsv",
+      "largest_relative_difference": 2.07e-16,
+      "limit": 1e-12
+    },
+    {
+      "function": "qnm_frequency_hz",
+      "points": 21,
+      "source": "tools/oracle/remnant.py -> tests/data/remnant.tsv",
+      "largest_relative_difference": 5.3e-16,
+      "limit": 1e-12
+    },
+    {
+      "function": "qnm_quality_factor",
+      "points": 14,
+      "source": "tools/oracle/remnant.py -> tests/data/remnant.tsv",
+      "largest_relative_difference": 2.16e-16,
+      "limit": 1e-12
+    },
+    {
+      "function": "radial_epicyclic_frequency_hz",
+      "points": 64,
+      "source": "tools/oracle/kerr.py -> tests/data/kerr.tsv",
+      "largest_relative_difference": 1.38e-07,
+      "limit": 1e-06
+    },
+    {
+      "function": "radial_velocity_km_s",
+      "points": 3,
+      "source": "tools/oracle/orbit.py -> tests/data/orbit.tsv",
+      "largest_relative_difference": 1.49e-15,
+      "limit": 1e-12
+    },
+    {
+      "function": "recoil_speed_km_s",
+      "points": 4,
+      "source": "tools/oracle/remnant.py -> tests/data/remnant.tsv",
+      "largest_relative_difference": 3.26e-16,
+      "limit": 1e-12
+    },
+    {
+      "function": "relativistic_redshift",
+      "points": 3,
+      "source": "tools/oracle/orbit.py -> tests/data/orbit.tsv",
+      "largest_relative_difference": 0.0,
+      "limit": 1e-12
+    },
+    {
+      "function": "roemer_delay_s",
+      "points": 3,
+      "source": "tools/oracle/orbit.py -> tests/data/orbit.tsv",
+      "largest_relative_difference": 1.33e-16,
+      "limit": 1e-12
+    },
+    {
+      "function": "rotation_limited_accretion_factor",
+      "points": 3,
+      "source": "tools/oracle/winds.py -> tests/data/winds.tsv",
+      "largest_relative_difference": 2.17e-16,
+      "limit": 1e-12
+    },
+    {
+      "function": "schwarzschild_precession_rad",
+      "points": 3,
+      "source": "tools/oracle/orbit.py -> tests/data/orbit.tsv",
+      "largest_relative_difference": 2.19e-16,
+      "limit": 1e-12
+    },
+    {
+      "function": "shapiro_delay_s",
+      "points": 3,
+      "source": "tools/oracle/orbit.py -> tests/data/orbit.tsv",
+      "largest_relative_difference": 5.36e-16,
+      "limit": 1e-12
+    },
+    {
+      "function": "sky_offset_east_arcsec",
+      "points": 3,
+      "source": "tools/oracle/orbit.py -> tests/data/orbit.tsv",
+      "largest_relative_difference": 1.78e-16,
+      "limit": 1e-12
+    },
+    {
+      "function": "sky_offset_north_arcsec",
+      "points": 3,
+      "source": "tools/oracle/orbit.py -> tests/data/orbit.tsv",
+      "largest_relative_difference": 1.82e-15,
+      "limit": 1e-12
+    },
+    {
+      "function": "spin_from_isco_efficiency",
+      "points": 16,
+      "source": "tools/oracle/kerr.py -> tests/data/kerr.tsv",
+      "largest_relative_difference": 1.0,
+      "limit": 12.208113382778548
+    },
+    {
+      "function": "stellar_hardening_time_yr",
+      "points": 3,
+      "source": "tools/oracle/binary.py -> tests/data/binary.tsv",
+      "largest_relative_difference": 0.0,
+      "limit": 1e-12
+    },
+    {
+      "function": "strain_amplitude_face_on",
+      "points": 3,
+      "source": "tools/oracle/binary.py -> tests/data/binary.tsv",
+      "largest_relative_difference": 5.91e-15,
+      "limit": 1e-12
+    },
+    {
+      "function": "super_eddington_end_time_yr",
+      "points": 3,
+      "source": "tools/oracle/tde.py -> tests/data/tde.tsv",
+      "largest_relative_difference": 2.06e-16,
+      "limit": 1e-12
+    },
+    {
+      "function": "thermal_feedback_power_erg_s",
+      "points": 3,
+      "source": "tools/oracle/winds.py -> tests/data/winds.tsv",
+      "largest_relative_difference": 1.46e-16,
+      "limit": 1e-12
+    },
+    {
+      "function": "thin_disc_flux",
+      "points": 108,
+      "source": "tools/oracle/accretion.py -> tests/data/accretion.tsv",
+      "largest_relative_difference": 6.48e-16,
+      "limit": 1e-11
+    },
+    {
+      "function": "thin_disc_temperature",
+      "points": 108,
+      "source": "tools/oracle/accretion.py -> tests/data/accretion.tsv",
+      "largest_relative_difference": 2.11e-16,
+      "limit": 1e-11
+    },
+    {
+      "function": "tidal_radius",
+      "points": 4,
+      "source": "tools/oracle/tde.py -> tests/data/tde.tsv",
+      "largest_relative_difference": 1.35e-16,
+      "limit": 1e-12
+    },
+    {
+      "function": "tidal_radius_rg",
+      "points": 4,
+      "source": "tools/oracle/tde.py -> tests/data/tde.tsv",
+      "largest_relative_difference": 3.47e-16,
+      "limit": 1e-12
+    },
+    {
+      "function": "toomre_q_gas",
+      "points": 3,
+      "source": "tools/oracle/accretion.py -> tests/data/accretion.tsv",
+      "largest_relative_difference": 0.0,
+      "limit": 1e-11
+    },
+    {
+      "function": "true_anomaly_rad",
+      "points": 5,
+      "source": "tools/oracle/orbit.py -> tests/data/orbit.tsv",
+      "largest_relative_difference": 0.0,
+      "limit": 1e-12
+    },
+    {
+      "function": "vertical_epicyclic_frequency_hz",
+      "points": 192,
+      "source": "tools/oracle/kerr.py -> tests/data/kerr.tsv",
+      "largest_relative_difference": 4.45e-16,
+      "limit": 1e-12
+    }
+  ],
+  "gaps": [
+    {
+      "function": "batch_kernel",
+      "reason": "returns the name of the active batch kernel, no number: checked in tests/batch.rs and tests/batch_simd.rs"
+    },
+    {
+      "function": "force_scalar_kernel",
+      "reason": "switches the batch kernel, no number: checked in tests/batch_simd.rs"
+    },
+    {
+      "function": "gw_frequency_hz_batch",
+      "reason": "batch form: compared bit for bit with the scalar fixture rows in tests/batch.rs"
+    },
+    {
+      "function": "horizon_radius_rg_batch",
+      "reason": "batch form: compared bit for bit with the scalar fixture rows in tests/batch.rs"
+    },
+    {
+      "function": "isco_efficiency_batch",
+      "reason": "batch form: compared bit for bit with the scalar fixture rows in tests/batch.rs"
+    },
+    {
+      "function": "isco_radius_rg_batch",
+      "reason": "batch form: compared bit for bit with the scalar fixture rows in tests/batch.rs"
+    },
+    {
+      "function": "linear_from_log10",
+      "reason": "exact conversion with exp10 (libm): checked by round trip and fixed values in tests/config_text.rs"
+    },
+    {
+      "function": "log10_from_linear",
+      "reason": "exact conversion with log10 (libm): checked by round trip and fixed values in tests/config_text.rs"
+    },
+    {
+      "function": "named_set_value",
+      "reason": "reads a shipped calibration field, no computation: compared with fixed values in tests/binary.rs and tests/remnant.rs"
+    },
+    {
+      "function": "orbital_frequency_hz_batch",
+      "reason": "batch form: compared bit for bit with the scalar fixture rows in tests/batch.rs"
+    },
+    {
+      "function": "photon_orbit_radius_rg_batch",
+      "reason": "batch form: compared bit for bit with the scalar fixture rows in tests/batch.rs"
+    },
+    {
+      "function": "strain_amplitude_face_on_batch",
+      "reason": "batch form: compared bit for bit with the scalar fixture rows in tests/batch.rs"
+    }
+  ]
+}

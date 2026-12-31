@@ -10,4 +10,4 @@ batch_kernel	returns the name of the active batch kernel, no number: checked in 
 force_scalar_kernel	switches the batch kernel, no number: checked in tests/batch_simd.rs
 linear_from_log10	exact conversion with exp10 (libm): checked by round trip and fixed values in tests/config_text.rs
 log10_from_linear	exact conversion with log10 (libm): checked by round trip and fixed values in tests/config_text.rs
-named_set_value	reads a shipped calibration field, no computation: compared with the table spec/calibrations in tests/binary.rs and tests/remnant.rs
+named_set_value	reads a shipped calibration field, no computation: compared with fixed values in tests/binary.rs and tests/remnant.rs

@@ -2,7 +2,7 @@
 //! `tools/validation_report.py` runs the fixture tests with the variable and reads these lines.
 
 /// One line for a checked point: function, relative difference, limit of the test.
-pub fn note(function: &str, got: f64, want: f64, limit: f64) {
+pub(crate) fn note(function: &str, got: f64, want: f64, limit: f64) {
     if std::env::var_os("RICEMATH_VALIDATION_PRINT").is_none() {
         return;
     }

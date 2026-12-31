@@ -1,7 +1,8 @@
 """Write or check docs/validation-report.json and docs/validation-report.md.
 
 One entry for each public function that has test data from an independent source: the number of
-points, the source of the expected values, the largest relative difference and the limit of the test.
+points, the source of the expected values, the largest relative difference and the limit of the
+test.
 A public function with no such data is a line of docs/validation-gaps.tsv (function, tab, reason).
 
 Run: python3 -I tools/validation_report.py --write | --check
@@ -134,7 +135,7 @@ def uncovered() -> list[str]:
 
 def main() -> None:
     """Run the tool."""
-    mode = sys.argv[1] if len(sys.argv) == 2 else ""  # noqa: PLR2004
+    mode = sys.argv[1] if len(sys.argv) == 2 else ""
     if mode not in ("--write", "--check"):
         sys.exit("usage: validation_report.py --write | --check")
     missing = uncovered()

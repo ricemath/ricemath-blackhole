@@ -134,7 +134,7 @@ fn fixtures_agree_with_the_oracle() {
             1e-9
         };
         // Close to the ISCO the radial epicyclic frequency loses digits under the root.
-        let tol = match c[0] {
+        let tol: f64 = match c[0] {
             "isco_radius_rg" => 1e-14,
             "radial_epicyclic_frequency_hz" if x[1] >= 0.99 => 1e-6,
             "radial_epicyclic_frequency_hz" => 1e-9,

@@ -338,3 +338,5 @@ The Go package has one function for each function on this page, in PascalCase, w
 Copyright (c) 2026 Kevin J. Rice. Licensed under the [MIT licence](https://github.com/ricemath/ricemath-blackhole/blob/main/LICENSE-MIT) or the [Apache Licence 2.0](https://github.com/ricemath/ricemath-blackhole/blob/main/LICENSE-APACHE), at your option.
 
 <!-- user-page -->
+
+The [validation report](../validation-report.md) shows, for each function, the source of the expected values, the number of points, the largest difference and the limit of the test.
