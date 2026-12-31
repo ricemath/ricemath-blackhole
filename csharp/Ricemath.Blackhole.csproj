@@ -11,9 +11,21 @@
     <RestoreSources></RestoreSources>
     <UseAppHost>false</UseAppHost>
     <Version>0.1.0</Version>
-    <IsPackable>false</IsPackable>
+    <IsPackable>true</IsPackable>
+    <PackageId>RiceMath.Blackhole</PackageId>
+    <Description>Formulas of black hole theory with cited, settable constants and uncertainty.</Description>
+    <Authors>Kevin J. Rice</Authors>
+    <PackageProjectUrl>https://ricemath.com</PackageProjectUrl>
+    <PackageLicenseExpression>MIT OR Apache-2.0</PackageLicenseExpression>
+    <RepositoryUrl>https://github.com/ricemath/ricemath-blackhole</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageTags>astronomy;astrophysics;black-hole;kerr;gravitational-waves</PackageTags>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
   </PropertyGroup>
   <ItemGroup>
+    <None Include="README.md" Pack="true" PackagePath="/" />
+    <None Include="$(NativeDir)/**/*" Pack="true" PackagePath="runtimes/%(RecursiveDir)%(Filename)%(Extension)" Condition="'$(NativeDir)' != ''" />
     <Compile Include="src/**/*.cs;generated/**/*.cs" />
   </ItemGroup>
 </Project>

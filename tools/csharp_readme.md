@@ -11,15 +11,19 @@ call that gives the gradient.
 
 ## Install
 
-The assembly is built from the source folder. It is not in a package registry. You need the .NET SDK 10 and
-Rust.
+Add the package to a .NET 10 project:
 
-1. Build the C library: `cargo build --release -p ricemath-blackhole-capi`.
-2. Build the assembly: `dotnet build csharp/Ricemath.Blackhole.csproj -c Release`.
-3. In your project, add `<ProjectReference Include="csharp/Ricemath.Blackhole.csproj" />`.
-4. Make the C library visible at run time: set the variable `RMB_CAPI_LIBRARY` to the full path of
-   `libricemath_blackhole_capi.so` (`.dylib` on macOS, `ricemath_blackhole_capi.dll` on Windows), or copy the
-   file next to your program.
+```sh
+dotnet add package RiceMath.Blackhole
+```
+
+The package includes the native library for Linux x64 (`linux-x64`), Linux ARM64 (`linux-arm64`),
+macOS x64 (`osx-x64`), macOS ARM64 (`osx-arm64`) and Windows x64 (`win-x64`).
+.NET loads the native library automatically; no library variable or separate C installation is needed.
+The namespace and assembly name are `Ricemath.Blackhole`.
+
+To build from source, build the C library and run `bash csharp/pack.sh`. The package is written to
+`target/csharp/pkg`. A source project reference can use `RMB_CAPI_LIBRARY` to name a native library.
 
 ## Example
 
