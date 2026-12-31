@@ -3,7 +3,7 @@
 // The tests call the exports as a C caller does.
 #![expect(
     unsafe_code,
-    reason = "the tests must call unsafe C exports with caller-owned buffers"
+    reason = "the tests must call unsafe C exports to verify the raw-pointer boundary with caller-owned buffers"
 )]
 
 #[macro_use]
