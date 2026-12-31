@@ -296,6 +296,37 @@ impl<'a> YamlScan<'a> {
         Ok(())
     }
 
+    fn level(
+        &mut self,
+        indent: usize,
+        line_no: u32,
+        whole: (u32, u32),
+    ) -> Result<bool, ConfigError> {
+        let level2 = match self.indent1 {
+            None => {
+                self.indent1 = Some(indent);
+                false
+            }
+            Some(i1) if indent == i1 => false,
+            Some(i1) if indent < i1 => return Err(err(ConfigErrorKind::BadSyntax, line_no, whole)),
+            Some(_) => match self.indent2 {
+                _ if self.open.is_none() => {
+                    return Err(err(ConfigErrorKind::BadSyntax, line_no, whole));
+                }
+                None => {
+                    self.indent2 = Some(indent);
+                    true
+                }
+                Some(i2) if indent == i2 => true,
+                Some(i2) if indent > i2 => {
+                    return Err(err(ConfigErrorKind::TooDeep, line_no, whole));
+                }
+                Some(_) => return Err(err(ConfigErrorKind::BadSyntax, line_no, whole)),
+            },
+        };
+        Ok(level2)
+    }
+
     fn line(
         &mut self,
         text: &'a str,
@@ -328,28 +359,7 @@ impl<'a> YamlScan<'a> {
         if rest.starts_with('\t') {
             return Err(err(ConfigErrorKind::BadSyntax, line_no, whole));
         }
-        let level2 = match self.indent1 {
-            None => {
-                self.indent1 = Some(indent);
-                false
-            }
-            Some(i1) if indent == i1 => false,
-            Some(i1) if indent < i1 => return Err(err(ConfigErrorKind::BadSyntax, line_no, whole)),
-            Some(_) => match self.indent2 {
-                _ if self.open.is_none() => {
-                    return Err(err(ConfigErrorKind::BadSyntax, line_no, whole));
-                }
-                None => {
-                    self.indent2 = Some(indent);
-                    true
-                }
-                Some(i2) if indent == i2 => true,
-                Some(i2) if indent > i2 => {
-                    return Err(err(ConfigErrorKind::TooDeep, line_no, whole));
-                }
-                Some(_) => return Err(err(ConfigErrorKind::BadSyntax, line_no, whole)),
-            },
-        };
+        let level2 = self.level(indent, line_no, whole)?;
         let (key, vtext) = yaml_pair(text, content, line_no, whole)?;
         if !level2 {
             self.indent2 = None;
