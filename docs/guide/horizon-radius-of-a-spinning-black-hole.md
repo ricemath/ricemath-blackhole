@@ -42,6 +42,7 @@ The output is the same text.
 
 ## Pitfalls
 
+- The `_f32` form rounds to `f32`. Use the plain call to keep `f64` precision.
 - The result is in `G M / c^2`, not in metres. Multiply by `kerr::gravitational_radius` to get metres.
 - Spin 1 and spin -1 are valid. The result is 1 rg there, and the slope in spin is infinite (spec/functions/horizon_radius_rg.yaml).
 - The spin is the dimensionless `a / M`, not an angular momentum.

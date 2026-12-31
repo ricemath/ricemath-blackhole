@@ -47,6 +47,7 @@ The output is the same text.
 
 ## Pitfalls
 
+- The `_f32` form rounds to `f32`. Use the plain call to keep `f64` precision.
 - A negative spin is a retrograde orbit. The radius is then larger than 6 rg.
 - The efficiency does not count photons that the hole captures (spec/functions/isco_efficiency.yaml).
 - The slope in spin is infinite at spin 1.

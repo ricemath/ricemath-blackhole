@@ -42,6 +42,7 @@ The output is the same text.
 
 ## Pitfalls
 
+- The `_f32` form rounds to `f32`. Use the plain call to keep `f64` precision.
 - The mass is in solar masses, not in kilograms.
 - The result uses the settings `constants.solar_mass_parameter` and `constants.speed_of_light`. `kerr::gravitational_radius_with` takes other settings.
 - The result is `f64`. Do not store it as `f32`: a radius of 1e4 m loses digits.

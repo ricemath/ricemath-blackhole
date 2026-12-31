@@ -44,6 +44,7 @@ The output is the same text.
 
 ## Pitfalls
 
+- The `_f32` form rounds to `f32`. Use the plain call to keep `f64` precision.
 - The order of the masses does not change the result.
 - The masses are in the frame of the source. For a detector frame, multiply by `1 + z` yourself.
 - The chirp mass is smaller than the total mass: 21.24 against 50.

@@ -43,6 +43,7 @@ The output is the same text.
 
 ## Pitfalls
 
+- The `_f32` form rounds to `f32`. Use the plain call to keep `f64` precision.
 - The result is in erg/s. For watts, divide by 1e7.
 - The result depends on the setting `electron_mean_molecular_weight`.
 - The result is proportional to the mass: 10 times the mass gives 10 times the luminosity.
