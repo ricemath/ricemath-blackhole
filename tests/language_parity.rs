@@ -1,9 +1,9 @@
 //! Gap lists must shrink independently so language tasks can merge.
 
+use core::sync::atomic::{AtomicUsize, Ordering};
 use std::fs;
 use std::path::{Path, PathBuf};
 use std::process::{Command, Output};
-use std::sync::atomic::{AtomicUsize, Ordering};
 
 const HEAD: &str =
     "# Functions of the C header that this language does not have yet. Write them; add no line.\n";
