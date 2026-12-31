@@ -7,3 +7,4 @@ The catalog generator ran successfully after parser narrowing; regenerated examp
 Generator and --write checks passed; catalog copies remain identical. Gate has passed crate-package tests, strict lint, Clippy, and the catalog packaging test.
 Regeneration preserved catalog contents; final Pyright and strict Ruff are clean. Full gate has passed Rust tests and doctests and reached no_std builds.
 Full gate continues through Python package tests; no failure reported. All five original static-analysis findings are resolved.
+Gate Python suite passed all 35 tests and reported 100% type completeness; WebAssembly replay passed 906 rows. Remaining language-package gate checks are running.
