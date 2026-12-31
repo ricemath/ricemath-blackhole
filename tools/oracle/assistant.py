@@ -335,7 +335,10 @@ DESCRIPTIONS = (
     ),
     (
         "hills_mass_msun",
-        "Largest black hole mass that disrupts a star before swallowing it in this Newtonian estimate",
+        (
+            "Largest black hole mass that disrupts a star before swallowing it "
+            "in this Newtonian estimate"
+        ),
         "stellar disruption swallowing mass limit;Hills critical mass",
         "M_sun",
     ),
