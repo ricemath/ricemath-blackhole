@@ -1,0 +1,1 @@
+- Remove 58 lint exceptions without changing public APIs or numerical formulas; keep reductions in the task baseline part.

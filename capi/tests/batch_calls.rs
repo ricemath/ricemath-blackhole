@@ -1,37 +1,36 @@
 //! The batch exports give the bits of the plain calls; a length error leaves the outputs unchanged;
 //! four threads with their own settings blocks get the result of one thread.
-#![expect(unsafe_code, reason = "test and example code: the lint is normal here")]
+#![expect(
+    unsafe_code,
+    reason = "the tests must call unsafe C exports with caller-owned buffers"
+)]
 #![expect(
     clippy::borrow_as_ptr,
-    reason = "test and example code: the lint is normal here"
+    reason = "C exports receive pointers to live local inputs and output values"
 )]
 #![expect(
     clippy::cast_precision_loss,
-    reason = "test and example code: the lint is normal here"
+    reason = "fixture enumeration converts bounded row numbers to floating-point inputs"
 )]
 #![expect(
     clippy::items_after_statements,
-    reason = "test and example code: the lint is normal here"
+    reason = "the local helper belongs to the test that uses it"
 )]
 #![expect(
     clippy::multiple_unsafe_ops_per_block,
-    reason = "test and example code: the lint is normal here"
-)]
-#![expect(
-    clippy::std_instead_of_core,
-    reason = "test and example code: the lint is normal here"
+    reason = "each grouped C call uses the same live settings block and output buffers"
 )]
 #![expect(
     clippy::too_many_lines,
-    reason = "test and example code: the lint is normal here"
+    reason = "the replay groups each exported form with its input and status assertions"
 )]
 #![expect(
     clippy::undocumented_unsafe_blocks,
-    reason = "test and example code: the lint is normal here"
+    reason = "the grouped assertions use live caller-owned buffers described by the enclosing test"
 )]
 
+use core::ptr::{null, null_mut};
 use ricemath_blackhole_capi::*;
-use std::ptr::{null, null_mut};
 
 struct Block(Vec<u128>);
 
