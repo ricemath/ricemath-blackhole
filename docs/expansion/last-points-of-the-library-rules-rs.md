@@ -17,7 +17,9 @@ The offline Ada build uses GPRbuild and the installed AUnit project, with the
 same compiler warnings, reference tests, header coverage and example comparison.
 It does not resolve an Alire index during the gate. The Alire manifest retains
 its package dependency. `tests/ada_page.rs` checks that compiler failure stops
-the build and that a failure of the AUnit runner reaches the caller.
+the build and that a failure of the AUnit runner reaches the caller. Its
+`installed_aunit_replays_reference_cases` test also builds and runs the real
+Ada test project with the installed AUnit library.
 
 No formula, constant, calibration, Petri net or public API is changed. Full gate
 execution belongs to the merge tests; this task uses focused tests.

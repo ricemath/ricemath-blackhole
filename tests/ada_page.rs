@@ -102,7 +102,7 @@ fn each_header_function_is_listed_or_has_a_reason() {
     assert!(count > 100);
 }
 
-/// Run the offline build with tools that expose whether it reaches the AUnit runner.
+/// Run the offline build with tools that expose whether it reaches the `AUnit` runner.
 #[cfg(unix)]
 fn offline_build_status(build_fails: bool) -> std::process::Output {
     use std::os::unix::fs::PermissionsExt;
