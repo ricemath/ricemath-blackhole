@@ -26,10 +26,6 @@
 //! constant of the settings.
 
 #![expect(
-    clippy::many_single_char_names,
-    reason = "formulas keep the one-letter names of their papers"
-)]
-#![expect(
     clippy::similar_names,
     reason = "formulas keep the names of their papers"
 )]

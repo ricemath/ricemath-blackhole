@@ -10,10 +10,6 @@
 //! Functions that use no setting have `name`, `name_u` and `name_propagate` (no `settings` argument).
 
 #![expect(
-    clippy::many_single_char_names,
-    reason = "formulas keep the one-letter names of their papers"
-)]
-#![expect(
     clippy::missing_errors_doc,
     reason = "the errors of each function are in the shared error table of the module docs"
 )]

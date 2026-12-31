@@ -6,10 +6,6 @@
     reason = "test and example code: the lint is normal here"
 )]
 #![expect(
-    clippy::many_single_char_names,
-    reason = "test and example code: the lint is normal here"
-)]
-#![expect(
     clippy::cast_precision_loss,
     reason = "test and example code: the lint is normal here"
 )]
