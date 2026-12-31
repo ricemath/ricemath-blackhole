@@ -113,25 +113,25 @@ macro_rules! call_cu {
     (settings, $cu:ident, $sp:ident, $x:ident, $o:ident, $d:ident, ($($a:ident),+)) => {{
         let mut it = $x.iter().copied();
         // SAFETY: the pointers are valid locals of the test.
-        { $cu($sp, $({ let $a = it.next().expect("fixture data and reference calls are valid"); $a },)+ $o, $d) }
+        { c_call!($cu($sp, $({ let $a = it.next().expect("fixture data and reference calls are valid"); $a },)+ $o, $d)) }
     }};
     (nosettings, $cu:ident, $sp:ident, $x:ident, $o:ident, $d:ident, ($($a:ident),+)) => {{
         let _ = $sp;
         let mut it = $x.iter().copied();
         // SAFETY: the pointers are valid locals of the test.
-        { $cu($({ let $a = it.next().expect("fixture data and reference calls are valid"); $a },)+ $o, $d) }
+        { c_call!($cu($({ let $a = it.next().expect("fixture data and reference calls are valid"); $a },)+ $o, $d)) }
     }};
 }
 
 macro_rules! call_cp {
     (settings, $cp:ident, $sp:ident, $v:ident, $sd:ident, $c:ident, $g:ident, $o:ident, $d:ident) => {
         // SAFETY: the pointers are valid locals of the test.
-        { $cp($sp, $v.as_ptr(), $sd.as_ptr(), $c, $g, $o, $d) }
+        { c_call!($cp($sp, $v.as_ptr(), $sd.as_ptr(), $c, $g, $o, $d)) }
     };
     (nosettings, $cp:ident, $sp:ident, $v:ident, $sd:ident, $c:ident, $g:ident, $o:ident, $d:ident) => {{
         let _ = $sp;
         // SAFETY: the pointers are valid locals of the test.
-        { $cp($v.as_ptr(), $sd.as_ptr(), $c, $g, $o, $d) }
+        { c_call!($cp($v.as_ptr(), $sd.as_ptr(), $c, $g, $o, $d)) }
     }};
 }
 
@@ -143,12 +143,20 @@ fn arrays<const N: usize>(v: &[f64], sd: &[f64], c: Option<&[f64]>) -> Arrays<N>
         let mut r = [[0.0; N]; N];
         for (i, row) in r.iter_mut().enumerate() {
             for (j, e) in row.iter_mut().enumerate() {
-                *e = c[i * N + j];
+                *e = *c
+                    .get(i * N + j)
+                    .expect("the correlation matrix has N squared entries");
             }
         }
         r
     });
-    (v.try_into().expect("fixture data and reference calls are valid"), sd.try_into().expect("fixture data and reference calls are valid"), m)
+    (
+        v.try_into()
+            .expect("fixture data and reference calls are valid"),
+        sd.try_into()
+            .expect("fixture data and reference calls are valid"),
+        m,
+    )
 }
 
 macro_rules! entries {
@@ -264,7 +272,8 @@ fn text(p: *const u8, len: usize) -> String {
         return String::new();
     }
     // SAFETY: the detail and the warning give static texts of this length.
-    String::from_utf8({ c_call!(core::slice::from_raw_parts(p, len)) }.to_vec()).expect("fixture data and reference calls are valid")
+    String::from_utf8({ c_call!(core::slice::from_raw_parts(p, len)) }.to_vec())
+        .expect("fixture data and reference calls are valid")
 }
 
 /// Runs a C call with sentinel outputs. After an error the outputs must be unchanged.
@@ -309,7 +318,9 @@ fn measured(x: &[f64], sd: &[f64]) -> (Vec<Measured<f64>>, Vec<RmBlackholeMeasur
     let r = x
         .iter()
         .zip(sd)
-        .map(|(&value, &std_dev)| Measured::new(value, std_dev).expect("fixture data and reference calls are valid"))
+        .map(|(&value, &std_dev)| {
+            Measured::new(value, std_dev).expect("fixture data and reference calls are valid")
+        })
         .collect();
     let c = x
         .iter()
@@ -333,7 +344,10 @@ fn correlation(n: usize) -> Vec<f64> {
 /// The rows of a reference file: function name and the inputs (`default_n` columns without a header line).
 fn rows_n(data: &str, default_n: usize) -> Vec<(String, Vec<f64>)> {
     let mut lines = data.lines();
-    let first = data.lines().next().expect("fixture data and reference calls are valid");
+    let first = data
+        .lines()
+        .next()
+        .expect("fixture data and reference calls are valid");
     let n_in = if first.starts_with("function\t") {
         lines.next();
         first.split('\t').filter(|h| h.starts_with("in")).count()
@@ -344,9 +358,13 @@ fn rows_n(data: &str, default_n: usize) -> Vec<(String, Vec<f64>)> {
         .map(|l| {
             let mut c = l.split('\t');
             let name = c.next().expect("a fixture row has a name");
-            let x = c.take(n_in)
+            let x = c
+                .take(n_in)
                 .filter(|t| !t.is_empty())
-                .map(|t| t.parse::<f64>().expect("fixture data and reference calls are valid"))
+                .map(|t| {
+                    t.parse::<f64>()
+                        .expect("fixture data and reference calls are valid")
+                })
                 .collect();
             (name.to_string(), x)
         })
@@ -394,12 +412,36 @@ fn the_table_equals_the_public_forms_of_the_crate() {
             .filter(|w| !w.is_empty())
             .collect();
         for w in words.windows(2) {
-            let named = matches!(w[0], "fn" | "u" | "propagate");
-            if named && (w[1].ends_with("_u") || w[1].ends_with("_propagate")) && w[1] != "_u" {
-                crate_forms.insert(format!("{module}::{}", w[1]));
+            let named = matches!(
+                *w.get(0).expect("the fixture has each required input"),
+                "fn" | "u" | "propagate"
+            );
+            if named
+                && (*w
+                    .get(1)
+                    .expect("the fixture has each required input")
+                    .ends_with("_u")
+                    || *w
+                        .get(1)
+                        .expect("the fixture has each required input")
+                        .ends_with("_propagate"))
+                && *w.get(1).expect("the fixture has each required input") != "_u"
+            {
+                crate_forms.insert(format!(
+                    "{module}::{}",
+                    *w.get(1).expect("the fixture has each required input")
+                ));
             }
-            if w[0] == "fn" && w[1].ends_with("_budget") {
-                budget.push(format!("{module}::{}", w[1]));
+            if *w.get(0).expect("the fixture has each required input") == "fn"
+                && *w
+                    .get(1)
+                    .expect("the fixture has each required input")
+                    .ends_with("_budget")
+            {
+                budget.push(format!(
+                    "{module}::{}",
+                    *w.get(1).expect("the fixture has each required input")
+                ));
             }
         }
     }
@@ -441,7 +483,12 @@ fn the_table_equals_the_public_forms_of_the_crate() {
         .lines()
         .filter(|l| l.starts_with("int32_t rm_blackhole_"))
         .filter(|l| {
-            let name = l["int32_t ".len()..].split('(').next().expect("fixture data and reference calls are valid");
+            let name = l
+                .strip_prefix("int32_t ")
+                .expect("the header line has its prefix")
+                .split('(')
+                .next()
+                .expect("fixture data and reference calls are valid");
             name.ends_with("_u") || name.ends_with("_propagate")
         })
         .count();
@@ -522,7 +569,9 @@ fn each_form_has_the_value_of_the_plain_call_at_a_valid_input() {
         assert_eq!(c.status, 0, "{}", f.name);
         assert_eq!(
             c.value,
-            (f.rust_plain)(&s, x).expect("fixture data and reference calls are valid").to_bits(),
+            (f.rust_plain)(&s, x)
+                .expect("fixture data and reference calls are valid")
+                .to_bits(),
             "{}",
             f.name
         );
@@ -546,7 +595,10 @@ fn a_warning_is_a_field_of_the_result() {
         c.warning,
         Some((RM_BLACKHOLE_WARNING_NEAR_LIMIT, "spin".to_string()))
     );
-    let rust = kerr::isco_radius_rg_u(Measured::new(0.999, 0.01).expect("fixture data and reference calls are valid")).expect("fixture data and reference calls are valid");
+    let rust = kerr::isco_radius_rg_u(
+        Measured::new(0.999, 0.01).expect("fixture data and reference calls are valid"),
+    )
+    .expect("fixture data and reference calls are valid");
     assert_eq!(c.value, rust.value.to_bits());
     assert_eq!(c.std_dev, rust.std_dev.to_bits());
     // outside_calibration: an eccentricity above the range of the fit.
@@ -572,7 +624,8 @@ fn a_warning_is_a_field_of_the_result() {
             "eccentricity".to_string()
         ))
     );
-    let plain = binary::merger_time_yr(1e8, 1e8, 0.01, 0.999_995).expect("fixture data and reference calls are valid");
+    let plain = binary::merger_time_yr(1e8, 1e8, 0.01, 0.999_995)
+        .expect("fixture data and reference calls are valid");
     assert_eq!(c.value, plain.to_bits());
     // No warning inside the range.
     let (c, _) = run_c(0, |_, o, d| {
@@ -588,7 +641,9 @@ fn an_output_that_is_not_available_has_its_status_and_reason() {
     let sp = block.ptr().cast_const();
     // The derivative of the horizon radius at spin 1 is not finite; with a standard deviation above 0 the
     // output is not available.
-    let rust = kerr::horizon_radius_rg_u(Measured::new(1.0, 0.01).expect("fixture data and reference calls are valid"));
+    let rust = kerr::horizon_radius_rg_u(
+        Measured::new(1.0, 0.01).expect("fixture data and reference calls are valid"),
+    );
     let Err(UncertainError::Unavailable(u)) = rust else {
         panic!("expected Unavailable, got {rust:?}");
     };
@@ -611,7 +666,14 @@ fn an_output_that_is_not_available_has_its_status_and_reason() {
         let (v, sd) = ([1.0], [0.01]);
         // SAFETY: valid locals.
         {
-            c_call!(rm_blackhole_kerr_horizon_radius_rg_propagate(v.as_ptr(), sd.as_ptr(), null(), g, o, d))
+            c_call!(rm_blackhole_kerr_horizon_radius_rg_propagate(
+                v.as_ptr(),
+                sd.as_ptr(),
+                null(),
+                g,
+                o,
+                d
+            ))
         }
     });
     assert_eq!(c.status, RM_BLACKHOLE_UNCERTAIN_UNAVAILABLE);
@@ -621,7 +683,14 @@ fn an_output_that_is_not_available_has_its_status_and_reason() {
         let (v, sd) = ([1.0], [0.0]);
         // SAFETY: valid locals.
         {
-            c_call!(rm_blackhole_kerr_horizon_radius_rg_propagate(v.as_ptr(), sd.as_ptr(), null(), g, o, d))
+            c_call!(rm_blackhole_kerr_horizon_radius_rg_propagate(
+                v.as_ptr(),
+                sd.as_ptr(),
+                null(),
+                g,
+                o,
+                d
+            ))
         }
     });
     assert_eq!(c.status, 0);
@@ -771,7 +840,12 @@ fn bad_standard_deviations_correlations_and_pointers_have_statuses() {
         );
     }
     assert_eq!(out, sentinel());
-    assert_eq!(g[0].to_bits(), SENTINEL.to_bits());
+    assert_eq!(
+        *g.get(0)
+            .expect("the fixture has each required input")
+            .to_bits(),
+        SENTINEL.to_bits()
+    );
 }
 
 #[test]
@@ -793,12 +867,23 @@ fn the_mode_forms_replay_with_the_bits_of_the_rust_calls() {
         for sd in [vec![0.0; x.len()], some] {
             let (rm, cm) = measured(&x, &sd);
             let (rust, c) = if name == "qnm_frequency_hz" {
-                let rust = remnant::qnm_frequency_hz_u(&s, &mode, rm[0], rm[1]);
+                let rust = remnant::qnm_frequency_hz_u(
+                    &s,
+                    &mode,
+                    *rm.get(0).expect("the fixture has each required input"),
+                    *rm.get(1).expect("the fixture has each required input"),
+                );
                 let p = remnant::qnm_frequency_hz_propagate(
                     &s,
                     &mode,
-                    &[x[0], x[1]],
-                    &[sd[0], sd[1]],
+                    &[
+                        *x.get(0).expect("the fixture has each required input"),
+                        *x.get(1).expect("the fixture has each required input"),
+                    ],
+                    &[
+                        *sd.get(0).expect("the fixture has each required input"),
+                        *sd.get(1).expect("the fixture has each required input"),
+                    ],
                     None,
                 )
                 .map(|p| (p.output, p.gradient.to_vec()));
@@ -808,8 +893,8 @@ fn the_mode_forms_replay_with_the_bits_of_the_rust_calls() {
                         sp,
                         k.as_ptr(),
                         k.len(),
-                        cm[0],
-                        cm[1],
+                        *cm.get(0).expect("the fixture has each required input"),
+                        *cm.get(1).expect("the fixture has each required input"),
                         o,
                         d,
                     ))
@@ -830,12 +915,26 @@ fn the_mode_forms_replay_with_the_bits_of_the_rust_calls() {
                 });
                 ((rust, p), (cu.0, cp.0))
             } else {
-                let rust = remnant::qnm_quality_factor_u(&mode, rm[0]);
-                let p = remnant::qnm_quality_factor_propagate(&mode, &[x[0]], &[sd[0]], None)
-                    .map(|p| (p.output, p.gradient.to_vec()));
+                let rust = remnant::qnm_quality_factor_u(
+                    &mode,
+                    *rm.get(0).expect("the fixture has each required input"),
+                );
+                let p = remnant::qnm_quality_factor_propagate(
+                    &mode,
+                    &[*x.get(0).expect("the fixture has each required input")],
+                    &[*sd.get(0).expect("the fixture has each required input")],
+                    None,
+                )
+                .map(|p| (p.output, p.gradient.to_vec()));
                 // SAFETY: valid key and locals.
                 let cu = run_c(0, |_, o, d| {
-                    c_call!(rm_blackhole_remnant_qnm_quality_factor_u(k.as_ptr(), k.len(), cm[0], o, d))
+                    c_call!(rm_blackhole_remnant_qnm_quality_factor_u(
+                        k.as_ptr(),
+                        k.len(),
+                        *cm.get(0).expect("the fixture has each required input"),
+                        o,
+                        d
+                    ))
                 });
                 // SAFETY: valid key and locals.
                 let cp = run_c(1, |g, o, d| {

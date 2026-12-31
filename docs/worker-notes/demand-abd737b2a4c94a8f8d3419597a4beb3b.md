@@ -3,3 +3,4 @@ I will clear avoidable exceptions in whole files and keep precise reasons for ne
 I will preserve public names, signatures, and result bits and update only task-scoped files.
 I will run focused checks through the available test runner; the full gate is reserved for merge tests.
 The baseline has 104 remaining exceptions; I extended the existing regression to the two largest remaining C replay files and will run it before changing them.
+The first focused runner invocation rejected duplicate offline flags; the corrected invocation uses its configured flags. Both replay files now use the C-call helper, and Clippy will identify the remaining local repairs.

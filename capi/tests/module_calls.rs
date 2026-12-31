@@ -36,9 +36,9 @@ macro_rules! plain {
         Entry {
             name: stringify!($f),
             n: [$($i),+].len(),
-            rust_plain: |x| $m::$f($(x[$i]),+),
+            rust_plain: |x| $m::$f($(*x.get($i).expect("the fixture has each required input")),+),
             // SAFETY: the pointers are valid locals of the test.
-            c_plain: |x, out, d| { $c($(x[$i],)+ out, d) },
+            c_plain: |x, out, d| { c_call!($c($(*x.get($i).expect("the fixture has each required input"),)+ out, d)) },
             with: None,
         }
     };
@@ -49,458 +49,458 @@ macro_rules! both {
         Entry {
             name: stringify!($f),
             n: [$($i),+].len(),
-            rust_plain: |x| $m::$f($(x[$i]),+),
+            rust_plain: |x| $m::$f($(*x.get($i).expect("the fixture has each required input")),+),
             // SAFETY: the pointers are valid locals of the test.
-            c_plain: |x, out, d| { $c($(x[$i],)+ out, d) },
+            c_plain: |x, out, d| { c_call!($c($(*x.get($i).expect("the fixture has each required input"),)+ out, d)) },
             with: Some((
-                |s, x| $m::$fw(s, $(x[$i]),+),
+                |s, x| $m::$fw(s, $(*x.get($i).expect("the fixture has each required input")),+),
                 // SAFETY: the pointers are valid locals of the test.
-                |s, x, out, d| { $cw(s, $(x[$i],)+ out, d) },
+                |s, x, out, d| { c_call!($cw(s, $(*x.get($i).expect("the fixture has each required input"),)+ out, d)) },
             )),
         }
     };
 }
 
 const TABLE: &[Entry] = &[
-        both!(
-            kerr,
-            gravitational_radius,
-            gravitational_radius_with,
-            rm_blackhole_kerr_gravitational_radius,
-            rm_blackhole_kerr_gravitational_radius_with,
-            (0)
-        ),
-        plain!(
-            kerr,
-            horizon_radius_rg,
-            rm_blackhole_kerr_horizon_radius_rg,
-            (0)
-        ),
-        plain!(kerr, isco_radius_rg, rm_blackhole_kerr_isco_radius_rg, (0)),
-        plain!(
-            kerr,
-            photon_orbit_radius_rg,
-            rm_blackhole_kerr_photon_orbit_radius_rg,
-            (0)
-        ),
-        plain!(
-            kerr,
-            orbit_specific_energy,
-            rm_blackhole_kerr_orbit_specific_energy,
-            (0, 1)
-        ),
-        plain!(
-            kerr,
-            isco_efficiency,
-            rm_blackhole_kerr_isco_efficiency,
-            (0)
-        ),
-        both!(
-            kerr,
-            orbital_frequency_hz,
-            orbital_frequency_hz_with,
-            rm_blackhole_kerr_orbital_frequency_hz,
-            rm_blackhole_kerr_orbital_frequency_hz_with,
-            (0, 1, 2)
-        ),
-        both!(
-            kerr,
-            radial_epicyclic_frequency_hz,
-            radial_epicyclic_frequency_hz_with,
-            rm_blackhole_kerr_radial_epicyclic_frequency_hz,
-            rm_blackhole_kerr_radial_epicyclic_frequency_hz_with,
-            (0, 1, 2)
-        ),
-        both!(
-            kerr,
-            vertical_epicyclic_frequency_hz,
-            vertical_epicyclic_frequency_hz_with,
-            rm_blackhole_kerr_vertical_epicyclic_frequency_hz,
-            rm_blackhole_kerr_vertical_epicyclic_frequency_hz_with,
-            (0, 1, 2)
-        ),
-        plain!(
-            kerr,
-            spin_from_isco_efficiency,
-            rm_blackhole_kerr_spin_from_isco_efficiency,
-            (0)
-        ),
-        both!(
-            accretion,
-            eddington_luminosity_erg_s,
-            eddington_luminosity_erg_s_with,
-            rm_blackhole_accretion_eddington_luminosity_erg_s,
-            rm_blackhole_accretion_eddington_luminosity_erg_s_with,
-            (0)
-        ),
-        both!(
-            accretion,
-            eddington_accretion_rate_msun_yr,
-            eddington_accretion_rate_msun_yr_with,
-            rm_blackhole_accretion_eddington_accretion_rate_msun_yr,
-            rm_blackhole_accretion_eddington_accretion_rate_msun_yr_with,
-            (0)
-        ),
-        both!(
-            accretion,
-            thin_disc_flux,
-            thin_disc_flux_with,
-            rm_blackhole_accretion_thin_disc_flux,
-            rm_blackhole_accretion_thin_disc_flux_with,
-            (0, 1, 2, 3)
-        ),
-        both!(
-            accretion,
-            thin_disc_temperature,
-            thin_disc_temperature_with,
-            rm_blackhole_accretion_thin_disc_temperature,
-            rm_blackhole_accretion_thin_disc_temperature_with,
-            (0, 1, 2, 3)
-        ),
-        both!(
-            accretion,
-            disc_viscous_time_yr,
-            disc_viscous_time_yr_with,
-            rm_blackhole_accretion_disc_viscous_time_yr,
-            rm_blackhole_accretion_disc_viscous_time_yr_with,
-            (0, 1, 2, 3)
-        ),
-        both!(
-            accretion,
-            toomre_q_gas,
-            toomre_q_gas_with,
-            rm_blackhole_accretion_toomre_q_gas,
-            rm_blackhole_accretion_toomre_q_gas_with,
-            (0, 1, 2)
-        ),
-        both!(
-            accretion,
-            bondi_radius,
-            bondi_radius_with,
-            rm_blackhole_accretion_bondi_radius,
-            rm_blackhole_accretion_bondi_radius_with,
-            (0, 1)
-        ),
-        plain!(
-            accretion,
-            bondi_eigenvalue,
-            rm_blackhole_accretion_bondi_eigenvalue,
-            (0)
-        ),
-        both!(
-            accretion,
-            bondi_accretion_rate_msun_yr,
-            bondi_accretion_rate_msun_yr_with,
-            rm_blackhole_accretion_bondi_accretion_rate_msun_yr,
-            rm_blackhole_accretion_bondi_accretion_rate_msun_yr_with,
-            (0, 1, 2, 3)
-        ),
-        both!(
-            accretion,
-            bondi_hoyle_lyttleton_rate_msun_yr,
-            bondi_hoyle_lyttleton_rate_msun_yr_with,
-            rm_blackhole_accretion_bondi_hoyle_lyttleton_rate_msun_yr,
-            rm_blackhole_accretion_bondi_hoyle_lyttleton_rate_msun_yr_with,
-            (0, 1, 2, 3)
-        ),
-        both!(
-            winds,
-            momentum_driven_critical_mass_msun,
-            momentum_driven_critical_mass_msun_with,
-            rm_blackhole_winds_momentum_driven_critical_mass_msun,
-            rm_blackhole_winds_momentum_driven_critical_mass_msun_with,
-            (0, 1)
-        ),
-        both!(
-            winds,
-            energy_driven_shell_speed_km_s,
-            energy_driven_shell_speed_km_s_with,
-            rm_blackhole_winds_energy_driven_shell_speed_km_s,
-            rm_blackhole_winds_energy_driven_shell_speed_km_s_with,
-            (0, 1, 2)
-        ),
-        both!(
-            winds,
-            energy_driven_outflow_speed_km_s,
-            energy_driven_outflow_speed_km_s_with,
-            rm_blackhole_winds_energy_driven_outflow_speed_km_s,
-            rm_blackhole_winds_energy_driven_outflow_speed_km_s_with,
-            (0, 1, 2, 3)
-        ),
-        both!(
-            subgrid,
-            capped_bondi_rate_msun_yr,
-            capped_bondi_rate_msun_yr_with,
-            rm_blackhole_subgrid_capped_bondi_rate_msun_yr,
-            rm_blackhole_subgrid_capped_bondi_rate_msun_yr_with,
-            (0, 1, 2, 3, 4)
-        ),
-        plain!(
-            subgrid,
-            rotation_limited_accretion_factor,
-            rm_blackhole_subgrid_rotation_limited_accretion_factor,
-            (0, 1, 2)
-        ),
-        both!(
-            subgrid,
-            density_boost_factor,
-            density_boost_factor_with,
-            rm_blackhole_subgrid_density_boost_factor,
-            rm_blackhole_subgrid_density_boost_factor_with,
-            (0)
-        ),
-        both!(
-            subgrid,
-            thermal_feedback_power_erg_s,
-            thermal_feedback_power_erg_s_with,
-            rm_blackhole_subgrid_thermal_feedback_power_erg_s,
-            rm_blackhole_subgrid_thermal_feedback_power_erg_s_with,
-            (0)
-        ),
-        both!(
-            subgrid,
-            black_hole_growth_rate_msun_yr,
-            black_hole_growth_rate_msun_yr_with,
-            rm_blackhole_subgrid_black_hole_growth_rate_msun_yr,
-            rm_blackhole_subgrid_black_hole_growth_rate_msun_yr_with,
-            (0)
-        ),
-        both!(
-            tde,
-            tidal_radius,
-            tidal_radius_with,
-            rm_blackhole_tde_tidal_radius,
-            rm_blackhole_tde_tidal_radius_with,
-            (0, 1, 2)
-        ),
-        both!(
-            tde,
-            tidal_radius_rg,
-            tidal_radius_rg_with,
-            rm_blackhole_tde_tidal_radius_rg,
-            rm_blackhole_tde_tidal_radius_rg_with,
-            (0, 1, 2)
-        ),
-        both!(
-            tde,
-            penetration_factor,
-            penetration_factor_with,
-            rm_blackhole_tde_penetration_factor,
-            rm_blackhole_tde_penetration_factor_with,
-            (0, 1, 2, 3)
-        ),
-        both!(
-            tde,
-            hills_mass_msun,
-            hills_mass_msun_with,
-            rm_blackhole_tde_hills_mass_msun,
-            rm_blackhole_tde_hills_mass_msun_with,
-            (0, 1)
-        ),
-        both!(
-            tde,
-            debris_energy_spread,
-            debris_energy_spread_with,
-            rm_blackhole_tde_debris_energy_spread,
-            rm_blackhole_tde_debris_energy_spread_with,
-            (0, 1, 2)
-        ),
-        both!(
-            tde,
-            fallback_time_yr,
-            fallback_time_yr_with,
-            rm_blackhole_tde_fallback_time_yr,
-            rm_blackhole_tde_fallback_time_yr_with,
-            (0, 1, 2)
-        ),
-        both!(
-            tde,
-            peak_fallback_rate_msun_yr,
-            peak_fallback_rate_msun_yr_with,
-            rm_blackhole_tde_peak_fallback_rate_msun_yr,
-            rm_blackhole_tde_peak_fallback_rate_msun_yr_with,
-            (0, 1, 2)
-        ),
-        both!(
-            tde,
-            fallback_rate_msun_yr,
-            fallback_rate_msun_yr_with,
-            rm_blackhole_tde_fallback_rate_msun_yr,
-            rm_blackhole_tde_fallback_rate_msun_yr_with,
-            (0, 1, 2, 3)
-        ),
-        both!(
-            tde,
-            peak_fallback_eddington_ratio,
-            peak_fallback_eddington_ratio_with,
-            rm_blackhole_tde_peak_fallback_eddington_ratio,
-            rm_blackhole_tde_peak_fallback_eddington_ratio_with,
-            (0, 1, 2)
-        ),
-        both!(
-            tde,
-            super_eddington_end_time_yr,
-            super_eddington_end_time_yr_with,
-            rm_blackhole_tde_super_eddington_end_time_yr,
-            rm_blackhole_tde_super_eddington_end_time_yr_with,
-            (0, 1, 2)
-        ),
-        plain!(
-            binary,
-            chirp_mass_msun,
-            rm_blackhole_binary_chirp_mass_msun,
-            (0, 1)
-        ),
-        plain!(
-            binary,
-            eccentricity_enhancement,
-            rm_blackhole_binary_eccentricity_enhancement,
-            (0)
-        ),
-        both!(
-            binary,
-            merger_time_yr,
-            merger_time_yr_with,
-            rm_blackhole_binary_merger_time_yr,
-            rm_blackhole_binary_merger_time_yr_with,
-            (0, 1, 2, 3)
-        ),
-        both!(
-            binary,
-            stellar_hardening_time_yr,
-            stellar_hardening_time_yr_with,
-            rm_blackhole_binary_stellar_hardening_time_yr,
-            rm_blackhole_binary_stellar_hardening_time_yr_with,
-            (0, 1, 2, 3)
-        ),
-        both!(
-            gw,
-            gw_frequency_hz,
-            gw_frequency_hz_with,
-            rm_blackhole_gw_gw_frequency_hz,
-            rm_blackhole_gw_gw_frequency_hz_with,
-            (0, 1)
-        ),
-        both!(
-            gw,
-            strain_amplitude_face_on,
-            strain_amplitude_face_on_with,
-            rm_blackhole_gw_strain_amplitude_face_on,
-            rm_blackhole_gw_strain_amplitude_face_on_with,
-            (0, 1, 2)
-        ),
-        plain!(
-            gw,
-            background_characteristic_strain,
-            rm_blackhole_gw_background_characteristic_strain,
-            (0, 1, 2, 3)
-        ),
-        plain!(gw, hellings_downs, rm_blackhole_gw_hellings_downs, (0)),
-        both!(
-            remnant,
-            final_spin_aligned,
-            final_spin_aligned_with,
-            rm_blackhole_remnant_final_spin_aligned,
-            rm_blackhole_remnant_final_spin_aligned_with,
-            (0, 1, 2)
-        ),
-        both!(
-            remnant,
-            final_spin,
-            final_spin_with,
-            rm_blackhole_remnant_final_spin,
-            rm_blackhole_remnant_final_spin_with,
-            (0, 1, 2, 3, 4, 5)
-        ),
-        both!(
-            remnant,
-            final_mass_fraction,
-            final_mass_fraction_with,
-            rm_blackhole_remnant_final_mass_fraction,
-            rm_blackhole_remnant_final_mass_fraction_with,
-            (0, 1, 2)
-        ),
-        both!(
-            remnant,
-            recoil_speed_km_s,
-            recoil_speed_km_s_with,
-            rm_blackhole_remnant_recoil_speed_km_s,
-            rm_blackhole_remnant_recoil_speed_km_s_with,
-            (0, 1, 2, 3, 4, 5, 6)
-        ),
-        both!(
-            orbit,
-            orbital_period_yr,
-            orbital_period_yr_with,
-            rm_blackhole_orbit_orbital_period_yr,
-            rm_blackhole_orbit_orbital_period_yr_with,
-            (0, 1)
-        ),
-        plain!(
-            orbit,
-            eccentric_anomaly_rad,
-            rm_blackhole_orbit_eccentric_anomaly_rad,
-            (0, 1)
-        ),
-        plain!(
-            orbit,
-            true_anomaly_rad,
-            rm_blackhole_orbit_true_anomaly_rad,
-            (0, 1)
-        ),
-        plain!(
-            orbit,
-            sky_offset_north_arcsec,
-            rm_blackhole_orbit_sky_offset_north_arcsec,
-            (0, 1, 2, 3, 4, 5)
-        ),
-        plain!(
-            orbit,
-            sky_offset_east_arcsec,
-            rm_blackhole_orbit_sky_offset_east_arcsec,
-            (0, 1, 2, 3, 4, 5)
-        ),
-        both!(
-            orbit,
-            radial_velocity_km_s,
-            radial_velocity_km_s_with,
-            rm_blackhole_orbit_radial_velocity_km_s,
-            rm_blackhole_orbit_radial_velocity_km_s_with,
-            (0, 1, 2, 3, 4, 5)
-        ),
-        both!(
-            orbit,
-            schwarzschild_precession_rad,
-            schwarzschild_precession_rad_with,
-            rm_blackhole_orbit_schwarzschild_precession_rad,
-            rm_blackhole_orbit_schwarzschild_precession_rad_with,
-            (0, 1, 2)
-        ),
-        both!(
-            orbit,
-            relativistic_redshift,
-            relativistic_redshift_with,
-            rm_blackhole_orbit_relativistic_redshift,
-            rm_blackhole_orbit_relativistic_redshift_with,
-            (0, 1, 2, 3)
-        ),
-        both!(
-            orbit,
-            roemer_delay_s,
-            roemer_delay_s_with,
-            rm_blackhole_orbit_roemer_delay_s,
-            rm_blackhole_orbit_roemer_delay_s_with,
-            (0, 1, 2, 3, 4)
-        ),
-        both!(
-            orbit,
-            shapiro_delay_s,
-            shapiro_delay_s_with,
-            rm_blackhole_orbit_shapiro_delay_s,
-            rm_blackhole_orbit_shapiro_delay_s_with,
-            (0, 1, 2, 3, 4)
-        ),
-    ];
+    both!(
+        kerr,
+        gravitational_radius,
+        gravitational_radius_with,
+        rm_blackhole_kerr_gravitational_radius,
+        rm_blackhole_kerr_gravitational_radius_with,
+        (0)
+    ),
+    plain!(
+        kerr,
+        horizon_radius_rg,
+        rm_blackhole_kerr_horizon_radius_rg,
+        (0)
+    ),
+    plain!(kerr, isco_radius_rg, rm_blackhole_kerr_isco_radius_rg, (0)),
+    plain!(
+        kerr,
+        photon_orbit_radius_rg,
+        rm_blackhole_kerr_photon_orbit_radius_rg,
+        (0)
+    ),
+    plain!(
+        kerr,
+        orbit_specific_energy,
+        rm_blackhole_kerr_orbit_specific_energy,
+        (0, 1)
+    ),
+    plain!(
+        kerr,
+        isco_efficiency,
+        rm_blackhole_kerr_isco_efficiency,
+        (0)
+    ),
+    both!(
+        kerr,
+        orbital_frequency_hz,
+        orbital_frequency_hz_with,
+        rm_blackhole_kerr_orbital_frequency_hz,
+        rm_blackhole_kerr_orbital_frequency_hz_with,
+        (0, 1, 2)
+    ),
+    both!(
+        kerr,
+        radial_epicyclic_frequency_hz,
+        radial_epicyclic_frequency_hz_with,
+        rm_blackhole_kerr_radial_epicyclic_frequency_hz,
+        rm_blackhole_kerr_radial_epicyclic_frequency_hz_with,
+        (0, 1, 2)
+    ),
+    both!(
+        kerr,
+        vertical_epicyclic_frequency_hz,
+        vertical_epicyclic_frequency_hz_with,
+        rm_blackhole_kerr_vertical_epicyclic_frequency_hz,
+        rm_blackhole_kerr_vertical_epicyclic_frequency_hz_with,
+        (0, 1, 2)
+    ),
+    plain!(
+        kerr,
+        spin_from_isco_efficiency,
+        rm_blackhole_kerr_spin_from_isco_efficiency,
+        (0)
+    ),
+    both!(
+        accretion,
+        eddington_luminosity_erg_s,
+        eddington_luminosity_erg_s_with,
+        rm_blackhole_accretion_eddington_luminosity_erg_s,
+        rm_blackhole_accretion_eddington_luminosity_erg_s_with,
+        (0)
+    ),
+    both!(
+        accretion,
+        eddington_accretion_rate_msun_yr,
+        eddington_accretion_rate_msun_yr_with,
+        rm_blackhole_accretion_eddington_accretion_rate_msun_yr,
+        rm_blackhole_accretion_eddington_accretion_rate_msun_yr_with,
+        (0)
+    ),
+    both!(
+        accretion,
+        thin_disc_flux,
+        thin_disc_flux_with,
+        rm_blackhole_accretion_thin_disc_flux,
+        rm_blackhole_accretion_thin_disc_flux_with,
+        (0, 1, 2, 3)
+    ),
+    both!(
+        accretion,
+        thin_disc_temperature,
+        thin_disc_temperature_with,
+        rm_blackhole_accretion_thin_disc_temperature,
+        rm_blackhole_accretion_thin_disc_temperature_with,
+        (0, 1, 2, 3)
+    ),
+    both!(
+        accretion,
+        disc_viscous_time_yr,
+        disc_viscous_time_yr_with,
+        rm_blackhole_accretion_disc_viscous_time_yr,
+        rm_blackhole_accretion_disc_viscous_time_yr_with,
+        (0, 1, 2, 3)
+    ),
+    both!(
+        accretion,
+        toomre_q_gas,
+        toomre_q_gas_with,
+        rm_blackhole_accretion_toomre_q_gas,
+        rm_blackhole_accretion_toomre_q_gas_with,
+        (0, 1, 2)
+    ),
+    both!(
+        accretion,
+        bondi_radius,
+        bondi_radius_with,
+        rm_blackhole_accretion_bondi_radius,
+        rm_blackhole_accretion_bondi_radius_with,
+        (0, 1)
+    ),
+    plain!(
+        accretion,
+        bondi_eigenvalue,
+        rm_blackhole_accretion_bondi_eigenvalue,
+        (0)
+    ),
+    both!(
+        accretion,
+        bondi_accretion_rate_msun_yr,
+        bondi_accretion_rate_msun_yr_with,
+        rm_blackhole_accretion_bondi_accretion_rate_msun_yr,
+        rm_blackhole_accretion_bondi_accretion_rate_msun_yr_with,
+        (0, 1, 2, 3)
+    ),
+    both!(
+        accretion,
+        bondi_hoyle_lyttleton_rate_msun_yr,
+        bondi_hoyle_lyttleton_rate_msun_yr_with,
+        rm_blackhole_accretion_bondi_hoyle_lyttleton_rate_msun_yr,
+        rm_blackhole_accretion_bondi_hoyle_lyttleton_rate_msun_yr_with,
+        (0, 1, 2, 3)
+    ),
+    both!(
+        winds,
+        momentum_driven_critical_mass_msun,
+        momentum_driven_critical_mass_msun_with,
+        rm_blackhole_winds_momentum_driven_critical_mass_msun,
+        rm_blackhole_winds_momentum_driven_critical_mass_msun_with,
+        (0, 1)
+    ),
+    both!(
+        winds,
+        energy_driven_shell_speed_km_s,
+        energy_driven_shell_speed_km_s_with,
+        rm_blackhole_winds_energy_driven_shell_speed_km_s,
+        rm_blackhole_winds_energy_driven_shell_speed_km_s_with,
+        (0, 1, 2)
+    ),
+    both!(
+        winds,
+        energy_driven_outflow_speed_km_s,
+        energy_driven_outflow_speed_km_s_with,
+        rm_blackhole_winds_energy_driven_outflow_speed_km_s,
+        rm_blackhole_winds_energy_driven_outflow_speed_km_s_with,
+        (0, 1, 2, 3)
+    ),
+    both!(
+        subgrid,
+        capped_bondi_rate_msun_yr,
+        capped_bondi_rate_msun_yr_with,
+        rm_blackhole_subgrid_capped_bondi_rate_msun_yr,
+        rm_blackhole_subgrid_capped_bondi_rate_msun_yr_with,
+        (0, 1, 2, 3, 4)
+    ),
+    plain!(
+        subgrid,
+        rotation_limited_accretion_factor,
+        rm_blackhole_subgrid_rotation_limited_accretion_factor,
+        (0, 1, 2)
+    ),
+    both!(
+        subgrid,
+        density_boost_factor,
+        density_boost_factor_with,
+        rm_blackhole_subgrid_density_boost_factor,
+        rm_blackhole_subgrid_density_boost_factor_with,
+        (0)
+    ),
+    both!(
+        subgrid,
+        thermal_feedback_power_erg_s,
+        thermal_feedback_power_erg_s_with,
+        rm_blackhole_subgrid_thermal_feedback_power_erg_s,
+        rm_blackhole_subgrid_thermal_feedback_power_erg_s_with,
+        (0)
+    ),
+    both!(
+        subgrid,
+        black_hole_growth_rate_msun_yr,
+        black_hole_growth_rate_msun_yr_with,
+        rm_blackhole_subgrid_black_hole_growth_rate_msun_yr,
+        rm_blackhole_subgrid_black_hole_growth_rate_msun_yr_with,
+        (0)
+    ),
+    both!(
+        tde,
+        tidal_radius,
+        tidal_radius_with,
+        rm_blackhole_tde_tidal_radius,
+        rm_blackhole_tde_tidal_radius_with,
+        (0, 1, 2)
+    ),
+    both!(
+        tde,
+        tidal_radius_rg,
+        tidal_radius_rg_with,
+        rm_blackhole_tde_tidal_radius_rg,
+        rm_blackhole_tde_tidal_radius_rg_with,
+        (0, 1, 2)
+    ),
+    both!(
+        tde,
+        penetration_factor,
+        penetration_factor_with,
+        rm_blackhole_tde_penetration_factor,
+        rm_blackhole_tde_penetration_factor_with,
+        (0, 1, 2, 3)
+    ),
+    both!(
+        tde,
+        hills_mass_msun,
+        hills_mass_msun_with,
+        rm_blackhole_tde_hills_mass_msun,
+        rm_blackhole_tde_hills_mass_msun_with,
+        (0, 1)
+    ),
+    both!(
+        tde,
+        debris_energy_spread,
+        debris_energy_spread_with,
+        rm_blackhole_tde_debris_energy_spread,
+        rm_blackhole_tde_debris_energy_spread_with,
+        (0, 1, 2)
+    ),
+    both!(
+        tde,
+        fallback_time_yr,
+        fallback_time_yr_with,
+        rm_blackhole_tde_fallback_time_yr,
+        rm_blackhole_tde_fallback_time_yr_with,
+        (0, 1, 2)
+    ),
+    both!(
+        tde,
+        peak_fallback_rate_msun_yr,
+        peak_fallback_rate_msun_yr_with,
+        rm_blackhole_tde_peak_fallback_rate_msun_yr,
+        rm_blackhole_tde_peak_fallback_rate_msun_yr_with,
+        (0, 1, 2)
+    ),
+    both!(
+        tde,
+        fallback_rate_msun_yr,
+        fallback_rate_msun_yr_with,
+        rm_blackhole_tde_fallback_rate_msun_yr,
+        rm_blackhole_tde_fallback_rate_msun_yr_with,
+        (0, 1, 2, 3)
+    ),
+    both!(
+        tde,
+        peak_fallback_eddington_ratio,
+        peak_fallback_eddington_ratio_with,
+        rm_blackhole_tde_peak_fallback_eddington_ratio,
+        rm_blackhole_tde_peak_fallback_eddington_ratio_with,
+        (0, 1, 2)
+    ),
+    both!(
+        tde,
+        super_eddington_end_time_yr,
+        super_eddington_end_time_yr_with,
+        rm_blackhole_tde_super_eddington_end_time_yr,
+        rm_blackhole_tde_super_eddington_end_time_yr_with,
+        (0, 1, 2)
+    ),
+    plain!(
+        binary,
+        chirp_mass_msun,
+        rm_blackhole_binary_chirp_mass_msun,
+        (0, 1)
+    ),
+    plain!(
+        binary,
+        eccentricity_enhancement,
+        rm_blackhole_binary_eccentricity_enhancement,
+        (0)
+    ),
+    both!(
+        binary,
+        merger_time_yr,
+        merger_time_yr_with,
+        rm_blackhole_binary_merger_time_yr,
+        rm_blackhole_binary_merger_time_yr_with,
+        (0, 1, 2, 3)
+    ),
+    both!(
+        binary,
+        stellar_hardening_time_yr,
+        stellar_hardening_time_yr_with,
+        rm_blackhole_binary_stellar_hardening_time_yr,
+        rm_blackhole_binary_stellar_hardening_time_yr_with,
+        (0, 1, 2, 3)
+    ),
+    both!(
+        gw,
+        gw_frequency_hz,
+        gw_frequency_hz_with,
+        rm_blackhole_gw_gw_frequency_hz,
+        rm_blackhole_gw_gw_frequency_hz_with,
+        (0, 1)
+    ),
+    both!(
+        gw,
+        strain_amplitude_face_on,
+        strain_amplitude_face_on_with,
+        rm_blackhole_gw_strain_amplitude_face_on,
+        rm_blackhole_gw_strain_amplitude_face_on_with,
+        (0, 1, 2)
+    ),
+    plain!(
+        gw,
+        background_characteristic_strain,
+        rm_blackhole_gw_background_characteristic_strain,
+        (0, 1, 2, 3)
+    ),
+    plain!(gw, hellings_downs, rm_blackhole_gw_hellings_downs, (0)),
+    both!(
+        remnant,
+        final_spin_aligned,
+        final_spin_aligned_with,
+        rm_blackhole_remnant_final_spin_aligned,
+        rm_blackhole_remnant_final_spin_aligned_with,
+        (0, 1, 2)
+    ),
+    both!(
+        remnant,
+        final_spin,
+        final_spin_with,
+        rm_blackhole_remnant_final_spin,
+        rm_blackhole_remnant_final_spin_with,
+        (0, 1, 2, 3, 4, 5)
+    ),
+    both!(
+        remnant,
+        final_mass_fraction,
+        final_mass_fraction_with,
+        rm_blackhole_remnant_final_mass_fraction,
+        rm_blackhole_remnant_final_mass_fraction_with,
+        (0, 1, 2)
+    ),
+    both!(
+        remnant,
+        recoil_speed_km_s,
+        recoil_speed_km_s_with,
+        rm_blackhole_remnant_recoil_speed_km_s,
+        rm_blackhole_remnant_recoil_speed_km_s_with,
+        (0, 1, 2, 3, 4, 5, 6)
+    ),
+    both!(
+        orbit,
+        orbital_period_yr,
+        orbital_period_yr_with,
+        rm_blackhole_orbit_orbital_period_yr,
+        rm_blackhole_orbit_orbital_period_yr_with,
+        (0, 1)
+    ),
+    plain!(
+        orbit,
+        eccentric_anomaly_rad,
+        rm_blackhole_orbit_eccentric_anomaly_rad,
+        (0, 1)
+    ),
+    plain!(
+        orbit,
+        true_anomaly_rad,
+        rm_blackhole_orbit_true_anomaly_rad,
+        (0, 1)
+    ),
+    plain!(
+        orbit,
+        sky_offset_north_arcsec,
+        rm_blackhole_orbit_sky_offset_north_arcsec,
+        (0, 1, 2, 3, 4, 5)
+    ),
+    plain!(
+        orbit,
+        sky_offset_east_arcsec,
+        rm_blackhole_orbit_sky_offset_east_arcsec,
+        (0, 1, 2, 3, 4, 5)
+    ),
+    both!(
+        orbit,
+        radial_velocity_km_s,
+        radial_velocity_km_s_with,
+        rm_blackhole_orbit_radial_velocity_km_s,
+        rm_blackhole_orbit_radial_velocity_km_s_with,
+        (0, 1, 2, 3, 4, 5)
+    ),
+    both!(
+        orbit,
+        schwarzschild_precession_rad,
+        schwarzschild_precession_rad_with,
+        rm_blackhole_orbit_schwarzschild_precession_rad,
+        rm_blackhole_orbit_schwarzschild_precession_rad_with,
+        (0, 1, 2)
+    ),
+    both!(
+        orbit,
+        relativistic_redshift,
+        relativistic_redshift_with,
+        rm_blackhole_orbit_relativistic_redshift,
+        rm_blackhole_orbit_relativistic_redshift_with,
+        (0, 1, 2, 3)
+    ),
+    both!(
+        orbit,
+        roemer_delay_s,
+        roemer_delay_s_with,
+        rm_blackhole_orbit_roemer_delay_s,
+        rm_blackhole_orbit_roemer_delay_s_with,
+        (0, 1, 2, 3, 4)
+    ),
+    both!(
+        orbit,
+        shapiro_delay_s,
+        shapiro_delay_s_with,
+        rm_blackhole_orbit_shapiro_delay_s,
+        rm_blackhole_orbit_shapiro_delay_s_with,
+        (0, 1, 2, 3, 4)
+    ),
+];
 
 const SENTINEL: f64 = -12_345.678;
 
@@ -562,7 +562,10 @@ fn rows(data: &str) -> Vec<(String, Vec<f64>)> {
 fn rows_n(data: &str, default_n: usize) -> Vec<(String, Vec<f64>)> {
     let mut lines = data.lines();
     // Some files have no header line: a fixed number of input columns. The others have a header.
-    let first = data.lines().next().expect("fixture data and reference calls are valid");
+    let first = data
+        .lines()
+        .next()
+        .expect("fixture data and reference calls are valid");
     let n_in = if first.starts_with("function\t") {
         lines.next();
         first.split('\t').filter(|h| h.starts_with("in")).count()
@@ -573,9 +576,13 @@ fn rows_n(data: &str, default_n: usize) -> Vec<(String, Vec<f64>)> {
         .map(|l| {
             let mut c = l.split('\t');
             let name = c.next().expect("a fixture row has a name");
-            let x = c.take(n_in)
+            let x = c
+                .take(n_in)
                 .filter(|t| !t.is_empty())
-                .map(|t| t.parse::<f64>().expect("fixture data and reference calls are valid"))
+                .map(|t| {
+                    t.parse::<f64>()
+                        .expect("fixture data and reference calls are valid")
+                })
                 .collect();
             (name.to_string(), x)
         })
@@ -618,7 +625,11 @@ fn the_quasinormal_mode_calls_replay_with_the_bits_of_the_rust_calls() {
         let p = block.ptr();
         // SAFETY (all calls below): the key is valid text and the pointers are valid locals.
         if f == "qnm_frequency_hz" {
-            let rust = remnant::qnm_frequency_hz(&mode, x[0], x[1]);
+            let rust = remnant::qnm_frequency_hz(
+                &mode,
+                *x.get(0).expect("the fixture has each required input"),
+                *x.get(1).expect("the fixture has each required input"),
+            );
             check_same(
                 &key,
                 rust,
@@ -626,8 +637,8 @@ fn the_quasinormal_mode_calls_replay_with_the_bits_of_the_rust_calls() {
                     c_call!(rm_blackhole_remnant_qnm_frequency_hz(
                         k.as_ptr(),
                         k.len(),
-                        x[0],
-                        x[1],
+                        *x.get(0).expect("the fixture has each required input"),
+                        *x.get(1).expect("the fixture has each required input"),
                         o,
                         null_mut(),
                     ))
@@ -635,14 +646,19 @@ fn the_quasinormal_mode_calls_replay_with_the_bits_of_the_rust_calls() {
             );
             check_same(
                 &key,
-                remnant::qnm_frequency_hz_with(&Settings::DEFAULT, &mode, x[0], x[1]),
+                remnant::qnm_frequency_hz_with(
+                    &Settings::DEFAULT,
+                    &mode,
+                    *x.get(0).expect("the fixture has each required input"),
+                    *x.get(1).expect("the fixture has each required input"),
+                ),
                 run_c(|o| {
                     c_call!(rm_blackhole_remnant_qnm_frequency_hz_with(
                         p,
                         k.as_ptr(),
                         k.len(),
-                        x[0],
-                        x[1],
+                        *x.get(0).expect("the fixture has each required input"),
+                        *x.get(1).expect("the fixture has each required input"),
                         o,
                         null_mut(),
                     ))
@@ -651,12 +667,15 @@ fn the_quasinormal_mode_calls_replay_with_the_bits_of_the_rust_calls() {
         } else {
             check_same(
                 &key,
-                remnant::qnm_quality_factor(&mode, x[0]),
+                remnant::qnm_quality_factor(
+                    &mode,
+                    *x.get(0).expect("the fixture has each required input"),
+                ),
                 run_c(|o| {
                     c_call!(rm_blackhole_remnant_qnm_quality_factor(
                         k.as_ptr(),
                         k.len(),
-                        x[0],
+                        *x.get(0).expect("the fixture has each required input"),
                         o,
                         null_mut(),
                     ))
@@ -678,7 +697,14 @@ fn the_quasinormal_mode_calls_have_invalid_inputs_and_a_wrong_key_gives_the_unkn
     {
         // A wrong key: the status of an unknown set, and `out` stays.
         let c = run_c(|o| {
-            c_call!(rm_blackhole_remnant_qnm_frequency_hz(bad.as_ptr(), bad.len(), 10.0, 0.5, o, null_mut()))
+            c_call!(rm_blackhole_remnant_qnm_frequency_hz(
+                bad.as_ptr(),
+                bad.len(),
+                10.0,
+                0.5,
+                o,
+                null_mut()
+            ))
         });
         assert_eq!(c, (RM_BLACKHOLE_CONFIG_UNKNOWN_SET, SENTINEL.to_bits()));
         let c = run_c(|o| {
@@ -694,7 +720,13 @@ fn the_quasinormal_mode_calls_have_invalid_inputs_and_a_wrong_key_gives_the_unkn
         });
         assert_eq!(c, (RM_BLACKHOLE_CONFIG_UNKNOWN_SET, SENTINEL.to_bits()));
         let c = run_c(|o| {
-            c_call!(rm_blackhole_remnant_qnm_quality_factor(bad.as_ptr(), bad.len(), 0.5, o, null_mut()))
+            c_call!(rm_blackhole_remnant_qnm_quality_factor(
+                bad.as_ptr(),
+                bad.len(),
+                0.5,
+                o,
+                null_mut()
+            ))
         });
         assert_eq!(c, (RM_BLACKHOLE_CONFIG_UNKNOWN_SET, SENTINEL.to_bits()));
         // A NaN input, a null key and a null output.
@@ -721,7 +753,13 @@ fn the_quasinormal_mode_calls_have_invalid_inputs_and_a_wrong_key_gives_the_unkn
         });
         assert_ne!(c.0, 0);
         let c = run_c(|o| {
-            c_call!(rm_blackhole_remnant_qnm_quality_factor(core::ptr::null(), 0, 0.5, o, null_mut()))
+            c_call!(rm_blackhole_remnant_qnm_quality_factor(
+                core::ptr::null(),
+                0,
+                0.5,
+                o,
+                null_mut()
+            ))
         });
         assert_eq!(c.0, RM_BLACKHOLE_NULL_POINTER);
         let st = c_call!(rm_blackhole_remnant_qnm_frequency_hz(
@@ -752,10 +790,14 @@ fn the_quasinormal_mode_calls_have_invalid_inputs_and_a_wrong_key_gives_the_unkn
 fn a_changed_constant_changes_the_quasinormal_frequency_as_in_rust() {
     let mut block = Block::new();
     let key = "constants.speed_of_light";
-    let m = Settings::DEFAULT.get(key).expect("fixture data and reference calls are valid");
-    let new = Measured::new(m.value() * 1.01, m.std_dev()).expect("fixture data and reference calls are valid");
+    let m = Settings::DEFAULT
+        .get(key)
+        .expect("fixture data and reference calls are valid");
+    let new = Measured::new(m.value() * 1.01, m.std_dev())
+        .expect("fixture data and reference calls are valid");
     let mut s = Settings::DEFAULT;
-    s.set(key, new).expect("fixture data and reference calls are valid");
+    s.set(key, new)
+        .expect("fixture data and reference calls are valid");
     // SAFETY: valid block and key.
     assert_eq!(
         {
@@ -790,7 +832,9 @@ fn a_changed_constant_changes_the_quasinormal_frequency_as_in_rust() {
     let changed = remnant::qnm_frequency_hz_with(&s, &mode, 10.0, 0.5);
     check_same("changed c", changed, c);
     assert_ne!(
-        changed.expect("fixture data and reference calls are valid").to_bits(),
+        changed
+            .expect("fixture data and reference calls are valid")
+            .to_bits(),
         remnant::qnm_frequency_hz(&mode, 10.0, 0.5)
             .expect("fixture data and reference calls are valid")
             .to_bits()
@@ -839,7 +883,7 @@ fn each_function_has_one_invalid_input_and_keeps_its_output() {
     let mut block = Block::new();
     for e in t {
         let mut x = vec![1.0; e.n];
-        x[0] = f64::NAN;
+        *x.get(0).expect("the fixture has each required input") = f64::NAN;
         let rust = (e.rust_plain)(&x);
         assert!(rust.is_err(), "{}: NaN must be an error", e.name);
         let mut d = RmBlackholeDetail {
@@ -957,7 +1001,8 @@ fn a_changed_setting_changes_a_with_call_as_in_rust() {
             let mut new = m;
             let mut rust_set = s.set(key, m);
             for f in [1.01, 1.0001, 0.9999] {
-                new = Measured::new(m.value() * f, m.std_dev()).expect("fixture data and reference calls are valid");
+                new = Measured::new(m.value() * f, m.std_dev())
+                    .expect("fixture data and reference calls are valid");
                 rust_set = s.set(key, new);
                 if rust_set.is_ok() {
                     break;
@@ -1030,7 +1075,12 @@ fn the_header_has_each_public_plain_and_with_function() {
         let mut names: Vec<String> = src
             .lines()
             .filter_map(|l| l.strip_prefix("pub fn "))
-            .map(|l| l.split(['(', '<']).next().expect("fixture data and reference calls are valid").to_string())
+            .map(|l| {
+                l.split(['(', '<'])
+                    .next()
+                    .expect("fixture data and reference calls are valid")
+                    .to_string()
+            })
             .collect();
         for l in src.lines() {
             let l = l.trim();
