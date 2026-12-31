@@ -4,7 +4,6 @@ use Test::More;
 use FindBin;
 use lib "$FindBin::Bin/lib";
 use File::Spec;
-use RmbTest qw( repo_root );
 
 # The user page has the mark; its first example gives the output that is on the page.
 my $path = File::Spec->catfile($FindBin::Bin, File::Spec->updir, 'README.md');

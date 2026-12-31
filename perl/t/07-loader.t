@@ -31,6 +31,17 @@ my @alien;
     $system = $path;
     is(Math::RiceMath::Blackhole::Loader::find(), $path, 'system library');
     is_deeply(\@calls, ['alien', 'system'], 'system discovery follows Alien');
+    {
+        local $INC{'Alien/RiceMath.pm'}    = undef;
+        local $ENV{PERLRMATHBLACKHOLE_LIB} = File::Spec->catfile($dir, 'missing');
+        @calls = ();
+        is(Math::RiceMath::Blackhole::Loader::find(), $path, 'absent Alien and invalid override fall through');
+        is_deeply(\@calls, ['system'], 'Alien is never a hard dependency');
+    }
+    {
+        local *Alien::RiceMath::dynamic_libs = sub { die 'Alien provider unavailable' };
+        is(Math::RiceMath::Blackhole::Loader::find(), $path, 'failed Alien discovery falls through');
+    }
     $system = undef;
     my $ok = eval { Math::RiceMath::Blackhole::Loader::find(); 1 };
     ok(!$ok, 'missing library fails');
@@ -48,6 +59,11 @@ my @alien;
     open my $dfh, '>', $debug or die "cannot create $debug: $!";
     close $dfh or die "cannot close $debug: $!";
     is(Math::RiceMath::Blackhole::Loader::find(), $debug, 'repository target is the final fallback');
+    mkdir File::Spec->catdir($dir, 'release') or die "cannot create release: $!";
+    my $release = File::Spec->catfile($dir, 'release', $name);
+    open my $rfh, '>', $release or die "cannot create $release: $!";
+    close $rfh or die "cannot close $release: $!";
+    is(Math::RiceMath::Blackhole::Loader::find(), $release, 'release comes before debug');
 }
 is(Math::RiceMath::Blackhole::Loader::library_name('linux'),   'libricemath_blackhole_capi.so',    'Linux name');
 is(Math::RiceMath::Blackhole::Loader::library_name('darwin'),  'libricemath_blackhole_capi.dylib', 'macOS name');
