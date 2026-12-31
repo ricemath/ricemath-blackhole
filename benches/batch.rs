@@ -247,11 +247,11 @@ fn main() -> Result<(), Box<dyn core::error::Error>> {
 
         bench_isco_efficiency(n, &spin)?;
 
-        bench_orbital_frequency_hz(&s, n, &mass, spin, &radius)?;
+        bench_orbital_frequency_hz(&s, n, &mass, &spin, &radius)?;
 
         bench_gw_frequency_hz(&s, n, &period, &redshift)?;
 
-        bench_strain_amplitude_face_on(&s, n, &chirp, freq, &dist)?;
+        bench_strain_amplitude_face_on(&s, n, &chirp, &freq, &dist)?;
     }
     Ok(())
 }
