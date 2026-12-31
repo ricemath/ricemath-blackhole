@@ -102,7 +102,9 @@ class TestWheelContract(unittest.TestCase):
                 "from importlib.resources import files; "
                 "assert files('pyrmathblackhole').joinpath('assistant.json').read_bytes() == "
                 "open(sys.argv[2], 'rb').read()")
-        run = subprocess.run([sys.executable, "-I", "-c", code, empty, os.path.join(REPO, "docs", "assistant", "functions.json")], capture_output=True, text=True,
+        catalog = os.path.join(REPO, "docs", "assistant", "functions.json")
+        run = subprocess.run([sys.executable, "-I", "-c", code, empty, catalog],
+                             capture_output=True, text=True,
                              env=env, cwd=empty, check=False)
         self.assertEqual(run.returncode, 0, run.stderr[-2000:])
         self.assertEqual(run.stdout.strip(), "6.0")
