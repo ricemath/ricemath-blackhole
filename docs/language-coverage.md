@@ -33,9 +33,6 @@ A function that a language can never have is in the table below with the technic
 | fortran | *_f32 | the forms of this language come with its own task |
 | fortran | *_ratio | the forms of this language come with its own task |
 | fortran | *_i64 | the forms of this language come with its own task |
-| cobol | *_f32 | the forms of this language come with its own task |
-| cobol | *_ratio | the forms of this language come with its own task |
-| cobol | *_i64 | the forms of this language come with its own task |
 | perl | *_f32 | the forms of this language come with its own task |
 | perl | *_ratio | the forms of this language come with its own task |
 | perl | *_i64 | the forms of this language come with its own task |
