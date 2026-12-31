@@ -6,3 +6,4 @@ Focused checks pass: Pyright (zero errors), strict Ruff, 65-function/49-question
 The catalog generator ran successfully after parser narrowing; regenerated examples with the checker. Full gate has passed package tests and lint standard checks.
 Generator and --write checks passed; catalog copies remain identical. Gate has passed crate-package tests, strict lint, Clippy, and the catalog packaging test.
 Regeneration preserved catalog contents; final Pyright and strict Ruff are clean. Full gate has passed Rust tests and doctests and reached no_std builds.
+Full gate continues through Python package tests; no failure reported. All five original static-analysis findings are resolved.
