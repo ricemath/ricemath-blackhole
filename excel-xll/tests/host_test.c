@@ -514,11 +514,12 @@ static void settings_updates(void)
     rmx_xl_free(hash);
     rmx_xl_free(edited);
     /* Use equal large integers: the oracle is the exact identity n/n = 1. */
-    LPXLOPER12 integer = rmx_make_str("9223372036854775807");
+    LPXLOPER12 integer = rmx_make_str("9007199254740992");
     LPXLOPER12 fraction_key = rmx_make_str("constants.speed_of_light");
     edited = rmx_xl_settings_update(1, fraction_key, integer, integer, NULL);
+    CHECK(!is_err(edited, -1), "fraction setter: %s: %s", rmx_error_last()->kind, rmx_error_last()->reason);
     got = rmx_xl_settings_get(fraction_key, edited);
-    CHECK(num(got) == 1, "64-bit fraction text retains exact integers: got %.17g, %s: %s", num(got), rmx_error_last()->kind, rmx_error_last()->reason);
+    CHECK(num(got) == 1, "fraction text retains exact integers: got %.17g, %s: %s", num(got), rmx_error_last()->kind, rmx_error_last()->reason);
     rmx_xl_free(got);
     rmx_xl_free(edited);
     LPXLOPER12 bad = rmx_make_str("9223372036854775808");

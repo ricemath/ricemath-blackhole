@@ -95,7 +95,7 @@ variables `RICEMATH_BLACKHOLE_*`. These are read when the first function runs. N
 | `BLACKHOLE_SETTINGS_GET(key, settings)` | The value of one key, for example `constants.speed_of_light`. |
 | `BLACKHOLE_SETTINGS_DESCRIBE(settings)` | A table with the key, value, standard deviation, unit, citation, locator and description of each key. |
 | `BLACKHOLE_SETTINGS_SET(key, value, std_dev, settings)` | A copy of the settings with one numeric key changed; an empty standard deviation means zero. |
-| `BLACKHOLE_SETTINGS_SET_FRACTION(key, num, den, settings)` | A copy with one exact fraction changed. Give signed 64-bit integers as text; numeric cells accept only integers with absolute value at most 9007199254740991. |
+| `BLACKHOLE_SETTINGS_SET_FRACTION(key, num, den, settings)` | A copy with one exact fraction changed. Give signed 64-bit integers as text; numeric cells accept only integers with absolute value at most 9007199254740991. The C library requires numerator and denominator magnitudes at most 2^53. |
 | `BLACKHOLE_SETTINGS_SET_NAMED(key, set_key, settings)` | A copy with a named constants or calibration set selected. |
 | `BLACKHOLE_SETTINGS_VALIDATE(settings)` | The number 1 for valid settings; a cell error for invalid settings. |
 | `BLACKHOLE_SETTINGS_FINGERPRINT(settings)` | The exact unsigned 64-bit fingerprint as decimal text. |
