@@ -41,7 +41,7 @@ jobs:
         working-directory: wasm/js
   publish:
     needs: build
-    if: github.ref_type == 'tag' && startsWith(github.ref_name, 'npm-v')
+    if: github.event_name == 'push' && github.ref_type == 'tag' && startsWith(github.ref_name, 'npm-v')
     runs-on: ubuntu-24.04
     environment: npm
     permissions:

@@ -18,8 +18,9 @@ fn manual_runs_cannot_publish_and_tags_require_a_checked_build()
         .ok_or("publish job missing")?;
     assert!(text.contains("tags: ['npm-v*']"));
     assert!(text.contains("workflow_dispatch:"));
-    assert!(build.contains("if: github.event_name == 'workflow_dispatch'"));
-    assert!(build.contains("npm publish --dry-run --access public"));
+    assert!(build.contains(
+        "      - name: manual run is a dry run\n        if: github.event_name == 'workflow_dispatch'\n        run: npm publish --dry-run --access public\n        working-directory: wasm/js"
+    ));
     assert!(!build.contains("id-token: write"));
     assert!(publish.contains("needs: build"));
     assert!(
