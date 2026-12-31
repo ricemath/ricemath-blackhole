@@ -156,6 +156,11 @@ Helpers: `linear_from_log10` (value, lower and upper bound at one standard devia
 `exact::fraction(num: i64, den: i64) -> Option<f64>` is the `f64` nearest to `num/den`. It gives `None` when `den`
 is below 1, or when `num` or `den` is above 2^53 in size.
 
+
+**How it fits:**
+
+- <a id="fraction"></a>`fraction`: Use it to convert an [exact fraction](https://en.wikipedia.org/wiki/Rational_number) to a plain input for calls such as [horizon_radius_rg](#horizon-radius-rg).
+
 ## Module `kerr`
 
 Kerr black holes: circular orbits in the equatorial plane, in Boyer-Lindquist coordinates. `spin` is
@@ -194,6 +199,20 @@ Where a derivative is infinite (the horizon at spin 1 and -1; the ISCO, photon o
 radial epicyclic frequency at the ISCO) the `_u` and `_propagate` forms give `UncertainError::Unavailable` when the
 input has a standard deviation above 0. For an exact input the gradient entry is 0.
 
+
+**How it fits:**
+
+- <a id="gravitational-radius"></a>`gravitational_radius`: Multiply a radius from [isco_radius_rg](#isco-radius-rg) by this length to express it in metres.
+- <a id="horizon-radius-rg"></a>`horizon_radius_rg`: Use it for the [event horizon](https://en.wikipedia.org/wiki/Event_horizon); use [isco_radius_rg](#isco-radius-rg) for the stable disc edge.
+- <a id="isco-radius-rg"></a>`isco_radius_rg`: Pass this inner radius to [thin_disc_flux](#thin-disc-flux) or [thin_disc_temperature](#thin-disc-temperature) in the disc model.
+- <a id="photon-orbit-radius-rg"></a>`photon_orbit_radius_rg`: Use it to check the radius before [orbit_specific_energy](#orbit-specific-energy) or [orbital_frequency_hz](#orbital-frequency-hz).
+- <a id="orbit-specific-energy"></a>`orbit_specific_energy`: Evaluate it at the radius from [isco_radius_rg](#isco-radius-rg) to relate orbital binding energy to [isco_efficiency](#isco-efficiency).
+- <a id="isco-efficiency"></a>`isco_efficiency`: Use it for the disc efficiency at a known spin; use [spin_from_isco_efficiency](#spin-from-isco-efficiency) for the inverse question.
+- <a id="orbital-frequency-hz"></a>`orbital_frequency_hz`: Choose a radius with [isco_radius_rg](#isco-radius-rg), then compare this frequency with [vertical_epicyclic_frequency_hz](#vertical-epicyclic-frequency-hz) for [Lense–Thirring precession](https://en.wikipedia.org/wiki/Lense%E2%80%93Thirring_precession).
+- <a id="radial-epicyclic-frequency-hz"></a>`radial_epicyclic_frequency_hz`: Call [isco_radius_rg](#isco-radius-rg) to check the stable range; compare this with [orbital_frequency_hz](#orbital-frequency-hz) for periastron precession.
+- <a id="vertical-epicyclic-frequency-hz"></a>`vertical_epicyclic_frequency_hz`: Compare this with [orbital_frequency_hz](#orbital-frequency-hz) to describe precession of the orbital plane.
+- <a id="spin-from-isco-efficiency"></a>`spin_from_isco_efficiency`: Use it in place of [isco_efficiency](#isco-efficiency) when efficiency is known and spin is wanted.
+
 ## Module `accretion`
 
 Eddington limit, thin disc, disc time scales, Toomre parameter, Bondi and Bondi-Hoyle-Lyttleton rates. `G M` is
@@ -229,6 +248,20 @@ Where a derivative is not finite (the temperature at the inner radius and at a r
 rate at the index 5/3) the `_u` and `_propagate` forms give `UncertainError::Unavailable` when the input has a
 standard deviation above 0.
 
+
+**How it fits:**
+
+- <a id="eddington-luminosity-erg-s"></a>`eddington_luminosity_erg_s`: Use it as the luminosity scale; [eddington_accretion_rate_msun_yr](#eddington-accretion-rate-msun-yr) gives the corresponding flow scale under its efficiency convention.
+- <a id="eddington-accretion-rate-msun-yr"></a>`eddington_accretion_rate_msun_yr`: Compare a rate from [bondi_accretion_rate_msun_yr](#bondi-accretion-rate-msun-yr) with this scale, or use [capped_bondi_rate_msun_yr](#capped-bondi-rate-msun-yr) to impose a cap.
+- <a id="thin-disc-flux"></a>`thin_disc_flux`: Choose the inner radius with [isco_radius_rg](#isco-radius-rg); use [thin_disc_temperature](#thin-disc-temperature) when temperature is wanted instead of flux.
+- <a id="thin-disc-temperature"></a>`thin_disc_temperature`: Use it after choosing the disc inputs for [thin_disc_flux](#thin-disc-flux); it expresses the emitted flux as an effective temperature.
+- <a id="disc-viscous-time-yr"></a>`disc_viscous_time_yr`: Use it alongside [thin_disc_temperature](#thin-disc-temperature) to compare a disc state with its time for inward transport.
+- <a id="toomre-q-gas"></a>`toomre_q_gas`: Supply a gas sound speed and surface density; [radial_epicyclic_frequency_hz](#radial-epicyclic-frequency-hz) can supply the frequency after conversion from cycles per second to angular frequency for the [Toomre stability criterion](https://en.wikipedia.org/wiki/Toomre%27s_stability_criterion).
+- <a id="bondi-radius"></a>`bondi_radius`: Use it to find the capture length for the gas whose inflow is estimated by [bondi_accretion_rate_msun_yr](#bondi-accretion-rate-msun-yr).
+- <a id="bondi-eigenvalue"></a>`bondi_eigenvalue`: Use it to inspect the steady spherical-flow factor used by [bondi_accretion_rate_msun_yr](#bondi-accretion-rate-msun-yr), the [Bondi accretion](https://en.wikipedia.org/wiki/Bondi_accretion) model.
+- <a id="bondi-accretion-rate-msun-yr"></a>`bondi_accretion_rate_msun_yr`: Use it for spherical gas inflow; use [bondi_hoyle_lyttleton_rate_msun_yr](#bondi-hoyle-lyttleton-rate-msun-yr) when relative motion is part of the model.
+- <a id="bondi-hoyle-lyttleton-rate-msun-yr"></a>`bondi_hoyle_lyttleton_rate_msun_yr`: Use it in place of [bondi_accretion_rate_msun_yr](#bondi-accretion-rate-msun-yr) for moving gas; [capped_bondi_rate_msun_yr](#capped-bondi-rate-msun-yr) adds the simulation boost and cap.
+
 ## Module `winds` and `subgrid`
 
 `sigma` is the one-dimensional velocity dispersion of an isothermal sphere, in km/s. Each function has `name`,
@@ -258,6 +291,18 @@ The change to the cap and the change to 1 are seams. Within 2 standard deviation
 `_propagate` forms give the larger standard deviation of the two sides and a `near_limit` warning.
 
 The three functions d, g and h have `name`, `name_with`, `name_u` and `name_propagate`. The boost has a seam at `n*`: the `_u` form gives the larger standard deviation of the two sides and `near_limit` within 2 standard deviations.
+
+
+**How it fits:**
+
+- <a id="momentum-driven-critical-mass-msun"></a>`momentum_driven_critical_mass_msun`: Use it for the wind mass scale; [energy_driven_shell_speed_km_s](#energy-driven-shell-speed-km-s) answers a different question about shell motion.
+- <a id="energy-driven-shell-speed-km-s"></a>`energy_driven_shell_speed_km_s`: Use it for the swept-up shell; [energy_driven_outflow_speed_km_s](#energy-driven-outflow-speed-km-s) gives the associated outflow speed.
+- <a id="energy-driven-outflow-speed-km-s"></a>`energy_driven_outflow_speed_km_s`: Use it in place of [energy_driven_shell_speed_km_s](#energy-driven-shell-speed-km-s) when the outflow speed is wanted.
+- <a id="capped-bondi-rate-msun-yr"></a>`capped_bondi_rate_msun_yr`: Pass a boost from [density_boost_factor](#density-boost-factor), then pass the returned inflow to [thermal_feedback_power_erg_s](#thermal-feedback-power-erg-s) or [black_hole_growth_rate_msun_yr](#black-hole-growth-rate-msun-yr).
+- <a id="density-boost-factor"></a>`density_boost_factor`: Pass the returned factor as the boost input of [capped_bondi_rate_msun_yr](#capped-bondi-rate-msun-yr) for the selected simulation model.
+- <a id="thermal-feedback-power-erg-s"></a>`thermal_feedback_power_erg_s`: Call it with an inflow such as [capped_bondi_rate_msun_yr](#capped-bondi-rate-msun-yr); [black_hole_growth_rate_msun_yr](#black-hole-growth-rate-msun-yr) uses the same inflow for mass growth.
+- <a id="black-hole-growth-rate-msun-yr"></a>`black_hole_growth_rate_msun_yr`: Use the inflow before radiative losses, as for [thermal_feedback_power_erg_s](#thermal-feedback-power-erg-s), to find the retained mass rate.
+- <a id="rotation-limited-accretion-factor"></a>`rotation_limited_accretion_factor`: Use it to inspect suppression by gas rotation alongside [capped_bondi_rate_msun_yr](#capped-bondi-rate-msun-yr); the capped call does not apply this factor for you.
 
 ## Module `tde`
 
@@ -292,6 +337,20 @@ In the `_u` and `_propagate` forms of `fallback_rate_msun_yr`, `t = t_fb` is a s
 Within 2 standard deviations of it the result is `Unavailable`, unless the jump is at most 1 % of the standard
 deviation (then the larger standard deviation and `near_limit`).
 
+
+**How it fits:**
+
+- <a id="tidal-radius"></a>`tidal_radius`: Use it before interpreting [penetration_factor](#penetration-factor); [tidal_radius_rg](#tidal-radius-rg) expresses the same radius in hole units.
+- <a id="tidal-radius-rg"></a>`tidal_radius_rg`: Use it in place of [tidal_radius](#tidal-radius) when comparing the disruption scale with [horizon_radius_rg](#horizon-radius-rg).
+- <a id="penetration-factor"></a>`penetration_factor`: Use it to compare the pericentre with [tidal_radius](#tidal-radius); it is not an input to [debris_energy_spread](#debris-energy-spread) in this model.
+- <a id="hills-mass-msun"></a>`hills_mass_msun`: Check this swallowing threshold before interpreting [fallback_time_yr](#fallback-time-yr) or [fallback_rate_msun_yr](#fallback-rate-msun-yr) for a [tidal disruption event](https://en.wikipedia.org/wiki/Tidal_disruption_event).
+- <a id="debris-energy-spread"></a>`debris_energy_spread`: Use the same star inputs as [tidal_radius](#tidal-radius); the spread sets the return time described by [fallback_time_yr](#fallback-time-yr).
+- <a id="fallback-time-yr"></a>`fallback_time_yr`: Use it to locate the start of return before evaluating [fallback_rate_msun_yr](#fallback-rate-msun-yr) at a chosen time.
+- <a id="peak-fallback-rate-msun-yr"></a>`peak_fallback_rate_msun_yr`: Use it for the peak of [fallback_rate_msun_yr](#fallback-rate-msun-yr); [peak_fallback_eddington_ratio](#peak-fallback-eddington-ratio) expresses that peak relative to an Eddington rate.
+- <a id="fallback-rate-msun-yr"></a>`fallback_rate_msun_yr`: Call it at chosen times after checking [hills_mass_msun](#hills-mass-msun); compare those times with [fallback_time_yr](#fallback-time-yr).
+- <a id="peak-fallback-eddington-ratio"></a>`peak_fallback_eddington_ratio`: Use it before [super_eddington_end_time_yr](#super-eddington-end-time-yr) to check whether the peak reaches the required Eddington ratio.
+- <a id="super-eddington-end-time-yr"></a>`super_eddington_end_time_yr`: Use it with [fallback_time_yr](#fallback-time-yr) to bracket the modelled period above the Eddington rate.
+
 ## Module `binary`
 
 `G` times a mass in solar masses is `constants.solar_mass_parameter` times that mass. `a` is the semi-major axis of the
@@ -317,6 +376,14 @@ let f = ricemath_blackhole::binary::eccentricity_enhancement(0.5).unwrap(); // a
 let h = ricemath_blackhole::binary::stellar_hardening_time_yr(1.0, 1.0e5, 200.0, 16.0).unwrap();
 ```
 
+
+**How it fits:**
+
+- <a id="chirp-mass-msun"></a>`chirp_mass_msun`: Pass the combined mass measure to [strain_amplitude_face_on](#strain-amplitude-face-on), keeping the source or observer convention consistent.
+- <a id="eccentricity-enhancement"></a>`eccentricity_enhancement`: Use it to inspect the power change from eccentricity; use [merger_time_yr](#merger-time-yr) for the time to merger rather than treating the enhancement as a merger-time divisor.
+- <a id="merger-time-yr"></a>`merger_time_yr`: Compare it with [stellar_hardening_time_yr](#stellar-hardening-time-yr) to assess wave-driven decay alongside interactions with stars.
+- <a id="stellar-hardening-time-yr"></a>`stellar_hardening_time_yr`: Compare this local shrinking time with [merger_time_yr](#merger-time-yr), which estimates the time to coalescence from wave emission.
+
 ## Module `gw`
 
 | Function | Result | Range and errors |
@@ -341,6 +408,14 @@ let h = ricemath_blackhole::gw::strain_amplitude_face_on(1.0e9, 1.0e-8, 100.0).u
 let hc = ricemath_blackhole::gw::background_characteristic_strain(1.0e-8, 1.0e-15, 3.0e-8, -2.0 / 3.0).unwrap();
 let g = ricemath_blackhole::gw::hellings_downs(1.0).unwrap(); // about -0.064
 ```
+
+
+**How it fits:**
+
+- <a id="gw-frequency-hz"></a>`gw_frequency_hz`: Pass its observed frequency to [strain_amplitude_face_on](#strain-amplitude-face-on) with the matching redshifted chirp mass and luminosity distance.
+- <a id="strain-amplitude-face-on"></a>`strain_amplitude_face_on`: Use [chirp_mass_msun](#chirp-mass-msun) and [gw_frequency_hz](#gw-frequency-hz) first; use [background_characteristic_strain](#background-characteristic-strain) for a background spectrum rather than a single pair.
+- <a id="background-characteristic-strain"></a>`background_characteristic_strain`: Use it for a [power-law](https://en.wikipedia.org/wiki/Power_law) background; [strain_amplitude_face_on](#strain-amplitude-face-on) describes an individual circular pair.
+- <a id="hellings-downs"></a>`hellings_downs`: Use it alongside [background_characteristic_strain](#background-characteristic-strain) to describe the angular correlation and spectrum separately in a [pulsar timing array](https://en.wikipedia.org/wiki/Pulsar_timing_array).
 
 ## Module `remnant`
 
@@ -376,6 +451,16 @@ let v = remnant::recoil_speed_km_s(0.36, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0).unwrap();
 let f = remnant::qnm_frequency_hz(&Settings::DEFAULT.quasinormal_mode, 10.0, 0.0).unwrap(); // about 1190 Hz
 ```
 
+
+**How it fits:**
+
+- <a id="final-spin-aligned"></a>`final_spin_aligned`: Use it in place of [final_spin](#final-spin) for aligned spin components; retain its sign when interpreting orientation before using a ringing fit.
+- <a id="final-spin"></a>`final_spin`: Use it for tilted spins; pass its spin length and the mass from [final_mass_fraction](#final-mass-fraction) to [qnm_frequency_hz](#qnm-frequency-hz).
+- <a id="final-mass-fraction"></a>`final_mass_fraction`: Multiply the original total mass by this fraction before [qnm_frequency_hz](#qnm-frequency-hz); pair it with [final_spin_aligned](#final-spin-aligned) or [final_spin](#final-spin).
+- <a id="recoil-speed-km-s"></a>`recoil_speed_km_s`: Use it alongside [final_spin](#final-spin) and [final_mass_fraction](#final-mass-fraction) when a merger model needs the kick as well as the remaining hole.
+- <a id="qnm-frequency-hz"></a>`qnm_frequency_hz`: Use the final mass and spin from [final_mass_fraction](#final-mass-fraction) and [final_spin](#final-spin); pair the frequency with [qnm_quality_factor](#qnm-quality-factor) to describe a [quasinormal mode](https://en.wikipedia.org/wiki/Quasinormal_mode).
+- <a id="qnm-quality-factor"></a>`qnm_quality_factor`: Use the same mode and spin as [qnm_frequency_hz](#qnm-frequency-hz) to obtain the damping time from the relation above.
+
 ## Module `orbit`
 
 A light body (a star) on a Kepler orbit around a black hole at rest with mass `M`. `G M` is `constants.solar_mass_parameter`
@@ -408,6 +493,20 @@ let p = orbit::orbital_period_yr(4.0e6, 1000.0).unwrap(); // about 15.8 yr
 let dw = orbit::schwarzschild_precession_rad(4.0e6, 1000.0, 0.5).unwrap(); // about 6e-4 rad per orbit
 ```
 
+
+**How it fits:**
+
+- <a id="orbital-period-yr"></a>`orbital_period_yr`: Use the period to advance the mean anomaly in time before [eccentric_anomaly_rad](#eccentric-anomaly-rad), following a [Kepler orbit](https://en.wikipedia.org/wiki/Kepler_orbit).
+- <a id="eccentric-anomaly-rad"></a>`eccentric_anomaly_rad`: Solve [Kepler's equation](https://en.wikipedia.org/wiki/Kepler%27s_equation) first, then pass the angle to [true_anomaly_rad](#true-anomaly-rad), the sky offsets, velocity or delay functions.
+- <a id="true-anomaly-rad"></a>`true_anomaly_rad`: Use the output of [eccentric_anomaly_rad](#eccentric-anomaly-rad) here to interpret the position within the orbit; the sky-offset calls take the eccentric anomaly directly.
+- <a id="sky-offset-north-arcsec"></a>`sky_offset_north_arcsec`: Pass the angle from [eccentric_anomaly_rad](#eccentric-anomaly-rad); call [sky_offset_east_arcsec](#sky-offset-east-arcsec) with the same inputs for the other sky coordinate.
+- <a id="sky-offset-east-arcsec"></a>`sky_offset_east_arcsec`: Pair it with [sky_offset_north_arcsec](#sky-offset-north-arcsec) to get both projected coordinates from the same orbit.
+- <a id="radial-velocity-km-s"></a>`radial_velocity_km_s`: Use the angle from [eccentric_anomaly_rad](#eccentric-anomaly-rad); [relativistic_redshift](#relativistic-redshift) supplies the additional redshift contribution described above.
+- <a id="schwarzschild-precession-rad"></a>`schwarzschild_precession_rad`: Use it alongside [orbital_period_yr](#orbital-period-yr) to describe the turning of pericentre between orbits in the [post-Newtonian approximation](https://en.wikipedia.org/wiki/Post-Newtonian_expansion).
+- <a id="relativistic-redshift"></a>`relativistic_redshift`: Use the same orbital phase as [radial_velocity_km_s](#radial-velocity-km-s); convert the dimensionless redshift to a speed as described above before combining them.
+- <a id="roemer-delay-s"></a>`roemer_delay_s`: Use the angle from [eccentric_anomaly_rad](#eccentric-anomaly-rad); compare with [shapiro_delay_s](#shapiro-delay-s) to keep geometric and gravitational light travel effects distinct.
+- <a id="shapiro-delay-s"></a>`shapiro_delay_s`: Use it alongside [roemer_delay_s](#roemer-delay-s) for the gravitational part of the timing model, the [Shapiro delay](https://en.wikipedia.org/wiki/Shapiro_time_delay).
+
 ## Batch calls
 
 A batch call takes one slice for each input and writes into a result slice of the caller. Each element has the bits of the plain function. A wrong length gives `BatchError::Length` and writes nothing. An invalid element gets NaN and the call returns `BatchError::Element` with the first such index and the error of the plain function. `batch::batch_kernel()` returns `"scalar"`.
@@ -429,6 +528,17 @@ horizon_radius_rg_batch(&[0.0, 1.0], &mut out).unwrap(); // [2.0, 1.0]
 ```
 
 The COBOL package (`cobol/README.md`) lists each function of this page with its inputs, units and forms; `tools/gen_cobol.py` writes that list from this page and from the C header.
+
+
+**How it fits:**
+
+- <a id="horizon-radius-rg-batch"></a>`horizon_radius_rg_batch`: use it in place of [horizon_radius_rg](#horizon-radius-rg) for arrays of inputs.
+- <a id="isco-radius-rg-batch"></a>`isco_radius_rg_batch`: use it in place of [isco_radius_rg](#isco-radius-rg) for arrays of inputs.
+- <a id="photon-orbit-radius-rg-batch"></a>`photon_orbit_radius_rg_batch`: use it in place of [photon_orbit_radius_rg](#photon-orbit-radius-rg) for arrays of inputs.
+- <a id="isco-efficiency-batch"></a>`isco_efficiency_batch`: use it in place of [isco_efficiency](#isco-efficiency) for arrays of inputs.
+- <a id="orbital-frequency-hz-batch"></a>`orbital_frequency_hz_batch`: use it in place of [orbital_frequency_hz](#orbital-frequency-hz) for arrays of inputs.
+- <a id="gw-frequency-hz-batch"></a>`gw_frequency_hz_batch`: use it in place of [gw_frequency_hz](#gw-frequency-hz) for arrays of inputs.
+- <a id="strain-amplitude-face-on-batch"></a>`strain_amplitude_face_on_batch`: use it in place of [strain_amplitude_face_on](#strain-amplitude-face-on) for arrays of inputs.
 
 ## Excel (Office.js)
 
