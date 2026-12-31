@@ -8,3 +8,4 @@ Package validation caught NuGet's normalized trailing slash on the project URL; 
 Focused Clippy now passes, and generated documentation restores the prerequisite bibliography page. C# formatting passed its language lint; final package replay and metadata checks are in progress.
 The package's native library loaded automatically and all nine C# tests passed (each under a second). Metadata and byte-for-byte asset checks passed; rerunning the full new gate part and archive-absence checks before completion.
 Archive-absence checks passed without repository folders. All implementation is written; full tools/gate.sh and the four other platform replays remain for merge tests and CI, as instructed.
+Completed: the new gate part exits 0, all nine package replay tests and eleven Rust checks pass, and formatting, Clippy, Ruff, generator, bibliography, basics, parts and lint checks pass. No push, publish, or full-gate run was performed.
