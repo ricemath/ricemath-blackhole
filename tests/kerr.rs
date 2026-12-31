@@ -5,10 +5,6 @@
     clippy::float_cmp,
     reason = "test and example code: the lint is normal here"
 )]
-#![expect(
-    clippy::cast_precision_loss,
-    reason = "test and example code: the lint is normal here"
-)]
 
 use ricemath_blackhole::{Error, Measured, Settings, UncertainError, WarningKind, kerr};
 
@@ -381,11 +377,23 @@ impl Rng {
         self.0 ^= self.0 << 25;
         self.0 ^= self.0 >> 27;
         let x = self.0.wrapping_mul(0x2545_F491_4F6C_DD1D) >> 11;
-        (x as f64 + 0.5) / 9_007_199_254_740_992.0
+        (exact_f64(x) + 0.5) / 9_007_199_254_740_992.0
     }
     fn normal(&mut self) -> f64 {
         (-2.0 * self.uniform().ln()).sqrt() * (2.0 * core::f64::consts::PI * self.uniform()).cos()
     }
+}
+
+/// A `u64` below 2^53 as an exact `f64`.
+fn exact_f64(x: u64) -> f64 {
+    let hi = u32::try_from(x >> 32).unwrap_or(u32::MAX);
+    let lo = u32::try_from(x & 0xFFFF_FFFF).unwrap_or(u32::MAX);
+    f64::from(hi) * 4_294_967_296.0 + f64::from(lo)
+}
+
+/// A length as an exact `f64`.
+fn len_f64(n: usize) -> f64 {
+    exact_f64(u64::try_from(n).unwrap_or(u64::MAX))
 }
 
 #[test]
@@ -393,8 +401,8 @@ fn monte_carlo_agrees_with_propagation() {
     let mut rng = Rng(0x9E37_79B9_7F4A_7C15);
     let n = 20_000;
     let sd = |xs: &[f64]| {
-        let mean = xs.iter().sum::<f64>() / xs.len() as f64;
-        (xs.iter().map(|x| (x - mean) * (x - mean)).sum::<f64>() / (xs.len() - 1) as f64).sqrt()
+        let mean = xs.iter().sum::<f64>() / len_f64(xs.len());
+        (xs.iter().map(|x| (x - mean) * (x - mean)).sum::<f64>() / len_f64(xs.len() - 1)).sqrt()
     };
     // ISCO radius: spin 0.5 +/- 0.02.
     let xs: Vec<f64> = (0..n)
