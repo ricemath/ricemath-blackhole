@@ -11,13 +11,13 @@ accretion	bondi_accretion_rate_msun_yr	yes	rounded	yes	rounded	yes		1.0e6, 1.0e-
 accretion	bondi_hoyle_lyttleton_rate_msun_yr	yes	rounded	yes	rounded	yes		1.0e6, 1.0e-18, 1.0e5, 0.0	all forms available
 batch	batch_kernel	-	-	-	-	-			no real number
 batch	force_scalar_kernel	-	-	-	-	-			no real number
-batch	horizon_radius_rg_batch	yes	-	-	-	-			?
-batch	isco_radius_rg_batch	yes	-	-	-	-			?
-batch	photon_orbit_radius_rg_batch	yes	-	-	-	-			?
-batch	isco_efficiency_batch	yes	-	-	-	-			?
-batch	orbital_frequency_hz_batch	yes	-	-	-	-			?
-batch	gw_frequency_hz_batch	yes	-	-	-	-			?
-batch	strain_amplitude_face_on_batch	yes	-	-	-	-			?
+batch	horizon_radius_rg_batch	yes	-	-	-	-		&[0.0, 0.5], &mut [0.0; 2]	no scalar form: a slice is already the most direct interface
+batch	isco_radius_rg_batch	yes	-	-	-	-		&[0.0, 0.5], &mut [0.0; 2]	no scalar form: a slice is already the most direct interface
+batch	photon_orbit_radius_rg_batch	yes	-	-	-	-		&[0.0, 0.5], &mut [0.0; 2]	no scalar form: a slice is already the most direct interface
+batch	isco_efficiency_batch	yes	-	-	-	-		&[0.0, 0.5], &mut [0.0; 2]	no scalar form: a slice is already the most direct interface
+batch	orbital_frequency_hz_batch	yes	-	-	-	-		&[1.0, 2.0], &[1.0, 2.0], &mut [0.0; 2]	no scalar form: a slice is already the most direct interface
+batch	gw_frequency_hz_batch	yes	-	-	-	-		&[1.0, 2.0], &mut [0.0; 2]	no scalar form: a slice is already the most direct interface
+batch	strain_amplitude_face_on_batch	yes	-	-	-	-		&[1.0, 2.0], &[1.0, 2.0], &[1.0, 2.0], &mut [0.0; 2]	no scalar form: a slice is already the most direct interface
 binary	chirp_mass_msun	yes	rounded	yes	rounded	yes		1.0e8, 1.0e8	all forms available
 binary	eccentricity_enhancement	yes	rounded	yes	rounded	yes		0.0	all forms available
 binary	merger_time_yr	yes	rounded	yes	rounded	yes		1.0e8, 1.0e8, 0.01, 0.0	all forms available
