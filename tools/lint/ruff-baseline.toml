@@ -1,6 +1,7 @@
 extend = "ruff.toml"
 
 [lint.extend-per-file-ignores]
+"tools/gen_number_forms.py" = ["D204", "E501"]
 "tools/bibliography.py" = ["ANN001", "ANN201", "D103", "D205", "D209", "D401", "E501", "PERF401", "PLR0913", "PLR0917", "Q003"]
 "tools/check_core_snapshot.py" = ["ANN001", "ANN201", "ANN202", "D103"]
 "tools/check_exact_numbers.py" = ["ANN001", "ANN201", "D103", "E501", "E741", "PLW2901"]
