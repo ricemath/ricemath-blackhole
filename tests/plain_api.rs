@@ -2,6 +2,11 @@
 //! `{:?}` of a float is the shortest text that gives the same bits. The gate runs this test on x86-64 and on
 //! ARM64, so the file also proves the same bits on both. After a wanted change run it with `WRITE_PINS=1`.
 
+// not here: batch_kernel: a text that names the kernel of this machine, not a number.
+// not here: force_scalar_kernel: a switch with no number to test; tests/batch_simd.rs compares the kernels bit for bit.
+// not here: named_set_value, set, set_named, info, yaml, from_yaml, apply_yaml, apply_env_text, apply_env_var, fingerprint: text and settings calls, tested in tests/settings_data.rs and tests/config_text.rs.
+// not here: settings_align, settings_apply_env_text, settings_apply_env_var, settings_apply_yaml, settings_default, settings_fingerprint, settings_get, settings_info, settings_info_count, settings_set, settings_set_fraction, settings_set_named, settings_size, settings_validate, settings_yaml: C names of the settings calls above.
+
 use core::fmt::Debug;
 use ricemath_blackhole::*;
 use std::collections::BTreeMap;
@@ -189,6 +194,11 @@ fn fourth_calls() -> Vec<(&'static str, String)> {
         exact::fraction(1, 3);
         exact::fraction(-22, 7);
         exact::fraction(7, 0);
+        linear_from_log10(Measured::new(1.37, 0.21).unwrap());
+        log10_from_linear(Measured::new(23.7, 0.9).unwrap());
+        Settings::default().constants.solar_mass();
+        Settings::default().validate();
+        { let mut s = Settings::default(); (s.set_fraction("solar_mass_parameter", 1, 3), s.validate()) };
         with(&[0.0; 3], |out| batch::horizon_radius_rg_batch(&[0.13, 0.71, 0.97], out));
         with(&[0.0; 3], |out| batch::isco_radius_rg_batch(&[0.13, 0.71, 0.97], out));
         with(&[0.0; 3], |out| batch::photon_orbit_radius_rg_batch(&[0.13, 0.71, 0.97], out));
