@@ -125,6 +125,11 @@ winds::energy_driven_outflow_speed_km_s(240.69, 0.3503, 1.469, 1.582)	Ok(1086.33
 exact::fraction(1, 3)	Some(0.3333333333333333)
 exact::fraction(-22, 7)	Some(-3.142857142857143)
 exact::fraction(7, 0)	None
+linear_from_log10(Measured::new(1.37, 0.21).unwrap())	(23.44228815319923, 14.454397707459279, 38.018939632056124)
+log10_from_linear(Measured::new(23.7, 0.9).unwrap())	Ok(Measured { value: 1.3747483460101038, std_dev: 0.01649219551531336 })
+Settings::default().constants.solar_mass()	Measured { value: 1.988409870698051e30, std_dev: 4.468805426856864e25 }
+Settings::default().validate()	Ok(())
+{ let mut s = Settings::default(); (s.set_fraction("solar_mass_parameter", 1, 3), s.validate()) }	(Err(ConfigError { kind: UnknownKey, line: 0, start: 0, end: 0 }), Ok(()))
 with(&[0.0; 3], |out| batch::horizon_radius_rg_batch(&[0.13, 0.71, 0.97], out))	(Ok(()), [1.9915139938498094, 1.70420167565833, 1.2431049156228644])
 with(&[0.0; 3], |out| batch::isco_radius_rg_batch(&[0.13, 0.71, 0.97], out))	(Ok(()), [5.568378694052769, 3.347195881193242, 1.7375165350410482])
 with(&[0.0; 3], |out| batch::photon_orbit_radius_rg_batch(&[0.13, 0.71, 0.97], out))	(Ok(()), [2.8458777911094044, 1.9945332788756072, 1.2956603727508287])

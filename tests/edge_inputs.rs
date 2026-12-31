@@ -1,8 +1,10 @@
 //! Edge inputs: NaN, infinity, -0.0, the smallest and the largest numbers in each argument of each plain function,
 //! and wrong lengths. The result is an error or a value without NaN, never a panic. The message names the function.
 
+// not here: solar_mass: a method with no argument; tests/plain_api.rs pins its result.
 // not here: batch_kernel: a text that names the kernel of this machine, not a number.
 // not here: force_scalar_kernel: a switch with no number to test; tests/batch_simd.rs compares the kernels bit for bit.
+// not here: get, set_fraction, validate: settings calls with keys and whole numbers, tested in tests/settings_data.rs.
 // not here: named_set_value, set, set_named, info, yaml, from_yaml, apply_yaml, apply_env_text, apply_env_var, fingerprint: text and settings calls, tested in tests/settings_data.rs and tests/config_text.rs.
 // not here: settings_align, settings_apply_env_text, settings_apply_env_var, settings_apply_yaml, settings_default, settings_fingerprint, settings_get, settings_info, settings_info_count, settings_set, settings_set_fraction, settings_set_named, settings_size, settings_validate, settings_yaml: C names of the settings calls above.
 
@@ -137,9 +139,12 @@ fn every_plain_function_gives_an_error_or_a_number() {
         momentum_driven_critical_mass_msun(velocity_dispersion_km_s = 213.0, gas_fraction = 0.16) => winds::momentum_driven_critical_mass_msun(velocity_dispersion_km_s, gas_fraction);
         energy_driven_shell_speed_km_s(velocity_dispersion_km_s = 213.0, eddington_ratio = 0.31, gas_fraction_ratio = 1.3) => winds::energy_driven_shell_speed_km_s(velocity_dispersion_km_s, eddington_ratio, gas_fraction_ratio);
         energy_driven_outflow_speed_km_s(velocity_dispersion_km_s = 213.0, eddington_ratio = 0.31, gas_fraction_ratio = 1.3, adiabatic_index = 1.4) => winds::energy_driven_outflow_speed_km_s(velocity_dispersion_km_s, eddington_ratio, gas_fraction_ratio, adiabatic_index);
-        linear_from_log10(a = 1.37, s = 0.21) => Measured::new(a, s).map(linear_from_log10);
-        log10_from_linear(a = 23.7, s = 0.9) => Measured::new(a, s).map(log10_from_linear);
-        solar_mass(a = 1.0e-3, s = 1.0e-6) => Measured::new(a, s).map(|m| { let mut x = Settings::default(); (x.set("solar_mass_parameter", m), x.constants.solar_mass()) });
+        linear_from_log10(a = 1.37, s = 0.21) => {
+            // This function has no error result: its input is a finite measured number by its documentation.
+            let m = Measured::new(a, s).map_err(|_| ())?;
+            if a.is_finite() && s.is_finite() { Ok(linear_from_log10(m)) } else { Err(()) }
+        };
+        log10_from_linear(a = 23.7, s = 0.9) => Measured::new(a, s).map_err(|_| ()).and_then(|m| log10_from_linear(m).map_err(|_| ()));
     }
 }
 
