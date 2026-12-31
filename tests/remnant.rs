@@ -1,7 +1,6 @@
 //! Tests of `remnant`: fixtures from tools/oracle/remnant.py, identities, invalid inputs, settings, the
 //! warnings, the cases with no derivative and a Monte Carlo check with a fixed seed.
 
-
 use core::f64::consts::PI;
 use ricemath_blackhole::remnant as r;
 use ricemath_blackhole::{
@@ -14,7 +13,8 @@ mod validation;
 const DATA: &str = include_str!("data/remnant.tsv");
 
 fn close(got: f64, want: f64, rel: f64) -> bool {
-    got.partial_cmp(&want) == Some(core::cmp::Ordering::Equal) || (got - want).abs() <= rel * want.abs()
+    got.partial_cmp(&want) == Some(core::cmp::Ordering::Equal)
+        || (got - want).abs() <= rel * want.abs()
 }
 
 fn out_of_range<T: core::fmt::Debug>(res: Result<T, Error>, arg: &str) {

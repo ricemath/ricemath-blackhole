@@ -10,7 +10,6 @@
 //! Each function has the plain call, `_with` (settings of the caller), `_u` (inputs with a standard
 //! deviation) and `_propagate` (value, exact gradient and a correlation matrix).
 
-
 use crate::accretion::{Eval, finite, measured_forms, positive, svar, unc};
 use crate::kerr::combine;
 use crate::{Error, Measured, Propagated, Settings, Uncertain, UncertainError};

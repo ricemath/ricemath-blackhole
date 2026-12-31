@@ -48,7 +48,9 @@ impl<const N: usize> D<N> {
     }
     fn seed(v: f64, i: usize) -> Self {
         let mut d = [0.0; N];
-        if let Some(target) = d.get_mut(i) { *target = 1.0; }
+        if let Some(target) = d.get_mut(i) {
+            *target = 1.0;
+        }
         D { v, d }
     }
     fn chain(self, v: f64, dv: f64) -> Self {
@@ -151,7 +153,9 @@ fn norm<const N: usize>(parts: &[D<N>]) -> D<N> {
     let mut d = [0.0; N];
     for (i, target) in d.iter_mut().enumerate() {
         if v == 0.0 {
-            let moved = parts.iter().any(|p| p.d.get(i).copied().unwrap_or(0.0) != 0.0);
+            let moved = parts
+                .iter()
+                .any(|p| p.d.get(i).copied().unwrap_or(0.0) != 0.0);
             *target = if moved { INF } else { 0.0 };
         } else {
             let mut t = 0.0;
@@ -183,7 +187,9 @@ fn coefficient_var<const N: usize>(r: &D<N>, first: usize, sds: &[f64]) -> f64 {
 
 fn grad_of<const N: usize, const M: usize>(r: &D<N>) -> [f64; M] {
     let mut g = [0.0; M];
-    for (target, source) in g.iter_mut().zip(r.d) { *target = source; }
+    for (target, source) in g.iter_mut().zip(r.d) {
+        *target = source;
+    }
     g
 }
 
@@ -1096,7 +1102,10 @@ fn eval_qnm_frequency(s: &Settings, mode: &QuasinormalMode, x: &[f64; 2]) -> Res
     let kv = [c.std_dev(), gm.std_dev()];
     for (i, sd) in kv.iter().enumerate() {
         if *sd > 0.0 {
-            var += value.d.get(5 + i).copied().unwrap_or(0.0) * value.d.get(5 + i).copied().unwrap_or(0.0) * sd * sd;
+            var += value.d.get(5 + i).copied().unwrap_or(0.0)
+                * value.d.get(5 + i).copied().unwrap_or(0.0)
+                * sd
+                * sd;
         }
     }
     Ok(Ev {
@@ -1219,7 +1228,10 @@ fn mark_outside(mode: &QuasinormalMode, j: f64, out: &mut Uncertain<f64>) {
     }
 }
 
-fn eval_qnm_quality(mode: &QuasinormalMode, x: impl core::borrow::Borrow<[f64; 1]>) -> Result<Ev<1>, Error> {
+fn eval_qnm_quality(
+    mode: &QuasinormalMode,
+    x: impl core::borrow::Borrow<[f64; 1]>,
+) -> Result<Ev<1>, Error> {
     let x = x.borrow();
     spin_final(x[0])?;
     let cf = [mode.q1, mode.q2, mode.q3];
@@ -1262,7 +1274,7 @@ fn eval_qnm_quality(mode: &QuasinormalMode, x: impl core::borrow::Borrow<[f64; 1
 /// # Errors
 /// Returns an error when an input or a setting is outside its supported range.
 pub fn qnm_quality_factor(mode: &QuasinormalMode, spin_final: f64) -> Result<f64, Error> {
-    finite(eval_qnm_quality(mode, &[spin_final])?.value)
+    finite(eval_qnm_quality(mode, [spin_final])?.value)
 }
 
 /// `qnm_quality_factor` with a `Measured` final spin: the result and its standard deviation (input and

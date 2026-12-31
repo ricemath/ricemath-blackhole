@@ -164,4 +164,3 @@ pub fn log10_from_linear(value: Measured<f64>) -> Result<Measured<f64>, Uncertai
         value.std_dev() / (v * core::f64::consts::LN_10),
     ))
 }
-

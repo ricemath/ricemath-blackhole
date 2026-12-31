@@ -2,7 +2,6 @@
 //! the same order. No fused multiply-add. Inputs are checked in safe code; a group with an invalid input
 //! or a result that is not finite is left to the scalar kernel, which reports the error.
 
-
 use core::arch::x86_64::{
     __m256d, _mm256_add_pd, _mm256_div_pd, _mm256_loadu_pd, _mm256_mul_pd, _mm256_set1_pd,
     _mm256_sqrt_pd, _mm256_storeu_pd, _mm256_sub_pd,
@@ -49,7 +48,9 @@ unsafe fn gw4(year: f64, p: &[f64; 4], z: &[f64; 4]) -> [f64; 4] {
 
 fn group(s: &[f64]) -> [f64; 4] {
     let mut out = [0.0; 4];
-    for (target, source) in out.iter_mut().zip(s) { *target = *source; }
+    for (target, source) in out.iter_mut().zip(s) {
+        *target = *source;
+    }
     out
 }
 

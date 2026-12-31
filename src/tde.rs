@@ -153,7 +153,9 @@ impl Pw {
     fn new(a: [f64; 3], terms: &[(usize, f64)]) -> Pw {
         let mut f = [0.0; NF];
         for (i, p) in terms {
-            if let Some(target) = f.get_mut(*i) { *target = *p; }
+            if let Some(target) = f.get_mut(*i) {
+                *target = *p;
+            }
         }
         Pw { a, f }
     }
@@ -218,7 +220,9 @@ fn pw_ratio() -> Pw {
         (G, -1.0),
         (YR, -1.0),
     ] {
-        if let Some(target) = r.f.get_mut(i) { *target += p; }
+        if let Some(target) = r.f.get_mut(i) {
+            *target += p;
+        }
     }
     r
 }

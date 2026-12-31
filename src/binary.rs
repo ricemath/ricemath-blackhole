@@ -117,7 +117,10 @@ forms_plain! {
 // ---------------------------------------------------------------------------------------------------
 // b. eccentricity enhancement
 
-fn eval_enhancement(_s: &Settings, x: impl core::borrow::Borrow<[f64; 1]>) -> Result<Eval<1>, Error> {
+fn eval_enhancement(
+    _s: &Settings,
+    x: impl core::borrow::Borrow<[f64; 1]>,
+) -> Result<Eval<1>, Error> {
     let x = x.borrow();
     let e = x[0];
     eccentricity(e)?;
@@ -154,7 +157,7 @@ fn eval_enhancement(_s: &Settings, x: impl core::borrow::Borrow<[f64; 1]>) -> Re
 /// # Errors
 /// Returns an error when an input or a setting is outside its supported range.
 pub fn eccentricity_enhancement(eccentricity: f64) -> Result<f64, Error> {
-    finite(eval_enhancement(&Settings::DEFAULT, &[eccentricity])?.value)
+    finite(eval_enhancement(&Settings::DEFAULT, [eccentricity])?.value)
 }
 
 forms_plain! {

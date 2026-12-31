@@ -3,7 +3,6 @@
 //! safe code; a group with an invalid input or a result that is not finite is left to the scalar kernel,
 //! which reports the error. NEON is always present on ARM64, so no run-time check is needed.
 
-
 use core::arch::aarch64::{
     vaddq_f64, vdivq_f64, vdupq_n_f64, vld1q_f64, vmulq_f64, vsqrtq_f64, vst1q_f64, vsubq_f64,
 };
@@ -58,7 +57,9 @@ fn gw2(year: f64, p: &[f64; 2], z: &[f64; 2]) -> [f64; 2] {
 
 fn group(s: &[f64]) -> [f64; 2] {
     let mut out = [0.0; 2];
-    for (target, source) in out.iter_mut().zip(s) { *target = *source; }
+    for (target, source) in out.iter_mut().zip(s) {
+        *target = *source;
+    }
     out
 }
 

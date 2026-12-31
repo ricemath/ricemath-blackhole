@@ -209,7 +209,10 @@ measured_forms! {
 // ---------------------------------------------------------------------------------------------------
 // b. Eddington accretion rate
 
-pub(crate) fn eval_mdot_edd(s: &Settings, x: impl core::borrow::Borrow<[f64; 1]>) -> Result<Eval<1>, Error> {
+pub(crate) fn eval_mdot_edd(
+    s: &Settings,
+    x: impl core::borrow::Borrow<[f64; 1]>,
+) -> Result<Eval<1>, Error> {
     let x = x.borrow();
     let m = x[0];
     positive(m, "mass_msun")?;

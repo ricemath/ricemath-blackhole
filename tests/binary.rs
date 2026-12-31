@@ -1,7 +1,6 @@
 //! Tests of `binary` and `gw`: fixtures from tools/oracle/binary.py, identities, invalid inputs, settings,
 //! the warning `outside_calibration` and a Monte Carlo check with a fixed seed for each module.
 
-
 use ricemath_blackhole::{Error, Measured, Settings, WarningKind, binary as b, gw};
 
 #[path = "support/validation.rs"]
@@ -10,7 +9,8 @@ mod validation;
 const DATA: &str = include_str!("data/binary.tsv");
 
 fn close(got: f64, want: f64, rel: f64) -> bool {
-    got.partial_cmp(&want) == Some(core::cmp::Ordering::Equal) || (got - want).abs() <= rel * want.abs()
+    got.partial_cmp(&want) == Some(core::cmp::Ordering::Equal)
+        || (got - want).abs() <= rel * want.abs()
 }
 
 fn out_of_range<T: core::fmt::Debug>(r: Result<T, Error>, arg: &str) {

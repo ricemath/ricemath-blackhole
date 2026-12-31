@@ -4,7 +4,6 @@
 //! one entry for each key. A task that adds a setting adds the field, one table entry and one
 //! line of `spec/settings.tsv`.
 
-
 use crate::config::{ConfigError, ConfigErrorKind};
 use crate::uncertain::Measured;
 
@@ -1539,7 +1538,9 @@ impl Settings {
     pub fn set(&mut self, key: &str, value: Measured<f64>) -> Result<(), ConfigError> {
         match resolve("", key, false) {
             Some(Target::Value { slot, sd: false }) => {
-                let entry = SLOTS.get(slot).ok_or_else(|| ConfigError::call(ConfigErrorKind::UnknownKey))?;
+                let entry = SLOTS
+                    .get(slot)
+                    .ok_or_else(|| ConfigError::call(ConfigErrorKind::UnknownKey))?;
                 if !slot_ok(entry, value) {
                     return Err(ConfigError::call(ConfigErrorKind::OutOfRange));
                 }
@@ -1547,7 +1548,9 @@ impl Settings {
                 Ok(())
             }
             Some(Target::Value { slot, sd: true }) => {
-                let entry = SLOTS.get(slot).ok_or_else(|| ConfigError::call(ConfigErrorKind::UnknownKey))?;
+                let entry = SLOTS
+                    .get(slot)
+                    .ok_or_else(|| ConfigError::call(ConfigErrorKind::UnknownKey))?;
                 let sd = value.value();
                 if !(sd.is_finite() && sd >= 0.0) {
                     return Err(ConfigError::call(ConfigErrorKind::NegativeStdDev));
@@ -1604,7 +1607,11 @@ impl Settings {
     pub fn set_named(&mut self, key: &str, set_key: &str) -> Result<(), ConfigError> {
         match resolve("", key, false) {
             Some(Target::Set(i)) => {
-                if (SET_SLOTS.get(i).ok_or_else(|| ConfigError::call(ConfigErrorKind::UnknownKey))?.select)(self, set_key) {
+                if (SET_SLOTS
+                    .get(i)
+                    .ok_or_else(|| ConfigError::call(ConfigErrorKind::UnknownKey))?
+                    .select)(self, set_key)
+                {
                     Ok(())
                 } else {
                     Err(ConfigError::call(ConfigErrorKind::UnknownSet))

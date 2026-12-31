@@ -1,6 +1,5 @@
 //! The example of docs/guide/numbers-with-an-uncertainty.md.
 
-
 use core::fmt::Write;
 use ricemath_blackhole::{Measured, Settings, kerr};
 
@@ -24,11 +23,9 @@ pub(crate) fn output() -> Result<String, Box<dyn std::error::Error>> {
     // Linked inputs: the mass and the radius move together.
     let (values, std_devs) = ([10.0, 0.5, 6.0], [1.0, 0.05, 0.3]);
     let link = [[1.0, 0.0, 0.5], [0.0, 1.0, 0.0], [0.5, 0.0, 1.0]];
-    let free =
-        kerr::orbital_frequency_hz_propagate(&Settings::DEFAULT, &values, &std_devs, None)?;
+    let free = kerr::orbital_frequency_hz_propagate(&Settings::DEFAULT, &values, &std_devs, None)?;
     let tied =
-        kerr::orbital_frequency_hz_propagate(&Settings::DEFAULT, &values, &std_devs, Some(&link))
-            ?;
+        kerr::orbital_frequency_hz_propagate(&Settings::DEFAULT, &values, &std_devs, Some(&link))?;
     let _ = write!(
         text,
         "independent: {:.3} +/- {:.3}\ncorrelated: {:.3} +/- {:.3}\n",

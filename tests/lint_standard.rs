@@ -70,3 +70,48 @@ fn c_replays_only_exempt_the_unsafe_boundary() {
         assert!(text.contains("unsafe C exports"), "{name}");
     }
 }
+
+/// Given numeric modules, when exemptions are inspected, then only bit-preserving arithmetic is exempt.
+#[test]
+fn numeric_modules_only_exempt_separate_rounding() {
+    for module in [
+        "accretion",
+        "binary",
+        "gw",
+        "orbit",
+        "remnant",
+        "subgrid",
+        "tde",
+    ] {
+        let text = fs::read_to_string(root().join(format!("src/{module}.rs"))).unwrap();
+        assert_eq!(text.matches("#![expect(").count(), 1, "{module}");
+        assert!(text.contains("clippy::suboptimal_flops"), "{module}");
+        assert!(text.contains("fused forms change the bits"), "{module}");
+    }
+}
+
+/// Given cleared files, when inspected, then no lint exemption remains.
+#[test]
+fn cleared_files_have_no_lint_exemptions() {
+    for file in [
+        "src/kerr.rs",
+        "src/settings.rs",
+        "src/uncertain.rs",
+        "src/winds.rs",
+        "src/simd/x86_64.rs",
+        "src/simd/aarch64.rs",
+        "examples/guide_numbers.rs",
+        "examples/guide_ratio.rs",
+        "tests/accretion.rs",
+        "tests/binary.rs",
+        "tests/kerr.rs",
+        "tests/orbit.rs",
+        "tests/remnant.rs",
+        "tests/tde.rs",
+        "tests/winds.rs",
+        "tests/tool_present/mod.rs",
+    ] {
+        let text = fs::read_to_string(root().join(file)).unwrap();
+        assert!(!text.contains("expect("), "{file}");
+    }
+}

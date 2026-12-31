@@ -280,7 +280,7 @@ fn eval_hd(_s: &Settings, x: impl core::borrow::Borrow<[f64; 1]>) -> Result<Eval
 /// # Errors
 /// Returns an error when an input or a setting is outside its supported range.
 pub fn hellings_downs(separation_rad: f64) -> Result<f64, Error> {
-    finite(eval_hd(&Settings::DEFAULT, &[separation_rad])?.value)
+    finite(eval_hd(&Settings::DEFAULT, [separation_rad])?.value)
 }
 
 forms_plain! {

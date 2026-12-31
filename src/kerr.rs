@@ -10,7 +10,6 @@
 //! Method: each equation is derived from the definition of the function (the effective potential of
 //! equatorial geodesics of the Kerr metric). No fitted constant is used.
 
-
 use crate::exact::ratio;
 use crate::{
     Error, Measured, Propagated, Settings, Unavailable, Uncertain, UncertainError, Warning,
@@ -81,13 +80,17 @@ pub(crate) type Limit = (&'static str, f64, f64);
 fn check_correlation<const N: usize>(r: &[[f64; N]; N]) -> Result<(), UncertainError> {
     let bad = |reason| Err(UncertainError::BadCorrelation { reason });
     for (i, row) in r.iter().enumerate() {
-        let Some(diagonal) = row.get(i) else { return bad("has a diagonal other than 1"); };
+        let Some(diagonal) = row.get(i) else {
+            return bad("has a diagonal other than 1");
+        };
         let delta = (*diagonal - 1.0).abs();
         if delta.is_nan() || delta > 1e-12 {
             return bad("has a diagonal other than 1");
         }
         for (other, entry) in r.iter().zip(row).take(i) {
-            let Some(transposed) = other.get(i) else { return bad("is not symmetric"); };
+            let Some(transposed) = other.get(i) else {
+                return bad("is not symmetric");
+            };
             let delta = (*entry - *transposed).abs();
             if delta.is_nan() || delta > 1e-12 {
                 return bad("is not symmetric");
@@ -97,8 +100,12 @@ fn check_correlation<const N: usize>(r: &[[f64; N]; N]) -> Result<(), UncertainE
     // Cholesky keeps the original subtraction order for each pivot and residual.
     let mut l = [[0.0_f64; N]; N];
     for (j, row) in r.iter().enumerate() {
-        let Some(diagonal) = row.get(j) else { return bad("is not positive semidefinite"); };
-        let Some(pivot) = l.get(j) else { return bad("is not positive semidefinite"); };
+        let Some(diagonal) = row.get(j) else {
+            return bad("is not positive semidefinite");
+        };
+        let Some(pivot) = l.get(j) else {
+            return bad("is not positive semidefinite");
+        };
         let mut pivot = *pivot;
         let mut d = *diagonal;
         for entry in pivot.iter().take(j) {
@@ -109,22 +116,32 @@ fn check_correlation<const N: usize>(r: &[[f64; N]; N]) -> Result<(), UncertainE
         }
         if d > 1e-12 {
             let root = sqrt(d);
-            let Some(entry) = pivot.get_mut(j) else { return bad("is not positive semidefinite"); };
+            let Some(entry) = pivot.get_mut(j) else {
+                return bad("is not positive semidefinite");
+            };
             *entry = root;
-            let Some(target) = l.get_mut(j) else { return bad("is not positive semidefinite"); };
+            let Some(target) = l.get_mut(j) else {
+                return bad("is not positive semidefinite");
+            };
             *target = pivot;
             for (input, target) in r.iter().zip(l.iter_mut()).skip(j + 1) {
-                let Some(entry) = input.get(j) else { return bad("is not positive semidefinite"); };
+                let Some(entry) = input.get(j) else {
+                    return bad("is not positive semidefinite");
+                };
                 let mut residual = *entry;
                 for (left, right) in target.iter().zip(pivot).take(j) {
                     residual -= left * right;
                 }
-                let Some(entry) = target.get_mut(j) else { return bad("is not positive semidefinite"); };
+                let Some(entry) = target.get_mut(j) else {
+                    return bad("is not positive semidefinite");
+                };
                 *entry = residual / root;
             }
         } else {
             for (input, target) in r.iter().zip(l.iter()).skip(j + 1) {
-                let Some(entry) = input.get(j) else { return bad("is not positive semidefinite"); };
+                let Some(entry) = input.get(j) else {
+                    return bad("is not positive semidefinite");
+                };
                 let mut residual = *entry;
                 for (left, right) in target.iter().zip(pivot).take(j) {
                     residual -= left * right;
@@ -177,7 +194,11 @@ pub(crate) fn combine<const N: usize>(
     for (i, (gi, si)) in g.iter().zip(std_devs).enumerate() {
         for (j, (gj, sj)) in g.iter().zip(std_devs).enumerate() {
             let r = match correlation {
-                Some(matrix) => matrix.get(i).and_then(|row| row.get(j)).copied().unwrap_or(0.0),
+                Some(matrix) => matrix
+                    .get(i)
+                    .and_then(|row| row.get(j))
+                    .copied()
+                    .unwrap_or(0.0),
                 None if i == j => 1.0,
                 None => 0.0,
             };
@@ -188,7 +209,10 @@ pub(crate) fn combine<const N: usize>(
     for ((value, sd), (name, lo, hi)) in values.iter().zip(std_devs).zip(limits) {
         let s2 = 2.0 * sd;
         if value - s2 < lo || value + s2 > hi {
-            warning = Some(Warning { kind: WarningKind::NearLimit, input: name });
+            warning = Some(Warning {
+                kind: WarningKind::NearLimit,
+                input: name,
+            });
             break;
         }
     }
@@ -969,7 +993,8 @@ fn d_radial(s: &Settings, m: f64, a: f64, r: f64, v: f64) -> [f64; 3] {
     let den = r * sqrt(r) + a;
     let sq = sqrt(q);
     let spin_derivative = 8.0 / (r * sqrt(r)) - 6.0 * a / (r * r);
-    let radius_derivative = 6.0 / (r * r) - 12.0 * a / (r * r * sqrt(r)) + 6.0 * a * a / (r * r * r);
+    let radius_derivative =
+        6.0 / (r * r) - 12.0 * a / (r * r * sqrt(r)) + 6.0 * a * a / (r * r * r);
     [
         -v / m,
         -g / den * sq + g * spin_derivative / (2.0 * sq),
