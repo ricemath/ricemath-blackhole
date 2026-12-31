@@ -99,3 +99,13 @@ fn each_header_function_is_listed_or_has_a_reason() {
     }
     assert!(count > 100);
 }
+
+#[test]
+fn offline_build_uses_gprbuild_without_alire_resolution() {
+    let script = read("ada/gate.sh");
+    assert!(script.contains("gprbuild -q -p -P ricemath_blackhole.gpr"));
+    assert!(script.contains("gprbuild -q -p -P tests/ricemath_blackhole_tests.gpr"));
+    assert!(script.contains("./tests/bin/run_tests"));
+    assert!(script.contains("gprbuild -q -p -P \"$EXDIR/example.gpr\""));
+    assert!(!script.contains("alr --non-interactive"));
+}
