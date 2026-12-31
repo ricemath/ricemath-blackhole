@@ -186,9 +186,8 @@ def render_batch(name, params):
                      f') bind(c, name="rm_blackhole_{name}") result(st)')
     interface.append("      import")
     for param, (_, decl) in zip(params, decls, strict=True):
-        if param == "double* out":
-            decl = "real(c_double), intent(inout) :: out(*)"
-        interface.append("      " + decl)
+        declaration = "real(c_double), intent(inout) :: out(*)" if param == "double* out" else decl
+        interface.append("      " + declaration)
     interface += ["      integer(c_int32_t) :: st", f"    end function c_{name}"]
     args = inputs + ["out"] + (["settings"] if has_settings else []) + ["stat", "errmsg"]
     body = wrap(f"  subroutine {name}(", args, ")")

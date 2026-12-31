@@ -73,7 +73,7 @@ program test_batch
     saved = x(1, 2)
     x(1, 2) = nan_value()
     call invoke(f, x(:, :n), got(:n), st, errmsg)
-    call check(st == rmb_error_not_finite .and. len_trim(errmsg) > 0, "invalid element status")
+    call check(st == rmb_error_not_finite .and. len_trim(errmsg) > 0, "invalid element status: " // trim(errmsg))
     call check(ieee_is_nan(got(2)), "invalid element becomes NaN")
     call check(abs(got(1) - want(1)) <= 1.0d-6 * abs(want(1)) + 1.0d-12, "valid element before error")
     if (n > 2) call check(all(abs(got(3:n) - want(3:n)) <= 1.0d-6 * abs(want(3:n)) + 1.0d-12), &
