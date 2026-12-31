@@ -28,7 +28,7 @@ fn f32_overflow_is_an_error_and_keeps_output() {
     unsafe {
         assert_eq!(rm_blackhole_accretion_eddington_luminosity_erg_s_f32(f32::MAX, &mut out, null_mut()), RM_BLACKHOLE_ERROR_NOT_FINITE);
         assert_eq!(out, -1.0);
-        assert_eq!(rm_blackhole_kerr_gravitational_radius_f32(f32::INFINITY, &mut out, null_mut()), RM_BLACKHOLE_ERROR_NOT_FINITE);
+        assert_eq!(rm_blackhole_kerr_gravitational_radius_f32(f32::INFINITY, &mut out, null_mut()), RM_BLACKHOLE_ERROR_OUT_OF_RANGE);
         assert_eq!(out, -1.0);
     }
 }

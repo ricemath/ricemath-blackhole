@@ -241,7 +241,7 @@ def render_readme(rows):
         inputs = ", ".join((["mode_key"] if mode else []) + args)
         out.append(f"| `{name}`{' (and `_propagate`)' if has_p else ''} | {inputs} | "
                    f"{spec.get('units', 'SI').replace('|', '/')} | {res.replace('|', '/')} | {rng.replace('|', '/')} |")
-    return "\n".join(out) + "\n" + README_TAIL
+    return "\n".join(out) + "\n" + README_TAIL + pw.number_exclusions("- `")
 
 
 def main():

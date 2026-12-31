@@ -37,6 +37,15 @@ def parse_header():
     return found
 
 
+def number_exclusions(prefix):
+    """Return the page section naming C-only number forms for another language."""
+    names = re.findall(r"^int32_t rm_blackhole_(\w+(?:_f32|_ratio|_i64))\(",
+                       HEADER.read_text(), re.MULTILINE)
+    reason = "the forms of this language come with its own task"
+    return "\n## C number forms\n\n" + "\n".join(
+        f"{prefix}{name}`: {reason}" for name in names) + "\n"
+
+
 def python_args(params):
     """The Python arguments of a plain form: (names, takes a mode key)."""
     names, mode = [], False

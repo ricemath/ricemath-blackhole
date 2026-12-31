@@ -6,6 +6,7 @@ Usage: gen_capi.py          write the header
 import csv
 import re
 import runpy
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -229,6 +230,86 @@ def generate():
     return "\n".join(out).replace("\n\n\n", "\n\n")
 
 
+def form_parameters(f, examples, suffix, exact, helpers):
+    """Build the C parameters and the arguments of Rust and test calls."""
+    params, args, checks, testargs, rustargs = [], [], [], [], []
+    for param, example in zip(f.params, examples, strict=True):
+        arg = param.name
+        if param.type == "&Settings":
+            params.append("settings: *const RmBlackholeSettings")
+            checks += ["// SAFETY: settings is valid by the export contract.",
+                       "let settings = tri!(unsafe { settings_ref(settings, detail) });"]
+            args.append("settings")
+            testargs.append("settings")
+            rustargs.append("&Settings::DEFAULT")
+        elif param.type == "&QuasinormalMode":
+            params += ["mode_key: *const u8", "mode_key_len: usize"]
+            checks += ["// SAFETY: mode_key is readable for mode_key_len bytes by the export contract.",
+                       "let mode = tri!(unsafe { mode_by_key(mode_key, mode_key_len, detail) });"]
+            args.append("&mode")
+            testargs += ["Settings::DEFAULT.quasinormal_mode.key.as_ptr()",
+                         "Settings::DEFAULT.quasinormal_mode.key.len()"]
+            rustargs.append("&Settings::DEFAULT.quasinormal_mode")
+        else:
+            input_type = {"f32": "f32", "ratio": "RmRatio", "i64": "i64"}[suffix]
+            params.append(f"{arg}: {input_type}")
+            value = helpers["number"](example)
+            if suffix == "f32":
+                args.append(arg)
+                testargs.append(helpers["literal"](value) + "_f32")
+                rustargs.append(helpers["literal"](value) + "_f32")
+            elif suffix == "ratio":
+                checks.append(f'let {arg} = tri!(ratio_input({arg}, "{arg}", {str(not exact).lower()}, detail));')
+                args.append(arg)
+                testargs.append(f"RmRatio {{ num: {value.numerator}, den: {value.denominator} }}")
+                rustargs.append(f"({value.numerator}_i64, {value.denominator}_i64)")
+            else:
+                args.append(arg)
+                # Integer examples use the integral part; compare with the same Rust call,
+                # including its domain error when that part lies outside the range.
+                testargs.append(f"{int(value)}_i64")
+                rustargs.append(f"{int(value)}_i64")
+    return params, args, checks, testargs, rustargs
+
+
+def render_number_form(row, f, suffix, helpers):
+    """Render one export and its example test."""
+    mod, name = row["module"], row["function"]
+    examples = helpers["split_top"](row["example"])
+    exact = row["ratio"] == "exact" and suffix != "f32"
+    output = "RmRatio" if exact else "f32" if suffix == "f32" else "f64"
+    params, args, checks, testargs, rustargs = form_parameters(f, examples, suffix, exact, helpers)
+    params += [f"out: *mut {output}", "detail: *mut RmBlackholeDetail"]
+    path = f"ricemath_blackhole::{mod}::{name}_{'ratio' if suffix == 'i64' else suffix}"
+    call = f"{path}({', '.join(args)})"
+    if exact:
+        call += ".and_then(number_forms::ratio_output)"
+    export = f"rm_blackhole_{mod}_{name}_{suffix}"
+    code = [f"/// The `{suffix}` number form of `{mod}::{name}`; outputs are unchanged on error.",
+             "/// # Safety", "/// Non-null output pointers must be writable; settings must hold a settings block;",
+             "/// mode_key must be readable for mode_key_len bytes when present.",
+             "#[unsafe(no_mangle)]", f'pub unsafe extern "C" fn {export}({", ".join(params)}) -> i32 {{',
+             'guard(|| { if out.is_null() { return null(detail, "out"); }', *checks,
+             f"match {call} {{", 'Ok(value) => put(out, value, detail, "out"),',
+             "Err(error) => status_of_error(error, detail),", "} })", "}"]
+    initial = "RmRatio { num: 0, den: 1 }" if exact else f"0.0_{output}"
+    expected = f"{path}({', '.join(rustargs)})"
+    if exact:
+        expected += ".map(|v| RmRatio { num: i64::try_from(v.numer()).unwrap(), den: i64::try_from(v.denom()).unwrap() })"
+    tests = ["#[test]", f"fn {mod}_{name}_{suffix}_example() {{",
+              "let mut storage = core::mem::MaybeUninit::<Settings>::uninit();",
+              "let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();",
+              "// SAFETY: aligned Settings storage and writable outputs live for the call.",
+              "unsafe {", "assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);",
+              f"let mut out = {initial};", "let before = out;",
+              f"let status = {export}({', '.join(testargs)}, &mut out, null_mut());",
+              f"match {expected} {{", "Ok(value) => { assert_eq!(status, 0); assert_eq!(out, value); }",
+              "Err(_) => { assert_ne!(status, 0); assert_eq!(out, before); }", "}",
+              f"assert_eq!({export}({', '.join(testargs)}, null_mut(), null_mut()), RM_BLACKHOLE_NULL_POINTER);",
+              "}", "}"]
+    return code, tests
+
+
 def number_forms():
     """Generate scalar C forms and their example tests from the shared index."""
     helpers = runpy.run_path(str(ROOT / "tools/gen_number_forms.py"))
@@ -245,87 +326,24 @@ def number_forms():
             continue
         f = functions[mod, name]
         if any(p.kind != "real" and p.type not in ("&Settings", "&QuasinormalMode") for p in f.params):
-            raise SystemExit(f"gen_capi: unsupported form signature: {mod}::{name}")
-        examples = helpers["split_top"](row["example"])
+            message = f"gen_capi: unsupported form signature: {mod}::{name}"
+            raise SystemExit(message)
         for suffix, column in (("f32", "f32"), ("ratio", "ratio"), ("i64", "integer")):
             if row[column] == "-":
                 continue
-            exact = row["ratio"] == "exact" and suffix != "f32"
-            output = "RmRatio" if exact else "f32" if suffix == "f32" else "f64"
-            params, args, checks, testargs, rustargs = [], [], [], [], []
-            for param, example in zip(f.params, examples, strict=True):
-                arg = param.name
-                if param.type == "&Settings":
-                    params.append("settings: *const RmBlackholeSettings")
-                    checks += ["// SAFETY: settings is valid by the export contract.",
-                               "let settings = tri!(unsafe { settings_ref(settings, detail) });"]
-                    args.append("settings")
-                    testargs.append("settings")
-                    rustargs.append("&Settings::DEFAULT")
-                elif param.type == "&QuasinormalMode":
-                    params += ["mode_key: *const u8", "mode_key_len: usize"]
-                    checks += ["// SAFETY: mode_key is readable for mode_key_len bytes by the export contract.",
-                               "let mode = tri!(unsafe { mode_by_key(mode_key, mode_key_len, detail) });"]
-                    args.append("&mode")
-                    testargs += ["Settings::DEFAULT.quasinormal_mode.key.as_ptr()",
-                                 "Settings::DEFAULT.quasinormal_mode.key.len()"]
-                    rustargs.append("&Settings::DEFAULT.quasinormal_mode")
-                else:
-                    input_type = {"f32": "f32", "ratio": "RmRatio", "i64": "i64"}[suffix]
-                    params.append(f"{arg}: {input_type}")
-                    value = helpers["number"](example)
-                    if suffix == "f32":
-                        args.append(arg)
-                        testargs.append(helpers["literal"](value) + "_f32")
-                        rustargs.append(helpers["literal"](value) + "_f32")
-                    elif suffix == "ratio":
-                        checks.append(f'let {arg} = tri!(ratio_input({arg}, "{arg}", {str(not exact).lower()}, detail));')
-                        args.append(arg)
-                        testargs.append(f"RmRatio {{ num: {value.numerator}, den: {value.denominator} }}")
-                        rustargs.append(f"({value.numerator}_i64, {value.denominator}_i64)")
-                    else:
-                        args.append(arg)
-                        # Integer examples use the integral part; compare with the same Rust call,
-                        # including its domain error when that part lies outside the range.
-                        testargs.append(f"{int(value)}_i64")
-                        rustargs.append(f"{int(value)}_i64")
-            params += [f"out: *mut {output}", "detail: *mut RmBlackholeDetail"]
-            path = f"ricemath_blackhole::{mod}::{name}_{'ratio' if suffix == 'i64' else suffix}"
-            call = f"{path}({', '.join(args)})"
-            if exact:
-                call += ".and_then(number_forms::ratio_output)"
-            export = f"rm_blackhole_{mod}_{name}_{suffix}"
-            code += [f"/// The `{suffix}` number form of `{mod}::{name}`; outputs are unchanged on error.",
-                     "/// # Safety", "/// Non-null output pointers must be writable; settings must hold a settings block;",
-                     "/// mode_key must be readable for mode_key_len bytes when present.",
-                     "#[unsafe(no_mangle)]", f'pub unsafe extern "C" fn {export}({", ".join(params)}) -> i32 {{',
-                     'guard(|| { if out.is_null() { return null(detail, "out"); }', *checks,
-                     f"match {call} {{", 'Ok(value) => put(out, value, detail, "out"),',
-                     "Err(error) => status_of_error(error, detail),", "} })", "}"]
-            initial = "RmRatio { num: 0, den: 1 }" if exact else f"0.0_{output}"
-            expected = f"{path}({', '.join(rustargs)})"
-            if exact:
-                expected += ".map(|v| RmRatio { num: i64::try_from(v.numer()).unwrap(), den: i64::try_from(v.denom()).unwrap() })"
-            tests += ["#[test]", f"fn {mod}_{name}_{suffix}_example() {{",
-                      "let mut storage = core::mem::MaybeUninit::<Settings>::uninit();",
-                      "let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();",
-                      "// SAFETY: aligned Settings storage and writable outputs live for the call.",
-                      "unsafe {", "assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);",
-                      f"let mut out = {initial};", "let before = out;",
-                      f"let status = {export}({', '.join(testargs)}, &mut out, null_mut());",
-                      f"match {expected} {{", "Ok(value) => { assert_eq!(status, 0); assert_eq!(out, value); }",
-                      "Err(_) => { assert_ne!(status, 0); assert_eq!(out, before); }", "}",
-                      f"assert_eq!({export}({', '.join(testargs)}, null_mut(), null_mut()), RM_BLACKHOLE_NULL_POINTER);",
-                      "}", "}"]
+            export_code, example_code = render_number_form(row, f, suffix, helpers)
+            code += export_code
+            tests += example_code
     source = ROOT / "capi/src/number_forms_generated.rs"
     test = ROOT / "capi/tests/number_forms_generated.rs"
     for path, lines in ((source, code), (test, tests)):
         text = "\n".join(lines) + "\n"
-        formatted = subprocess.run(["rustfmt", "--edition", "2024", "--emit", "stdout"],
+        formatted = subprocess.run([shutil.which("rustfmt"), "--edition", "2024", "--emit", "stdout"],
                                    input=text, text=True, capture_output=True, check=True).stdout
         if "--check" in sys.argv:
             if not path.exists() or path.read_text() != formatted:
-                raise SystemExit(f"gen_capi: {path.relative_to(ROOT)} differs")
+                message = f"gen_capi: {path.relative_to(ROOT)} differs"
+                raise SystemExit(message)
         else:
             path.write_text(formatted)
 

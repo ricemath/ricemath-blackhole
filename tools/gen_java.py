@@ -152,7 +152,7 @@ def render_readme(rows):
             out.append(f"- `{module}_{short}({sig})` ({', '.join(forms)}): {spec.get('formula', short)}. "
                        f"Units: {spec.get('units', 'SI')}. Result: `double`.")
         out.append("")
-    return "\n".join(out).rstrip("\n") + "\n\n" + FOOTER
+    return "\n".join(out).rstrip("\n") + "\n\n" + FOOTER + pw.number_exclusions("Not provided: `")
 
 
 def main():

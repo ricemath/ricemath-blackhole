@@ -207,7 +207,7 @@ def render_readme(rows):
                           f"{cell(page[0])} | {cell(page[1])} |")
         tables.append("")
     return (text.replace("{{EXAMPLE}}", example).replace("{{OUTPUT}}", output)
-            .replace("{{TABLES}}", "\n".join(tables)).replace("{{COUNT}}", str(len(rows))))
+            .replace("{{TABLES}}", "\n".join(tables)).replace("{{COUNT}}", str(len(rows)))) + pw.number_exclusions("- `")
 
 
 def main():
