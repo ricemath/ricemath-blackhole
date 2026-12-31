@@ -42,27 +42,27 @@ test("Given an archive, when installed outside the repository, load() matches re
     const results = process.env.RICEMATH_BLACKHOLE_RESULTS;
     assert.ok(results, "RICEMATH_BLACKHOLE_RESULTS must name dump_bits output");
     const row = readFileSync(results, "utf8").trim().split("\n").map((line) => line.split("\t"))
-      .find((cols) => cols[0] === "plain" && cols[1] === "kerr" && cols[2] === "isco_radius_rg" && /^[0-9a-f]{16}$/.test(cols.at(-1)));
-    assert.ok(row, "a successful recorded ISCO result is required");
+      .find((cols) => cols[0] === "plain" && cols[1] === "accretion" && cols[2] === "eddington_luminosity_erg_s" && /^[0-9a-f]{16}$/.test(cols.at(-1)));
+    assert.ok(row, "a successful recorded Eddington luminosity result is required");
     const script = `
       import assert from "node:assert/strict";
       import { readFile } from "node:fs/promises";
-      import { load, init, kerr } from "@ricemath/blackhole";
-      const [spin, expected] = JSON.parse(process.argv[2]);
+      import { load, init, accretion } from "@ricemath/blackhole";
+      const [mass, expected] = JSON.parse(process.argv[2]);
       const bits = (value) => {
         const view = new DataView(new ArrayBuffer(8));
         view.setFloat64(0, value, true);
         return view.getBigUint64(0, true).toString(16).padStart(16, "0");
       };
       await load();
-      assert.equal(bits(kerr.iscoRadiusRg(Number(spin))), expected);
+      assert.equal(bits(accretion.eddingtonLuminosityErgS(Number(mass))), expected);
       const bytes = await readFile(new URL(import.meta.resolve("@ricemath/blackhole/blackhole.wasm")));
       await init(bytes);
-      assert.equal(bits(kerr.iscoRadiusRg(Number(spin))), expected);
+      assert.equal(bits(accretion.eddingtonLuminosityErgS(Number(mass))), expected);
       await load(Promise.resolve(new Response(bytes)));
-      assert.equal(bits(kerr.iscoRadiusRg(Number(spin))), expected);
+      assert.equal(bits(accretion.eddingtonLuminosityErgS(Number(mass))), expected);
       await load(await WebAssembly.compile(bytes));
-      assert.equal(bits(kerr.iscoRadiusRg(Number(spin))), expected);
+      assert.equal(bits(accretion.eddingtonLuminosityErgS(Number(mass))), expected);
       await assert.rejects(load(new Uint8Array()), WebAssembly.CompileError);
       console.log("installed load() and explicit inputs match recorded Rust bits");
     `;

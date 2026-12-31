@@ -47,7 +47,10 @@ for (const mod of Object.keys(FUNCTIONS)) {
 }
 console.log(`js tests: ${have.size} JavaScript names match the Rust functions`);
 
-// 3. the example
+// 3. Stage the artifact supplied by the gate for the default-loading README example.
+const bundled = path.join(js, "blackhole.wasm");
+if (path.resolve(wasmPath) !== path.resolve(bundled)) fs.copyFileSync(wasmPath, bundled);
+// The example
 const readme = fs.readFileSync(path.join(js, "README.md"), "utf8");
 assert.ok(readme.includes("<!-- user-page -->"), "user page mark");
 const code = /```js\n(import \{ load,[\s\S]*?)```/.exec(readme);

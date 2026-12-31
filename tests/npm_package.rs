@@ -3,7 +3,7 @@ use std::{fs, io::Write as _, path::PathBuf};
 
 #[test]
 fn manual_runs_cannot_publish_and_tags_require_a_checked_build()
--> Result<(), Box<dyn std::error::Error>> {
+-> Result<(), Box<dyn core::error::Error>> {
     let root = PathBuf::from(std::env::var("CARGO_MANIFEST_DIR")?);
     if !root.join(".github").is_dir() {
         writeln!(
