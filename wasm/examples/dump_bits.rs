@@ -48,6 +48,9 @@ fn data_rows(root: &str, out: &mut String) {
             .and_then(|s| s.to_str())
             .unwrap_or("")
             .to_string();
+        if stem == "plain_api" {
+            continue; // the pins of tests/plain_api.rs have another form
+        }
         for line in std::fs::read_to_string(&f).expect("read").lines().skip(1) {
             let c: Vec<&str> = line.split('\t').collect();
             let x: Vec<f64> = c[1..5]
