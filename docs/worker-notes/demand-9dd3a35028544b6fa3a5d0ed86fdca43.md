@@ -6,3 +6,4 @@ Repository rules read; CodeGraph reports an empty index, so source inspection us
 Failing Rust test added first; implementing a package-private resource loader and isolated jar replay. No mathematics or dependencies change.
 mw-test cannot collect Rust tests here (injects pytest flags); focused cargo test used instead. Added Maven metadata and offline jar step.
 Jar replay passed 789 checks plus error, coverage, settings and thread checks. README example subprocess still forwards a null library property; fixing it before rerun. Version mismatch regression passes; workflow regression fails as expected before implementation.
+Workflow now assembles one jar and replays it on five native runners before tag-only publication. Focused Rust tests: 11 passed. Resolving strict Python lint findings without exceptions or dependencies.
