@@ -3,3 +3,4 @@ This attempt addresses the three reported unused declarations without weakening 
 I will run the focused assistant checks and the configured project gate, and record their outcomes.
 Removed the two cast-only protocols and their unused parameter; focused catalog validation and Ruff are running.
 Ruff, checker self-test, and all 65 examples/49 questions passed. The Python suite, Rust catalog test, and full gate are running; vulture is available as a command rather than a system Python module.
+The Python suite passed 35 tests in 28.670 s and the Rust catalog test passed. Pyright required retrieving optional methods explicitly; the final implementation removes all three reported unused declarations and is being rechecked.
