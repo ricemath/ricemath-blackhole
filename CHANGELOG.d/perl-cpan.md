@@ -1,0 +1,1 @@
+- Complete the Perl CPAN archive with dual-licence metadata, optional Alien and system library discovery, relocated archive tests and a pinned tag-guarded workflow.
