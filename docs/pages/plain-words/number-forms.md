@@ -244,11 +244,11 @@ The formulas, units and limits are in [functions.md](../functions.md).
 
 ### final_spin_aligned_with_f32
 
-**In plain words:** Gives the signed spin after a merger with untilted spins using your chosen settings. Use it when the numbers in your calculation need less storage space.
+**In plain words:** Gives the signed spin after a merger with spins along the orbital axis using your chosen settings. Use it when the numbers in your calculation need less storage space.
 
 ### final_spin_aligned_with_ratio
 
-**In plain words:** Gives the signed spin after a merger with untilted spins using your chosen settings. Use it when entering whole numbers or fractions directly into a calculation.
+**In plain words:** Gives the signed spin after a merger with spins along the orbital axis using your chosen settings. Use it when entering whole numbers or fractions directly into a calculation.
 
 ### final_spin_f32
 
