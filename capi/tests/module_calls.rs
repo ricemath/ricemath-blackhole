@@ -674,74 +674,104 @@ fn the_quasinormal_mode_calls_have_invalid_inputs_and_a_wrong_key_gives_the_unkn
     let good = b"berti06_l2_m2_n0";
     let bad = b"no_such_mode";
     // SAFETY (all calls below): the keys are valid text and the pointers are valid locals.
-    unsafe {
+    {
         // A wrong key: the status of an unknown set, and `out` stays.
         let c = run_c(|o| {
-            rm_blackhole_remnant_qnm_frequency_hz(bad.as_ptr(), bad.len(), 10.0, 0.5, o, null_mut())
+            // SAFETY: the enclosing test supplies live buffers or checks null-pointer rejection.
+            unsafe {
+                rm_blackhole_remnant_qnm_frequency_hz(
+                    bad.as_ptr(),
+                    bad.len(),
+                    10.0,
+                    0.5,
+                    o,
+                    null_mut(),
+                )
+            }
         });
         assert_eq!(c, (RM_BLACKHOLE_CONFIG_UNKNOWN_SET, SENTINEL.to_bits()));
         let c = run_c(|o| {
-            rm_blackhole_remnant_qnm_frequency_hz_with(
-                p,
-                bad.as_ptr(),
-                bad.len(),
-                10.0,
-                0.5,
-                o,
-                null_mut(),
-            )
+            // SAFETY: the enclosing test supplies live buffers or checks null-pointer rejection.
+            unsafe {
+                rm_blackhole_remnant_qnm_frequency_hz_with(
+                    p,
+                    bad.as_ptr(),
+                    bad.len(),
+                    10.0,
+                    0.5,
+                    o,
+                    null_mut(),
+                )
+            }
         });
         assert_eq!(c, (RM_BLACKHOLE_CONFIG_UNKNOWN_SET, SENTINEL.to_bits()));
         let c = run_c(|o| {
-            rm_blackhole_remnant_qnm_quality_factor(bad.as_ptr(), bad.len(), 0.5, o, null_mut())
+            // SAFETY: the enclosing test supplies live buffers or checks null-pointer rejection.
+            unsafe {
+                rm_blackhole_remnant_qnm_quality_factor(bad.as_ptr(), bad.len(), 0.5, o, null_mut())
+            }
         });
         assert_eq!(c, (RM_BLACKHOLE_CONFIG_UNKNOWN_SET, SENTINEL.to_bits()));
         // A NaN input, a null key and a null output.
         let c = run_c(|o| {
-            rm_blackhole_remnant_qnm_frequency_hz(
-                good.as_ptr(),
-                good.len(),
-                f64::NAN,
-                0.5,
-                o,
-                null_mut(),
-            )
+            // SAFETY: the enclosing test supplies live buffers or checks null-pointer rejection.
+            unsafe {
+                rm_blackhole_remnant_qnm_frequency_hz(
+                    good.as_ptr(),
+                    good.len(),
+                    f64::NAN,
+                    0.5,
+                    o,
+                    null_mut(),
+                )
+            }
         });
         assert_ne!(c.0, 0);
         assert_eq!(c.1, SENTINEL.to_bits());
         let c = run_c(|o| {
-            rm_blackhole_remnant_qnm_quality_factor(
-                good.as_ptr(),
-                good.len(),
-                f64::NAN,
-                o,
-                null_mut(),
-            )
+            // SAFETY: the enclosing test supplies live buffers or checks null-pointer rejection.
+            unsafe {
+                rm_blackhole_remnant_qnm_quality_factor(
+                    good.as_ptr(),
+                    good.len(),
+                    f64::NAN,
+                    o,
+                    null_mut(),
+                )
+            }
         });
         assert_ne!(c.0, 0);
         let c = run_c(|o| {
-            rm_blackhole_remnant_qnm_quality_factor(core::ptr::null(), 0, 0.5, o, null_mut())
+            // SAFETY: the enclosing test supplies live buffers or checks null-pointer rejection.
+            unsafe {
+                rm_blackhole_remnant_qnm_quality_factor(core::ptr::null(), 0, 0.5, o, null_mut())
+            }
         });
         assert_eq!(c.0, RM_BLACKHOLE_NULL_POINTER);
-        let st = rm_blackhole_remnant_qnm_frequency_hz(
+        let st = 
+// SAFETY: the enclosing test supplies live buffers or checks null-pointer rejection.
+unsafe { rm_blackhole_remnant_qnm_frequency_hz(
             good.as_ptr(),
             good.len(),
             10.0,
             0.5,
             null_mut(),
             null_mut(),
-        );
+        ) };
         assert_eq!(st, RM_BLACKHOLE_NULL_POINTER);
         let c = run_c(|o| {
-            rm_blackhole_remnant_qnm_frequency_hz_with(
-                core::ptr::null(),
-                good.as_ptr(),
-                good.len(),
-                10.0,
-                0.5,
-                o,
-                null_mut(),
-            )
+            // SAFETY: the enclosing test supplies live buffers or checks null-pointer rejection.
+            unsafe {
+                rm_blackhole_remnant_qnm_frequency_hz_with(
+                    core::ptr::null(),
+                    good.as_ptr(),
+                    good.len(),
+                    10.0,
+                    0.5,
+                    o,
+                    null_mut(),
+                )
+            }
         });
         assert_eq!(c.0, RM_BLACKHOLE_NULL_POINTER);
     }

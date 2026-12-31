@@ -474,7 +474,7 @@ fn the_reference_rows_replay_with_the_bits_of_the_rust_calls() {
             let (c, _) = run_c(0, |_, o, d| (f.c_u)(sp, &cm, o, d));
             assert_eq!(c, rust, "_u {label}");
             for corr in [None, Some(correlation(f.n))] {
-                let cp = corr.as_ref().map_or(null(), std::vec::Vec::as_ptr);
+                let cp = corr.as_ref().map_or(null(), Vec::as_ptr);
                 let rust = from_rust((f.rust_p)(&s, &x, sd, corr.as_deref()));
                 let (c, _) = run_c(f.n, |g, o, d| (f.c_p)(sp, &x, sd, cp, g, o, d));
                 assert_eq!(c, rust, "_propagate {label} correlation {}", corr.is_some());
@@ -555,7 +555,7 @@ fn a_warning_is_a_field_of_the_result() {
                 m(1e8, 0.0),
                 m(1e8, 0.0),
                 m(0.01, 0.0),
-                m(0.999995, 0.0),
+                m(0.999_995, 0.0),
                 o,
                 d,
             )
@@ -569,7 +569,7 @@ fn a_warning_is_a_field_of_the_result() {
             "eccentricity".to_string()
         ))
     );
-    let plain = binary::merger_time_yr(1e8, 1e8, 0.01, 0.999995).unwrap();
+    let plain = binary::merger_time_yr(1e8, 1e8, 0.01, 0.999_995).unwrap();
     assert_eq!(c.value, plain.to_bits());
     // No warning inside the range.
     let (c, _) = run_c(0, |_, o, d| {

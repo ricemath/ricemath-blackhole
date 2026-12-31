@@ -39,18 +39,18 @@ impl Block {
     }
 }
 
-fn spins(n: usize) -> Vec<f64> {
+fn spins(n: u32) -> Vec<f64> {
     (0..n)
-        .map(|i| -0.98 + 1.96 * (i as f64) / (n as f64))
+        .map(|i| -0.98 + 1.96 * f64::from(i) / f64::from(n))
         .collect()
 }
 
 #[test]
 fn spin_batches_equal_plain_calls() {
-    let a = spins(200);
     type Batch =
         unsafe extern "C" fn(*const f64, usize, *mut f64, usize, *mut RmBlackholeDetail) -> i32;
     type Plain = unsafe extern "C" fn(f64, *mut f64, *mut RmBlackholeDetail) -> i32;
+    let a = spins(200);
     let rows: [(Batch, Plain); 4] = [
         (
             rm_blackhole_batch_horizon_radius_rg,
@@ -89,9 +89,9 @@ fn spin_batches_equal_plain_calls() {
 fn settings_batches_equal_plain_calls() {
     let b = Block::new("blackhole:\n  constants.julian_year: 3.15576e7\n");
     let n = 70;
-    let m: Vec<f64> = (0..n).map(|i| 5.0 + i as f64).collect();
-    let a = spins(n);
-    let r: Vec<f64> = (0..n).map(|i| 7.0 + 0.5 * i as f64).collect();
+    let m: Vec<f64> = (0..u32::try_from(n).unwrap()).map(|i| 5.0 + f64::from(i)).collect();
+    let a = spins(u32::try_from(n).unwrap());
+    let r: Vec<f64> = (0..u32::try_from(n).unwrap()).map(|i| 7.0 + 0.5 * f64::from(i)).collect();
     let mut out = vec![0.0; n];
     // SAFETY: valid buffers of the stated lengths.
     unsafe {
@@ -123,7 +123,7 @@ fn settings_batches_equal_plain_calls() {
             );
             assert_eq!(one.to_bits(), out[i].to_bits());
         }
-        let z: Vec<f64> = (0..n).map(|i| 0.01 * i as f64).collect();
+        let z: Vec<f64> = (0..u32::try_from(n).unwrap()).map(|i| 0.01 * f64::from(i)).collect();
         assert_eq!(
             rm_blackhole_batch_gw_frequency_hz_with(
                 b.ptr(),
@@ -144,8 +144,8 @@ fn settings_batches_equal_plain_calls() {
             );
             assert_eq!(one.to_bits(), out[i].to_bits());
         }
-        let f: Vec<f64> = (0..n).map(|i| 1e-8 * (1.0 + i as f64)).collect();
-        let d: Vec<f64> = (0..n).map(|i| 100.0 + i as f64).collect();
+        let f: Vec<f64> = (0..u32::try_from(n).unwrap()).map(|i| 1e-8 * (1.0 + f64::from(i))).collect();
+        let d: Vec<f64> = (0..u32::try_from(n).unwrap()).map(|i| 100.0 + f64::from(i)).collect();
         assert_eq!(
             rm_blackhole_batch_strain_amplitude_face_on_with(
                 b.ptr(),
@@ -234,8 +234,9 @@ fn bad_element_gives_nan_status_and_index() {
         end: 0,
     };
     // SAFETY: valid buffers.
-    let st =
-        unsafe { rm_blackhole_batch_horizon_radius_rg(a.as_ptr(), 4, out.as_mut_ptr(), 4, &raw mut d) };
+    let st = unsafe {
+        rm_blackhole_batch_horizon_radius_rg(a.as_ptr(), 4, out.as_mut_ptr(), 4, &raw mut d)
+    };
     assert_eq!(st, RM_BLACKHOLE_ERROR_OUT_OF_RANGE);
     assert_eq!((d.start, d.end), (2, 3));
     assert_eq!(out[0], 2.0);
@@ -248,8 +249,8 @@ fn four_threads_with_own_settings_give_the_single_thread_result() {
     let n = 5000;
     let run = |year: &str| -> Vec<u64> {
         let b = Block::new(&format!("blackhole:\n  constants.julian_year: {year}\n"));
-        let p: Vec<f64> = (0..n).map(|i| 0.5 + 0.001 * i as f64).collect();
-        let z: Vec<f64> = (0..n).map(|i| 0.0001 * i as f64).collect();
+        let p: Vec<f64> = (0..u32::try_from(n).unwrap()).map(|i| 0.5 + 0.001 * f64::from(i)).collect();
+        let z: Vec<f64> = (0..u32::try_from(n).unwrap()).map(|i| 0.0001 * f64::from(i)).collect();
         let mut out = vec![0.0; n];
         // SAFETY: valid buffers of the stated lengths.
         let st = unsafe {

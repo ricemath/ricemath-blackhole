@@ -17,9 +17,17 @@ impl Block {
     fn new() -> Self {
         let (mut size, mut align) = (0usize, 0usize);
         // SAFETY: the pointers are valid locals.
-        unsafe {
-            assert_eq!(rm_blackhole_settings_size(&raw mut size), 0);
-            assert_eq!(rm_blackhole_settings_align(&raw mut align), 0);
+        {
+            assert_eq!(
+                // SAFETY: the enclosing test supplies live buffers or checks null-pointer rejection.
+                unsafe { rm_blackhole_settings_size(&raw mut size) },
+                0
+            );
+            assert_eq!(
+                // SAFETY: the enclosing test supplies live buffers or checks null-pointer rejection.
+                unsafe { rm_blackhole_settings_align(&raw mut align) },
+                0
+            );
         }
         assert!(align <= 16);
         let mut b = Block(vec![0; size.div_ceil(16)]);
@@ -98,23 +106,29 @@ fn config_cases_give_the_same_result_through_c() {
         let mut applied = usize::MAX;
         let mut d = empty_detail();
         // SAFETY: valid block, text, out and detail.
-        let st = unsafe {
+        let st = {
             if form == "yaml" {
-                rm_blackhole_settings_apply_yaml(
-                    b.ptr(),
-                    text.as_ptr(),
-                    text.len(),
-                    &raw mut applied,
-                    &raw mut d,
-                )
+                // SAFETY: the enclosing test supplies live buffers or checks null-pointer rejection.
+                unsafe {
+                    rm_blackhole_settings_apply_yaml(
+                        b.ptr(),
+                        text.as_ptr(),
+                        text.len(),
+                        &raw mut applied,
+                        &raw mut d,
+                    )
+                }
             } else {
-                rm_blackhole_settings_apply_env_text(
-                    b.ptr(),
-                    text.as_ptr(),
-                    text.len(),
-                    &raw mut applied,
-                    &raw mut d,
-                )
+                // SAFETY: the enclosing test supplies live buffers or checks null-pointer rejection.
+                unsafe {
+                    rm_blackhole_settings_apply_env_text(
+                        b.ptr(),
+                        text.as_ptr(),
+                        text.len(),
+                        &raw mut applied,
+                        &raw mut d,
+                    )
+                }
             }
         };
         let words: Vec<&str> = expect.split(' ').collect();
@@ -163,9 +177,12 @@ fn set_named_fraction_env_var_and_validate_match_rust() {
     let mut r = Settings::DEFAULT;
     let k = "constants.gravitational_constant";
     // SAFETY: valid pointers throughout.
-    unsafe {
+    {
         assert_eq!(
-            rm_blackhole_settings_set(b.ptr(), k.as_ptr(), k.len(), 6.7e-11, 1e-14, null_mut()),
+            // SAFETY: the enclosing test supplies live buffers or checks null-pointer rejection.
+            unsafe {
+                rm_blackhole_settings_set(b.ptr(), k.as_ptr(), k.len(), 6.7e-11, 1e-14, null_mut())
+            },
             0
         );
         r.set(
@@ -174,63 +191,87 @@ fn set_named_fraction_env_var_and_validate_match_rust() {
         )
         .unwrap();
         assert_eq!(
-            rm_blackhole_settings_set_fraction(b.ptr(), k.as_ptr(), k.len(), 1, 3, null_mut()),
+            // SAFETY: the enclosing test supplies live buffers or checks null-pointer rejection.
+            unsafe {
+                rm_blackhole_settings_set_fraction(b.ptr(), k.as_ptr(), k.len(), 1, 3, null_mut())
+            },
             0
         );
         r.set_fraction(k, 1, 3).unwrap();
         let (c, s) = ("constants", "codata2022_iau2015");
         assert_eq!(
-            rm_blackhole_settings_set_named(
-                b.ptr(),
-                c.as_ptr(),
-                c.len(),
-                s.as_ptr(),
-                s.len(),
-                null_mut()
-            ),
+            // SAFETY: the enclosing test supplies live buffers or checks null-pointer rejection.
+            unsafe {
+                rm_blackhole_settings_set_named(
+                    b.ptr(),
+                    c.as_ptr(),
+                    c.len(),
+                    s.as_ptr(),
+                    s.len(),
+                    null_mut(),
+                )
+            },
             0
         );
         r.set_named(c, s).unwrap();
         let (n, v) = ("RICEMATH_BLACKHOLE_CONSTANTS__SPEED_OF_LIGHT", "3e8");
         let mut used = -1i32;
         assert_eq!(
-            rm_blackhole_settings_apply_env_var(
-                b.ptr(),
-                n.as_ptr(),
-                n.len(),
-                v.as_ptr(),
-                v.len(),
-                &raw mut used,
-                null_mut()
-            ),
+            // SAFETY: the enclosing test supplies live buffers or checks null-pointer rejection.
+            unsafe {
+                rm_blackhole_settings_apply_env_var(
+                    b.ptr(),
+                    n.as_ptr(),
+                    n.len(),
+                    v.as_ptr(),
+                    v.len(),
+                    &raw mut used,
+                    null_mut(),
+                )
+            },
             0
         );
         assert_eq!(used, 1);
         r.apply_env_var(n, v).unwrap();
         let (n, v) = ("HOME", "/x");
         assert_eq!(
-            rm_blackhole_settings_apply_env_var(
-                b.ptr(),
-                n.as_ptr(),
-                n.len(),
-                v.as_ptr(),
-                v.len(),
-                &raw mut used,
-                null_mut()
-            ),
+            // SAFETY: the enclosing test supplies live buffers or checks null-pointer rejection.
+            unsafe {
+                rm_blackhole_settings_apply_env_var(
+                    b.ptr(),
+                    n.as_ptr(),
+                    n.len(),
+                    v.as_ptr(),
+                    v.len(),
+                    &raw mut used,
+                    null_mut(),
+                )
+            },
             0
         );
         assert_eq!(used, 0);
-        assert_eq!(rm_blackhole_settings_validate(b.ptr(), null_mut()), 0);
+        assert_eq!(
+            // SAFETY: the enclosing test supplies live buffers or checks null-pointer rejection.
+            unsafe { rm_blackhole_settings_validate(b.ptr(), null_mut()) },
+            0
+        );
         // A negative standard deviation is refused before the settings are touched.
-        let st = rm_blackhole_settings_set(b.ptr(), k.as_ptr(), k.len(), 1.0, -1.0, null_mut());
+        let st = 
+// SAFETY: the enclosing test supplies live buffers or checks null-pointer rejection.
+unsafe { rm_blackhole_settings_set(b.ptr(), k.as_ptr(), k.len(), 1.0, -1.0, null_mut()) };
         assert_eq!(st, RM_BLACKHOLE_UNCERTAIN_BAD_STD_DEV);
-        let st = rm_blackhole_settings_set(b.ptr(), k.as_ptr(), k.len(), -1.0, 0.0, null_mut());
+        let st = 
+// SAFETY: the enclosing test supplies live buffers or checks null-pointer rejection.
+unsafe { rm_blackhole_settings_set(b.ptr(), k.as_ptr(), k.len(), -1.0, 0.0, null_mut()) };
         assert_eq!(st, RM_BLACKHOLE_CONFIG_OUT_OF_RANGE);
-        let st = rm_blackhole_settings_set_fraction(b.ptr(), k.as_ptr(), k.len(), 1, 0, null_mut());
+        let st = 
+// SAFETY: the enclosing test supplies live buffers or checks null-pointer rejection.
+unsafe { rm_blackhole_settings_set_fraction(b.ptr(), k.as_ptr(), k.len(), 1, 0, null_mut()) };
         assert_eq!(st, RM_BLACKHOLE_CONFIG_BAD_NUMBER);
         let bad = "nope";
-        let st = rm_blackhole_settings_get(
+        let st = 
+// SAFETY: the enclosing test supplies live buffers or checks null-pointer rejection.
+unsafe { rm_blackhole_settings_get(
             b.ptr(),
             bad.as_ptr(),
             bad.len(),
@@ -239,7 +280,7 @@ fn set_named_fraction_env_var_and_validate_match_rust() {
                 std_dev: 0.0,
             },
             null_mut(),
-        );
+        ) };
         assert_eq!(st, RM_BLACKHOLE_CONFIG_UNKNOWN_KEY);
     }
     assert_eq!(b.get(k).value, r.get(k).unwrap().value());
@@ -259,7 +300,8 @@ fn yaml_buffer_gives_the_needed_size_and_the_text() {
     let expect = Settings::DEFAULT.yaml().to_string();
     let mut needed = 0usize;
     // SAFETY: valid pointers; a null buffer with cap 0 asks for the size.
-    let st = unsafe { rm_blackhole_settings_yaml(b.ptr(), null_mut(), 0, &raw mut needed, null_mut()) };
+    let st =
+        unsafe { rm_blackhole_settings_yaml(b.ptr(), null_mut(), 0, &raw mut needed, null_mut()) };
     assert_eq!(st, RM_BLACKHOLE_BUFFER_TOO_SMALL);
     assert_eq!(needed, expect.len());
     let mut small = vec![7u8; needed];
@@ -300,9 +342,10 @@ fn info_gives_each_setting() {
     for (i, want) in Settings::info().iter().enumerate() {
         let mut info = core::mem::MaybeUninit::<RmBlackholeInfo>::uninit();
         // SAFETY: valid pointers; the struct is written on success.
-        let info = unsafe {
+        let info = {
             assert_eq!(
-                rm_blackhole_settings_info(i, info.as_mut_ptr(), null_mut()),
+                // SAFETY: the enclosing test supplies live buffers or checks null-pointer rejection.
+                unsafe { rm_blackhole_settings_info(i, info.as_mut_ptr(), null_mut()) },
                 0
             );
             info.assume_init()
@@ -335,43 +378,81 @@ fn each_null_pointer_gives_its_status() {
     let mut d = empty_detail();
     let null_s: *mut RmBlackholeSettings = null_mut();
     // SAFETY: null pointers are the point of the test; the others are valid.
-    unsafe {
+    {
         let all = [
-            rm_blackhole_settings_size(null_mut()),
-            rm_blackhole_settings_align(null_mut()),
-            rm_blackhole_settings_default(null_s, null_mut()),
-            rm_blackhole_settings_get(null_s, k, t, &raw mut m, null_mut()),
-            rm_blackhole_settings_get(s, null(), t, &raw mut m, null_mut()),
-            rm_blackhole_settings_get(s, k, t, null_mut(), null_mut()),
-            rm_blackhole_settings_set(null_s, k, t, 1.0, 0.0, null_mut()),
-            rm_blackhole_settings_set(s, null(), t, 1.0, 0.0, null_mut()),
-            rm_blackhole_settings_set_fraction(null_s, k, t, 1, 2, null_mut()),
-            rm_blackhole_settings_set_fraction(s, null(), t, 1, 2, null_mut()),
-            rm_blackhole_settings_set_named(null_s, k, t, k, t, null_mut()),
-            rm_blackhole_settings_set_named(s, k, t, null(), t, null_mut()),
-            rm_blackhole_settings_apply_yaml(null_s, k, t, &raw mut n, null_mut()),
-            rm_blackhole_settings_apply_yaml(s, null(), t, &raw mut n, null_mut()),
-            rm_blackhole_settings_apply_yaml(s, k, t, null_mut(), null_mut()),
-            rm_blackhole_settings_apply_env_text(null_s, k, t, &raw mut n, null_mut()),
-            rm_blackhole_settings_apply_env_text(s, null(), t, &raw mut n, null_mut()),
-            rm_blackhole_settings_apply_env_text(s, k, t, null_mut(), null_mut()),
-            rm_blackhole_settings_apply_env_var(null_s, k, t, k, t, &raw mut u, null_mut()),
-            rm_blackhole_settings_apply_env_var(s, null(), t, k, t, &raw mut u, null_mut()),
-            rm_blackhole_settings_apply_env_var(s, k, t, null(), t, &raw mut u, null_mut()),
-            rm_blackhole_settings_apply_env_var(s, k, t, k, t, null_mut(), null_mut()),
-            rm_blackhole_settings_yaml(null(), null_mut(), 0, &raw mut n, null_mut()),
-            rm_blackhole_settings_yaml(s, null_mut(), 0, null_mut(), null_mut()),
-            rm_blackhole_settings_yaml(s, null_mut(), 5, &raw mut n, null_mut()),
-            rm_blackhole_settings_fingerprint(null(), &raw mut f, null_mut()),
-            rm_blackhole_settings_fingerprint(s, null_mut(), null_mut()),
-            rm_blackhole_settings_validate(null(), null_mut()),
-            rm_blackhole_settings_info_count(null_mut()),
-            rm_blackhole_settings_info(0, null_mut(), null_mut()),
+            // SAFETY: the enclosing test supplies live buffers or checks null-pointer rejection.
+            unsafe { rm_blackhole_settings_size(null_mut()) },
+            // SAFETY: the enclosing test supplies live buffers or checks null-pointer rejection.
+            unsafe { rm_blackhole_settings_align(null_mut()) },
+            // SAFETY: the enclosing test supplies live buffers or checks null-pointer rejection.
+            unsafe { rm_blackhole_settings_default(null_s, null_mut()) },
+            // SAFETY: the enclosing test supplies live buffers or checks null-pointer rejection.
+            unsafe { rm_blackhole_settings_get(null_s, k, t, &raw mut m, null_mut()) },
+            // SAFETY: the enclosing test supplies live buffers or checks null-pointer rejection.
+            unsafe { rm_blackhole_settings_get(s, null(), t, &raw mut m, null_mut()) },
+            // SAFETY: the enclosing test supplies live buffers or checks null-pointer rejection.
+            unsafe { rm_blackhole_settings_get(s, k, t, null_mut(), null_mut()) },
+            // SAFETY: the enclosing test supplies live buffers or checks null-pointer rejection.
+            unsafe { rm_blackhole_settings_set(null_s, k, t, 1.0, 0.0, null_mut()) },
+            // SAFETY: the enclosing test supplies live buffers or checks null-pointer rejection.
+            unsafe { rm_blackhole_settings_set(s, null(), t, 1.0, 0.0, null_mut()) },
+            // SAFETY: the enclosing test supplies live buffers or checks null-pointer rejection.
+            unsafe { rm_blackhole_settings_set_fraction(null_s, k, t, 1, 2, null_mut()) },
+            // SAFETY: the enclosing test supplies live buffers or checks null-pointer rejection.
+            unsafe { rm_blackhole_settings_set_fraction(s, null(), t, 1, 2, null_mut()) },
+            // SAFETY: the enclosing test supplies live buffers or checks null-pointer rejection.
+            unsafe { rm_blackhole_settings_set_named(null_s, k, t, k, t, null_mut()) },
+            // SAFETY: the enclosing test supplies live buffers or checks null-pointer rejection.
+            unsafe { rm_blackhole_settings_set_named(s, k, t, null(), t, null_mut()) },
+            // SAFETY: the enclosing test supplies live buffers or checks null-pointer rejection.
+            unsafe { rm_blackhole_settings_apply_yaml(null_s, k, t, &raw mut n, null_mut()) },
+            // SAFETY: the enclosing test supplies live buffers or checks null-pointer rejection.
+            unsafe { rm_blackhole_settings_apply_yaml(s, null(), t, &raw mut n, null_mut()) },
+            // SAFETY: the enclosing test supplies live buffers or checks null-pointer rejection.
+            unsafe { rm_blackhole_settings_apply_yaml(s, k, t, null_mut(), null_mut()) },
+            // SAFETY: the enclosing test supplies live buffers or checks null-pointer rejection.
+            unsafe { rm_blackhole_settings_apply_env_text(null_s, k, t, &raw mut n, null_mut()) },
+            // SAFETY: the enclosing test supplies live buffers or checks null-pointer rejection.
+            unsafe { rm_blackhole_settings_apply_env_text(s, null(), t, &raw mut n, null_mut()) },
+            // SAFETY: the enclosing test supplies live buffers or checks null-pointer rejection.
+            unsafe { rm_blackhole_settings_apply_env_text(s, k, t, null_mut(), null_mut()) },
+            // SAFETY: the enclosing test supplies live buffers or checks null-pointer rejection.
+            unsafe {
+                rm_blackhole_settings_apply_env_var(null_s, k, t, k, t, &raw mut u, null_mut())
+            },
+            // SAFETY: the enclosing test supplies live buffers or checks null-pointer rejection.
+            unsafe {
+                rm_blackhole_settings_apply_env_var(s, null(), t, k, t, &raw mut u, null_mut())
+            },
+            // SAFETY: the enclosing test supplies live buffers or checks null-pointer rejection.
+            unsafe {
+                rm_blackhole_settings_apply_env_var(s, k, t, null(), t, &raw mut u, null_mut())
+            },
+            // SAFETY: the enclosing test supplies live buffers or checks null-pointer rejection.
+            unsafe { rm_blackhole_settings_apply_env_var(s, k, t, k, t, null_mut(), null_mut()) },
+            // SAFETY: the enclosing test supplies live buffers or checks null-pointer rejection.
+            unsafe { rm_blackhole_settings_yaml(null(), null_mut(), 0, &raw mut n, null_mut()) },
+            // SAFETY: the enclosing test supplies live buffers or checks null-pointer rejection.
+            unsafe { rm_blackhole_settings_yaml(s, null_mut(), 0, null_mut(), null_mut()) },
+            // SAFETY: the enclosing test supplies live buffers or checks null-pointer rejection.
+            unsafe { rm_blackhole_settings_yaml(s, null_mut(), 5, &raw mut n, null_mut()) },
+            // SAFETY: the enclosing test supplies live buffers or checks null-pointer rejection.
+            unsafe { rm_blackhole_settings_fingerprint(null(), &raw mut f, null_mut()) },
+            // SAFETY: the enclosing test supplies live buffers or checks null-pointer rejection.
+            unsafe { rm_blackhole_settings_fingerprint(s, null_mut(), null_mut()) },
+            // SAFETY: the enclosing test supplies live buffers or checks null-pointer rejection.
+            unsafe { rm_blackhole_settings_validate(null(), null_mut()) },
+            // SAFETY: the enclosing test supplies live buffers or checks null-pointer rejection.
+            unsafe { rm_blackhole_settings_info_count(null_mut()) },
+            // SAFETY: the enclosing test supplies live buffers or checks null-pointer rejection.
+            unsafe { rm_blackhole_settings_info(0, null_mut(), null_mut()) },
         ];
         for (i, st) in all.iter().enumerate() {
             assert_eq!(*st, RM_BLACKHOLE_NULL_POINTER, "call {i}");
         }
-        let st = rm_blackhole_settings_get(null(), k, t, &raw mut m, &raw mut d);
+        let st = 
+// SAFETY: the enclosing test supplies live buffers or checks null-pointer rejection.
+unsafe { rm_blackhole_settings_get(null(), k, t, &raw mut m, &raw mut d) };
         assert_eq!(st, RM_BLACKHOLE_NULL_POINTER);
         assert_eq!((d.kind, d.argument_len), (st, "settings".len()));
     }
@@ -386,8 +467,10 @@ fn each_null_pointer_gives_its_status() {
 fn a_block_with_a_wrong_alignment_and_bad_utf8_are_refused() {
     let mut b = Block::new();
     // SAFETY: the pointer is one byte inside the block; the call refuses it before any read.
-    let st =
-        unsafe { rm_blackhole_settings_validate(b.ptr().cast::<u8>().add(1).cast(), null_mut()) };
+    let st = {
+        // SAFETY: the enclosing test supplies live buffers or checks null-pointer rejection.
+        unsafe { rm_blackhole_settings_validate(b.ptr().cast::<u8>().add(1).cast(), null_mut()) }
+    };
     assert_eq!(st, RM_BLACKHOLE_BAD_ARGUMENT);
     let bad = [0xffu8, 0xfe];
     // SAFETY: valid pointers.
