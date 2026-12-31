@@ -105,7 +105,7 @@ fn eval_capped(s: &Settings, x: &[f64; 5]) -> Result<(Eval<5>, Eval<5>), Error> 
     let boost = x[4];
     positive(boost, "boost_factor")?;
     let h = eval_bhl(s, &[x[0], x[1], x[2], x[3]])?;
-    let e = eval_mdot_edd(s, &[x[0]])?;
+    let e = eval_mdot_edd(s, [x[0]])?;
     let limits = [
         h.limits[0],
         h.limits[1],
@@ -355,7 +355,7 @@ pub fn rotation_limited_accretion_factor_propagate(
 // ---------------------------------------------------------------------------------------------------
 // d. density boost
 
-fn eval_boost(s: &Settings, x: &[f64; 1]) -> Result<(Eval<1>, Eval<1>), Error> {
+fn eval_boost(s: &Settings, x: [f64; 1]) -> Result<(Eval<1>, Eval<1>), Error> {
     let n = x[0];
     positive(n, "hydrogen_density_cm3")?;
     let set = &s.density_boost;
@@ -423,7 +423,7 @@ pub fn density_boost_factor_with(
     settings: &Settings,
     hydrogen_density_cm3: f64,
 ) -> Result<f64, Error> {
-    let (a, b) = eval_boost(settings, &[hydrogen_density_cm3])?;
+    let (a, b) = eval_boost(settings, [hydrogen_density_cm3])?;
     finite(a.value.max(b.value))
 }
 
@@ -464,7 +464,7 @@ pub fn density_boost_factor_propagate(
     std_devs: &[f64; 1],
     correlation: Option<&[[f64; 1]; 1]>,
 ) -> Result<Propagated<f64, 1>, UncertainError> {
-    let (a, b) = eval_boost(settings, values)?;
+    let (a, b) = eval_boost(settings, *values)?;
     seam(&a, &b, values, std_devs, correlation, "seam", true)
 }
 
@@ -491,7 +491,7 @@ fn feedback_efficiencies(s: &Settings) -> Result<(Measured<f64>, Measured<f64>),
     }
 }
 
-fn eval_feedback_power(s: &Settings, x: &[f64; 1]) -> Result<Eval<1>, Error> {
+fn eval_feedback_power(s: &Settings, x: [f64; 1]) -> Result<Eval<1>, Error> {
     let mdot = x[0];
     crate::accretion::not_negative(mdot, "accretion_rate_msun_yr")?;
     let (er, ef) = feedback_efficiencies(s)?;
@@ -520,7 +520,7 @@ fn eval_feedback_power(s: &Settings, x: &[f64; 1]) -> Result<Eval<1>, Error> {
     })
 }
 
-fn eval_growth(s: &Settings, x: &[f64; 1]) -> Result<Eval<1>, Error> {
+fn eval_growth(s: &Settings, x: [f64; 1]) -> Result<Eval<1>, Error> {
     let mdot = x[0];
     crate::accretion::not_negative(mdot, "accretion_rate_msun_yr")?;
     let (er, _) = feedback_efficiencies(s)?;

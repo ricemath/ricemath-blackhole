@@ -228,7 +228,7 @@ forms_plain! {
 // ---------------------------------------------------------------------------------------------------
 // h. Hellings-Downs curve
 
-fn eval_hd(_s: &Settings, x: &[f64; 1]) -> Result<Eval<1>, Error> {
+fn eval_hd(_s: &Settings, x: [f64; 1]) -> Result<Eval<1>, Error> {
     let t = x[0];
     if !(t.is_finite() && (0.0..=PI).contains(&t)) {
         return Err(Error::OutOfRange {
@@ -279,7 +279,7 @@ fn eval_hd(_s: &Settings, x: &[f64; 1]) -> Result<Eval<1>, Error> {
 /// # Errors
 /// Returns an error when an input or a setting is outside its supported range.
 pub fn hellings_downs(separation_rad: f64) -> Result<f64, Error> {
-    finite(eval_hd(&Settings::DEFAULT, &[separation_rad])?.value)
+    finite(eval_hd(&Settings::DEFAULT, [separation_rad])?.value)
 }
 
 forms_plain! {

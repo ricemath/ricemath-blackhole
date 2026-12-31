@@ -1219,7 +1219,7 @@ fn mark_outside(mode: &QuasinormalMode, j: f64, out: &mut Uncertain<f64>) {
     }
 }
 
-fn eval_qnm_quality(mode: &QuasinormalMode, x: &[f64; 1]) -> Result<Ev<1>, Error> {
+fn eval_qnm_quality(mode: &QuasinormalMode, x: [f64; 1]) -> Result<Ev<1>, Error> {
     spin_final(x[0])?;
     let cf = [mode.q1, mode.q2, mode.q3];
     all_finite(&cf, "quasinormal_mode")?;
@@ -1261,7 +1261,7 @@ fn eval_qnm_quality(mode: &QuasinormalMode, x: &[f64; 1]) -> Result<Ev<1>, Error
 /// # Errors
 /// Returns an error when an input or a setting is outside its supported range.
 pub fn qnm_quality_factor(mode: &QuasinormalMode, spin_final: f64) -> Result<f64, Error> {
-    finite(eval_qnm_quality(mode, &[spin_final])?.value)
+    finite(eval_qnm_quality(mode, [spin_final])?.value)
 }
 
 /// `qnm_quality_factor` with a `Measured` final spin: the result and its standard deviation (input and
@@ -1296,7 +1296,7 @@ pub fn qnm_quality_factor_propagate(
     std_devs: &[f64; 1],
     correlation: Option<&[[f64; 1]; 1]>,
 ) -> Result<Propagated<f64, 1>, UncertainError> {
-    let e = eval_qnm_quality(mode, values)?;
+    let e = eval_qnm_quality(mode, *values)?;
     finite(e.value)?;
     let mut p = finish(&e, values, std_devs, correlation, false, "spin_final")?;
     mark_outside(mode, values[0], &mut p.output);

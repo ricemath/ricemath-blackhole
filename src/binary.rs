@@ -49,7 +49,7 @@ macro_rules! forms_plain {
             std_devs: &[f64; $n],
             correlation: Option<&[[f64; $n]; $n]>,
         ) -> Result<Propagated<f64, $n>, UncertainError> {
-            let e = $eval(&Settings::DEFAULT, values)?;
+            let e = $eval(&Settings::DEFAULT, From::from(values))?;
             finite(e.value)?;
             combine(e.value, e.grad, values, std_devs, correlation, e.svar, e.limits)
         }
@@ -117,7 +117,7 @@ forms_plain! {
 // ---------------------------------------------------------------------------------------------------
 // b. eccentricity enhancement
 
-fn eval_enhancement(_s: &Settings, x: &[f64; 1]) -> Result<Eval<1>, Error> {
+fn eval_enhancement(_s: &Settings, x: [f64; 1]) -> Result<Eval<1>, Error> {
     let e = x[0];
     eccentricity(e)?;
     let e2 = e * e;
@@ -153,7 +153,7 @@ fn eval_enhancement(_s: &Settings, x: &[f64; 1]) -> Result<Eval<1>, Error> {
 /// # Errors
 /// Returns an error when an input or a setting is outside its supported range.
 pub fn eccentricity_enhancement(eccentricity: f64) -> Result<f64, Error> {
-    finite(eval_enhancement(&Settings::DEFAULT, &[eccentricity])?.value)
+    finite(eval_enhancement(&Settings::DEFAULT, [eccentricity])?.value)
 }
 
 forms_plain! {

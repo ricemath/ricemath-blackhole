@@ -110,7 +110,7 @@ macro_rules! measured_forms {
         /// # Errors
         /// Returns an error when an input or a setting is outside its supported range.
         pub fn $with(settings: &Settings, $($a: f64),+) -> Result<f64, Error> {
-            finite($eval(settings, &[$($a),+])?.value)
+            finite($eval(settings, From::from(&[$($a),+]))?.value)
         }
 
         #[doc = concat!("`", stringify!($plain), "` with one `Measured` for each input: the result and its \
@@ -135,7 +135,7 @@ macro_rules! measured_forms {
             std_devs: &[f64; $n],
             correlation: Option<&[[f64; $n]; $n]>,
         ) -> Result<Propagated<f64, $n>, UncertainError> {
-            let e = $eval(settings, values)?;
+            let e = $eval(settings, From::from(values))?;
             finite(e.value)?;
             combine(e.value, e.grad, values, std_devs, correlation, e.svar, e.limits)
         }
@@ -147,7 +147,7 @@ pub(crate) use measured_forms;
 // ---------------------------------------------------------------------------------------------------
 // a. Eddington luminosity
 
-fn eval_l_edd(s: &Settings, x: &[f64; 1]) -> Result<Eval<1>, Error> {
+fn eval_l_edd(s: &Settings, x: [f64; 1]) -> Result<Eval<1>, Error> {
     let m = x[0];
     positive(m, "mass_msun")?;
     let mu_e = setting_mu_e(s)?;
@@ -208,7 +208,7 @@ measured_forms! {
 // ---------------------------------------------------------------------------------------------------
 // b. Eddington accretion rate
 
-pub(crate) fn eval_mdot_edd(s: &Settings, x: &[f64; 1]) -> Result<Eval<1>, Error> {
+pub(crate) fn eval_mdot_edd(s: &Settings, x: [f64; 1]) -> Result<Eval<1>, Error> {
     let m = x[0];
     positive(m, "mass_msun")?;
     let mu_e = setting_mu_e(s)?;

@@ -690,14 +690,10 @@ impl fmt::Write for DigitCount {
 }
 
 /// The fraction `p/q` that `yaml()` writes for an exact value (section 4 rule 5 of `spec/exact.md`).
-#[expect(
-    clippy::float_cmp,
-    reason = "the test compares a parsed value with its exact text"
-)]
 fn written_fraction(v: Measured<f64>) -> Option<(i64, i64)> {
     use fmt::Write;
     let x = v.value();
-    if v.std_dev() != 0.0 || !x.is_finite() || libm::floor(x) == x || libm::fabs(x) > 1e9 {
+    if v.std_dev() != 0.0 || !x.is_finite() || libm::floor(x).to_bits() == x.to_bits() || libm::fabs(x) > 1e9 {
         return None;
     }
     let mut count = DigitCount(0, false);
@@ -705,15 +701,16 @@ fn written_fraction(v: Measured<f64>) -> Option<(i64, i64)> {
     if count.0 <= 15 {
         return None;
     }
-    (1..=100_000_i64).find_map(|q| {
+    (1..=100_000_u32).find_map(|q| {
         // exact-ok: the search bound of a fraction, an integer count
         #[expect(
             clippy::cast_possible_truncation,
             reason = "the product is a rounded value of a bounded search"
         )]
-        #[expect(clippy::cast_precision_loss, reason = "the search bound is below 2^53")]
-        let p = libm::round(x * q as f64) as i64;
-        (crate::exact::fraction(p, q) == Some(x)).then_some((p, q))
+        let p = libm::round(x * f64::from(q)) as i64;
+        crate::exact::fraction(p, i64::from(q))
+            .filter(|fraction| fraction.to_bits() == x.to_bits())
+            .map(|_| (p, i64::from(q)))
     })
 }
 
