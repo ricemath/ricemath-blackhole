@@ -11,3 +11,4 @@ Gate Python suite passed all 35 tests and reported 100% type completeness; WebAs
 - 2026-12-31T06:39:05Z launcher: no commit for 60 s; 273 s elapsed. Files changed so far: CHANGELOG.d/assistant.md, docs/assistant/functions.json, docs/assistant/questions.tsv, docs/expansion/assistant-descriptions-and-search-words-rs.md, docs/worker-notes/demand-3ac3a9df5bb248639d88fb83a9943fbb.md, python/pyproject.toml, python/pyrmathblackhole/assistant.json, python/tests/test_wheel_contract.py, tests/assistant.rs, tools/check_assistant.py, tools/gate.d/65-assistant.sh, tools/oracle/assistant.py.
 Full gate continues through remaining language checks; waiting for its final status.
 Full gate continues through remaining language checks; waiting for its final status.
+Full gate stopped at Swift: sandbox denied user cache/configuration writes, and Swift gate rejects those warnings. All preceding tests passed. Checking supported Swift cache options before rerunning.
