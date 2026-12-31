@@ -9,10 +9,6 @@
     reason = "test and example code: the lint is normal here"
 )]
 #![expect(
-    clippy::print_stdout,
-    reason = "test and example code: the lint is normal here"
-)]
-#![expect(
     clippy::too_many_lines,
     reason = "test and example code: the lint is normal here"
 )]
@@ -22,12 +18,18 @@
 )]
 
 use core::hint::black_box;
+use std::io::Write;
 use std::time::Instant;
 
 use ricemath_blackhole::{Settings, batch, gw, kerr};
 
 const SIZES: [usize; 3] = [64, 1_000, 100_000];
 const ROUNDS: usize = 5;
+
+/// Print one line of the table.
+fn say(line: &str) {
+    let _ = writeln!(std::io::stdout(), "{line}");
+}
 
 /// Best time of `ROUNDS` rounds, in nanoseconds per element.
 fn time_ns(n: usize, mut run: impl FnMut()) -> f64 {
@@ -56,7 +58,9 @@ fn ramp(n: usize, low: f64, high: f64) -> Vec<f64> {
 /// Print one row. `simd` is `None` when the call has no SIMD kernel.
 fn row(name: &str, n: usize, plain: f64, scalar: f64, simd: Option<f64>) {
     let simd = simd.map_or_else(|| "none".to_string(), |v| format!("{v:.2}"));
-    println!("| `{name}` | {n} | {plain:.2} | {scalar:.2} | {simd} |");
+    say(&format!(
+        "| `{name}` | {n} | {plain:.2} | {scalar:.2} | {simd} |"
+    ));
 }
 
 /// Time a call with the scalar kernel and, with the feature `simd`, with the SIMD kernel.
@@ -79,11 +83,11 @@ fn kernels(has_simd: bool, n: usize, mut batch_call: impl FnMut()) -> (f64, Opti
 
 fn main() {
     let s = Settings::DEFAULT;
-    println!("kernel: {}", batch::batch_kernel());
-    println!(
-        "| Call | Elements | Plain loop (ns/element) | Scalar batch (ns/element) | SIMD batch (ns/element) |"
+    say(&format!("kernel: {}", batch::batch_kernel()));
+    say(
+        "| Call | Elements | Plain loop (ns/element) | Scalar batch (ns/element) | SIMD batch (ns/element) |",
     );
-    println!("|---|---|---|---|---|");
+    say("|---|---|---|---|---|");
     for n in SIZES {
         let spin = ramp(n, 0.0, 0.99);
         let mass = ramp(n, 1.0, 100.0);
