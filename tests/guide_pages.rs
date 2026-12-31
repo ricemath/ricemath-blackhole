@@ -51,9 +51,12 @@ fn region(name: &str) -> String {
     let end = format!("    // end: {name}\n");
     let rest = EXAMPLE.split_once(&begin).expect("begin marker").1;
     let body = rest.split_once(&end).expect("end marker").0;
-    body.lines()
-        .map(|l| format!("{}\n", l.strip_prefix("    ").unwrap_or(l)))
-        .collect()
+    let mut text = String::new();
+    for line in body.lines() {
+        text.push_str(line.strip_prefix("    ").unwrap_or(line));
+        text.push('\n');
+    }
+    text
 }
 
 /// The first block with this fence in the page.
@@ -95,9 +98,10 @@ fn pages_have_the_sections_and_a_python_call() {
         let call = region(name);
         // The Python block calls the function that the Rust block calls.
         let function = call
-            .split("::")
-            .nth(1)
-            .and_then(|s| s.split('(').next())
+            .lines()
+            .filter(|l| !l.starts_with("use "))
+            .find_map(|l| l.split_once("::").map(|(_, r)| r))
+            .and_then(|r| r.split('(').next())
             .expect("function name");
         assert!(
             python.contains(function),
