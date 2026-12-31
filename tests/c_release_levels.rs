@@ -72,10 +72,11 @@ fn the_matrix_has_windows_arm_and_the_levels() {
     }
     assert!(!workflow().contains("target-cpu=native"));
     // A baseline entry has no flags.
-    assert!(all
-        .iter()
-        .filter(|e| has(e, "level: baseline"))
-        .all(|e| !e.iter().any(|l| l.starts_with("rustflags"))));
+    assert!(
+        all.iter()
+            .filter(|e| has(e, "level: baseline"))
+            .all(|e| !e.iter().any(|l| l.starts_with("rustflags")))
+    );
 }
 
 #[test]
