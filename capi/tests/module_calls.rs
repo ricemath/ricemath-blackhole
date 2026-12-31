@@ -3,38 +3,6 @@
 //! the reference files of these modules are replayed through the exports; each function has an invalid
 //! input; a changed setting changes the result of a `_with` call as in Rust; the header lists each
 //! public plain and `_with` function (the left-out forms are named with the reason).
-#![expect(
-    clippy::assert_is_empty,
-    reason = "the assertion reports the number of missing exported forms"
-)]
-#![expect(
-    clippy::borrow_as_ptr,
-    reason = "C exports receive pointers to live local inputs and output values"
-)]
-#![expect(
-    clippy::doc_markdown,
-    reason = "the test descriptions name C and Rust types in plain prose"
-)]
-#![expect(
-    clippy::indexing_slicing,
-    reason = "fixture columns and caller-owned buffers have lengths checked by the test"
-)]
-#![expect(
-    clippy::multiple_unsafe_ops_per_block,
-    reason = "each grouped C call uses the same live settings block and output buffers"
-)]
-#![expect(
-    clippy::too_many_lines,
-    reason = "the replay groups each exported form with its input and status assertions"
-)]
-#![expect(
-    clippy::undocumented_unsafe_blocks,
-    reason = "the grouped assertions use live caller-owned buffers described by the enclosing test"
-)]
-#![expect(
-    clippy::unwrap_used,
-    reason = "invalid fixture data or an unsuccessful reference call must fail the replay"
-)]
 // The tests call the exports as a C caller does.
 #![expect(
     unsafe_code,

@@ -1,29 +1,5 @@
-//! Each case of spec/config_cases.tsv through the C calls gives the result of the Rust calls.
+//! Each case of `spec/config_cases.tsv` through the C calls gives the result of the Rust calls.
 //! Also: each null pointer gives its status; after an error the outputs are unchanged.
-#![expect(
-    clippy::borrow_as_ptr,
-    reason = "C exports receive pointers to live local inputs and output values"
-)]
-#![expect(
-    clippy::doc_markdown,
-    reason = "the test descriptions name C and Rust types in plain prose"
-)]
-#![expect(
-    clippy::multiple_unsafe_ops_per_block,
-    reason = "each grouped C call uses the same live settings block and output buffers"
-)]
-#![expect(
-    clippy::panic,
-    reason = "an unexpected status aborts the test with its case name"
-)]
-#![expect(
-    clippy::too_many_lines,
-    reason = "the replay groups each exported form with its input and status assertions"
-)]
-#![expect(
-    clippy::undocumented_unsafe_blocks,
-    reason = "the grouped assertions use live caller-owned buffers described by the enclosing test"
-)]
 // The tests call the exports as a C caller does.
 #![expect(
     unsafe_code,
@@ -42,8 +18,8 @@ impl Block {
         let (mut size, mut align) = (0usize, 0usize);
         // SAFETY: the pointers are valid locals.
         unsafe {
-            assert_eq!(rm_blackhole_settings_size(&mut size), 0);
-            assert_eq!(rm_blackhole_settings_align(&mut align), 0);
+            assert_eq!(rm_blackhole_settings_size(&raw mut size), 0);
+            assert_eq!(rm_blackhole_settings_align(&raw mut align), 0);
         }
         assert!(align <= 16);
         let mut b = Block(vec![0; size.div_ceil(16)]);
@@ -64,7 +40,7 @@ impl Block {
         };
         // SAFETY: valid block, key and out.
         let st = unsafe {
-            rm_blackhole_settings_get(self.ptr(), key.as_ptr(), key.len(), &mut m, null_mut())
+            rm_blackhole_settings_get(self.ptr(), key.as_ptr(), key.len(), &raw mut m, null_mut())
         };
         assert_eq!(st, 0, "{key}");
         m
@@ -128,16 +104,16 @@ fn config_cases_give_the_same_result_through_c() {
                     b.ptr(),
                     text.as_ptr(),
                     text.len(),
-                    &mut applied,
-                    &mut d,
+                    &raw mut applied,
+                    &raw mut d,
                 )
             } else {
                 rm_blackhole_settings_apply_env_text(
                     b.ptr(),
                     text.as_ptr(),
                     text.len(),
-                    &mut applied,
-                    &mut d,
+                    &raw mut applied,
+                    &raw mut d,
                 )
             }
         };
@@ -172,7 +148,7 @@ fn rust_and_c_agree_on_the_error_range() {
     let mut n = 0usize;
     // SAFETY: valid pointers.
     let st = unsafe {
-        rm_blackhole_settings_apply_yaml(b.ptr(), text.as_ptr(), text.len(), &mut n, &mut d)
+        rm_blackhole_settings_apply_yaml(b.ptr(), text.as_ptr(), text.len(), &raw mut n, &raw mut d)
     };
     assert_eq!(st, status_of_config_kind(e.kind));
     assert_eq!((d.line, d.start, d.end), (e.line, e.start, e.end));
@@ -224,7 +200,7 @@ fn set_named_fraction_env_var_and_validate_match_rust() {
                 n.len(),
                 v.as_ptr(),
                 v.len(),
-                &mut used,
+                &raw mut used,
                 null_mut()
             ),
             0
@@ -239,7 +215,7 @@ fn set_named_fraction_env_var_and_validate_match_rust() {
                 n.len(),
                 v.as_ptr(),
                 v.len(),
-                &mut used,
+                &raw mut used,
                 null_mut()
             ),
             0
@@ -271,7 +247,7 @@ fn set_named_fraction_env_var_and_validate_match_rust() {
     let mut fp = 0u64;
     // SAFETY: valid pointers.
     assert_eq!(
-        unsafe { rm_blackhole_settings_fingerprint(b.ptr(), &mut fp, null_mut()) },
+        unsafe { rm_blackhole_settings_fingerprint(b.ptr(), &raw mut fp, null_mut()) },
         0
     );
     assert_eq!(fp, r.fingerprint());
@@ -283,7 +259,7 @@ fn yaml_buffer_gives_the_needed_size_and_the_text() {
     let expect = Settings::DEFAULT.yaml().to_string();
     let mut needed = 0usize;
     // SAFETY: valid pointers; a null buffer with cap 0 asks for the size.
-    let st = unsafe { rm_blackhole_settings_yaml(b.ptr(), null_mut(), 0, &mut needed, null_mut()) };
+    let st = unsafe { rm_blackhole_settings_yaml(b.ptr(), null_mut(), 0, &raw mut needed, null_mut()) };
     assert_eq!(st, RM_BLACKHOLE_BUFFER_TOO_SMALL);
     assert_eq!(needed, expect.len());
     let mut small = vec![7u8; needed];
@@ -293,7 +269,7 @@ fn yaml_buffer_gives_the_needed_size_and_the_text() {
             b.ptr(),
             small.as_mut_ptr(),
             small.len(),
-            &mut needed,
+            &raw mut needed,
             null_mut(),
         )
     };
@@ -306,7 +282,7 @@ fn yaml_buffer_gives_the_needed_size_and_the_text() {
             b.ptr(),
             buf.as_mut_ptr(),
             buf.len(),
-            &mut needed,
+            &raw mut needed,
             null_mut(),
         )
     };
@@ -319,7 +295,7 @@ fn yaml_buffer_gives_the_needed_size_and_the_text() {
 fn info_gives_each_setting() {
     let mut n = 0usize;
     // SAFETY: valid pointers.
-    assert_eq!(unsafe { rm_blackhole_settings_info_count(&mut n) }, 0);
+    assert_eq!(unsafe { rm_blackhole_settings_info_count(&raw mut n) }, 0);
     assert_eq!(n, Settings::info().len());
     for (i, want) in Settings::info().iter().enumerate() {
         let mut info = core::mem::MaybeUninit::<RmBlackholeInfo>::uninit();
@@ -342,7 +318,7 @@ fn info_gives_each_setting() {
     let mut d = empty_detail();
     let mut info = core::mem::MaybeUninit::<RmBlackholeInfo>::uninit();
     // SAFETY: valid pointers.
-    let st = unsafe { rm_blackhole_settings_info(n, info.as_mut_ptr(), &mut d) };
+    let st = unsafe { rm_blackhole_settings_info(n, info.as_mut_ptr(), &raw mut d) };
     assert_eq!(st, RM_BLACKHOLE_BAD_ARGUMENT);
 }
 
@@ -364,8 +340,8 @@ fn each_null_pointer_gives_its_status() {
             rm_blackhole_settings_size(null_mut()),
             rm_blackhole_settings_align(null_mut()),
             rm_blackhole_settings_default(null_s, null_mut()),
-            rm_blackhole_settings_get(null_s, k, t, &mut m, null_mut()),
-            rm_blackhole_settings_get(s, null(), t, &mut m, null_mut()),
+            rm_blackhole_settings_get(null_s, k, t, &raw mut m, null_mut()),
+            rm_blackhole_settings_get(s, null(), t, &raw mut m, null_mut()),
             rm_blackhole_settings_get(s, k, t, null_mut(), null_mut()),
             rm_blackhole_settings_set(null_s, k, t, 1.0, 0.0, null_mut()),
             rm_blackhole_settings_set(s, null(), t, 1.0, 0.0, null_mut()),
@@ -373,20 +349,20 @@ fn each_null_pointer_gives_its_status() {
             rm_blackhole_settings_set_fraction(s, null(), t, 1, 2, null_mut()),
             rm_blackhole_settings_set_named(null_s, k, t, k, t, null_mut()),
             rm_blackhole_settings_set_named(s, k, t, null(), t, null_mut()),
-            rm_blackhole_settings_apply_yaml(null_s, k, t, &mut n, null_mut()),
-            rm_blackhole_settings_apply_yaml(s, null(), t, &mut n, null_mut()),
+            rm_blackhole_settings_apply_yaml(null_s, k, t, &raw mut n, null_mut()),
+            rm_blackhole_settings_apply_yaml(s, null(), t, &raw mut n, null_mut()),
             rm_blackhole_settings_apply_yaml(s, k, t, null_mut(), null_mut()),
-            rm_blackhole_settings_apply_env_text(null_s, k, t, &mut n, null_mut()),
-            rm_blackhole_settings_apply_env_text(s, null(), t, &mut n, null_mut()),
+            rm_blackhole_settings_apply_env_text(null_s, k, t, &raw mut n, null_mut()),
+            rm_blackhole_settings_apply_env_text(s, null(), t, &raw mut n, null_mut()),
             rm_blackhole_settings_apply_env_text(s, k, t, null_mut(), null_mut()),
-            rm_blackhole_settings_apply_env_var(null_s, k, t, k, t, &mut u, null_mut()),
-            rm_blackhole_settings_apply_env_var(s, null(), t, k, t, &mut u, null_mut()),
-            rm_blackhole_settings_apply_env_var(s, k, t, null(), t, &mut u, null_mut()),
+            rm_blackhole_settings_apply_env_var(null_s, k, t, k, t, &raw mut u, null_mut()),
+            rm_blackhole_settings_apply_env_var(s, null(), t, k, t, &raw mut u, null_mut()),
+            rm_blackhole_settings_apply_env_var(s, k, t, null(), t, &raw mut u, null_mut()),
             rm_blackhole_settings_apply_env_var(s, k, t, k, t, null_mut(), null_mut()),
-            rm_blackhole_settings_yaml(null(), null_mut(), 0, &mut n, null_mut()),
+            rm_blackhole_settings_yaml(null(), null_mut(), 0, &raw mut n, null_mut()),
             rm_blackhole_settings_yaml(s, null_mut(), 0, null_mut(), null_mut()),
-            rm_blackhole_settings_yaml(s, null_mut(), 5, &mut n, null_mut()),
-            rm_blackhole_settings_fingerprint(null(), &mut f, null_mut()),
+            rm_blackhole_settings_yaml(s, null_mut(), 5, &raw mut n, null_mut()),
+            rm_blackhole_settings_fingerprint(null(), &raw mut f, null_mut()),
             rm_blackhole_settings_fingerprint(s, null_mut(), null_mut()),
             rm_blackhole_settings_validate(null(), null_mut()),
             rm_blackhole_settings_info_count(null_mut()),
@@ -395,7 +371,7 @@ fn each_null_pointer_gives_its_status() {
         for (i, st) in all.iter().enumerate() {
             assert_eq!(*st, RM_BLACKHOLE_NULL_POINTER, "call {i}");
         }
-        let st = rm_blackhole_settings_get(null(), k, t, &mut m, &mut d);
+        let st = rm_blackhole_settings_get(null(), k, t, &raw mut m, &raw mut d);
         assert_eq!(st, RM_BLACKHOLE_NULL_POINTER);
         assert_eq!((d.kind, d.argument_len), (st, "settings".len()));
     }
@@ -425,7 +401,7 @@ fn error_kinds_map_to_one_code_each() {
     use ricemath_blackhole::{Error, Unavailable, UncertainError};
     let mut d = empty_detail();
     assert_eq!(
-        status_of_error(Error::OutOfRange { argument: "spin" }, &mut d),
+        status_of_error(Error::OutOfRange { argument: "spin" }, &raw mut d),
         RM_BLACKHOLE_ERROR_OUT_OF_RANGE
     );
     assert_eq!(d.argument_len, 4);

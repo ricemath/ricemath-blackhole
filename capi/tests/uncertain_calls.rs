@@ -2,38 +2,6 @@
 //! exports equals the public forms of the crate; the reference files are replayed through the exports;
 //! each warning and each case that is not available is checked once; an exact input gives the value of
 //! the plain call.
-#![expect(
-    clippy::borrow_as_ptr,
-    reason = "C exports receive pointers to live local inputs and output values"
-)]
-#![expect(
-    clippy::indexing_slicing,
-    reason = "fixture columns and caller-owned buffers have lengths checked by the test"
-)]
-#![expect(
-    clippy::multiple_unsafe_ops_per_block,
-    reason = "each grouped C call uses the same live settings block and output buffers"
-)]
-#![expect(
-    clippy::redundant_closure_for_method_calls,
-    reason = "the closure names the fixture value being converted"
-)]
-#![expect(
-    clippy::too_many_lines,
-    reason = "the replay groups each exported form with its input and status assertions"
-)]
-#![expect(
-    clippy::undocumented_unsafe_blocks,
-    reason = "the grouped assertions use live caller-owned buffers described by the enclosing test"
-)]
-#![expect(
-    clippy::unreadable_literal,
-    reason = "the invalid-input cases retain the decimal spelling of their test inputs"
-)]
-#![expect(
-    clippy::unwrap_used,
-    reason = "invalid fixture data or an unsuccessful reference call must fail the replay"
-)]
 // The tests call the exports as a C caller does.
 #![expect(
     unsafe_code,
@@ -207,7 +175,7 @@ impl Block {
     fn new() -> Self {
         let mut size = 0usize;
         // SAFETY: the pointer is a valid local.
-        assert_eq!(unsafe { rm_blackhole_settings_size(&mut size) }, 0);
+        assert_eq!(unsafe { rm_blackhole_settings_size(&raw mut size) }, 0);
         let mut b = Block(vec![0; size.div_ceil(16)]);
         // SAFETY: the block has the size and a sufficient alignment.
         assert_eq!(
@@ -304,7 +272,7 @@ fn run_c(
     let mut g = vec![SENTINEL; n_gradient.max(1)];
     let mut out = sentinel();
     let mut d = empty_detail();
-    let status = call(g.as_mut_ptr(), &mut out, &mut d);
+    let status = call(g.as_mut_ptr(), &raw mut out, &raw mut d);
     if status != 0 {
         assert!(
             g.iter().all(|v| v.to_bits() == SENTINEL.to_bits()),
@@ -506,7 +474,7 @@ fn the_reference_rows_replay_with_the_bits_of_the_rust_calls() {
             let (c, _) = run_c(0, |_, o, d| (f.c_u)(sp, &cm, o, d));
             assert_eq!(c, rust, "_u {label}");
             for corr in [None, Some(correlation(f.n))] {
-                let cp = corr.as_ref().map_or(null(), |c| c.as_ptr());
+                let cp = corr.as_ref().map_or(null(), std::vec::Vec::as_ptr);
                 let rust = from_rust((f.rust_p)(&s, &x, sd, corr.as_deref()));
                 let (c, _) = run_c(f.n, |g, o, d| (f.c_p)(sp, &x, sd, cp, g, o, d));
                 assert_eq!(c, rust, "_propagate {label} correlation {}", corr.is_some());
@@ -748,7 +716,7 @@ fn bad_standard_deviations_correlations_and_pointers_have_statuses() {
                 sd.as_ptr(),
                 null(),
                 null_mut(),
-                &mut out,
+                &raw mut out,
                 null_mut()
             ),
             RM_BLACKHOLE_NULL_POINTER
@@ -759,7 +727,7 @@ fn bad_standard_deviations_correlations_and_pointers_have_statuses() {
                 sd.as_ptr(),
                 null(),
                 g.as_mut_ptr(),
-                &mut out,
+                &raw mut out,
                 null_mut()
             ),
             RM_BLACKHOLE_NULL_POINTER
@@ -793,7 +761,7 @@ fn bad_standard_deviations_correlations_and_pointers_have_statuses() {
                     value: 1.0,
                     std_dev: 0.0
                 },
-                &mut out,
+                &raw mut out,
                 null_mut()
             ),
             RM_BLACKHOLE_NULL_POINTER

@@ -4,30 +4,6 @@
     unsafe_code,
     reason = "the tests must call unsafe C exports with caller-owned buffers"
 )]
-#![expect(
-    clippy::borrow_as_ptr,
-    reason = "C exports receive pointers to live local inputs and output values"
-)]
-#![expect(
-    clippy::cast_precision_loss,
-    reason = "fixture enumeration converts bounded row numbers to floating-point inputs"
-)]
-#![expect(
-    clippy::items_after_statements,
-    reason = "the local helper belongs to the test that uses it"
-)]
-#![expect(
-    clippy::multiple_unsafe_ops_per_block,
-    reason = "each grouped C call uses the same live settings block and output buffers"
-)]
-#![expect(
-    clippy::too_many_lines,
-    reason = "the replay groups each exported form with its input and status assertions"
-)]
-#![expect(
-    clippy::undocumented_unsafe_blocks,
-    reason = "the grouped assertions use live caller-owned buffers described by the enclosing test"
-)]
 
 use core::ptr::{null, null_mut};
 use ricemath_blackhole_capi::*;
@@ -38,7 +14,7 @@ impl Block {
     fn new(yaml: &str) -> Self {
         let mut size = 0usize;
         // SAFETY: valid local pointer.
-        assert_eq!(unsafe { rm_blackhole_settings_size(&mut size) }, 0);
+        assert_eq!(unsafe { rm_blackhole_settings_size(&raw mut size) }, 0);
         let mut b = Block(vec![0; size.div_ceil(16)]);
         let p: *mut RmBlackholeSettings = b.0.as_mut_ptr().cast();
         let mut applied = 0usize;
@@ -50,7 +26,7 @@ impl Block {
                     p,
                     yaml.as_ptr(),
                     yaml.len(),
-                    &mut applied,
+                    &raw mut applied,
                     null_mut()
                 ),
                 0
@@ -103,7 +79,7 @@ fn spin_batches_equal_plain_calls() {
         for (x, y) in a.iter().zip(&out) {
             let mut one = 0.0;
             // SAFETY: valid locals.
-            assert_eq!(unsafe { plain(*x, &mut one, null_mut()) }, 0);
+            assert_eq!(unsafe { plain(*x, &raw mut one, null_mut()) }, 0);
             assert_eq!(one.to_bits(), y.to_bits());
         }
     }
@@ -140,7 +116,7 @@ fn settings_batches_equal_plain_calls() {
                     m[i],
                     a[i],
                     r[i],
-                    &mut one,
+                    &raw mut one,
                     null_mut()
                 ),
                 0
@@ -163,7 +139,7 @@ fn settings_batches_equal_plain_calls() {
         for i in 0..n {
             let mut one = 0.0;
             assert_eq!(
-                rm_blackhole_gw_gw_frequency_hz_with(b.ptr(), m[i], z[i], &mut one, null_mut()),
+                rm_blackhole_gw_gw_frequency_hz_with(b.ptr(), m[i], z[i], &raw mut one, null_mut()),
                 0
             );
             assert_eq!(one.to_bits(), out[i].to_bits());
@@ -191,7 +167,7 @@ fn settings_batches_equal_plain_calls() {
                     m[i],
                     f[i],
                     d[i],
-                    &mut one,
+                    &raw mut one,
                     null_mut()
                 ),
                 0
@@ -218,7 +194,7 @@ fn length_error_and_null_leave_outputs_unchanged() {
     // SAFETY: valid buffers; the lengths are wrong on purpose.
     unsafe {
         assert_eq!(
-            rm_blackhole_batch_isco_radius_rg(a.as_ptr(), 3, out.as_mut_ptr(), 2, &mut d),
+            rm_blackhole_batch_isco_radius_rg(a.as_ptr(), 3, out.as_mut_ptr(), 2, &raw mut d),
             RM_BLACKHOLE_BUFFER_TOO_SMALL
         );
         assert_eq!(d.kind, RM_BLACKHOLE_BUFFER_TOO_SMALL);
@@ -259,7 +235,7 @@ fn bad_element_gives_nan_status_and_index() {
     };
     // SAFETY: valid buffers.
     let st =
-        unsafe { rm_blackhole_batch_horizon_radius_rg(a.as_ptr(), 4, out.as_mut_ptr(), 4, &mut d) };
+        unsafe { rm_blackhole_batch_horizon_radius_rg(a.as_ptr(), 4, out.as_mut_ptr(), 4, &raw mut d) };
     assert_eq!(st, RM_BLACKHOLE_ERROR_OUT_OF_RANGE);
     assert_eq!((d.start, d.end), (2, 3));
     assert_eq!(out[0], 2.0);
