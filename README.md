@@ -49,6 +49,12 @@ horizon radius at spin 0.9: 1.4359 rg
 See [docs/pages/functions.md](docs/pages/functions.md) for each function, its units and its range.
 The [validation report](docs/validation-report.md) shows how each function was checked: the source of the expected values, the number of points and the largest difference.
 
+### Number types
+
+Each function `name` takes `f64`. `name_f32` takes `f32` and rounds once when converting the result. `name_u` takes measured numbers. `name_ratio` takes integers and exact ratios; its result is exact when the function has an exact rational formula, and otherwise it returns the `f64` result. A 64-bit integer that `f64` cannot hold is an error. The list is in `docs/number-forms.tsv`.
+
+For example, `kerr::horizon_radius_rg(0.5)` returns `1.8660254037844386`; `kerr::horizon_radius_rg_f32(0.5_f32)` returns an `f32`; `kerr::horizon_radius_rg_u(Measured::exact(0.5))` returns a measured result; and `exact::fraction(1, 3)` returns the nearest `f64` to one third.
+
 ## Why
 
 Most papers in this field write these formulas again, with the constants typed by hand. Then two papers that use
