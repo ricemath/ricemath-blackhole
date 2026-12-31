@@ -342,12 +342,9 @@ fn correlation(n: usize) -> Vec<f64> {
 }
 
 /// The rows of a reference file: function name and the inputs (`default_n` columns without a header line).
-fn rows_n(data: &str, default_n: usize) -> Vec<(String, Vec<f64>)> {
+fn rows_n(data: &str, default_n: usize) -> Result<Vec<(String, Vec<f64>)>, String> {
     let mut lines = data.lines();
-    let first = data
-        .lines()
-        .next()
-        .expect("fixture data and reference calls are valid");
+    let first = data.lines().next().ok_or("the fixture is empty")?;
     let n_in = if first.starts_with("function\t") {
         lines.next();
         first.split('\t').filter(|h| h.starts_with("in")).count()
@@ -357,29 +354,26 @@ fn rows_n(data: &str, default_n: usize) -> Vec<(String, Vec<f64>)> {
     lines
         .map(|l| {
             let mut c = l.split('\t');
-            let name = c.next().expect("a fixture row has a name");
+            let name = c.next().ok_or("the fixture row has no name")?;
             let x = c
                 .take(n_in)
                 .filter(|t| !t.is_empty())
-                .map(|t| {
-                    t.parse::<f64>()
-                        .expect("fixture data and reference calls are valid")
-                })
-                .collect();
-            (name.to_string(), x)
+                .map(|t| t.parse::<f64>().map_err(|e| e.to_string()))
+                .collect::<Result<Vec<_>, _>>()?;
+            Ok((name.to_string(), x))
         })
         .collect()
 }
 
-fn all_rows() -> Vec<(String, Vec<f64>)> {
-    let mut v = rows_n(include_str!("../../tests/data/kerr.tsv"), 5);
-    v.extend(rows_n(include_str!("../../tests/data/accretion.tsv"), 5));
-    v.extend(rows_n(include_str!("../../tests/data/winds.tsv"), 5));
-    v.extend(rows_n(include_str!("../../tests/data/tde.tsv"), 4));
-    v.extend(rows_n(include_str!("../../tests/data/binary.tsv"), 4));
-    v.extend(rows_n(include_str!("../../tests/data/remnant.tsv"), 7));
-    v.extend(rows_n(include_str!("../../tests/data/orbit.tsv"), 6));
-    v
+fn all_rows() -> Result<Vec<(String, Vec<f64>)>, String> {
+    let mut v = rows_n(include_str!("../../tests/data/kerr.tsv"), 5)?;
+    v.extend(rows_n(include_str!("../../tests/data/accretion.tsv"), 5)?);
+    v.extend(rows_n(include_str!("../../tests/data/winds.tsv"), 5)?);
+    v.extend(rows_n(include_str!("../../tests/data/tde.tsv"), 4)?);
+    v.extend(rows_n(include_str!("../../tests/data/binary.tsv"), 4)?);
+    v.extend(rows_n(include_str!("../../tests/data/remnant.tsv"), 7)?);
+    v.extend(rows_n(include_str!("../../tests/data/orbit.tsv"), 6)?);
+    Ok(v)
 }
 
 // ---- tests ----
@@ -411,37 +405,17 @@ fn the_table_equals_the_public_forms_of_the_crate() {
             .split(|c: char| !(c.is_ascii_alphanumeric() || c == '_'))
             .filter(|w| !w.is_empty())
             .collect();
-        for w in words.windows(2) {
-            let named = matches!(
-                w.get(0).expect("the fixture has each required input"),
-                "fn" | "u" | "propagate"
-            );
+        for pair in words.windows(2) {
+            let [first, second] = pair else { continue };
+            let named = matches!(*first, "fn" | "u" | "propagate");
             if named
-                && (w
-                    .get(1)
-                    .expect("the fixture has each required input")
-                    .ends_with("_u")
-                    || w
-                        .get(1)
-                        .expect("the fixture has each required input")
-                        .ends_with("_propagate"))
-                && w.get(1).expect("the fixture has each required input") != "_u"
+                && (second.ends_with("_u") || second.ends_with("_propagate"))
+                && *second != "_u"
             {
-                crate_forms.insert(format!(
-                    "{module}::{}",
-                    w.get(1).expect("the fixture has each required input")
-                ));
+                crate_forms.insert(format!("{module}::{}", *second));
             }
-            if w.get(0).expect("the fixture has each required input") == "fn"
-                && w
-                    .get(1)
-                    .expect("the fixture has each required input")
-                    .ends_with("_budget")
-            {
-                budget.push(format!(
-                    "{module}::{}",
-                    w.get(1).expect("the fixture has each required input")
-                ));
+            if *first == "fn" && second.ends_with("_budget") {
+                budget.push(format!("{module}::{}", *second));
             }
         }
     }
@@ -557,7 +531,7 @@ fn each_form_has_the_value_of_the_plain_call_at_a_valid_input() {
     let mut block = Block::new();
     let sp = block.ptr().cast_const();
     let s = Settings::DEFAULT;
-    let rows = all_rows();
+    let rows = all_rows().expect("the generated fixtures parse");
     let mut checked = 0;
     for f in forms() {
         let ok = rows
@@ -841,7 +815,7 @@ fn bad_standard_deviations_correlations_and_pointers_have_statuses() {
     }
     assert_eq!(out, sentinel());
     assert_eq!(
-        g.get(0)
+        g.first()
             .expect("the fixture has each required input")
             .to_bits(),
         SENTINEL.to_bits()
@@ -854,7 +828,9 @@ fn the_mode_forms_replay_with_the_bits_of_the_rust_calls() {
     let sp = block.ptr().cast_const();
     let s = Settings::DEFAULT;
     let mut count = 0;
-    for (f, x) in rows_n(include_str!("../../tests/data/remnant.tsv"), 7) {
+    for (f, x) in
+        rows_n(include_str!("../../tests/data/remnant.tsv"), 7).expect("mode fixtures parse")
+    {
         let Some((name, key)) = f.split_once(':') else {
             continue;
         };
@@ -870,18 +846,18 @@ fn the_mode_forms_replay_with_the_bits_of_the_rust_calls() {
                 let rust = remnant::qnm_frequency_hz_u(
                     &s,
                     &mode,
-                    *rm.get(0).expect("the fixture has each required input"),
+                    *rm.first().expect("the fixture has each required input"),
                     *rm.get(1).expect("the fixture has each required input"),
                 );
                 let p = remnant::qnm_frequency_hz_propagate(
                     &s,
                     &mode,
                     &[
-                        *x.get(0).expect("the fixture has each required input"),
+                        *x.first().expect("the fixture has each required input"),
                         *x.get(1).expect("the fixture has each required input"),
                     ],
                     &[
-                        *sd.get(0).expect("the fixture has each required input"),
+                        *sd.first().expect("the fixture has each required input"),
                         *sd.get(1).expect("the fixture has each required input"),
                     ],
                     None,
@@ -893,7 +869,7 @@ fn the_mode_forms_replay_with_the_bits_of_the_rust_calls() {
                         sp,
                         k.as_ptr(),
                         k.len(),
-                        *cm.get(0).expect("the fixture has each required input"),
+                        *cm.first().expect("the fixture has each required input"),
                         *cm.get(1).expect("the fixture has each required input"),
                         o,
                         d,
@@ -917,12 +893,12 @@ fn the_mode_forms_replay_with_the_bits_of_the_rust_calls() {
             } else {
                 let rust = remnant::qnm_quality_factor_u(
                     &mode,
-                    *rm.get(0).expect("the fixture has each required input"),
+                    *rm.first().expect("the fixture has each required input"),
                 );
                 let p = remnant::qnm_quality_factor_propagate(
                     &mode,
-                    &[*x.get(0).expect("the fixture has each required input")],
-                    &[*sd.get(0).expect("the fixture has each required input")],
+                    &[*x.first().expect("the fixture has each required input")],
+                    &[*sd.first().expect("the fixture has each required input")],
                     None,
                 )
                 .map(|p| (p.output, p.gradient.to_vec()));
@@ -931,7 +907,7 @@ fn the_mode_forms_replay_with_the_bits_of_the_rust_calls() {
                     c_call!(rm_blackhole_remnant_qnm_quality_factor_u(
                         k.as_ptr(),
                         k.len(),
-                        *cm.get(0).expect("the fixture has each required input"),
+                        *cm.first().expect("the fixture has each required input"),
                         o,
                         d
                     ))

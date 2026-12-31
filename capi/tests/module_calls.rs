@@ -554,18 +554,14 @@ fn check_same(label: &str, rust: Result<f64, Error>, c: (i32, u64)) {
 }
 
 /// The rows of a reference file: function name and the inputs.
-fn rows(data: &str) -> Vec<(String, Vec<f64>)> {
+fn rows(data: &str) -> Result<Vec<(String, Vec<f64>)>, String> {
     rows_n(data, 5)
 }
 
 /// The same; `default_n` is the number of input columns of a file with no header line.
-fn rows_n(data: &str, default_n: usize) -> Vec<(String, Vec<f64>)> {
+fn rows_n(data: &str, default_n: usize) -> Result<Vec<(String, Vec<f64>)>, String> {
     let mut lines = data.lines();
-    // Some files have no header line: a fixed number of input columns. The others have a header.
-    let first = data
-        .lines()
-        .next()
-        .expect("fixture data and reference calls are valid");
+    let first = data.lines().next().ok_or("the fixture is empty")?;
     let n_in = if first.starts_with("function\t") {
         lines.next();
         first.split('\t').filter(|h| h.starts_with("in")).count()
@@ -575,51 +571,48 @@ fn rows_n(data: &str, default_n: usize) -> Vec<(String, Vec<f64>)> {
     lines
         .map(|l| {
             let mut c = l.split('\t');
-            let name = c.next().expect("a fixture row has a name");
+            let name = c.next().ok_or("the fixture row has no name")?;
             let x = c
                 .take(n_in)
                 .filter(|t| !t.is_empty())
-                .map(|t| {
-                    t.parse::<f64>()
-                        .expect("fixture data and reference calls are valid")
-                })
-                .collect();
-            (name.to_string(), x)
+                .map(|t| t.parse::<f64>().map_err(|e| e.to_string()))
+                .collect::<Result<Vec<_>, _>>()?;
+            Ok((name.to_string(), x))
         })
         .collect()
 }
 
-fn all_rows() -> Vec<(String, Vec<f64>)> {
-    let mut v = rows(include_str!("../../tests/data/kerr.tsv"));
-    v.extend(rows(include_str!("../../tests/data/accretion.tsv")));
-    v.extend(rows(include_str!("../../tests/data/winds.tsv")));
-    v.extend(rows_n(include_str!("../../tests/data/tde.tsv"), 4));
-    v.extend(rows_n(include_str!("../../tests/data/binary.tsv"), 4));
-    v.extend(rows_n(include_str!("../../tests/data/remnant.tsv"), 7));
-    v.extend(rows_n(include_str!("../../tests/data/orbit.tsv"), 6));
+fn all_rows() -> Result<Vec<(String, Vec<f64>)>, String> {
+    let mut v = rows(include_str!("../../tests/data/kerr.tsv"))?;
+    v.extend(rows(include_str!("../../tests/data/accretion.tsv"))?);
+    v.extend(rows(include_str!("../../tests/data/winds.tsv"))?);
+    v.extend(rows_n(include_str!("../../tests/data/tde.tsv"), 4)?);
+    v.extend(rows_n(include_str!("../../tests/data/binary.tsv"), 4)?);
+    v.extend(rows_n(include_str!("../../tests/data/remnant.tsv"), 7)?);
+    v.extend(rows_n(include_str!("../../tests/data/orbit.tsv"), 6)?);
     // The `check_` rows compare a function with an exact value of another form; the `qnm_` rows name a
     // calibration set and are replayed by their own test.
     v.retain(|(n, _)| !n.starts_with("check_") && !n.starts_with("qnm_"));
-    v
+    Ok(v)
 }
 
 /// The rows of the quasinormal modes: function, calibration set key and inputs.
-fn qnm_rows() -> Vec<(String, String, Vec<f64>)> {
-    rows_n(include_str!("../../tests/data/remnant.tsv"), 7)
+fn qnm_rows() -> Result<Vec<(String, String, Vec<f64>)>, String> {
+    Ok(rows_n(include_str!("../../tests/data/remnant.tsv"), 7)?
         .into_iter()
         .filter_map(|(n, x)| {
             let (f, k) = n.split_once(':')?;
             f.starts_with("qnm_")
                 .then(|| (f.to_string(), k.to_string(), x))
         })
-        .collect()
+        .collect())
 }
 
 #[test]
 fn the_quasinormal_mode_calls_replay_with_the_bits_of_the_rust_calls() {
     let mut block = Block::new();
     let mut count = 0;
-    for (f, key, x) in qnm_rows() {
+    for (f, key, x) in qnm_rows().expect("the generated mode fixtures parse") {
         let mode = ricemath_blackhole::QuasinormalMode::by_key(&key).expect("a shipped key");
         let k = key.as_bytes();
         let p = block.ptr();
@@ -627,7 +620,7 @@ fn the_quasinormal_mode_calls_replay_with_the_bits_of_the_rust_calls() {
         if f == "qnm_frequency_hz" {
             let rust = remnant::qnm_frequency_hz(
                 &mode,
-                *x.get(0).expect("the fixture has each required input"),
+                *x.first().expect("the fixture has each required input"),
                 *x.get(1).expect("the fixture has each required input"),
             );
             check_same(
@@ -637,7 +630,7 @@ fn the_quasinormal_mode_calls_replay_with_the_bits_of_the_rust_calls() {
                     c_call!(rm_blackhole_remnant_qnm_frequency_hz(
                         k.as_ptr(),
                         k.len(),
-                        *x.get(0).expect("the fixture has each required input"),
+                        *x.first().expect("the fixture has each required input"),
                         *x.get(1).expect("the fixture has each required input"),
                         o,
                         null_mut(),
@@ -649,7 +642,7 @@ fn the_quasinormal_mode_calls_replay_with_the_bits_of_the_rust_calls() {
                 remnant::qnm_frequency_hz_with(
                     &Settings::DEFAULT,
                     &mode,
-                    *x.get(0).expect("the fixture has each required input"),
+                    *x.first().expect("the fixture has each required input"),
                     *x.get(1).expect("the fixture has each required input"),
                 ),
                 run_c(|o| {
@@ -657,7 +650,7 @@ fn the_quasinormal_mode_calls_replay_with_the_bits_of_the_rust_calls() {
                         p,
                         k.as_ptr(),
                         k.len(),
-                        *x.get(0).expect("the fixture has each required input"),
+                        *x.first().expect("the fixture has each required input"),
                         *x.get(1).expect("the fixture has each required input"),
                         o,
                         null_mut(),
@@ -669,13 +662,13 @@ fn the_quasinormal_mode_calls_replay_with_the_bits_of_the_rust_calls() {
                 &key,
                 remnant::qnm_quality_factor(
                     &mode,
-                    *x.get(0).expect("the fixture has each required input"),
+                    *x.first().expect("the fixture has each required input"),
                 ),
                 run_c(|o| {
                     c_call!(rm_blackhole_remnant_qnm_quality_factor(
                         k.as_ptr(),
                         k.len(),
-                        *x.get(0).expect("the fixture has each required input"),
+                        *x.first().expect("the fixture has each required input"),
                         o,
                         null_mut(),
                     ))
@@ -691,7 +684,6 @@ fn the_quasinormal_mode_calls_replay_with_the_bits_of_the_rust_calls() {
 fn the_quasinormal_mode_calls_have_invalid_inputs_and_a_wrong_key_gives_the_unknown_set_status() {
     let mut block = Block::new();
     let p = block.ptr();
-    let good = b"berti06_l2_m2_n0";
     let bad = b"no_such_mode";
     // SAFETY (all calls below): the keys are valid text and the pointers are valid locals.
     {
@@ -729,6 +721,15 @@ fn the_quasinormal_mode_calls_have_invalid_inputs_and_a_wrong_key_gives_the_unkn
             ))
         });
         assert_eq!(c, (RM_BLACKHOLE_CONFIG_UNKNOWN_SET, SENTINEL.to_bits()));
+    }
+}
+
+#[test]
+fn the_quasinormal_mode_calls_reject_invalid_inputs_and_null_pointers() {
+    let mut block = Block::new();
+    let p = block.ptr();
+    let good = b"berti06_l2_m2_n0";
+    {
         // A NaN input, a null key and a null output.
         let c = run_c(|o| {
             c_call!(rm_blackhole_remnant_qnm_frequency_hz(
@@ -923,61 +924,9 @@ fn each_function_has_one_invalid_input_and_keeps_its_output() {
 fn a_changed_setting_changes_a_with_call_as_in_rust() {
     let t = TABLE;
     // For each function: the first reference row that is valid.
-    let data = all_rows();
+    let data = all_rows().expect("the generated fixtures parse");
     // The keys of the plain fields, and the fields of the calibration sets and of the constants.
-    let mut keys: Vec<String> = Settings::info().iter().map(|i| i.key.to_string()).collect();
-    for k in [
-        "gravitational_constant",
-        "speed_of_light",
-        "planck_constant",
-        "boltzmann_constant",
-        "elementary_charge",
-        "stefan_boltzmann_constant",
-        "proton_mass",
-        "electron_mass",
-        "atomic_mass_constant",
-        "thomson_cross_section",
-        "solar_mass_parameter",
-        "solar_luminosity",
-        "solar_radius",
-        "bolometric_zero_point_luminosity",
-        "astronomical_unit",
-        "parsec",
-        "julian_year",
-    ] {
-        keys.push(format!("constants.{k}"));
-    }
-    for k in [
-        "density_boost.threshold_density_cm3",
-        "density_boost.slope",
-        "thermal_feedback.radiative_efficiency",
-        "thermal_feedback.coupling_efficiency",
-        "remnant_spin.s4",
-        "remnant_spin.s5",
-        "remnant_spin.t0",
-        "remnant_spin.t2",
-        "remnant_spin.t3",
-        "radiated_energy.p0",
-        "radiated_energy.p1",
-        "recoil.a_km_s",
-        "recoil.b",
-        "recoil.h_km_s",
-        "recoil.v11_km_s",
-        "recoil.va_km_s",
-        "recoil.vb_km_s",
-        "recoil.vc_km_s",
-        "recoil.c2_km_s",
-        "recoil.c3_km_s",
-        "recoil.zeta_deg",
-        "eccentric_merger_time.coefficient_1",
-        "eccentric_merger_time.exponent_1",
-        "eccentric_merger_time.coefficient_2",
-        "eccentric_merger_time.exponent_2",
-        "eccentric_merger_time.coefficient_3",
-        "eccentric_merger_time.exponent_3",
-    ] {
-        keys.push(k.to_string());
-    }
+    let keys = setting_keys();
     let mut tested = 0;
     for e in t {
         let Some((rw, cw)) = &e.with else { continue };
@@ -1101,7 +1050,7 @@ fn the_header_has_each_public_plain_and_with_function() {
         for n in names {
             if let Some((suffix, _reason)) = LEFT_OUT_SUFFIXES.iter().find(|(s, _)| n.ends_with(s))
             {
-                assert!(!suffix.is_empty());
+                assert_ne!(*suffix, "");
                 continue;
             }
             let export = format!("int32_t rm_blackhole_{module}_{n}(");
@@ -1130,4 +1079,61 @@ fn the_unknown_set_key_gives_its_status() {
         ))
     };
     assert_eq!(st, RM_BLACKHOLE_CONFIG_UNKNOWN_SET);
+}
+
+fn setting_keys() -> Vec<String> {
+    let mut keys: Vec<String> = Settings::info().iter().map(|i| i.key.to_string()).collect();
+    for k in [
+        "gravitational_constant",
+        "speed_of_light",
+        "planck_constant",
+        "boltzmann_constant",
+        "elementary_charge",
+        "stefan_boltzmann_constant",
+        "proton_mass",
+        "electron_mass",
+        "atomic_mass_constant",
+        "thomson_cross_section",
+        "solar_mass_parameter",
+        "solar_luminosity",
+        "solar_radius",
+        "bolometric_zero_point_luminosity",
+        "astronomical_unit",
+        "parsec",
+        "julian_year",
+    ] {
+        keys.push(format!("constants.{k}"));
+    }
+    for k in [
+        "density_boost.threshold_density_cm3",
+        "density_boost.slope",
+        "thermal_feedback.radiative_efficiency",
+        "thermal_feedback.coupling_efficiency",
+        "remnant_spin.s4",
+        "remnant_spin.s5",
+        "remnant_spin.t0",
+        "remnant_spin.t2",
+        "remnant_spin.t3",
+        "radiated_energy.p0",
+        "radiated_energy.p1",
+        "recoil.a_km_s",
+        "recoil.b",
+        "recoil.h_km_s",
+        "recoil.v11_km_s",
+        "recoil.va_km_s",
+        "recoil.vb_km_s",
+        "recoil.vc_km_s",
+        "recoil.c2_km_s",
+        "recoil.c3_km_s",
+        "recoil.zeta_deg",
+        "eccentric_merger_time.coefficient_1",
+        "eccentric_merger_time.exponent_1",
+        "eccentric_merger_time.coefficient_2",
+        "eccentric_merger_time.exponent_2",
+        "eccentric_merger_time.coefficient_3",
+        "eccentric_merger_time.exponent_3",
+    ] {
+        keys.push(k.to_string());
+    }
+    keys
 }
