@@ -137,9 +137,9 @@ fn shared_library_replay_accepts_matching_bits_and_rejects_changed_bits() {
                 && line.ends_with("double* out, rm_blackhole_detail* detail);")
         }) {
             source.push_str(declaration.trim_end_matches(';'));
-            source.push_str(&format!(
-                " {{ *out = {sign}(double)sizeof(double); return 0; }}\n"
-            ));
+            source.push_str(" { *out = ");
+            source.push_str(sign);
+            source.push_str("(double)sizeof(double); return 0; }\n");
         }
         let path = folder.join(format!("{name}.c"));
         fs::write(&path, source).expect("C replay stub");
