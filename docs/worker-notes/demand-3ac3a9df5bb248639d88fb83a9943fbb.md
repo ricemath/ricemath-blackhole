@@ -6,3 +6,4 @@ Ruff, checker self-test, and all 65 examples/49 questions passed. The Python sui
 The Python suite passed 35 tests in 28.670 s and the Rust catalog test passed. Pyright required retrieving optional methods explicitly; the final implementation removes all three reported unused declarations and is being rechecked.
 Final checker passed Ruff, vulture, Pyright (0 errors), self-test, and normal validation. The full gate has passed Rust, no_std, ARM64 and C checks and is running the Python and language package checks.
 The gate passed all 35 Python tests, the installed-wheel catalog comparison, public type completeness, and WebAssembly replay; remaining language packages are still running.
+R, COBOL, Fortran, Perl, MATLAB, Excel XLL, JavaScript, and Office.js checks passed; the full gate is now checking C# and the remaining packages.
