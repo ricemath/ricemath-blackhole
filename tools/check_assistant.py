@@ -84,7 +84,7 @@ def simple(value: object) -> object:
         return {k: simple(v) for k, v in value._asdict().items()}
     # Settings is a public result of resolve/load_env_file, not a named tuple.
     if hasattr(value, "yaml"):
-        return value.yaml()
+        return simple(value.describe(as_dict=True))
     if isinstance(value, dict):
         return {k: simple(v) for k, v in value.items()}
     if isinstance(value, list | tuple):
