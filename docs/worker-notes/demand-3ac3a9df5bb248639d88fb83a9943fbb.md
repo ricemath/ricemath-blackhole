@@ -4,3 +4,4 @@ I will run the focused assistant checks and the configured project gate, and rec
 Removed the two cast-only protocols and their unused parameter; focused catalog validation and Ruff are running.
 Ruff, checker self-test, and all 65 examples/49 questions passed. The Python suite, Rust catalog test, and full gate are running; vulture is available as a command rather than a system Python module.
 The Python suite passed 35 tests in 28.670 s and the Rust catalog test passed. Pyright required retrieving optional methods explicitly; the final implementation removes all three reported unused declarations and is being rechecked.
+Final checker passed Ruff, vulture, Pyright (0 errors), self-test, and normal validation. The full gate has passed Rust, no_std, ARM64 and C checks and is running the Python and language package checks.
