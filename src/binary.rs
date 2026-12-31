@@ -305,7 +305,7 @@ pub fn merger_time_yr_with(
     finite(
         eval_merger(
             settings,
-            &[mass1_msun, mass2_msun, semi_major_axis_pc, eccentricity],
+            [mass1_msun, mass2_msun, semi_major_axis_pc, eccentricity],
         )?
         .value,
     )

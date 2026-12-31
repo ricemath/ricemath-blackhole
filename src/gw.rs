@@ -209,7 +209,7 @@ pub fn background_characteristic_strain(
     finite(
         eval_hc(
             &Settings::DEFAULT,
-            &[
+            [
                 frequency_hz,
                 amplitude,
                 reference_frequency_hz,
