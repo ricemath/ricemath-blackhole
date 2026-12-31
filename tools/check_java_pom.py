@@ -32,7 +32,8 @@ def metadata(path: Path) -> dict[str, str]:
     parser.EndElementHandler = end
     parser.CharacterDataHandler = text
     parser.StartDoctypeDeclHandler = doctype
-    parser.Parse(path.read_bytes(), True)
+    with path.open("rb") as source:
+        parser.ParseFile(source)
     return {key: value.strip() for key, value in fields.items()}
 
 
