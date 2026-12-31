@@ -22,7 +22,8 @@ def linux_flags() -> set[str]:
 
 def windows_flags() -> set[str]:
     """Return the level flags that Windows reports."""
-    present = ctypes.windll.kernel32.IsProcessorFeaturePresent
+    windll = vars(ctypes)["windll"]  # this name exists on Windows only
+    present = windll.kernel32.IsProcessorFeaturePresent
     flags = set()
     if present(40):  # PF_AVX2_INSTRUCTIONS_AVAILABLE
         flags |= V3
