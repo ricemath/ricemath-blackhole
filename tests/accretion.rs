@@ -3,7 +3,7 @@
 
 #![expect(
     clippy::float_cmp,
-    reason = "test and example code: the lint is normal here"
+    reason = "fixture identities and zero uncertainty are compared exactly; computed results use tolerances"
 )]
 
 use ricemath_blackhole::accretion as a;

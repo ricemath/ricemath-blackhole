@@ -2,7 +2,6 @@
 //! functions. The exports are plain Rust functions, so they run on the host. `tools/wasm_replay.mjs`
 //! replays the reference files against the built .wasm file.
 
-
 use ricemath_blackhole::kerr;
 use ricemath_blackhole_wasm::*;
 use std::collections::HashSet;
@@ -119,7 +118,7 @@ fn settings_handles_and_config_text() {
             text.as_ptr(),
             core::ptr::with_exposed_provenance_mut::<u8>(t),
             text.len(),
-        )
+        );
     };
     let applied = rmw_alloc(4);
     let detail = rmw_alloc(12);
@@ -143,7 +142,7 @@ fn settings_handles_and_config_text() {
             key.as_ptr(),
             core::ptr::with_exposed_provenance_mut::<u8>(k),
             key.len(),
-        )
+        );
     };
     let out = put(&[0.0; 2]);
     assert_eq!(rmw_settings_get(h, k, key.len(), out), RMW_OK);
