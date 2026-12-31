@@ -9,10 +9,6 @@
     clippy::suboptimal_flops,
     reason = "the written form of a formula must stay as in its paper; fused forms change the bits"
 )]
-#![expect(
-    clippy::trivially_copy_pass_by_ref,
-    reason = "the signatures are the public API"
-)]
 
 use crate::accretion::{Eval, finite, measured_forms, positive, svar, unc};
 use crate::binary::forms_plain;

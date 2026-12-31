@@ -10,10 +10,6 @@
     clippy::suboptimal_flops,
     reason = "the written form of a formula must stay as in its paper; fused forms change the bits"
 )]
-#![expect(
-    clippy::trivially_copy_pass_by_ref,
-    reason = "the signatures are the public API"
-)]
 
 use crate::accretion::{Eval, eval_bhl, eval_mdot_edd, finite, positive};
 use crate::kerr::combine;

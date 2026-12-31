@@ -19,7 +19,7 @@ fn num(text: &str) -> f64 {
 }
 
 fn close(got: f64, want: f64, rel: f64) -> bool {
-    got == want || (got - want).abs() <= rel * want.abs()
+    got.partial_cmp(&want) == Some(core::cmp::Ordering::Equal) || (got - want).abs() <= rel * want.abs()
 }
 
 fn arr<const N: usize>(x: &[f64; 4]) -> [f64; N] {

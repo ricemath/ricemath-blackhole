@@ -18,7 +18,7 @@ fn num(text: &str) -> f64 {
 }
 
 fn close(got: f64, want: f64, rel: f64) -> bool {
-    got == want || (got - want).abs() <= rel * want.abs()
+    got.partial_cmp(&want) == Some(core::cmp::Ordering::Equal) || (got - want).abs() <= rel * want.abs()
 }
 
 type Prop = Result<ricemath_blackhole::Propagated<f64, 3>, UncertainError>;
