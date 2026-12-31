@@ -1,6 +1,6 @@
 //! Repository checks for the self-contained Java distribution.
 
-use std::error::Error;
+use core::error::Error;
 use std::fs;
 use std::io::Write;
 use std::path::PathBuf;

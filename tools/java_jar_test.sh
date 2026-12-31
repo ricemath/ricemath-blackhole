@@ -55,10 +55,26 @@ try:
         env.pop(name, None)
     # Equivalent to env -u RICEMATH_BLACKHOLE_LIB; no native path property is passed.
     with tempfile.TemporaryDirectory(prefix="blackhole-jar-replay-") as isolated:
+        extraction = Path(isolated) / "extraction"
+        extraction.mkdir()
         for name in ("ReplayTest", "LoaderTest", "ErrorsTest", "CoverageTest", "ConfigCasesTest", "UncertainTest", "PageTest"):
             subprocess.run(["java", "--enable-native-access=ALL-UNNAMED", f"-Drepo.root={root}",
+                            f"-Djava.io.tmpdir={extraction}",
                             "-cp", os.pathsep.join((str(jar), str(tests))),
                             f"com.ricemath.blackhole.{name}"], env=env, cwd=isolated, check=True)
+            if name != "PageTest" and list(extraction.iterdir()):
+                raise SystemExit("native extraction directory was not removed at shutdown")
+        thin = work / "without-native.jar"
+        subprocess.run(["jar", "--create", "--file", str(thin), "-C", str(classes), "com"], check=True)
+        command = ["java", "--enable-native-access=ALL-UNNAMED", f"-Drepo.root={root}",
+                   "-cp", os.pathsep.join((str(thin), str(tests))), "com.ricemath.blackhole.ReplayTest"]
+        library_path = str((native / filename).resolve())
+        subprocess.run(command, env={**env, "RICEMATH_BLACKHOLE_LIB": library_path}, cwd=isolated, check=True)
+        subprocess.run([*command[:2], f"-Dricemath.blackhole.lib={library_path}", *command[2:]],
+                       env={**env, "RICEMATH_BLACKHOLE_LIB": "missing-environment-library"}, cwd=isolated, check=True)
+        missing = subprocess.run(command, env=env, cwd=isolated, capture_output=True, text=True)
+        if missing.returncode == 0 or platform not in missing.stderr or "ricemath.blackhole.lib" not in missing.stderr:
+            raise SystemExit("missing platform diagnostic must name the platform and property")
     print("java jar: bundled replay and loader checks passed")
 finally:
     shutil.rmtree(work)
