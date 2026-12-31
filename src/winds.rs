@@ -55,7 +55,7 @@ fn gas_fraction(v: f64) -> Result<(), Error> {
 // ---------------------------------------------------------------------------------------------------
 // a. momentum-driven critical mass
 
-fn eval_m_sigma(s: &Settings, x: [f64; 2]) -> Result<Eval<2>, Error> {
+fn eval_m_sigma(s: &Settings, x: &[f64; 2]) -> Result<Eval<2>, Error> {
     let (sig, f) = (x[0], x[1]);
     positive(sig, "velocity_dispersion_km_s")?;
     gas_fraction(f)?;
@@ -124,7 +124,7 @@ measured_forms! {
 // ---------------------------------------------------------------------------------------------------
 // b. energy-driven shell speed
 
-fn eval_shell(s: &Settings, x: [f64; 3]) -> Result<Eval<3>, Error> {
+fn eval_shell(s: &Settings, x: &[f64; 3]) -> Result<Eval<3>, Error> {
     let (sig, l, q) = (x[0], x[1], x[2]);
     positive(sig, "velocity_dispersion_km_s")?;
     positive(l, "eddington_ratio")?;
@@ -194,14 +194,14 @@ measured_forms! {
 // ---------------------------------------------------------------------------------------------------
 // c. outer shock speed
 
-fn eval_outflow(s: &Settings, x: [f64; 4]) -> Result<Eval<4>, Error> {
+fn eval_outflow(s: &Settings, x: &[f64; 4]) -> Result<Eval<4>, Error> {
     let gamma = x[3];
     if !(gamma.is_finite() && (1.0..=5.0 / 3.0).contains(&gamma)) {
         return Err(Error::OutOfRange {
             argument: "adiabatic_index",
         });
     }
-    let e = eval_shell(s, [x[0], x[1], x[2]])?;
+    let e = eval_shell(s, &[x[0], x[1], x[2]])?;
     let h = f64::midpoint(gamma, 1.0);
     Ok(Eval {
         value: e.value * h,

@@ -101,11 +101,11 @@ fn unc<const N: usize>(p: Propagated<f64, N>) -> Uncertain<f64> {
 // ---------------------------------------------------------------------------------------------------
 // e. capped Bondi rate
 
-fn eval_capped(s: &Settings, x: [f64; 5]) -> Result<(Eval<5>, Eval<5>), Error> {
+fn eval_capped(s: &Settings, x: &[f64; 5]) -> Result<(Eval<5>, Eval<5>), Error> {
     let boost = x[4];
     positive(boost, "boost_factor")?;
-    let h = eval_bhl(s, [x[0], x[1], x[2], x[3]])?;
-    let e = eval_mdot_edd(s, [x[0]])?;
+    let h = eval_bhl(s, &[x[0], x[1], x[2], x[3]])?;
+    let e = eval_mdot_edd(s, &[x[0]])?;
     let limits = [
         h.limits[0],
         h.limits[1],
@@ -249,14 +249,14 @@ pub fn capped_bondi_rate_msun_yr_propagate(
     std_devs: &[f64; 5],
     correlation: Option<&[[f64; 5]; 5]>,
 ) -> Result<Propagated<f64, 5>, UncertainError> {
-    let (a, b) = eval_capped(settings, *values)?;
+    let (a, b) = eval_capped(settings, values)?;
     min_seam(&a, &b, values, std_devs, correlation, "cap")
 }
 
 // ---------------------------------------------------------------------------------------------------
 // f. rotation-limited factor
 
-fn eval_rotation(x: [f64; 3]) -> Result<(Eval<3>, Eval<3>), Error> {
+fn eval_rotation(x: &[f64; 3]) -> Result<(Eval<3>, Eval<3>), Error> {
     let (cs, v, c) = (x[0], x[1], x[2]);
     positive(cs, "sound_speed")?;
     positive(v, "rotation_speed")?;
@@ -355,7 +355,8 @@ pub fn rotation_limited_accretion_factor_propagate(
 // ---------------------------------------------------------------------------------------------------
 // d. density boost
 
-fn eval_boost(s: &Settings, x: [f64; 1]) -> Result<(Eval<1>, Eval<1>), Error> {
+fn eval_boost(s: &Settings, x: impl core::borrow::Borrow<[f64; 1]>) -> Result<(Eval<1>, Eval<1>), Error> {
+    let x = x.borrow();
     let n = x[0];
     positive(n, "hydrogen_density_cm3")?;
     let set = &s.density_boost;
@@ -491,7 +492,8 @@ fn feedback_efficiencies(s: &Settings) -> Result<(Measured<f64>, Measured<f64>),
     }
 }
 
-fn eval_feedback_power(s: &Settings, x: [f64; 1]) -> Result<Eval<1>, Error> {
+fn eval_feedback_power(s: &Settings, x: impl core::borrow::Borrow<[f64; 1]>) -> Result<Eval<1>, Error> {
+    let x = x.borrow();
     let mdot = x[0];
     crate::accretion::not_negative(mdot, "accretion_rate_msun_yr")?;
     let (er, ef) = feedback_efficiencies(s)?;
@@ -520,7 +522,8 @@ fn eval_feedback_power(s: &Settings, x: [f64; 1]) -> Result<Eval<1>, Error> {
     })
 }
 
-fn eval_growth(s: &Settings, x: [f64; 1]) -> Result<Eval<1>, Error> {
+fn eval_growth(s: &Settings, x: impl core::borrow::Borrow<[f64; 1]>) -> Result<Eval<1>, Error> {
+    let x = x.borrow();
     let mdot = x[0];
     crate::accretion::not_negative(mdot, "accretion_rate_msun_yr")?;
     let (er, _) = feedback_efficiencies(s)?;

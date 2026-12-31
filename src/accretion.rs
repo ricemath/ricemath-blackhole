@@ -110,7 +110,7 @@ macro_rules! measured_forms {
         /// # Errors
         /// Returns an error when an input or a setting is outside its supported range.
         pub fn $with(settings: &Settings, $($a: f64),+) -> Result<f64, Error> {
-            finite($eval(settings, [$($a),+])?.value)
+            finite($eval(settings, &[$($a),+])?.value)
         }
 
         #[doc = concat!("`", stringify!($plain), "` with one `Measured` for each input: the result and its \
@@ -135,7 +135,7 @@ macro_rules! measured_forms {
             std_devs: &[f64; $n],
             correlation: Option<&[[f64; $n]; $n]>,
         ) -> Result<Propagated<f64, $n>, UncertainError> {
-            let e = $eval(settings, *values)?;
+            let e = $eval(settings, values)?;
             finite(e.value)?;
             combine(e.value, e.grad, values, std_devs, correlation, e.svar, e.limits)
         }
@@ -147,7 +147,8 @@ pub(crate) use measured_forms;
 // ---------------------------------------------------------------------------------------------------
 // a. Eddington luminosity
 
-fn eval_l_edd(s: &Settings, x: [f64; 1]) -> Result<Eval<1>, Error> {
+fn eval_l_edd(s: &Settings, x: impl core::borrow::Borrow<[f64; 1]>) -> Result<Eval<1>, Error> {
+    let x = x.borrow();
     let m = x[0];
     positive(m, "mass_msun")?;
     let mu_e = setting_mu_e(s)?;
@@ -208,7 +209,8 @@ measured_forms! {
 // ---------------------------------------------------------------------------------------------------
 // b. Eddington accretion rate
 
-pub(crate) fn eval_mdot_edd(s: &Settings, x: [f64; 1]) -> Result<Eval<1>, Error> {
+pub(crate) fn eval_mdot_edd(s: &Settings, x: impl core::borrow::Borrow<[f64; 1]>) -> Result<Eval<1>, Error> {
+    let x = x.borrow();
     let m = x[0];
     positive(m, "mass_msun")?;
     let mu_e = setting_mu_e(s)?;
@@ -325,7 +327,7 @@ fn disc_limits(rin: f64) -> [Limit; 4] {
     ]
 }
 
-fn eval_flux(st: &Settings, x: [f64; 4]) -> Result<Eval<4>, Error> {
+fn eval_flux(st: &Settings, x: &[f64; 4]) -> Result<Eval<4>, Error> {
     let f = flux_of(st, x[0], x[1], x[2], x[3])?;
     let k = &st.constants;
     Ok(Eval {
@@ -386,7 +388,7 @@ measured_forms! {
     eval eval_flux, n 4, args (mass_msun, accretion_rate_msun_yr, radius_rg, inner_radius_rg)
 }
 
-fn eval_temperature(st: &Settings, x: [f64; 4]) -> Result<Eval<4>, Error> {
+fn eval_temperature(st: &Settings, x: &[f64; 4]) -> Result<Eval<4>, Error> {
     let f = flux_of(st, x[0], x[1], x[2], x[3])?;
     let k = &st.constants;
     let t = sqrt(sqrt(f.flux / k.stefan_boltzmann_constant.value()));
@@ -463,7 +465,7 @@ measured_forms! {
 // ---------------------------------------------------------------------------------------------------
 // e. viscous time
 
-fn eval_viscous(s: &Settings, x: [f64; 4]) -> Result<Eval<4>, Error> {
+fn eval_viscous(s: &Settings, x: &[f64; 4]) -> Result<Eval<4>, Error> {
     let (m, r, alpha, h) = (x[0], x[1], x[2], x[3]);
     positive(m, "mass_msun")?;
     positive(r, "radius_rg")?;
@@ -540,7 +542,7 @@ measured_forms! {
 // ---------------------------------------------------------------------------------------------------
 // f. Toomre Q
 
-fn eval_toomre(s: &Settings, x: [f64; 3]) -> Result<Eval<3>, Error> {
+fn eval_toomre(s: &Settings, x: &[f64; 3]) -> Result<Eval<3>, Error> {
     positive(x[0], "sound_speed")?;
     positive(x[1], "epicyclic_frequency")?;
     positive(x[2], "surface_density")?;
@@ -598,7 +600,7 @@ measured_forms! {
 // ---------------------------------------------------------------------------------------------------
 // g. Bondi radius
 
-fn eval_bondi_radius(s: &Settings, x: [f64; 2]) -> Result<Eval<2>, Error> {
+fn eval_bondi_radius(s: &Settings, x: &[f64; 2]) -> Result<Eval<2>, Error> {
     positive(x[0], "mass_msun")?;
     positive(x[1], "sound_speed")?;
     let f = s.bondi_radius_factor.value();
@@ -755,7 +757,7 @@ pub fn bondi_eigenvalue_propagate(
 // ---------------------------------------------------------------------------------------------------
 // i. Bondi accretion rate
 
-fn eval_bondi_rate(s: &Settings, x: [f64; 4]) -> Result<Eval<4>, Error> {
+fn eval_bondi_rate(s: &Settings, x: &[f64; 4]) -> Result<Eval<4>, Error> {
     let (m, rho, cs, gamma) = (x[0], x[1], x[2], x[3]);
     positive(m, "mass_msun")?;
     positive(rho, "density")?;
@@ -828,7 +830,7 @@ measured_forms! {
 // ---------------------------------------------------------------------------------------------------
 // j. Bondi-Hoyle-Lyttleton
 
-pub(crate) fn eval_bhl(s: &Settings, x: [f64; 4]) -> Result<Eval<4>, Error> {
+pub(crate) fn eval_bhl(s: &Settings, x: &[f64; 4]) -> Result<Eval<4>, Error> {
     let (m, rho, cs, v) = (x[0], x[1], x[2], x[3]);
     positive(m, "mass_msun")?;
     positive(rho, "density")?;

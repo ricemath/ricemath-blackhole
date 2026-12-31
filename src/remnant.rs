@@ -368,7 +368,7 @@ fn vectors<const N: usize>(
 // ---------------------------------------------------------------------------------------------------
 // a. final_spin_aligned
 
-fn eval_spin_aligned(s: &Settings, x: [f64; 3]) -> Result<Ev<3>, Error> {
+fn eval_spin_aligned(s: &Settings, x: &[f64; 3]) -> Result<Ev<3>, Error> {
     mass_ratio(x[0])?;
     within(x[1], -1.0, 1.0, "spin1_parallel")?;
     within(x[2], -1.0, 1.0, "spin2_parallel")?;
@@ -520,7 +520,7 @@ pub fn final_spin_aligned_propagate(
 // ---------------------------------------------------------------------------------------------------
 // b. final_spin
 
-fn eval_final_spin(s: &Settings, x: [f64; 6]) -> Result<Ev<6>, Error> {
+fn eval_final_spin(s: &Settings, x: &[f64; 6]) -> Result<Ev<6>, Error> {
     mass_ratio(x[0])?;
     within(x[1], 0.0, 1.0, "spin1")?;
     within(x[2], 0.0, 1.0, "spin2")?;
@@ -718,7 +718,7 @@ pub fn final_spin_propagate(
 // ---------------------------------------------------------------------------------------------------
 // c. final_mass_fraction
 
-fn eval_mass_fraction(s: &Settings, x: [f64; 3]) -> Result<Ev<3>, Error> {
+fn eval_mass_fraction(s: &Settings, x: &[f64; 3]) -> Result<Ev<3>, Error> {
     mass_ratio(x[0])?;
     within(x[1], -1.0, 1.0, "spin1_parallel")?;
     within(x[2], -1.0, 1.0, "spin2_parallel")?;
@@ -851,7 +851,7 @@ pub fn final_mass_fraction_propagate(
 // ---------------------------------------------------------------------------------------------------
 // d. recoil_speed_km_s
 
-fn eval_recoil(s: &Settings, x: [f64; 7]) -> Result<Ev<7>, Error> {
+fn eval_recoil(s: &Settings, x: &[f64; 7]) -> Result<Ev<7>, Error> {
     mass_ratio(x[0])?;
     within(x[1], 0.0, 1.0, "spin1")?;
     within(x[2], 0.0, 1.0, "spin2")?;
@@ -1080,7 +1080,7 @@ fn spin_final(j: f64) -> Result<(), Error> {
     }
 }
 
-fn eval_qnm_frequency(s: &Settings, mode: &QuasinormalMode, x: [f64; 2]) -> Result<Ev<2>, Error> {
+fn eval_qnm_frequency(s: &Settings, mode: &QuasinormalMode, x: &[f64; 2]) -> Result<Ev<2>, Error> {
     positive(x[0], "mass_final_msun")?;
     spin_final(x[1])?;
     let cf = [mode.f1, mode.f2, mode.f3];
@@ -1219,7 +1219,8 @@ fn mark_outside(mode: &QuasinormalMode, j: f64, out: &mut Uncertain<f64>) {
     }
 }
 
-fn eval_qnm_quality(mode: &QuasinormalMode, x: [f64; 1]) -> Result<Ev<1>, Error> {
+fn eval_qnm_quality(mode: &QuasinormalMode, x: impl core::borrow::Borrow<[f64; 1]>) -> Result<Ev<1>, Error> {
+    let x = x.borrow();
     spin_final(x[0])?;
     let cf = [mode.q1, mode.q2, mode.q3];
     all_finite(&cf, "quasinormal_mode")?;

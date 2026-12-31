@@ -305,7 +305,7 @@ fn ratio(s: &Settings, m: f64, sm: f64, sr: f64) -> Result<f64, Error> {
 // ---------------------------------------------------------------------------------------------------
 // a. tidal radius
 
-fn eval_tidal(s: &Settings, x: [f64; 3]) -> Result<Eval<3>, Error> {
+fn eval_tidal(s: &Settings, x: &[f64; 3]) -> Result<Eval<3>, Error> {
     star(x[0], x[1], x[2])?;
     let v = tidal(s, x[0], x[1], x[2])?;
     Ok(fin(s, v, x, pw_tidal().a, &pw_tidal(), 0.0, LIM3))
@@ -352,7 +352,7 @@ measured_forms! {
 // ---------------------------------------------------------------------------------------------------
 // b. tidal radius in units of the gravitational radius
 
-fn eval_tidal_rg(s: &Settings, x: [f64; 3]) -> Result<Eval<3>, Error> {
+fn eval_tidal_rg(s: &Settings, x: &[f64; 3]) -> Result<Eval<3>, Error> {
     star(x[0], x[1], x[2])?;
     let c = &s.constants;
     let cc = c.speed_of_light.value();
@@ -402,7 +402,7 @@ measured_forms! {
 // ---------------------------------------------------------------------------------------------------
 // c. penetration factor
 
-fn eval_beta(s: &Settings, x: [f64; 4]) -> Result<Eval<4>, Error> {
+fn eval_beta(s: &Settings, x: &[f64; 4]) -> Result<Eval<4>, Error> {
     star(x[0], x[1], x[2])?;
     positive(x[3], "pericentre_radius")?;
     let v = tidal(s, x[0], x[1], x[2])? / x[3];
@@ -461,7 +461,7 @@ measured_forms! {
 // ---------------------------------------------------------------------------------------------------
 // d. Hills mass
 
-fn eval_hills(s: &Settings, x: [f64; 2]) -> Result<Eval<2>, Error> {
+fn eval_hills(s: &Settings, x: &[f64; 2]) -> Result<Eval<2>, Error> {
     positive(x[0], "star_mass_msun")?;
     positive(x[1], "star_radius_rsun")?;
     let (eta, xx) = (eta_of(s)?, x_of(s)?);
@@ -521,7 +521,7 @@ measured_forms! {
 // ---------------------------------------------------------------------------------------------------
 // e. energy spread
 
-fn eval_spread(s: &Settings, x: [f64; 3]) -> Result<Eval<3>, Error> {
+fn eval_spread(s: &Settings, x: &[f64; 3]) -> Result<Eval<3>, Error> {
     star(x[0], x[1], x[2])?;
     let v = spread(s, x[0], x[1], x[2])?;
     let pw = pw_spread();
@@ -569,7 +569,7 @@ measured_forms! {
 // ---------------------------------------------------------------------------------------------------
 // f. fallback time
 
-fn eval_tfb(s: &Settings, x: [f64; 3]) -> Result<Eval<3>, Error> {
+fn eval_tfb(s: &Settings, x: &[f64; 3]) -> Result<Eval<3>, Error> {
     star(x[0], x[1], x[2])?;
     let v = tfb(s, x[0], x[1], x[2])?;
     let pw = pw_tfb();
@@ -617,7 +617,7 @@ measured_forms! {
 // ---------------------------------------------------------------------------------------------------
 // g. peak fallback rate
 
-fn eval_peak(s: &Settings, x: [f64; 3]) -> Result<Eval<3>, Error> {
+fn eval_peak(s: &Settings, x: &[f64; 3]) -> Result<Eval<3>, Error> {
     star(x[0], x[1], x[2])?;
     let v = peak(s, x[0], x[1], x[2])?;
     let pw = pw_peak();
@@ -667,7 +667,7 @@ measured_forms! {
 // h. fallback rate
 
 /// The rate; with `clamp` false a time before `t_fb` gives the formula, not 0 (for the seam rule).
-fn eval_rate_in(s: &Settings, x: [f64; 4], clamp: bool) -> Result<Eval<4>, Error> {
+fn eval_rate_in(s: &Settings, x: &[f64; 4], clamp: bool) -> Result<Eval<4>, Error> {
     positive(x[0], "time_yr")?;
     star(x[1], x[2], x[3])?;
     let n = n_of(s)?;
@@ -689,7 +689,7 @@ fn eval_rate_in(s: &Settings, x: [f64; 4], clamp: bool) -> Result<Eval<4>, Error
     Ok(e)
 }
 
-fn eval_rate(s: &Settings, x: [f64; 4]) -> Result<Eval<4>, Error> {
+fn eval_rate(s: &Settings, x: &[f64; 4]) -> Result<Eval<4>, Error> {
     eval_rate_in(s, x, true)
 }
 
@@ -859,7 +859,7 @@ pub fn fallback_rate_msun_yr_propagate(
 // ---------------------------------------------------------------------------------------------------
 // i. Eddington ratio of the peak
 
-fn eval_ratio(s: &Settings, x: [f64; 3]) -> Result<Eval<3>, Error> {
+fn eval_ratio(s: &Settings, x: &[f64; 3]) -> Result<Eval<3>, Error> {
     star(x[0], x[1], x[2])?;
     let v = ratio(s, x[0], x[1], x[2])?;
     let pw = pw_ratio();
@@ -909,7 +909,7 @@ measured_forms! {
 // ---------------------------------------------------------------------------------------------------
 // j. end of the super-Eddington phase
 
-fn eval_tedd(s: &Settings, x: [f64; 3]) -> Result<Eval<3>, Error> {
+fn eval_tedd(s: &Settings, x: &[f64; 3]) -> Result<Eval<3>, Error> {
     star(x[0], x[1], x[2])?;
     let n = n_of(s)?;
     let r = ratio(s, x[0], x[1], x[2])?;

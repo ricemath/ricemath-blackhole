@@ -22,7 +22,7 @@ const INF: f64 = f64::INFINITY;
 // ---------------------------------------------------------------------------------------------------
 // e. observed frequency
 
-fn eval_freq(s: &Settings, x: [f64; 2]) -> Result<Eval<2>, Error> {
+fn eval_freq(s: &Settings, x: &[f64; 2]) -> Result<Eval<2>, Error> {
     positive(x[0], "orbital_period_yr")?;
     if !(x[1].is_finite() && x[1] >= 0.0) {
         return Err(Error::OutOfRange {
@@ -69,7 +69,7 @@ measured_forms! {
 // ---------------------------------------------------------------------------------------------------
 // f. strain amplitude
 
-fn eval_strain(s: &Settings, x: [f64; 3]) -> Result<Eval<3>, Error> {
+fn eval_strain(s: &Settings, x: &[f64; 3]) -> Result<Eval<3>, Error> {
     positive(x[0], "chirp_mass_msun")?;
     positive(x[1], "gw_frequency_hz")?;
     positive(x[2], "distance_mpc")?;
@@ -152,7 +152,7 @@ measured_forms! {
 // ---------------------------------------------------------------------------------------------------
 // g. characteristic strain of a background
 
-fn eval_hc(_s: &Settings, x: [f64; 4]) -> Result<Eval<4>, Error> {
+fn eval_hc(_s: &Settings, x: &[f64; 4]) -> Result<Eval<4>, Error> {
     positive(x[0], "frequency_hz")?;
     positive(x[1], "amplitude")?;
     positive(x[2], "reference_frequency_hz")?;
@@ -209,7 +209,7 @@ pub fn background_characteristic_strain(
     finite(
         eval_hc(
             &Settings::DEFAULT,
-            [
+            &[
                 frequency_hz,
                 amplitude,
                 reference_frequency_hz,
@@ -228,7 +228,8 @@ forms_plain! {
 // ---------------------------------------------------------------------------------------------------
 // h. Hellings-Downs curve
 
-fn eval_hd(_s: &Settings, x: [f64; 1]) -> Result<Eval<1>, Error> {
+fn eval_hd(_s: &Settings, x: impl core::borrow::Borrow<[f64; 1]>) -> Result<Eval<1>, Error> {
+    let x = x.borrow();
     let t = x[0];
     if !(t.is_finite() && (0.0..=PI).contains(&t)) {
         return Err(Error::OutOfRange {
@@ -279,7 +280,7 @@ fn eval_hd(_s: &Settings, x: [f64; 1]) -> Result<Eval<1>, Error> {
 /// # Errors
 /// Returns an error when an input or a setting is outside its supported range.
 pub fn hellings_downs(separation_rad: f64) -> Result<f64, Error> {
-    finite(eval_hd(&Settings::DEFAULT, [separation_rad])?.value)
+    finite(eval_hd(&Settings::DEFAULT, &[separation_rad])?.value)
 }
 
 forms_plain! {
