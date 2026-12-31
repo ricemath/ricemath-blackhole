@@ -1,0 +1,8 @@
+function	f64	f32	uncertain	ratio	integer	formula	example	reason
+capped_bondi_rate_msun_yr	yes	rounded	yes	rounded	yes		1.0e6, 1.0e-20, 1.0e5, 0.0, 1.0	
+capped_bondi_rate_msun_yr_with	yes	rounded	-	rounded	yes		?	?
+rotation_limited_accretion_factor	yes	rounded	yes	rounded	yes		1.0e6, 1.0e3, 1.0	
+density_boost_factor	yes	rounded	yes	rounded	yes		1.0	
+density_boost_factor_with	yes	rounded	-	rounded	yes		?	?
+thermal_feedback_power_erg_s	yes	rounded	yes	rounded	yes		1.0	
+black_hole_growth_rate_msun_yr	yes	rounded	yes	rounded	yes		2.0	

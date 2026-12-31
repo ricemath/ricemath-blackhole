@@ -1,0 +1,15 @@
+function	f64	f32	uncertain	ratio	integer	formula	example	reason
+gravitational_radius	yes	rounded	yes	rounded	yes		1.0	
+gravitational_radius_with	yes	rounded	-	rounded	yes		&Settings::DEFAULT, 2.0	?
+horizon_radius_rg	yes	rounded	yes	rounded	yes		0.0	
+isco_radius_rg	yes	rounded	yes	rounded	yes		0.0	
+photon_orbit_radius_rg	yes	rounded	yes	rounded	yes		0.0	
+orbit_specific_energy	yes	rounded	yes	rounded	yes		0.0, 4.0	
+isco_efficiency	yes	rounded	yes	rounded	yes		0.0	
+orbital_frequency_hz	yes	rounded	yes	rounded	yes		10.0, 0.0, 6.0	
+orbital_frequency_hz_with	yes	rounded	-	rounded	yes		&Settings::DEFAULT, 10.0, 0.5, 8.0	?
+radial_epicyclic_frequency_hz	yes	rounded	yes	rounded	yes		10.0, 0.0, 12.0	
+radial_epicyclic_frequency_hz_with	yes	rounded	-	rounded	yes		&Settings::DEFAULT, 10.0, 0.0, 6.0	?
+vertical_epicyclic_frequency_hz	yes	rounded	yes	rounded	yes		10.0, 0.0, 6.0	
+vertical_epicyclic_frequency_hz_with	yes	rounded	-	rounded	yes		&Settings::DEFAULT, 10.0, 0.5, 8.0	?
+spin_from_isco_efficiency	yes	rounded	yes	rounded	yes		?	

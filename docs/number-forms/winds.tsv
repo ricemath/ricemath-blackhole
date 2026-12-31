@@ -1,0 +1,4 @@
+function	f64	f32	uncertain	ratio	integer	formula	example	reason
+momentum_driven_critical_mass_msun	yes	rounded	yes	rounded	yes		200.0, 0.16	
+energy_driven_shell_speed_km_s	yes	rounded	yes	rounded	yes		200.0, 1.0, 1.0	
+energy_driven_outflow_speed_km_s	yes	rounded	yes	rounded	yes		200.0, 1.0, 1.0, 5.0 / 3.0	

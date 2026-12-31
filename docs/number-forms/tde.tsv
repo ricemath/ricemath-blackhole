@@ -1,0 +1,12 @@
+function	f64	f32	uncertain	ratio	integer	formula	example	reason
+tidal_radius	yes	rounded	yes	rounded	yes		1.0e6, 1.0, 1.0	
+tidal_radius_rg	yes	rounded	yes	rounded	yes		1.0e6, 1.0, 1.0	
+penetration_factor	yes	rounded	yes	rounded	yes		?	
+hills_mass_msun	yes	rounded	yes	rounded	yes		1.0, 1.0	
+debris_energy_spread	yes	rounded	yes	rounded	yes		1.0e6, 1.0, 1.0	
+fallback_time_yr	yes	rounded	yes	rounded	yes		1.0e6, 1.0, 1.0	
+peak_fallback_rate_msun_yr	yes	rounded	yes	rounded	yes		1.0e6, 1.0, 1.0	
+fallback_rate_msun_yr	yes	rounded	yes	rounded	yes		?	
+fallback_rate_msun_yr_with	yes	rounded	-	rounded	yes		?	?
+peak_fallback_eddington_ratio	yes	rounded	yes	rounded	yes		1.0e6, 1.0, 1.0	
+super_eddington_end_time_yr	yes	rounded	yes	rounded	yes		1.0e6, 1.0, 1.0	
