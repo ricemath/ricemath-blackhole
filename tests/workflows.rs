@@ -123,7 +123,10 @@ fn names_are_those_of_this_repository() {
     }
     assert!(wh.contains("publish:"), "wheels.yml lacks the job publish");
     let nuget = get("nuget.yml");
-    for n in ["LIB_CAPI_PACKAGE: ricemath-blackhole-capi", "LIB_CAPI_FILE: ricemath_blackhole_capi"] {
+    for n in [
+        "LIB_CAPI_PACKAGE: ricemath-blackhole-capi",
+        "LIB_CAPI_FILE: ricemath_blackhole_capi",
+    ] {
         assert!(nuget.contains(n), "nuget.yml lacks {n}");
     }
     let cr = get("c-release.yml");
