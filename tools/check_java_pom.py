@@ -3,7 +3,7 @@
 import sys
 import tomllib
 from pathlib import Path
-from xml.etree.ElementTree import XMLPullParser
+from xml.etree.ElementTree import XMLParser
 
 
 def metadata(path: Path) -> dict[str, str]:
@@ -11,10 +11,9 @@ def metadata(path: Path) -> dict[str, str]:
     source = path.read_text(encoding="utf-8")
     if "<!DOCTYPE" in source:
         sys.exit("POM must not contain a document type declaration")
-    parser = XMLPullParser(events=("start",))
+    parser = XMLParser()
     parser.feed(source)
-    parser.close()
-    _, project = next(parser.read_events())
+    project = parser.close()
     for element in project.iter():
         element.tag = element.tag.rsplit("}", 1)[-1]
     if project.find("dependencies/dependency") is not None:
