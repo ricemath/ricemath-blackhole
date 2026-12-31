@@ -4,7 +4,7 @@ using Ricemath.Blackhole;
 
 namespace Ricemath.Blackhole.Tests;
 
-internal static class Tests
+internal static partial class Tests
 {
     private const string ModeKey = "berti06_l2_m2_n0";
 
@@ -47,7 +47,19 @@ internal static class Tests
         foreach (Match m in Regex.Matches(File.ReadAllText(header), @"^int32_t rm_blackhole_(\w+)\(", RegexOptions.Multiline))
         {
             string name = m.Groups[1].Value;
-            if (name.StartsWith("settings_", StringComparison.Ordinal) || name.StartsWith("batch_", StringComparison.Ordinal))
+            if (name is "settings_fingerprint" or "settings_set_fraction" or "settings_validate")
+            {
+                string method = name switch
+                {
+                    "settings_fingerprint" => "Fingerprint",
+                    "settings_set_fraction" => "WithFraction",
+                    _ => "Validate",
+                };
+                found[method] = "rm_blackhole_" + name;
+                continue;
+            }
+
+            if (name.StartsWith("settings_", StringComparison.Ordinal))
             {
                 continue;
             }
