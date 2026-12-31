@@ -14,8 +14,9 @@ WriteMakefile(
     TEST_REQUIRES    => {'Test::More'    => 0,      'File::Temp'    => 0},
     META_MERGE       => {
         'meta-spec' => {version => 2},
-        license     => [qw( mit apache_2_0 )],
-        resources   => {
+        # MakeMaker supplies mit from LICENSE; merge the alternate licence.
+        license   => ['apache_2_0'],
+        resources => {
             homepage   => 'https://ricemath.com',
             repository => {
                 type => 'git',

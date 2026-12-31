@@ -3,13 +3,23 @@ use std::fs;
 use std::path::Path;
 
 #[test]
-fn cpan_archive_has_metadata_and_a_tag_guarded_workflow() -> Result<(), Box<dyn std::error::Error>>
+fn cpan_archive_has_metadata_and_a_tag_guarded_workflow() -> Result<(), Box<dyn core::error::Error>>
 {
     let root = Path::new(env!("CARGO_MANIFEST_DIR"));
     if !root.join("perl").is_dir() || !root.join(".github").is_dir() {
         eprintln!("SKIP: Perl package and workflows are not in the crate archive");
         return Ok(());
     }
+    let cargo = fs::read_to_string(root.join("Cargo.toml"))?;
+    let version = cargo
+        .lines()
+        .find_map(|line| {
+            line.strip_prefix("version = \"")
+                .and_then(|v| v.strip_suffix('"'))
+        })
+        .ok_or("Cargo package version is missing")?;
+    let module = fs::read_to_string(root.join("perl/lib/Math/RiceMath/Blackhole.pm"))?;
+    assert!(module.contains(&format!("our $VERSION = 'v{version}';")));
     let metadata = fs::read_to_string(root.join("perl/Makefile.PL"))?;
     for required in [
         "Kevin J. Rice <info@ricemath.com>",
