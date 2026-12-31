@@ -17,7 +17,7 @@ NUMBER_SUFFIXES = ("_f32", "_ratio", "_i64")
 PAGE_START = "<!-- C number forms: generated -->"
 PAGE_END = "<!-- C number forms: end -->"
 MODULES = ["kerr", "accretion", "binary", "gw", "orbit", "remnant", "subgrid", "tde", "winds"]
-SUFFIXES = ("_with", "_u", "_propagate", *NUMBER_SUFFIXES)
+SUFFIXES = ("_with", "_u", "_propagate")
 # Functions with a text argument (the mode key) are written by hand in go/remnant_qnm.go.
 HAND_WRITTEN = ("remnant_qnm_frequency_hz", "remnant_qnm_quality_factor")
 
@@ -39,13 +39,18 @@ def declarations():
     return found
 
 
+def is_number_form(name, decls):
+    return name.endswith(NUMBER_SUFFIXES) and name.rsplit("_", 1)[0] in decls
+
+
 def functions(decls):
     out = []
     for module in MODULES:
         if not (ROOT / "go" / (module + ".go")).exists():
             continue
         for full, params in decls.items():
-            if not full.startswith(module + "_") or full.endswith(SUFFIXES) or full in HAND_WRITTEN:
+            if (not full.startswith(module + "_") or full.endswith(SUFFIXES)
+                    or full in HAND_WRITTEN or is_number_form(full, decls)):
                 continue
             name = full[len(module) + 1:]
             args = [p.split()[-1] for p in params if p.startswith("double ") and p.split()[-1] != "out"]
@@ -92,8 +97,9 @@ def main():
     text = build()
     reasons = [PAGE_START,
                "The C number forms below are excluded from this Go package:", ""]
+    decls = declarations()
     reasons.extend(f"- `{name}`: the forms of this language come with its own task"
-                   for name in declarations() if name.endswith(NUMBER_SUFFIXES))
+                   for name in decls if is_number_form(name, decls))
     reasons.append(PAGE_END)
     block = "\n".join(reasons)
     page = PAGE.read_text(encoding="utf-8")
