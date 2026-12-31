@@ -3,7 +3,8 @@ use std::fs;
 use std::path::Path;
 
 #[test]
-fn cpan_archive_has_metadata_and_a_tag_guarded_workflow() -> Result<(), Box<dyn std::error::Error>> {
+fn cpan_archive_has_metadata_and_a_tag_guarded_workflow() -> Result<(), Box<dyn std::error::Error>>
+{
     let root = Path::new(env!("CARGO_MANIFEST_DIR"));
     if !root.join("perl").is_dir() || !root.join(".github").is_dir() {
         eprintln!("SKIP: Perl package and workflows are not in the crate archive");
@@ -46,6 +47,9 @@ fn cpan_archive_has_metadata_and_a_tag_guarded_workflow() -> Result<(), Box<dyn 
     ] {
         assert!(workflow.contains(required), "cpan.yml lacks {required}");
     }
-    assert!(!workflow.contains("Alien::RiceMath"), "Alien must stay optional");
+    assert!(
+        !workflow.contains("Alien::RiceMath"),
+        "Alien must stay optional"
+    );
     Ok(())
 }
