@@ -1,0 +1,1 @@
+- Guide examples now return errors without lint exceptions, read their source at run time in tests, and check the Python results in the gate.
