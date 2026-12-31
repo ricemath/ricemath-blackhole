@@ -158,15 +158,15 @@ def render_batch(name: str, params: list[str]) -> list[str]:
     if settings:
         sig.append("Settings? settings = null")
     first = camel(inputs[0])
-    out = ["    /// <summary>Batch values in input order. Empty inputs return an empty array; "
-           "invalid inputs throw BlackholeException.</summary>",
+    out = [("    /// <summary>Batch values in input order. Empty inputs return an empty array; "
+            "invalid inputs throw BlackholeException.</summary>"),
            f"    public static unsafe double[] {method}({', '.join(sig)})", "    {"]
     out.extend(f"        ArgumentNullException.ThrowIfNull({camel(arg)});" for arg in inputs)
     for input_name in inputs[1:]:
         arg = camel(input_name)
         out += [f"        if ({arg}.Length != {first}.Length)", "        {",
-                f'            throw new BlackholeException("BadArgument", "{arg}", '
-                '"input arrays must have equal lengths");',
+                (f'            throw new BlackholeException("BadArgument", "{arg}", '
+                 '"input arrays must have equal lengths");'),
                 "        }", ""]
     out += [f"        if ({first}.Length == 0)", "        {",
             "            return Array.Empty<double>();", "        }", ""]
@@ -271,12 +271,12 @@ def render_readme(rows):
             inputs.append("settings (optional)")
         tables.append(f"| `{pascal(name.removesuffix('_with'))}` | {', '.join(inputs)} |")
     tables += ["", "## Exact settings and validation\n",
-               "- `settings.WithFraction(key, numerator, denominator)`: returns a new settings object "
-               "with an exact fraction; the original is unchanged.",
-               "- `settings.Fingerprint()`: returns the native 64-bit FNV-1a fingerprint of the settings "
-               "YAML; this is not a security hash.",
-               "- `settings.Validate()`: checks the native settings ranges and throws "
-               "`BlackholeException` for invalid settings."]
+               ("- `settings.WithFraction(key, numerator, denominator)`: returns a new settings object "
+                "with an exact fraction; the original is unchanged."),
+               ("- `settings.Fingerprint()`: returns the native 64-bit FNV-1a fingerprint of the settings "
+                "YAML; this is not a security hash."),
+               ("- `settings.Validate()`: checks the native settings ranges and throws "
+                "`BlackholeException` for invalid settings.")]
     return (text.replace("{{EXAMPLE}}", example).replace("{{OUTPUT}}", output)
             .replace("{{TABLES}}", "\n".join(tables)).replace("{{COUNT}}", str(len(rows))))
 
