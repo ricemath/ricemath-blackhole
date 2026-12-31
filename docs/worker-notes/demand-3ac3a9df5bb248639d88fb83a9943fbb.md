@@ -26,3 +26,4 @@ The sandbox-adjusted full gate is running with the same checks and temporary wri
 The repeated full gate has cleared package replay, lint, workspace/SIMD tests and cross-target checks again; it is progressing through bindings with writable runtime storage.
 No new failures in the rerun. Python tests passed again, and binding checks are continuing under the corrected temporary runtime environment.
 Repeated Python, WebAssembly, R and COBOL checks passed. Remaining gate work is binding validation and the final shared checks; task files remain unchanged.
+All repeated checks through Excel passed; C# validation is running again. The temporary runtime fix will be verified when Ada starts.
