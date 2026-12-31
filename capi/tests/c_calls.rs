@@ -61,8 +61,8 @@ fn unescape(t: &str) -> String {
         .replace("\\t", "\t")
 }
 
-fn code(kind: &str) -> i32 {
-    match kind {
+fn code(kind: &str) -> Result<i32, String> {
+    Ok(match kind {
         "UnknownKey" => RM_BLACKHOLE_CONFIG_UNKNOWN_KEY,
         "UnknownSet" => RM_BLACKHOLE_CONFIG_UNKNOWN_SET,
         "BadNumber" => RM_BLACKHOLE_CONFIG_BAD_NUMBER,
@@ -73,8 +73,8 @@ fn code(kind: &str) -> i32 {
         "DuplicateKey" => RM_BLACKHOLE_CONFIG_DUPLICATE_KEY,
         "DuplicateSection" => RM_BLACKHOLE_CONFIG_DUPLICATE_SECTION,
         "NotSupported" => RM_BLACKHOLE_CONFIG_NOT_SUPPORTED,
-        other => panic!("kind {other}"),
-    }
+        other => return Err(format!("unknown fixture status {other}")),
+    })
 }
 
 fn empty_detail() -> RmBlackholeDetail {
@@ -136,7 +136,7 @@ fn config_cases_give_the_same_result_through_c() {
             assert_eq!(st, 0, "{id}");
             assert_eq!(applied, words[1].parse::<usize>().unwrap(), "{id}");
         } else {
-            assert_eq!(st, code(words[1]), "{id}");
+            assert_eq!(st, code(words[1]).unwrap(), "{id}");
             assert_eq!(d.kind, st, "{id}");
             assert_eq!(d.line, words[2].parse::<u32>().unwrap(), "{id}");
             assert_eq!(applied, usize::MAX, "{id}: output changed by an error");
@@ -256,20 +256,20 @@ fn set_named_fraction_env_var_and_validate_match_rust() {
             0
         );
         // A negative standard deviation is refused before the settings are touched.
-        let st = 
+        let st =
 // SAFETY: the enclosing test supplies live buffers or checks null-pointer rejection.
 unsafe { rm_blackhole_settings_set(b.ptr(), k.as_ptr(), k.len(), 1.0, -1.0, null_mut()) };
         assert_eq!(st, RM_BLACKHOLE_UNCERTAIN_BAD_STD_DEV);
-        let st = 
+        let st =
 // SAFETY: the enclosing test supplies live buffers or checks null-pointer rejection.
 unsafe { rm_blackhole_settings_set(b.ptr(), k.as_ptr(), k.len(), -1.0, 0.0, null_mut()) };
         assert_eq!(st, RM_BLACKHOLE_CONFIG_OUT_OF_RANGE);
-        let st = 
+        let st =
 // SAFETY: the enclosing test supplies live buffers or checks null-pointer rejection.
 unsafe { rm_blackhole_settings_set_fraction(b.ptr(), k.as_ptr(), k.len(), 1, 0, null_mut()) };
         assert_eq!(st, RM_BLACKHOLE_CONFIG_BAD_NUMBER);
         let bad = "nope";
-        let st = 
+        let st =
 // SAFETY: the enclosing test supplies live buffers or checks null-pointer rejection.
 unsafe { rm_blackhole_settings_get(
             b.ptr(),
@@ -348,7 +348,8 @@ fn info_gives_each_setting() {
                 unsafe { rm_blackhole_settings_info(i, info.as_mut_ptr(), null_mut()) },
                 0
             );
-            info.assume_init()
+            // SAFETY: the successful export initialized every field of info.
+            unsafe { info.assume_init() }
         };
         // SAFETY: static texts with the given lengths.
         let key = unsafe { core::slice::from_raw_parts(info.key, info.key_len) };
@@ -450,7 +451,7 @@ fn each_null_pointer_gives_its_status() {
         for (i, st) in all.iter().enumerate() {
             assert_eq!(*st, RM_BLACKHOLE_NULL_POINTER, "call {i}");
         }
-        let st = 
+        let st =
 // SAFETY: the enclosing test supplies live buffers or checks null-pointer rejection.
 unsafe { rm_blackhole_settings_get(null(), k, t, &raw mut m, &raw mut d) };
         assert_eq!(st, RM_BLACKHOLE_NULL_POINTER);
@@ -469,7 +470,7 @@ fn a_block_with_a_wrong_alignment_and_bad_utf8_are_refused() {
     // SAFETY: the pointer is one byte inside the block; the call refuses it before any read.
     let st = {
         // SAFETY: the enclosing test supplies live buffers or checks null-pointer rejection.
-        unsafe { rm_blackhole_settings_validate(b.ptr().cast::<u8>().add(1).cast(), null_mut()) }
+         { unsafe { rm_blackhole_settings_validate(b.ptr().cast::<u8>().add(1).cast(), null_mut()) } }
     };
     assert_eq!(st, RM_BLACKHOLE_BAD_ARGUMENT);
     let bad = [0xffu8, 0xfe];

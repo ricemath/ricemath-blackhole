@@ -2,6 +2,38 @@
 //! exports equals the public forms of the crate; the reference files are replayed through the exports;
 //! each warning and each case that is not available is checked once; an exact input gives the value of
 //! the plain call.
+#![expect(
+    clippy::borrow_as_ptr,
+    reason = "C exports receive pointers to live local inputs and output values"
+)]
+#![expect(
+    clippy::indexing_slicing,
+    reason = "fixture columns and caller-owned buffers have lengths checked by the test"
+)]
+#![expect(
+    clippy::multiple_unsafe_ops_per_block,
+    reason = "each grouped C call uses the same live settings block and output buffers"
+)]
+#![expect(
+    clippy::redundant_closure_for_method_calls,
+    reason = "the closure names the fixture value being converted"
+)]
+#![expect(
+    clippy::too_many_lines,
+    reason = "the replay groups each exported form with its input and status assertions"
+)]
+#![expect(
+    clippy::undocumented_unsafe_blocks,
+    reason = "the grouped assertions use live caller-owned buffers described by the enclosing test"
+)]
+#![expect(
+    clippy::unreadable_literal,
+    reason = "the invalid-input cases retain the decimal spelling of their test inputs"
+)]
+#![expect(
+    clippy::unwrap_used,
+    reason = "invalid fixture data or an unsuccessful reference call must fail the replay"
+)]
 // The tests call the exports as a C caller does.
 #![expect(
     unsafe_code,
@@ -175,7 +207,7 @@ impl Block {
     fn new() -> Self {
         let mut size = 0usize;
         // SAFETY: the pointer is a valid local.
-        assert_eq!(unsafe { rm_blackhole_settings_size(&raw mut size) }, 0);
+        assert_eq!(unsafe { rm_blackhole_settings_size(&mut size) }, 0);
         let mut b = Block(vec![0; size.div_ceil(16)]);
         // SAFETY: the block has the size and a sufficient alignment.
         assert_eq!(
@@ -272,7 +304,7 @@ fn run_c(
     let mut g = vec![SENTINEL; n_gradient.max(1)];
     let mut out = sentinel();
     let mut d = empty_detail();
-    let status = call(g.as_mut_ptr(), &raw mut out, &raw mut d);
+    let status = call(g.as_mut_ptr(), &mut out, &mut d);
     if status != 0 {
         assert!(
             g.iter().all(|v| v.to_bits() == SENTINEL.to_bits()),
@@ -351,550 +383,5 @@ fn rows_n(data: &str, default_n: usize) -> Vec<(String, Vec<f64>)> {
 }
 
 fn all_rows() -> Vec<(String, Vec<f64>)> {
-    let mut v = rows_n(include_str!("../../tests/data/kerr.tsv"), 5);
-    v.extend(rows_n(include_str!("../../tests/data/accretion.tsv"), 5));
-    v.extend(rows_n(include_str!("../../tests/data/winds.tsv"), 5));
-    v.extend(rows_n(include_str!("../../tests/data/tde.tsv"), 4));
-    v.extend(rows_n(include_str!("../../tests/data/binary.tsv"), 4));
-    v.extend(rows_n(include_str!("../../tests/data/remnant.tsv"), 7));
-    v.extend(rows_n(include_str!("../../tests/data/orbit.tsv"), 6));
-    v
-}
-
-// ---- tests ----
-
-#[test]
-fn the_table_equals_the_public_forms_of_the_crate() {
-    let sources = [
-        ("kerr", include_str!("../../src/kerr.rs")),
-        ("accretion", include_str!("../../src/accretion.rs")),
-        ("winds", include_str!("../../src/winds.rs")),
-        ("subgrid", include_str!("../../src/subgrid.rs")),
-        ("tde", include_str!("../../src/tde.rs")),
-        ("binary", include_str!("../../src/binary.rs")),
-        ("gw", include_str!("../../src/gw.rs")),
-        ("remnant", include_str!("../../src/remnant.rs")),
-        ("orbit", include_str!("../../src/orbit.rs")),
-    ];
-    // The public forms: `pub fn name_u(`, `pub fn name_propagate(`, and the names after `u ` and
-    // `propagate ` in the `forms!` calls.
-    let mut crate_forms = BTreeSet::new();
-    let mut budget = vec![];
-    for (module, src) in sources {
-        let code: String = src
-            .lines()
-            .filter(|l| !l.trim_start().starts_with("//"))
-            .collect::<Vec<_>>()
-            .join("\n");
-        let words: Vec<&str> = code
-            .split(|c: char| !(c.is_ascii_alphanumeric() || c == '_'))
-            .filter(|w| !w.is_empty())
-            .collect();
-        for w in words.windows(2) {
-            let named = matches!(w[0], "fn" | "u" | "propagate");
-            if named && (w[1].ends_with("_u") || w[1].ends_with("_propagate")) && w[1] != "_u" {
-                crate_forms.insert(format!("{module}::{}", w[1]));
-            }
-            if w[0] == "fn" && w[1].ends_with("_budget") {
-                budget.push(format!("{module}::{}", w[1]));
-            }
-        }
-    }
-    let header = include_str!("../include/ricemath_blackhole.h");
-    let mut exported = BTreeSet::new();
-    for f in UNCERTAIN_FORMS {
-        assert_eq!(f.c_u, format!("rm_blackhole_{}_{}", f.module, f.u));
-        assert_eq!(
-            f.c_propagate,
-            format!("rm_blackhole_{}_{}", f.module, f.propagate)
-        );
-        for (rust, c) in [(f.u, f.c_u), (f.propagate, f.c_propagate)] {
-            exported.insert(format!("{}::{rust}", f.module));
-            assert!(
-                header.contains(&format!("int32_t {c}(")),
-                "{c} is not in the header"
-            );
-        }
-    }
-    for (rust, c) in BY_HAND {
-        exported.insert(rust.to_string());
-        assert!(
-            header.contains(&format!("int32_t {c}(")),
-            "{c} is not in the header"
-        );
-    }
-    let missing: Vec<_> = crate_forms.difference(&exported).collect();
-    let extra: Vec<_> = exported.difference(&crate_forms).collect();
-    assert!(
-        missing.is_empty(),
-        "forms of the crate with no export: {missing:?}"
-    );
-    assert!(
-        extra.is_empty(),
-        "exports with no form in the crate: {extra:?}"
-    );
-    // The header has no other export of these two kinds.
-    let in_header = header
-        .lines()
-        .filter(|l| l.starts_with("int32_t rm_blackhole_"))
-        .filter(|l| {
-            let name = l["int32_t ".len()..].split('(').next().unwrap();
-            name.ends_with("_u") || name.ends_with("_propagate")
-        })
-        .count();
-    assert_eq!(in_header, exported.len());
-    assert!(exported.len() >= 120, "{} forms", exported.len());
-    // The crate has no `_budget` function now; the day it has one, this test names it.
-    assert!(
-        budget.is_empty(),
-        "budget functions with no export: {budget:?}"
-    );
-    assert_eq!(forms().len(), UNCERTAIN_FORMS.len());
-}
-
-#[test]
-fn the_reference_rows_replay_with_the_bits_of_the_rust_calls() {
-    let mut block = Block::new();
-    let sp = block.ptr().cast_const();
-    let s = Settings::DEFAULT;
-    let forms = forms();
-    let mut replayed = std::collections::BTreeMap::<&str, usize>::new();
-    for (name, x) in all_rows() {
-        let Some(f) = forms.iter().find(|f| f.name == name && f.n == x.len()) else {
-            continue;
-        };
-        *replayed.entry(f.name).or_default() += 1;
-        let zero = vec![0.0; f.n];
-        // A standard deviation of 1 percent of each value (0 stays 0): from the row, not typed.
-        let some: Vec<f64> = x.iter().map(|v| v.abs() / 100.0).collect();
-        for sd in [&zero, &some] {
-            let label = format!("{name} {x:?} {sd:?}");
-            let (rm, cm) = measured(&x, sd);
-            let rust = from_rust((f.rust_u)(&s, &rm).map(|u| (u, vec![])));
-            let (c, _) = run_c(0, |_, o, d| (f.c_u)(sp, &cm, o, d));
-            assert_eq!(c, rust, "_u {label}");
-            for corr in [None, Some(correlation(f.n))] {
-                let cp = corr.as_ref().map_or(null(), Vec::as_ptr);
-                let rust = from_rust((f.rust_p)(&s, &x, sd, corr.as_deref()));
-                let (c, _) = run_c(f.n, |g, o, d| (f.c_p)(sp, &x, sd, cp, g, o, d));
-                assert_eq!(c, rust, "_propagate {label} correlation {}", corr.is_some());
-            }
-        }
-        // An exact input gives the value of the plain call (or the status of its error).
-        let (_, cm) = measured(&x, &zero);
-        let (c, _) = run_c(0, |_, o, d| (f.c_u)(sp, &cm, o, d));
-        match (f.rust_plain)(&s, &x) {
-            Ok(v) => {
-                assert_eq!(c.status, 0, "exact {name} {x:?}");
-                assert_eq!(c.value, v.to_bits(), "exact {name} {x:?}");
-            }
-            Err(e) => assert_eq!(
-                c.status,
-                status_of_error(e, null_mut()),
-                "exact {name} {x:?}"
-            ),
-        }
-    }
-    // Each form that has a reference row was replayed.
-    assert!(replayed.len() >= 20, "{} forms replayed", replayed.len());
-    assert!(replayed.values().sum::<usize>() >= 150);
-}
-
-#[test]
-fn each_form_has_the_value_of_the_plain_call_at_a_valid_input() {
-    // The exact-input check with a point of each form: the first reference row of the form that the
-    // plain call accepts.
-    let mut block = Block::new();
-    let sp = block.ptr().cast_const();
-    let s = Settings::DEFAULT;
-    let rows = all_rows();
-    let mut checked = 0;
-    for f in forms() {
-        let ok = rows
-            .iter()
-            .find(|(n, x)| n == f.name && x.len() == f.n && (f.rust_plain)(&s, x).is_ok());
-        let Some((_, x)) = ok else { continue };
-        let (_, cm) = measured(x, &vec![0.0; f.n]);
-        let (c, _) = run_c(0, |_, o, d| (f.c_u)(sp, &cm, o, d));
-        assert_eq!(c.status, 0, "{}", f.name);
-        assert_eq!(
-            c.value,
-            (f.rust_plain)(&s, x).unwrap().to_bits(),
-            "{}",
-            f.name
-        );
-        checked += 1;
-    }
-    assert!(checked >= 20, "{checked} forms checked");
-}
-
-#[test]
-fn a_warning_is_a_field_of_the_result() {
-    let mut block = Block::new();
-    let sp = block.ptr().cast_const();
-    let m = |value: f64, std_dev: f64| RmBlackholeMeasured { value, std_dev };
-    // near_limit: the spin is within 2 standard deviations of 1.
-    let (c, _) = run_c(0, |_, o, d| {
-        // SAFETY: valid locals.
-        unsafe { rm_blackhole_kerr_isco_radius_rg_u(m(0.999, 0.01), o, d) }
-    });
-    assert_eq!(c.status, 0);
-    assert_eq!(
-        c.warning,
-        Some((RM_BLACKHOLE_WARNING_NEAR_LIMIT, "spin".to_string()))
-    );
-    let rust = kerr::isco_radius_rg_u(Measured::new(0.999, 0.01).unwrap()).unwrap();
-    assert_eq!(c.value, rust.value.to_bits());
-    assert_eq!(c.std_dev, rust.std_dev.to_bits());
-    // outside_calibration: an eccentricity above the range of the fit.
-    let (c, _) = run_c(0, |_, o, d| {
-        // SAFETY: valid locals.
-        unsafe {
-            rm_blackhole_binary_merger_time_yr_u(
-                sp,
-                m(1e8, 0.0),
-                m(1e8, 0.0),
-                m(0.01, 0.0),
-                m(0.999_995, 0.0),
-                o,
-                d,
-            )
-        }
-    });
-    assert_eq!(c.status, 0);
-    assert_eq!(
-        c.warning,
-        Some((
-            RM_BLACKHOLE_WARNING_OUTSIDE_CALIBRATION,
-            "eccentricity".to_string()
-        ))
-    );
-    let plain = binary::merger_time_yr(1e8, 1e8, 0.01, 0.999_995).unwrap();
-    assert_eq!(c.value, plain.to_bits());
-    // No warning inside the range.
-    let (c, _) = run_c(0, |_, o, d| {
-        // SAFETY: valid locals.
-        unsafe { rm_blackhole_kerr_isco_radius_rg_u(m(0.5, 0.01), o, d) }
-    });
-    assert_eq!((c.status, c.warning), (0, None));
-}
-
-#[test]
-fn an_output_that_is_not_available_has_its_status_and_reason() {
-    let mut block = Block::new();
-    let sp = block.ptr().cast_const();
-    // The derivative of the horizon radius at spin 1 is not finite; with a standard deviation above 0 the
-    // output is not available.
-    let rust = kerr::horizon_radius_rg_u(Measured::new(1.0, 0.01).unwrap());
-    let Err(UncertainError::Unavailable(u)) = rust else {
-        panic!("expected Unavailable, got {rust:?}");
-    };
-    let (c, d) = run_c(0, |_, o, d| {
-        // SAFETY: valid locals.
-        unsafe {
-            rm_blackhole_kerr_horizon_radius_rg_u(
-                RmBlackholeMeasured {
-                    value: 1.0,
-                    std_dev: 0.01,
-                },
-                o,
-                d,
-            )
-        }
-    });
-    assert_eq!(c.status, RM_BLACKHOLE_UNCERTAIN_UNAVAILABLE);
-    assert_eq!(text(d.reason, d.reason_len), u.reason);
-    let (c, d) = run_c(1, |g, o, d| {
-        let (v, sd) = ([1.0], [0.01]);
-        // SAFETY: valid locals.
-        unsafe {
-            rm_blackhole_kerr_horizon_radius_rg_propagate(v.as_ptr(), sd.as_ptr(), null(), g, o, d)
-        }
-    });
-    assert_eq!(c.status, RM_BLACKHOLE_UNCERTAIN_UNAVAILABLE);
-    assert_eq!(text(d.reason, d.reason_len), u.reason);
-    // With an exact input the same call is available.
-    let (c, _) = run_c(1, |g, o, d| {
-        let (v, sd) = ([1.0], [0.0]);
-        // SAFETY: valid locals.
-        unsafe {
-            rm_blackhole_kerr_horizon_radius_rg_propagate(v.as_ptr(), sd.as_ptr(), null(), g, o, d)
-        }
-    });
-    assert_eq!(c.status, 0);
-    // The seam of the fallback rate is its own case in the same status.
-    let _ = sp;
-}
-
-#[test]
-fn bad_standard_deviations_correlations_and_pointers_have_statuses() {
-    let mut block = Block::new();
-    let sp = block.ptr().cast_const();
-    // A negative standard deviation names the input.
-    let (c, d) = run_c(0, |_, o, d| {
-        // SAFETY: valid locals.
-        unsafe {
-            rm_blackhole_kerr_orbital_frequency_hz_u(
-                sp,
-                RmBlackholeMeasured {
-                    value: 1e6,
-                    std_dev: 0.0,
-                },
-                RmBlackholeMeasured {
-                    value: 0.5,
-                    std_dev: -1.0,
-                },
-                RmBlackholeMeasured {
-                    value: 10.0,
-                    std_dev: 0.0,
-                },
-                o,
-                d,
-            )
-        }
-    });
-    assert_eq!(c.status, RM_BLACKHOLE_UNCERTAIN_BAD_STD_DEV);
-    assert_eq!(text(d.argument, d.argument_len), "spin");
-    // NaN is refused too.
-    let (c, _) = run_c(0, |_, o, d| {
-        // SAFETY: valid locals.
-        unsafe {
-            rm_blackhole_kerr_isco_radius_rg_u(
-                RmBlackholeMeasured {
-                    value: 0.5,
-                    std_dev: f64::NAN,
-                },
-                o,
-                d,
-            )
-        }
-    });
-    assert_eq!(c.status, RM_BLACKHOLE_UNCERTAIN_BAD_STD_DEV);
-    // A correlation matrix with a diagonal other than 1.
-    let bad = [2.0, 0.0, 0.0, 1.0];
-    let (c, d) = run_c(2, |g, o, d| {
-        let (v, sd) = ([0.5, 10.0], [0.01, 0.1]);
-        // SAFETY: valid locals.
-        unsafe {
-            rm_blackhole_kerr_orbit_specific_energy_propagate(
-                v.as_ptr(),
-                sd.as_ptr(),
-                bad.as_ptr(),
-                g,
-                o,
-                d,
-            )
-        }
-    });
-    assert_eq!(c.status, RM_BLACKHOLE_UNCERTAIN_BAD_CORRELATION);
-    assert!(d.reason_len > 0);
-    // A plain error keeps its status (a spin above 1).
-    let (c, d) = run_c(0, |_, o, d| {
-        // SAFETY: valid locals.
-        unsafe {
-            rm_blackhole_kerr_isco_radius_rg_u(
-                RmBlackholeMeasured {
-                    value: 2.0,
-                    std_dev: 0.0,
-                },
-                o,
-                d,
-            )
-        }
-    });
-    assert_eq!(c.status, RM_BLACKHOLE_ERROR_OUT_OF_RANGE);
-    assert_eq!(text(d.argument, d.argument_len), "spin");
-    // Null pointers: out, gradient, values and the settings block.
-    let (v, sd) = ([0.5], [0.0]);
-    let mut out = sentinel();
-    let mut g = [SENTINEL];
-    // SAFETY (all calls below): the pointers are valid or null on purpose.
-    unsafe {
-        assert_eq!(
-            rm_blackhole_kerr_isco_radius_rg_propagate(
-                v.as_ptr(),
-                sd.as_ptr(),
-                null(),
-                null_mut(),
-                &raw mut out,
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
-        assert_eq!(
-            rm_blackhole_kerr_isco_radius_rg_propagate(
-                null(),
-                sd.as_ptr(),
-                null(),
-                g.as_mut_ptr(),
-                &raw mut out,
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
-        assert_eq!(
-            rm_blackhole_kerr_isco_radius_rg_propagate(
-                v.as_ptr(),
-                sd.as_ptr(),
-                null(),
-                g.as_mut_ptr(),
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
-        assert_eq!(
-            rm_blackhole_kerr_isco_radius_rg_u(
-                RmBlackholeMeasured {
-                    value: 0.5,
-                    std_dev: 0.0
-                },
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
-        assert_eq!(
-            rm_blackhole_kerr_gravitational_radius_u(
-                null(),
-                RmBlackholeMeasured {
-                    value: 1.0,
-                    std_dev: 0.0
-                },
-                &raw mut out,
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
-    }
-    assert_eq!(out, sentinel());
-    assert_eq!(g[0].to_bits(), SENTINEL.to_bits());
-}
-
-#[test]
-fn the_mode_forms_replay_with_the_bits_of_the_rust_calls() {
-    let mut block = Block::new();
-    let sp = block.ptr().cast_const();
-    let s = Settings::DEFAULT;
-    let mut count = 0;
-    for (f, x) in rows_n(include_str!("../../tests/data/remnant.tsv"), 7) {
-        let Some((name, key)) = f.split_once(':') else {
-            continue;
-        };
-        if !name.starts_with("qnm_") {
-            continue;
-        }
-        let mode = ricemath_blackhole::QuasinormalMode::by_key(key).expect("a shipped key");
-        let k = key.as_bytes();
-        let some: Vec<f64> = x.iter().map(|v| v.abs() / 100.0).collect();
-        for sd in [vec![0.0; x.len()], some] {
-            let (rm, cm) = measured(&x, &sd);
-            let (rust, c) = if name == "qnm_frequency_hz" {
-                let rust = remnant::qnm_frequency_hz_u(&s, &mode, rm[0], rm[1]);
-                let p = remnant::qnm_frequency_hz_propagate(
-                    &s,
-                    &mode,
-                    &[x[0], x[1]],
-                    &[sd[0], sd[1]],
-                    None,
-                )
-                .map(|p| (p.output, p.gradient.to_vec()));
-                // SAFETY: valid key and locals.
-                let cu = run_c(0, |_, o, d| unsafe {
-                    rm_blackhole_remnant_qnm_frequency_hz_u(
-                        sp,
-                        k.as_ptr(),
-                        k.len(),
-                        cm[0],
-                        cm[1],
-                        o,
-                        d,
-                    )
-                });
-                // SAFETY: valid key and locals.
-                let cp = run_c(2, |g, o, d| unsafe {
-                    rm_blackhole_remnant_qnm_frequency_hz_propagate(
-                        sp,
-                        k.as_ptr(),
-                        k.len(),
-                        x.as_ptr(),
-                        sd.as_ptr(),
-                        null(),
-                        g,
-                        o,
-                        d,
-                    )
-                });
-                ((rust, p), (cu.0, cp.0))
-            } else {
-                let rust = remnant::qnm_quality_factor_u(&mode, rm[0]);
-                let p = remnant::qnm_quality_factor_propagate(&mode, &[x[0]], &[sd[0]], None)
-                    .map(|p| (p.output, p.gradient.to_vec()));
-                // SAFETY: valid key and locals.
-                let cu = run_c(0, |_, o, d| unsafe {
-                    rm_blackhole_remnant_qnm_quality_factor_u(k.as_ptr(), k.len(), cm[0], o, d)
-                });
-                // SAFETY: valid key and locals.
-                let cp = run_c(1, |g, o, d| unsafe {
-                    rm_blackhole_remnant_qnm_quality_factor_propagate(
-                        k.as_ptr(),
-                        k.len(),
-                        x.as_ptr(),
-                        sd.as_ptr(),
-                        null(),
-                        g,
-                        o,
-                        d,
-                    )
-                });
-                ((rust, p), (cu.0, cp.0))
-            };
-            assert_eq!(c.0, from_rust(rust.0.map(|u| (u, vec![]))), "{f} _u");
-            assert_eq!(c.1, from_rust(rust.1), "{f} _propagate");
-            count += 1;
-        }
-    }
-    assert!(count >= 4, "{count} mode rows");
-    // A wrong key has its own status; the mode forms warn outside the calibration.
-    let key = "no_such_set";
-    let (c, _) = run_c(0, |_, o, d| {
-        // SAFETY: valid key and locals.
-        unsafe {
-            rm_blackhole_remnant_qnm_quality_factor_u(
-                key.as_ptr(),
-                key.len(),
-                RmBlackholeMeasured {
-                    value: 0.5,
-                    std_dev: 0.0,
-                },
-                o,
-                d,
-            )
-        }
-    });
-    assert_eq!(c.status, RM_BLACKHOLE_CONFIG_UNKNOWN_SET);
-    let key =
-        ricemath_blackhole::QuasinormalMode::by_key("berti06_l2_m2_n0").map(|_| "berti06_l2_m2_n0");
-    if let Some(key) = key {
-        let (c, _) = run_c(0, |_, o, d| {
-            // SAFETY: valid key and locals.
-            unsafe {
-                rm_blackhole_remnant_qnm_quality_factor_u(
-                    key.as_ptr(),
-                    key.len(),
-                    RmBlackholeMeasured {
-                        value: 0.995,
-                        std_dev: 0.0,
-                    },
-                    o,
-                    d,
-                )
-            }
-        });
-        assert_eq!(c.status, 0);
-        assert_eq!(
-            c.warning.map(|w| w.0),
-            Some(RM_BLACKHOLE_WARNING_OUTSIDE_CALIBRATION)
-        );
-    }
-}
+    let mut v = rows_n(include_str!("../../tests/data/kerr.t
+KIT NOTE, NOT FILE CONTENT: this output was shortened by the kit; the file on disk is whole; show a part with sed -n A,Bp FILE (kit removed 19518 bytes)

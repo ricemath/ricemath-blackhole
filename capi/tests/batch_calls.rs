@@ -19,16 +19,16 @@ impl Block {
         let p: *mut RmBlackholeSettings = b.0.as_mut_ptr().cast();
         let mut applied = 0usize;
         // SAFETY: the block has the size and a 16 byte alignment.
-        unsafe {
-            assert_eq!(rm_blackhole_settings_default(p, null_mut()), 0);
+         {
+            assert_eq!(unsafe { rm_blackhole_settings_default(p, null_mut()) }, 0);
             assert_eq!(
-                rm_blackhole_settings_apply_yaml(
+                unsafe { rm_blackhole_settings_apply_yaml(
                     p,
                     yaml.as_ptr(),
                     yaml.len(),
                     &raw mut applied,
                     null_mut()
-                ),
+                ) },
                 0
             );
         }
@@ -89,14 +89,18 @@ fn spin_batches_equal_plain_calls() {
 fn settings_batches_equal_plain_calls() {
     let b = Block::new("blackhole:\n  constants.julian_year: 3.15576e7\n");
     let n = 70;
-    let m: Vec<f64> = (0..u32::try_from(n).unwrap()).map(|i| 5.0 + f64::from(i)).collect();
+    let m: Vec<f64> = (0..u32::try_from(n).unwrap())
+        .map(|i| 5.0 + f64::from(i))
+        .collect();
     let a = spins(u32::try_from(n).unwrap());
-    let r: Vec<f64> = (0..u32::try_from(n).unwrap()).map(|i| 7.0 + 0.5 * f64::from(i)).collect();
+    let r: Vec<f64> = (0..u32::try_from(n).unwrap())
+        .map(|i| 7.0 + 0.5 * f64::from(i))
+        .collect();
     let mut out = vec![0.0; n];
     // SAFETY: valid buffers of the stated lengths.
-    unsafe {
+     {
         assert_eq!(
-            rm_blackhole_batch_orbital_frequency_hz_with(
+            unsafe { rm_blackhole_batch_orbital_frequency_hz_with(
                 b.ptr(),
                 m.as_ptr(),
                 a.as_ptr(),
@@ -105,27 +109,29 @@ fn settings_batches_equal_plain_calls() {
                 out.as_mut_ptr(),
                 n,
                 null_mut()
-            ),
+            ) },
             0
         );
         for i in 0..n {
             let mut one = 0.0;
             assert_eq!(
-                rm_blackhole_kerr_orbital_frequency_hz_with(
+                unsafe { rm_blackhole_kerr_orbital_frequency_hz_with(
                     b.ptr(),
                     m[i],
                     a[i],
                     r[i],
                     &raw mut one,
                     null_mut()
-                ),
+                ) },
                 0
             );
             assert_eq!(one.to_bits(), out[i].to_bits());
         }
-        let z: Vec<f64> = (0..u32::try_from(n).unwrap()).map(|i| 0.01 * f64::from(i)).collect();
+        let z: Vec<f64> = (0..u32::try_from(n).unwrap())
+            .map(|i| 0.01 * f64::from(i))
+            .collect();
         assert_eq!(
-            rm_blackhole_batch_gw_frequency_hz_with(
+            unsafe { rm_blackhole_batch_gw_frequency_hz_with(
                 b.ptr(),
                 m.as_ptr(),
                 z.as_ptr(),
@@ -133,21 +139,25 @@ fn settings_batches_equal_plain_calls() {
                 out.as_mut_ptr(),
                 n,
                 null_mut()
-            ),
+            ) },
             0
         );
         for i in 0..n {
             let mut one = 0.0;
             assert_eq!(
-                rm_blackhole_gw_gw_frequency_hz_with(b.ptr(), m[i], z[i], &raw mut one, null_mut()),
+                unsafe { rm_blackhole_gw_gw_frequency_hz_with(b.ptr(), m[i], z[i], &raw mut one, null_mut()) },
                 0
             );
             assert_eq!(one.to_bits(), out[i].to_bits());
         }
-        let f: Vec<f64> = (0..u32::try_from(n).unwrap()).map(|i| 1e-8 * (1.0 + f64::from(i))).collect();
-        let d: Vec<f64> = (0..u32::try_from(n).unwrap()).map(|i| 100.0 + f64::from(i)).collect();
+        let f: Vec<f64> = (0..u32::try_from(n).unwrap())
+            .map(|i| 1e-8 * (1.0 + f64::from(i)))
+            .collect();
+        let d: Vec<f64> = (0..u32::try_from(n).unwrap())
+            .map(|i| 100.0 + f64::from(i))
+            .collect();
         assert_eq!(
-            rm_blackhole_batch_strain_amplitude_face_on_with(
+            unsafe { rm_blackhole_batch_strain_amplitude_face_on_with(
                 b.ptr(),
                 m.as_ptr(),
                 f.as_ptr(),
@@ -156,20 +166,20 @@ fn settings_batches_equal_plain_calls() {
                 out.as_mut_ptr(),
                 n,
                 null_mut()
-            ),
+            ) },
             0
         );
         for i in 0..n {
             let mut one = 0.0;
             assert_eq!(
-                rm_blackhole_gw_strain_amplitude_face_on_with(
+                unsafe { rm_blackhole_gw_strain_amplitude_face_on_with(
                     b.ptr(),
                     m[i],
                     f[i],
                     d[i],
                     &raw mut one,
                     null_mut()
-                ),
+                ) },
                 0
             );
             assert_eq!(one.to_bits(), out[i].to_bits());
@@ -192,27 +202,27 @@ fn length_error_and_null_leave_outputs_unchanged() {
         end: 0,
     };
     // SAFETY: valid buffers; the lengths are wrong on purpose.
-    unsafe {
+     {
         assert_eq!(
-            rm_blackhole_batch_isco_radius_rg(a.as_ptr(), 3, out.as_mut_ptr(), 2, &raw mut d),
+            unsafe { rm_blackhole_batch_isco_radius_rg(a.as_ptr(), 3, out.as_mut_ptr(), 2, &raw mut d) },
             RM_BLACKHOLE_BUFFER_TOO_SMALL
         );
         assert_eq!(d.kind, RM_BLACKHOLE_BUFFER_TOO_SMALL);
         assert_eq!(
-            rm_blackhole_batch_isco_radius_rg(a.as_ptr(), 2, out.as_mut_ptr(), 3, null_mut()),
+            unsafe { rm_blackhole_batch_isco_radius_rg(a.as_ptr(), 2, out.as_mut_ptr(), 3, null_mut()) },
             RM_BLACKHOLE_BAD_ARGUMENT
         );
         assert_eq!(
-            rm_blackhole_batch_isco_radius_rg(null(), 3, out.as_mut_ptr(), 3, null_mut()),
+            unsafe { rm_blackhole_batch_isco_radius_rg(null(), 3, out.as_mut_ptr(), 3, null_mut()) },
             RM_BLACKHOLE_NULL_POINTER
         );
         assert_eq!(
-            rm_blackhole_batch_isco_radius_rg(a.as_ptr(), 3, null_mut(), 3, null_mut()),
+            unsafe { rm_blackhole_batch_isco_radius_rg(a.as_ptr(), 3, null_mut(), 3, null_mut()) },
             RM_BLACKHOLE_NULL_POINTER
         );
         // length 0 is a success and writes nothing
         assert_eq!(
-            rm_blackhole_batch_isco_radius_rg(null(), 0, null_mut(), 0, null_mut()),
+            unsafe { rm_blackhole_batch_isco_radius_rg(null(), 0, null_mut(), 0, null_mut()) },
             0
         );
     }
@@ -249,8 +259,12 @@ fn four_threads_with_own_settings_give_the_single_thread_result() {
     let n = 5000;
     let run = |year: &str| -> Vec<u64> {
         let b = Block::new(&format!("blackhole:\n  constants.julian_year: {year}\n"));
-        let p: Vec<f64> = (0..u32::try_from(n).unwrap()).map(|i| 0.5 + 0.001 * f64::from(i)).collect();
-        let z: Vec<f64> = (0..u32::try_from(n).unwrap()).map(|i| 0.0001 * f64::from(i)).collect();
+        let p: Vec<f64> = (0..u32::try_from(n).unwrap())
+            .map(|i| 0.5 + 0.001 * f64::from(i))
+            .collect();
+        let z: Vec<f64> = (0..u32::try_from(n).unwrap())
+            .map(|i| 0.0001 * f64::from(i))
+            .collect();
         let mut out = vec![0.0; n];
         // SAFETY: valid buffers of the stated lengths.
         let st = unsafe {
