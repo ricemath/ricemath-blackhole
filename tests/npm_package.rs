@@ -1,16 +1,15 @@
 //! Given the npm workflow, manual runs only prepare and dry-run the package.
-use std::{fs, path::PathBuf};
+use std::{fs, io::Write as _, path::PathBuf};
 
 #[test]
-fn manual_runs_cannot_publish_and_tags_require_a_checked_build() {
-    let root = PathBuf::from(std::env::var("CARGO_MANIFEST_DIR").expect("cargo manifest directory"));
+fn manual_runs_cannot_publish_and_tags_require_a_checked_build() -> Result<(), Box<dyn std::error::Error>> {
+    let root = PathBuf::from(std::env::var("CARGO_MANIFEST_DIR")?);
     if !root.join(".github").is_dir() {
-        eprintln!("npm workflow check skipped: .github is absent from this package");
-        return;
+        writeln!(std::io::stderr(), "npm workflow check skipped: .github is absent from this package")?;
+        return Ok(());
     }
-    let text = fs::read_to_string(root.join(".github/workflows/npm.yml"))
-        .expect("npm workflow must exist in the checkout");
-    let (build, publish) = text.split_once("\n  publish:\n").expect("publish job");
+    let text = fs::read_to_string(root.join(".github/workflows/npm.yml"))?;
+    let (build, publish) = text.split_once("\n  publish:\n").ok_or("publish job missing")?;
     assert!(text.contains("tags: ['npm-v*']"));
     assert!(text.contains("workflow_dispatch:"));
     assert!(build.contains("if: github.event_name == 'workflow_dispatch'"));
@@ -29,4 +28,5 @@ fn manual_runs_cannot_publish_and_tags_require_a_checked_build() {
     for line in text.lines().filter(|line| line.contains("npm publish")) {
         assert!(line.contains("--dry-run") || publish.lines().any(|p| p == line));
     }
+    Ok(())
 }
