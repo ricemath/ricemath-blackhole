@@ -9,10 +9,10 @@ Run: python3 -I tools/validation_report.py --write | --check
 The largest differences come from the fixture tests: they print one line for each point when the
 variable RICEMATH_VALIDATION_PRINT is set (tests/support/validation.rs).
 """
+import asyncio
 import json
 import os
 import re
-import subprocess
 import sys
 from pathlib import Path
 
@@ -57,6 +57,16 @@ def read_gaps() -> dict[str, str]:
     return gaps
 
 
+async def _run(command: list[str], env: dict[str, str]) -> tuple[int, str, str]:
+    """Run one command and return its exit code, standard output and standard error."""
+    pipe = asyncio.subprocess.PIPE
+    proc = await asyncio.create_subprocess_exec(
+        *command, cwd=ROOT, env=env, stdout=pipe, stderr=pipe
+    )
+    out, err = await proc.communicate()
+    return proc.returncode or 0, out.decode(), err.decode()
+
+
 def measure() -> dict[str, tuple[float, float]]:
     """Run the fixture tests and return, for each function, its largest difference and limit."""
     result: dict[str, tuple[float, float]] = {}
@@ -66,13 +76,11 @@ def measure() -> dict[str, tuple[float, float]]:
             "nice", "-n", "10", "cargo", "test", "-j", "2", "--offline", "--locked",
             "--test", test, "fixtures", "--", "--nocapture",
         ]
-        done = subprocess.run(
-            command, cwd=ROOT, env=env, capture_output=True, text=True, check=False,
-        )
-        if done.returncode != 0:
-            sys.stderr.write(done.stdout + done.stderr)
+        code, out, err = asyncio.run(_run(command, env))
+        if code != 0:
+            sys.stderr.write(out + err)
             sys.exit(f"validation report: the fixture test {test} failed")
-        for line in done.stderr.splitlines():
+        for line in err.splitlines():
             if not line.startswith("VALIDATION\t"):
                 continue
             _, name, diff, limit = line.split("\t")
