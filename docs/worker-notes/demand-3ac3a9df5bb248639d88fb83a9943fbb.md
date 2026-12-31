@@ -34,3 +34,5 @@ Ada passed all 29 tests and both README example checks. Full gate is now beyond 
 Rust documentation checks passed after Ada. Kotlin and the remaining language-folder gates are running; the assistant gate part remains queued for the final shared steps.
 Full gate reached Swift: all 16 tests passed, but swift/gate.sh rejected a warning or skipped-test diagnostic. Investigating the direct gate output without changing Swift implementation or checks.
 Direct Swift gate confirmed sandbox-only warnings: user configuration/security/cache folders are not writable, and cached manifest database cannot open. All Swift tests pass. Checking supported cache/config path options to rerun without changing checks.
+Swift was rerun through an untracked tool wrapper that only adds its documented cache/config/security directory options; all warning and test checks are preserved.
+Swift now passes all 16 tests and its README example with no warnings. Starting the full gate with both sandbox runtime/cache adjustments; no committed checks changed.
