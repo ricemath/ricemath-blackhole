@@ -48,7 +48,7 @@ use libm::{atan, cos, fabs, log, round, sin, sqrt};
 const INF: f64 = f64::INFINITY;
 
 fn eccentricity(e: f64) -> Result<(), Error> {
-    if e.is_finite() && e >= 0.0 && e < 1.0 {
+    if e.is_finite() && (0.0..1.0).contains(&e) {
         Ok(())
     } else {
         Err(Error::OutOfRange {
@@ -58,7 +58,7 @@ fn eccentricity(e: f64) -> Result<(), Error> {
 }
 
 fn inclination(i: f64) -> Result<(), Error> {
-    if i.is_finite() && i >= 0.0 && i <= PI {
+    if i.is_finite() && (0.0..=PI).contains(&i) {
         Ok(())
     } else {
         Err(Error::OutOfRange {

@@ -61,7 +61,7 @@ macro_rules! forms_plain {
 pub(crate) use forms_plain;
 
 fn eccentricity(e: f64) -> Result<(), Error> {
-    if e.is_finite() && e >= 0.0 && e < 1.0 {
+    if e.is_finite() && (0.0..1.0).contains(&e) {
         Ok(())
     } else {
         Err(Error::OutOfRange {

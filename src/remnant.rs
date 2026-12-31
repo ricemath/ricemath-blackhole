@@ -1034,7 +1034,7 @@ pub fn recoil_speed_km_s_propagate(
 // e. qnm_frequency_hz and f. qnm_quality_factor
 
 fn spin_final(j: f64) -> Result<(), Error> {
-    if j.is_finite() && j >= 0.0 && j < 1.0 {
+    if j.is_finite() && (0.0..1.0).contains(&j) {
         Ok(())
     } else {
         Err(Error::OutOfRange {

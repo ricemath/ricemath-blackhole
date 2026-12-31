@@ -233,7 +233,7 @@ forms_plain! {
 
 fn eval_hd(_s: &Settings, x: &[f64; 1]) -> Result<Eval<1>, Error> {
     let t = x[0];
-    if !(t.is_finite() && t >= 0.0 && t <= PI) {
+    if !(t.is_finite() && (0.0..=PI).contains(&t)) {
         return Err(Error::OutOfRange {
             argument: "separation_rad",
         });

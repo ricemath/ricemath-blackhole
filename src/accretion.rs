@@ -69,7 +69,7 @@ pub(crate) fn unit_interval(v: f64, argument: &'static str) -> Result<(), Error>
 
 fn setting_mu_e(s: &Settings) -> Result<f64, Error> {
     let v = s.electron_mean_molecular_weight.value();
-    if v.is_finite() && v >= 1.0 && v <= 2.5 {
+    if v.is_finite() && (1.0..=2.5).contains(&v) {
         Ok(v)
     } else {
         Err(Error::OutOfRange {
@@ -591,7 +591,7 @@ fn eval_bondi_radius(s: &Settings, x: &[f64; 2]) -> Result<Eval<2>, Error> {
     positive(x[0], "mass_msun")?;
     positive(x[1], "sound_speed")?;
     let f = s.bondi_radius_factor.value();
-    if !(f.is_finite() && f >= 1.0 && f <= 2.0) {
+    if !(f.is_finite() && (1.0..=2.0).contains(&f)) {
         return Err(Error::OutOfRange {
             argument: "bondi_radius_factor",
         });
