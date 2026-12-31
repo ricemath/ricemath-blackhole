@@ -2,15 +2,14 @@ package Math::RiceMath::Blackhole;
 use strict;
 use warnings;
 
-our $VERSION = '0.001';
+our $VERSION = 'v0.1.0';
 
 use Carp ();
 use Exporter 'import';
-use File::Basename ();
-use File::Spec     ();
 use FFI::Platypus 2.00;
 use FFI::Platypus::Buffer qw( scalar_to_pointer buffer_to_scalar );
 use Math::RiceMath::Blackhole::Error;
+use Math::RiceMath::Blackhole::Loader;
 use Math::RiceMath::Blackhole::Settings;
 use Math::RiceMath::Blackhole::Uncertain;
 
@@ -46,28 +45,8 @@ our %FN;
 our @EXPORT_OK;
 our %EXPORT_TAGS;
 
-sub _library_path {
-    my $name =
-          $^O eq 'MSWin32' ? 'ricemath_blackhole_capi.dll'
-        : $^O eq 'darwin'  ? 'libricemath_blackhole_capi.dylib'
-        :                    'libricemath_blackhole_capi.so';
-    my @tried;
-    my $given = $ENV{PERLRMATHBLACKHOLE_LIB};
-    push @tried, $given if defined $given && length $given;
-    my $here   = File::Basename::dirname(File::Spec->rel2abs(__FILE__));
-    my $root   = File::Spec->catdir($here, (File::Spec->updir) x 4);
-    my $target = $ENV{CARGO_TARGET_DIR} || File::Spec->catdir($root, 'target');
-    push @tried, map { File::Spec->catfile($target, $_, $name) } qw( release debug );
-    for my $path (@tried) { return $path if -f $path }
-    Carp::croak(
-        'Math::RiceMath::Blackhole: C library not found; build it with '
-            . '`cargo build --release -p ricemath-blackhole-capi`. Tried: '
-            . join ', ',
-        @tried
-    );
-}
 
-my $ffi = FFI::Platypus->new(api => 2, lib => [_library_path()]);
+my $ffi = FFI::Platypus->new(api => 2, lib => [Math::RiceMath::Blackhole::Loader::find()]);
 my %fn_cache;
 
 sub _fn {
