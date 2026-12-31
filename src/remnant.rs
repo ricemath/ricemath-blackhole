@@ -17,14 +17,6 @@
 //! same code that gives the value.
 
 #![expect(
-    clippy::indexing_slicing,
-    reason = "numeric code indexes fixed-size arrays and slices with checked lengths"
-)]
-#![expect(
-    clippy::missing_errors_doc,
-    reason = "the errors of each function are in the shared error table of the module docs"
-)]
-#![expect(
     clippy::suboptimal_flops,
     reason = "the written form of a formula must stay as in its paper; fused forms change the bits"
 )]
@@ -443,6 +435,9 @@ fn eval_spin_aligned(s: &Settings, x: &[f64; 3]) -> Result<Ev<3>, Error> {
 ///
 /// Method: `docs/methods/remnant.md#final_spin_aligned`.
 /// - Barausse and Rezzolla 2009, Eqs. 1-3; formula; read: direct.
+///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
 pub fn final_spin_aligned(
     mass_ratio: f64,
     spin1_parallel: f64,
@@ -461,6 +456,9 @@ pub fn final_spin_aligned(
 /// # References
 ///
 /// Same as `final_spin_aligned` in value, units, range and errors; see its method and sources.
+///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
 pub fn final_spin_aligned_with(
     settings: &Settings,
     mass_ratio: f64,
@@ -476,6 +474,9 @@ pub fn final_spin_aligned_with(
 /// # References
 ///
 /// Same as `final_spin_aligned` in value, units, range and errors; see its method and sources.
+///
+/// # Errors
+/// Returns an error for invalid inputs, settings, standard deviations or correlations, or when uncertainty is unavailable.
 pub fn final_spin_aligned_u(
     settings: &Settings,
     mass_ratio: Measured<f64>,
@@ -505,6 +506,9 @@ pub fn final_spin_aligned_u(
 /// # References
 ///
 /// Same as `final_spin_aligned` in value, units, range and errors; see its method and sources.
+///
+/// # Errors
+/// Returns an error for invalid inputs, settings, standard deviations or correlations, or when uncertainty is unavailable.
 pub fn final_spin_aligned_propagate(
     settings: &Settings,
     values: &[f64; 3],
@@ -603,6 +607,9 @@ fn eval_final_spin(s: &Settings, x: &[f64; 6]) -> Result<Ev<6>, Error> {
 /// Method: `docs/methods/remnant.md#final_spin`.
 /// - Gerosa and Kesden 2016, Eqs. 42, 43; formula; read: direct.
 /// - Barausse and Rezzolla 2009, Eqs. 1-3; constants; read: direct.
+///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
 pub fn final_spin(
     mass_ratio: f64,
     spin1: f64,
@@ -627,6 +634,9 @@ pub fn final_spin(
 /// # References
 ///
 /// Same as `final_spin` in value, units, range and errors; see its method and sources.
+///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
 pub fn final_spin_with(
     settings: &Settings,
     mass_ratio: f64,
@@ -658,6 +668,9 @@ pub fn final_spin_with(
 /// # References
 ///
 /// Same as `final_spin` in value, units, range and errors; see its method and sources.
+///
+/// # Errors
+/// Returns an error for invalid inputs, settings, standard deviations or correlations, or when uncertainty is unavailable.
 pub fn final_spin_u(
     settings: &Settings,
     mass_ratio: Measured<f64>,
@@ -691,6 +704,9 @@ pub fn final_spin_u(
 /// # References
 ///
 /// Same as `final_spin` in value, units, range and errors; see its method and sources.
+///
+/// # Errors
+/// Returns an error for invalid inputs, settings, standard deviations or correlations, or when uncertainty is unavailable.
 pub fn final_spin_propagate(
     settings: &Settings,
     values: &[f64; 6],
@@ -758,6 +774,9 @@ fn eval_mass_fraction(s: &Settings, x: &[f64; 3]) -> Result<Ev<3>, Error> {
 ///
 /// Method: `docs/methods/remnant.md#final_mass_fraction`.
 /// - Barausse et al. 2012, Eqs. 13, 18; formula; read: direct.
+///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
 pub fn final_mass_fraction(
     mass_ratio: f64,
     spin1_parallel: f64,
@@ -776,6 +795,9 @@ pub fn final_mass_fraction(
 /// # References
 ///
 /// Same as `final_mass_fraction` in value, units, range and errors; see its method and sources.
+///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
 pub fn final_mass_fraction_with(
     settings: &Settings,
     mass_ratio: f64,
@@ -790,6 +812,9 @@ pub fn final_mass_fraction_with(
 /// # References
 ///
 /// Same as `final_mass_fraction` in value, units, range and errors; see its method and sources.
+///
+/// # Errors
+/// Returns an error for invalid inputs, settings, standard deviations or correlations, or when uncertainty is unavailable.
 pub fn final_mass_fraction_u(
     settings: &Settings,
     mass_ratio: Measured<f64>,
@@ -812,6 +837,9 @@ pub fn final_mass_fraction_u(
 /// # References
 ///
 /// Same as `final_mass_fraction` in value, units, range and errors; see its method and sources.
+///
+/// # Errors
+/// Returns an error for invalid inputs, settings, standard deviations or correlations, or when uncertainty is unavailable.
 pub fn final_mass_fraction_propagate(
     settings: &Settings,
     values: &[f64; 3],
@@ -927,6 +955,9 @@ fn eval_recoil(s: &Settings, x: &[f64; 7]) -> Result<Ev<7>, Error> {
 ///
 /// Method: `docs/methods/remnant.md#recoil_speed_km_s`.
 /// - Gerosa and Kesden 2016, Eqs. 44-47; formula; read: direct.
+///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
 pub fn recoil_speed_km_s(
     mass_ratio: f64,
     spin1: f64,
@@ -953,6 +984,9 @@ pub fn recoil_speed_km_s(
 /// # References
 ///
 /// Same as `recoil_speed_km_s` in value, units, range and errors; see its method and sources.
+///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
 pub fn recoil_speed_km_s_with(
     settings: &Settings,
     mass_ratio: f64,
@@ -985,6 +1019,9 @@ pub fn recoil_speed_km_s_with(
 /// # References
 ///
 /// Same as `recoil_speed_km_s` in value, units, range and errors; see its method and sources.
+///
+/// # Errors
+/// Returns an error for invalid inputs, settings, standard deviations or correlations, or when uncertainty is unavailable.
 pub fn recoil_speed_km_s_u(
     settings: &Settings,
     mass_ratio: Measured<f64>,
@@ -1019,6 +1056,9 @@ pub fn recoil_speed_km_s_u(
 /// # References
 ///
 /// Same as `recoil_speed_km_s` in value, units, range and errors; see its method and sources.
+///
+/// # Errors
+/// Returns an error for invalid inputs, settings, standard deviations or correlations, or when uncertainty is unavailable.
 pub fn recoil_speed_km_s_propagate(
     settings: &Settings,
     values: &[f64; 7],
@@ -1096,6 +1136,9 @@ fn eval_qnm_frequency(s: &Settings, mode: &QuasinormalMode, x: &[f64; 2]) -> Res
 ///
 /// Method: `docs/methods/remnant.md#qnm_frequency_hz`.
 /// - Berti et al. 2006, Eq. E1; Tables VIII to X; formula; read: direct.
+///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
 pub fn qnm_frequency_hz(
     mode: &QuasinormalMode,
     mass_final_msun: f64,
@@ -1109,6 +1152,9 @@ pub fn qnm_frequency_hz(
 /// # References
 ///
 /// Same as `qnm_frequency_hz` in value, units, range and errors; see its method and sources.
+///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
 pub fn qnm_frequency_hz_with(
     settings: &Settings,
     mode: &QuasinormalMode,
@@ -1125,6 +1171,9 @@ pub fn qnm_frequency_hz_with(
 /// # References
 ///
 /// Same as `qnm_frequency_hz` in value, units, range and errors; see its method and sources.
+///
+/// # Errors
+/// Returns an error for invalid inputs, settings, standard deviations or correlations, or when uncertainty is unavailable.
 pub fn qnm_frequency_hz_u(
     settings: &Settings,
     mode: &QuasinormalMode,
@@ -1147,6 +1196,9 @@ pub fn qnm_frequency_hz_u(
 /// # References
 ///
 /// Same as `qnm_frequency_hz` in value, units, range and errors; see its method and sources.
+///
+/// # Errors
+/// Returns an error for invalid inputs, settings, standard deviations or correlations, or when uncertainty is unavailable.
 pub fn qnm_frequency_hz_propagate(
     settings: &Settings,
     mode: &QuasinormalMode,
@@ -1208,6 +1260,9 @@ fn eval_qnm_quality(mode: &QuasinormalMode, x: &[f64; 1]) -> Result<Ev<1>, Error
 ///
 /// Method: `docs/methods/remnant.md#qnm_quality_factor`.
 /// - Berti et al. 2006, Eq. E2; Tables VIII to X; formula; read: direct.
+///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
 pub fn qnm_quality_factor(mode: &QuasinormalMode, spin_final: f64) -> Result<f64, Error> {
     finite(eval_qnm_quality(mode, &[spin_final])?.value)
 }
@@ -1218,6 +1273,9 @@ pub fn qnm_quality_factor(mode: &QuasinormalMode, spin_final: f64) -> Result<f64
 /// # References
 ///
 /// Same as `qnm_quality_factor` in value, units, range and errors; see its method and sources.
+///
+/// # Errors
+/// Returns an error for invalid inputs, settings, standard deviations or correlations, or when uncertainty is unavailable.
 pub fn qnm_quality_factor_u(
     mode: &QuasinormalMode,
     spin_final: Measured<f64>,
@@ -1232,6 +1290,9 @@ pub fn qnm_quality_factor_u(
 /// # References
 ///
 /// Same as `qnm_quality_factor` in value, units, range and errors; see its method and sources.
+///
+/// # Errors
+/// Returns an error for invalid inputs, settings, standard deviations or correlations, or when uncertainty is unavailable.
 pub fn qnm_quality_factor_propagate(
     mode: &QuasinormalMode,
     values: &[f64; 1],

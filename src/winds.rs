@@ -10,10 +10,6 @@
 //! Each function has the plain call, `_with` (settings of the caller), `_u` (inputs with a standard
 //! deviation) and `_propagate` (value, exact gradient and a correlation matrix).
 
-#![expect(
-    clippy::missing_errors_doc,
-    reason = "the errors of each function are in the shared error table of the module docs"
-)]
 
 use crate::accretion::{Eval, finite, measured_forms, positive, svar, unc};
 use crate::kerr::combine;
@@ -106,6 +102,9 @@ fn eval_m_sigma(s: &Settings, x: &[f64; 2]) -> Result<Eval<2>, Error> {
 ///
 /// Method: `docs/methods/winds.md#momentum_driven_critical_mass_msun`.
 /// - King and Pounds 2015, Eq. (39), p. 24 of the arXiv PDF; formula; read: direct.
+///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
 pub fn momentum_driven_critical_mass_msun(
     velocity_dispersion_km_s: f64,
     gas_fraction: f64,
@@ -171,6 +170,9 @@ fn eval_shell(s: &Settings, x: &[f64; 3]) -> Result<Eval<3>, Error> {
 ///
 /// Method: `docs/methods/winds.md#energy_driven_shell_speed_km_s`.
 /// - Zubovas and King 2012, Eq. (6), p. 3 of the arXiv PDF; formula; read: direct.
+///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
 pub fn energy_driven_shell_speed_km_s(
     velocity_dispersion_km_s: f64,
     eddington_ratio: f64,
@@ -231,6 +233,9 @@ fn eval_outflow(s: &Settings, x: &[f64; 4]) -> Result<Eval<4>, Error> {
 /// Method: `docs/methods/winds.md#energy_driven_outflow_speed_km_s`.
 /// - King and Pounds 2015, missing; see-also; read: none.
 /// - Zubovas and King 2012, missing; see-also; read: none.
+///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
 pub fn energy_driven_outflow_speed_km_s(
     velocity_dispersion_km_s: f64,
     eddington_ratio: f64,

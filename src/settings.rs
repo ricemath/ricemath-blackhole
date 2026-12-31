@@ -4,10 +4,6 @@
 //! one entry for each key. A task that adds a setting adds the field, one table entry and one
 //! line of `spec/settings.tsv`.
 
-#![expect(
-    clippy::indexing_slicing,
-    reason = "numeric code indexes fixed-size arrays and slices with checked lengths"
-)]
 
 use crate::config::{ConfigError, ConfigErrorKind};
 use crate::uncertain::Measured;

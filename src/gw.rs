@@ -6,14 +6,6 @@
 //! `name_with` too.
 
 #![expect(
-    clippy::float_cmp,
-    reason = "exact comparison of a stored or special value, not of a computed result"
-)]
-#![expect(
-    clippy::missing_errors_doc,
-    reason = "the errors of each function are in the shared error table of the module docs"
-)]
-#![expect(
     clippy::suboptimal_flops,
     reason = "the written form of a formula must stay as in its paper; fused forms change the bits"
 )]
@@ -66,6 +58,9 @@ fn eval_freq(s: &Settings, x: &[f64; 2]) -> Result<Eval<2>, Error> {
 ///
 /// Method: `docs/methods/gw.md#gw_frequency_hz`.
 /// Kind: definition; the method section gives the source or the derivation.
+///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
 pub fn gw_frequency_hz(orbital_period_yr: f64, redshift: f64) -> Result<f64, Error> {
     gw_frequency_hz_with(&Settings::DEFAULT, orbital_period_yr, redshift)
 }
@@ -137,6 +132,9 @@ fn eval_strain(s: &Settings, x: &[f64; 3]) -> Result<Eval<3>, Error> {
 ///
 /// Method: `docs/methods/gw.md#strain_amplitude_face_on`.
 /// Kind: derived; the method section gives the source or the derivation.
+///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
 pub fn strain_amplitude_face_on(
     chirp_mass_msun: f64,
     gw_frequency_hz: f64,
@@ -203,6 +201,9 @@ fn eval_hc(_s: &Settings, x: &[f64; 4]) -> Result<Eval<4>, Error> {
 ///
 /// Method: `docs/methods/gw.md#background_characteristic_strain`.
 /// Kind: definition; the method section gives the source or the derivation.
+///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
 pub fn background_characteristic_strain(
     frequency_hz: f64,
     amplitude: f64,
@@ -278,6 +279,9 @@ fn eval_hd(_s: &Settings, x: &[f64; 1]) -> Result<Eval<1>, Error> {
 ///
 /// Method: `docs/methods/gw.md#hellings_downs`.
 /// - Romano and Allen 2024, Eq. (48), p. 18 of the arXiv PDF; formula; read: direct.
+///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
 pub fn hellings_downs(separation_rad: f64) -> Result<f64, Error> {
     finite(eval_hd(&Settings::DEFAULT, &[separation_rad])?.value)
 }

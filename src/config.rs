@@ -3,10 +3,6 @@
 //! One parser serves both forms. It knows no field: it finds keys through the table of
 //! `settings.rs`. It does not allocate memory.
 
-#![expect(
-    clippy::indexing_slicing,
-    reason = "numeric code indexes fixed-size arrays and slices with checked lengths"
-)]
 
 use crate::settings::{SET_SLOTS, SLOTS, Settings, Target, resolve, slot_ok};
 use crate::uncertain::Measured;

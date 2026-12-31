@@ -26,14 +26,6 @@
 //! constant of the settings.
 
 #![expect(
-    clippy::similar_names,
-    reason = "formulas keep the names of their papers"
-)]
-#![expect(
-    clippy::missing_errors_doc,
-    reason = "the errors of each function are in the shared error table of the module docs"
-)]
-#![expect(
     clippy::suboptimal_flops,
     reason = "the written form of a formula must stay as in its paper; fused forms change the bits"
 )]
@@ -210,6 +202,9 @@ fn eval_period(s: &Settings, x: &[f64; 2]) -> Result<Eval<2>, Error> {
 ///
 /// Method: `docs/methods/orbit.md#orbital_period_yr`.
 /// Kind: derived; the method section gives the source or the derivation.
+///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
 pub fn orbital_period_yr(mass_msun: f64, semi_major_axis_au: f64) -> Result<f64, Error> {
     orbital_period_yr_with(&Settings::DEFAULT, mass_msun, semi_major_axis_au)
 }
@@ -255,6 +250,9 @@ fn eval_kepler(_s: &Settings, x: &[f64; 2]) -> Result<Eval<2>, Error> {
 ///
 /// Method: `docs/methods/orbit.md#eccentric_anomaly_rad`.
 /// Kind: definition; the method section gives the source or the derivation.
+///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
 pub fn eccentric_anomaly_rad(mean_anomaly_rad: f64, eccentricity: f64) -> Result<f64, Error> {
     solve_kepler(mean_anomaly_rad, eccentricity)
 }
@@ -296,6 +294,9 @@ fn eval_true(_s: &Settings, x: &[f64; 2]) -> Result<Eval<2>, Error> {
 ///
 /// Method: `docs/methods/orbit.md#true_anomaly_rad`.
 /// - Stairs 2003, Eq. (6), p. 11 of the arXiv PDF; formula; read: direct.
+///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
 pub fn true_anomaly_rad(eccentric_anomaly_rad: f64, eccentricity: f64) -> Result<f64, Error> {
     finite(eval_true(&Settings::DEFAULT, &[eccentric_anomaly_rad, eccentricity])?.value)
 }
@@ -398,6 +399,9 @@ fn eval_east(_s: &Settings, x: &[f64; 6]) -> Result<Eval<6>, Error> {
 ///
 /// Method: `docs/methods/orbit.md#sky_offset_north_arcsec`.
 /// Kind: derived; the method section gives the source or the derivation.
+///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
 pub fn sky_offset_north_arcsec(
     semi_major_axis_arcsec: f64,
     eccentricity: f64,
@@ -442,6 +446,9 @@ forms_plain! {
 ///
 /// Method: `docs/methods/orbit.md#sky_offset_east_arcsec`.
 /// Kind: derived; the method section gives the source or the derivation.
+///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
 pub fn sky_offset_east_arcsec(
     semi_major_axis_arcsec: f64,
     eccentricity: f64,
@@ -537,6 +544,9 @@ fn eval_rv(s: &Settings, x: &[f64; 6]) -> Result<Eval<6>, Error> {
 ///
 /// Method: `docs/methods/orbit.md#radial_velocity_km_s`.
 /// Kind: derived; the method section gives the source or the derivation.
+///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
 pub fn radial_velocity_km_s(
     mass_msun: f64,
     semi_major_axis_au: f64,
@@ -612,6 +622,9 @@ fn eval_precession(s: &Settings, x: &[f64; 3]) -> Result<Eval<3>, Error> {
 ///
 /// Method: `docs/methods/orbit.md#schwarzschild_precession_rad`.
 /// Kind: derived; the method section gives the source or the derivation.
+///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
 pub fn schwarzschild_precession_rad(
     mass_msun: f64,
     semi_major_axis_au: f64,
@@ -691,6 +704,9 @@ fn eval_redshift(s: &Settings, x: &[f64; 4]) -> Result<Eval<4>, Error> {
 ///
 /// Method: `docs/methods/orbit.md#relativistic_redshift`.
 /// Kind: derived; the method section gives the source or the derivation.
+///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
 pub fn relativistic_redshift(
     mass_msun: f64,
     semi_major_axis_au: f64,
@@ -760,6 +776,9 @@ fn eval_roemer(s: &Settings, x: &[f64; 5]) -> Result<Eval<5>, Error> {
 ///
 /// Method: `docs/methods/orbit.md#roemer_delay_s`.
 /// - Stairs 2003, Eq. (8), p. 11 of the arXiv PDF; formula; read: direct.
+///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
 pub fn roemer_delay_s(
     semi_major_axis_au: f64,
     eccentricity: f64,
@@ -858,6 +877,9 @@ fn eval_shapiro(s: &Settings, x: &[f64; 5]) -> Result<Eval<5>, Error> {
 ///
 /// Method: `docs/methods/orbit.md#shapiro_delay_s`.
 /// - Stairs 2003, Eq. (10), p. 11 of the arXiv PDF; formula; read: direct.
+///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
 pub fn shapiro_delay_s(
     mass_msun: f64,
     eccentricity: f64,

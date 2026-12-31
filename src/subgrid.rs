@@ -7,14 +7,6 @@
 //! warning when the nominal point is within 2 standard deviations of the seam.
 
 #![expect(
-    clippy::indexing_slicing,
-    reason = "numeric code indexes fixed-size arrays and slices with checked lengths"
-)]
-#![expect(
-    clippy::missing_errors_doc,
-    reason = "the errors of each function are in the shared error table of the module docs"
-)]
-#![expect(
     clippy::suboptimal_flops,
     reason = "the written form of a formula must stay as in its paper; fused forms change the bits"
 )]
@@ -164,6 +156,9 @@ fn eval_capped(s: &Settings, x: &[f64; 5]) -> Result<(Eval<5>, Eval<5>), Error> 
 ///
 /// Method: `docs/methods/subgrid.md#capped_bondi_rate_msun_yr`.
 /// - Booth and Schaye 2009, Eq. (1), p. 4, and Eq. (5) with the sentence before it, p. 6 of the arXiv PDF; formula; read: direct.
+///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
 pub fn capped_bondi_rate_msun_yr(
     mass_msun: f64,
     density: f64,
@@ -186,6 +181,9 @@ pub fn capped_bondi_rate_msun_yr(
 /// # References
 ///
 /// Same as `capped_bondi_rate_msun_yr` in value, units, range and errors; see its method and sources.
+///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
 pub fn capped_bondi_rate_msun_yr_with(
     settings: &Settings,
     mass_msun: f64,
@@ -213,6 +211,9 @@ pub fn capped_bondi_rate_msun_yr_with(
 /// # References
 ///
 /// Same as `capped_bondi_rate_msun_yr` in value, units, range and errors; see its method and sources.
+///
+/// # Errors
+/// Returns an error for invalid inputs, settings, standard deviations or correlations, or when uncertainty is unavailable.
 pub fn capped_bondi_rate_msun_yr_u(
     settings: &Settings,
     mass_msun: Measured<f64>,
@@ -243,6 +244,9 @@ pub fn capped_bondi_rate_msun_yr_u(
 /// # References
 ///
 /// Same as `capped_bondi_rate_msun_yr` in value, units, range and errors; see its method and sources.
+///
+/// # Errors
+/// Returns an error for invalid inputs, settings, standard deviations or correlations, or when uncertainty is unavailable.
 pub fn capped_bondi_rate_msun_yr_propagate(
     settings: &Settings,
     values: &[f64; 5],
@@ -300,6 +304,9 @@ fn eval_rotation(x: &[f64; 3]) -> Result<(Eval<3>, Eval<3>), Error> {
 ///
 /// Method: `docs/methods/subgrid.md#rotation_limited_accretion_factor`.
 /// - Schaye et al. 2014, Section 4.6.2, Eq. (9), p. 15 of the arXiv PDF; formula; read: direct.
+///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
 pub fn rotation_limited_accretion_factor(
     sound_speed: f64,
     rotation_speed: f64,
@@ -314,6 +321,9 @@ pub fn rotation_limited_accretion_factor(
 /// # References
 ///
 /// Same as `rotation_limited_accretion_factor` in value, units, range and errors; see its method and sources.
+///
+/// # Errors
+/// Returns an error for invalid inputs, settings, standard deviations or correlations, or when uncertainty is unavailable.
 pub fn rotation_limited_accretion_factor_u(
     sound_speed: Measured<f64>,
     rotation_speed: Measured<f64>,
@@ -334,6 +344,9 @@ pub fn rotation_limited_accretion_factor_u(
 /// # References
 ///
 /// Same as `rotation_limited_accretion_factor` in value, units, range and errors; see its method and sources.
+///
+/// # Errors
+/// Returns an error for invalid inputs, settings, standard deviations or correlations, or when uncertainty is unavailable.
 pub fn rotation_limited_accretion_factor_propagate(
     values: &[f64; 3],
     std_devs: &[f64; 3],
@@ -395,6 +408,9 @@ fn eval_boost(s: &Settings, x: &[f64; 1]) -> Result<(Eval<1>, Eval<1>), Error> {
 /// Method: `docs/methods/subgrid.md#density_boost_factor`.
 /// - Booth and Schaye 2009, Eq. 4; formula; read: direct.
 /// - Dubois et al. 2012, Section 2.1.2; formula; read: direct.
+///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
 pub fn density_boost_factor(hydrogen_density_cm3: f64) -> Result<f64, Error> {
     density_boost_factor_with(&Settings::DEFAULT, hydrogen_density_cm3)
 }
@@ -404,6 +420,9 @@ pub fn density_boost_factor(hydrogen_density_cm3: f64) -> Result<f64, Error> {
 /// # References
 ///
 /// Same as `density_boost_factor` in value, units, range and errors; see its method and sources.
+///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
 pub fn density_boost_factor_with(
     settings: &Settings,
     hydrogen_density_cm3: f64,
@@ -418,6 +437,9 @@ pub fn density_boost_factor_with(
 /// # References
 ///
 /// Same as `density_boost_factor` in value, units, range and errors; see its method and sources.
+///
+/// # Errors
+/// Returns an error for invalid inputs, settings, standard deviations or correlations, or when uncertainty is unavailable.
 pub fn density_boost_factor_u(
     settings: &Settings,
     hydrogen_density_cm3: Measured<f64>,
@@ -437,6 +459,9 @@ pub fn density_boost_factor_u(
 /// # References
 ///
 /// Same as `density_boost_factor` in value, units, range and errors; see its method and sources.
+///
+/// # Errors
+/// Returns an error for invalid inputs, settings, standard deviations or correlations, or when uncertainty is unavailable.
 pub fn density_boost_factor_propagate(
     settings: &Settings,
     values: &[f64; 1],
@@ -529,6 +554,9 @@ fn eval_growth(s: &Settings, x: &[f64; 1]) -> Result<Eval<1>, Error> {
 /// Method: `docs/methods/subgrid.md#thermal_feedback_power_erg_s`.
 /// - Booth and Schaye 2009, Eq. 6; formula; read: direct.
 /// - Springel et al. 2005, Eq. 34; formula; read: direct.
+///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
 pub fn thermal_feedback_power_erg_s(accretion_rate_msun_yr: f64) -> Result<f64, Error> {
     thermal_feedback_power_erg_s_with(&Settings::DEFAULT, accretion_rate_msun_yr)
 }
@@ -553,6 +581,9 @@ crate::accretion::measured_forms! {
 ///
 /// Method: `docs/methods/subgrid.md#black_hole_growth_rate_msun_yr`.
 /// - Booth and Schaye 2009, Eq. 1 and growth rule; formula; read: direct.
+///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
 pub fn black_hole_growth_rate_msun_yr(accretion_rate_msun_yr: f64) -> Result<f64, Error> {
     black_hole_growth_rate_msun_yr_with(&Settings::DEFAULT, accretion_rate_msun_yr)
 }

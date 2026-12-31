@@ -14,18 +14,6 @@
 //! `bondi_hoyle_factor` and the constants.
 
 #![expect(
-    clippy::indexing_slicing,
-    reason = "numeric code indexes fixed-size arrays and slices with checked lengths"
-)]
-#![expect(
-    clippy::float_cmp,
-    reason = "exact comparison of a stored or special value, not of a computed result"
-)]
-#![expect(
-    clippy::missing_errors_doc,
-    reason = "the errors of each function are in the shared error table of the module docs"
-)]
-#![expect(
     clippy::suboptimal_flops,
     reason = "the written form of a formula must stay as in its paper; fused forms change the bits"
 )]
@@ -122,6 +110,9 @@ macro_rules! measured_forms {
     ) => {
         #[doc = concat!("`", stringify!($plain), "` with the settings of the caller. Same units, range and errors; \
                          `OutOfRange` also for a setting outside its range.")]
+        ///
+        /// # Errors
+        /// Returns an error when an input or a setting is outside its supported range.
         pub fn $with(settings: &Settings, $($a: f64),+) -> Result<f64, Error> {
             finite($eval(settings, &[$($a),+])?.value)
         }
@@ -129,6 +120,9 @@ macro_rules! measured_forms {
         #[doc = concat!("`", stringify!($plain), "` with one `Measured` for each input: the result and its \
                          standard deviation (inputs and settings), with a `near_limit` warning when an input is \
                          within 2 standard deviations of its limit. The value equals the plain result.")]
+        ///
+        /// # Errors
+        /// Returns an error for invalid inputs, settings, standard deviations or correlations, or when uncertainty is unavailable.
         pub fn $u(settings: &Settings, $($a: Measured<f64>),+) -> Result<Uncertain<f64>, UncertainError> {
             $prop(settings, &[$($a.value()),+], &[$($a.std_dev()),+], None).map(unc)
         }
@@ -136,6 +130,9 @@ macro_rules! measured_forms {
         #[doc = concat!("The low-level form of `", stringify!($plain), "`: values, standard deviations and an \
                          optional correlation matrix; gives the exact gradient. A derivative that is not \
                          finite gives `Unavailable` when its input has a standard deviation above 0.")]
+        ///
+        /// # Errors
+        /// Returns an error for invalid inputs, settings, standard deviations or correlations, or when uncertainty is unavailable.
         pub fn $prop(
             settings: &Settings,
             values: &[f64; $n],
@@ -200,6 +197,9 @@ fn eval_l_edd(s: &Settings, x: &[f64; 1]) -> Result<Eval<1>, Error> {
 ///
 /// Method: `docs/methods/accretion.md#eddington_luminosity_erg_s`.
 /// Kind: derived; the method section gives the source or the derivation.
+///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
 pub fn eddington_luminosity_erg_s(mass_msun: f64) -> Result<f64, Error> {
     eddington_luminosity_erg_s_with(&Settings::DEFAULT, mass_msun)
 }
@@ -258,6 +258,9 @@ pub(crate) fn eval_mdot_edd(s: &Settings, x: &[f64; 1]) -> Result<Eval<1>, Error
 ///
 /// Method: `docs/methods/accretion.md#eddington_accretion_rate_msun_yr`.
 /// - Yuan and Narayan 2014, missing; see-also; read: none.
+///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
 pub fn eddington_accretion_rate_msun_yr(mass_msun: f64) -> Result<f64, Error> {
     eddington_accretion_rate_msun_yr_with(&Settings::DEFAULT, mass_msun)
 }
@@ -364,6 +367,9 @@ fn eval_flux(st: &Settings, x: &[f64; 4]) -> Result<Eval<4>, Error> {
 ///
 /// Method: `docs/methods/accretion.md#thin_disc_flux`.
 /// Kind: derived; the method section gives the source or the derivation.
+///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
 pub fn thin_disc_flux(
     mass_msun: f64,
     accretion_rate_msun_yr: f64,
@@ -435,6 +441,9 @@ fn eval_temperature(st: &Settings, x: &[f64; 4]) -> Result<Eval<4>, Error> {
 ///
 /// Method: `docs/methods/accretion.md#thin_disc_temperature`.
 /// Kind: derived; the method section gives the source or the derivation.
+///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
 pub fn thin_disc_temperature(
     mass_msun: f64,
     accretion_rate_msun_yr: f64,
@@ -509,6 +518,9 @@ fn eval_viscous(s: &Settings, x: &[f64; 4]) -> Result<Eval<4>, Error> {
 ///
 /// Method: `docs/methods/accretion.md#disc_viscous_time_yr`.
 /// Kind: derived; the method section gives the source or the derivation.
+///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
 pub fn disc_viscous_time_yr(
     mass_msun: f64,
     radius_rg: f64,
@@ -566,6 +578,9 @@ fn eval_toomre(s: &Settings, x: &[f64; 3]) -> Result<Eval<3>, Error> {
 ///
 /// Method: `docs/methods/accretion.md#toomre_q_gas`.
 /// Kind: definition; the method section gives the source or the derivation.
+///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
 pub fn toomre_q_gas(
     sound_speed: f64,
     epicyclic_frequency: f64,
@@ -622,6 +637,9 @@ fn eval_bondi_radius(s: &Settings, x: &[f64; 2]) -> Result<Eval<2>, Error> {
 ///
 /// Method: `docs/methods/accretion.md#bondi_radius`.
 /// - Edgar 2004, Eq. (30), p. 9 of the arXiv PDF; formula; read: direct.
+///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
 pub fn bondi_radius(mass_msun: f64, sound_speed: f64) -> Result<f64, Error> {
     bondi_radius_with(&Settings::DEFAULT, mass_msun, sound_speed)
 }
@@ -684,6 +702,9 @@ fn eigen(gamma: f64) -> Result<(f64, f64), Error> {
 ///
 /// Method: `docs/methods/accretion.md#bondi_eigenvalue`.
 /// Kind: derived; the method section gives the source or the derivation.
+///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
 pub fn bondi_eigenvalue(adiabatic_index: f64) -> Result<f64, Error> {
     Ok(eigen(adiabatic_index)?.0)
 }
@@ -694,6 +715,9 @@ pub fn bondi_eigenvalue(adiabatic_index: f64) -> Result<f64, Error> {
 /// # References
 ///
 /// Same as `bondi_eigenvalue` in value, units, range and errors; see its method and sources.
+///
+/// # Errors
+/// Returns an error for invalid inputs, settings, standard deviations or correlations, or when uncertainty is unavailable.
 pub fn bondi_eigenvalue_u(
     adiabatic_index: Measured<f64>,
 ) -> Result<Uncertain<f64>, UncertainError> {
@@ -710,6 +734,9 @@ pub fn bondi_eigenvalue_u(
 /// # References
 ///
 /// Same as `bondi_eigenvalue` in value, units, range and errors; see its method and sources.
+///
+/// # Errors
+/// Returns an error for invalid inputs, settings, standard deviations or correlations, or when uncertainty is unavailable.
 pub fn bondi_eigenvalue_propagate(
     values: &[f64; 1],
     std_devs: &[f64; 1],
@@ -779,6 +806,9 @@ fn eval_bondi_rate(s: &Settings, x: &[f64; 4]) -> Result<Eval<4>, Error> {
 ///
 /// Method: `docs/methods/accretion.md#bondi_accretion_rate_msun_yr`.
 /// Kind: derived; the method section gives the source or the derivation.
+///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
 pub fn bondi_accretion_rate_msun_yr(
     mass_msun: f64,
     density: f64,
@@ -862,6 +892,9 @@ pub(crate) fn eval_bhl(s: &Settings, x: &[f64; 4]) -> Result<Eval<4>, Error> {
 ///
 /// Method: `docs/methods/accretion.md#bondi_hoyle_lyttleton_rate_msun_yr`.
 /// - Edgar 2004, Eq. (31), p. 9 of the arXiv PDF; formula; read: direct.
+///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
 pub fn bondi_hoyle_lyttleton_rate_msun_yr(
     mass_msun: f64,
     density: f64,
