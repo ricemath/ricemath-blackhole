@@ -1,0 +1,8 @@
+# Functions of the C header that this language does not have yet. Write them; add no line.
+remnant_qnm_frequency_hz_propagate
+remnant_qnm_frequency_hz_u
+remnant_qnm_quality_factor_propagate
+remnant_qnm_quality_factor_u
+settings_default
+settings_info
+settings_info_count

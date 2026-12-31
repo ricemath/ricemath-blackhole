@@ -1,0 +1,1 @@
+- Store unfinished language functions in separate files so independent language changes merge without conflicts; retain strict coverage checks and shrinking lists.
