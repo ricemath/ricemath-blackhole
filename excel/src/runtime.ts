@@ -88,6 +88,40 @@ const withSettings = <T>(text: Cell, body: (s: bh.Settings) => T): T => {
 
 /** Settings functions. Each gives YAML text, or a table for DESCRIBE_SETTINGS. */
 export const SETTINGS_FUNCTIONS: Record<string, Excel> = {
+  SETTINGS_DEFAULT: async () => { await ready(); return editSettings(undefined, (s) => s.reset()); },
+  SETTINGS_APPLY_YAML: async (text, settings) => {
+    await ready();
+    return editSettings(settings, (s) => s.applyYaml(textCell(text, "text")));
+  },
+  SETTINGS_GET: async (key, settings) => {
+    await ready();
+    return guard("key", () => withSettings(settings, (s) => {
+      const value = s.get(textCell(key, "key"));
+      return [[value.value, value.stdDev]];
+    }));
+  },
+  SETTINGS_SET: async (key, value, stdDev, settings) => {
+    await ready();
+    return editSettings(settings, (s) => s.set(textCell(key, "key"), numberCell(value, "value"),
+      stdDev === undefined || stdDev === null || stdDev === "" ? 0 : numberCell(stdDev, "std_dev")));
+  },
+  SETTINGS_SET_FRACTION: async (key, numerator, denominator, settings) => {
+    await ready();
+    return editSettings(settings, (s) => s.setFraction(textCell(key, "key"),
+      integerCell(numerator, "numerator"), integerCell(denominator, "denominator")));
+  },
+  SETTINGS_SET_NAMED: async (key, setKey, settings) => {
+    await ready();
+    return editSettings(settings, (s) => s.setNamed(textCell(key, "key"), textCell(setKey, "set_key")));
+  },
+  SETTINGS_FINGERPRINT: async (settings) => {
+    await ready();
+    return guard("settings", () => withSettings(settings, (s) => s.fingerprint().toString()));
+  },
+  SETTINGS_VALIDATE: async (settings) => {
+    await ready();
+    return guard("settings", () => withSettings(settings, (s) => { s.validate(); return true; }));
+  },
   SETTINGS: async () => { await ready(); return build(defaultYaml).yaml(); },
   SETTINGS_FROM_YAML: async (text) => { await ready(); return fromText("applyYaml", text); },
   SETTINGS_FROM_ENV: async (text) => { await ready(); return fromText("applyEnvText", text); },
@@ -103,6 +137,37 @@ export const SETTINGS_FUNCTIONS: Record<string, Excel> = {
     return guard("settings", () => withSettings(settings, (s) => describe(s)));
   },
 };
+
+function textCell(value: Cell, argument: string): string {
+  if (typeof value !== "string") throw new ExcelError("#VALUE!", `text is needed (argument ${argument})`, argument);
+  return value;
+}
+
+function numberCell(value: Cell, argument: string): number {
+  if (typeof value !== "number" || !Number.isFinite(value)) {
+    throw new ExcelError("#VALUE!", `a finite number is needed (argument ${argument})`, argument);
+  }
+  return value;
+}
+
+function integerCell(value: Cell, argument: string): number {
+  const number = numberCell(value, argument);
+  if (!Number.isSafeInteger(number)) throw new ExcelError("#VALUE!", `an exact integer is needed (argument ${argument})`, argument);
+  return number;
+}
+
+// Mutate a fresh copy so failed edits and successful edits both leave cached settings intact.
+function editSettings(text: Cell, edit: (s: bh.Settings) => unknown): string {
+  return guard("settings", () => withSettings(text, (source) => {
+    const copy = build(source.yaml());
+    try {
+      edit(copy);
+      return copy.yaml();
+    } finally {
+      copy.free();
+    }
+  }));
+}
 
 function fromText(method: "applyYaml" | "applyEnvText", text: Cell): string {
   return guard("text", () => {
