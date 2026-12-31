@@ -1,5 +1,7 @@
 //! The user page ada/README.md and the places that name the Ada library.
+mod tool_present;
 use std::fs;
+use tool_present::tool_present;
 
 fn read(path: &str) -> String {
     fs::read_to_string(format!("{}/{path}", env!("CARGO_MANIFEST_DIR"))).expect(path)
@@ -163,4 +165,32 @@ fn offline_build_stops_on_compiler_failure() {
     let out = offline_build_status(true);
     assert_eq!(out.status.code(), Some(19), "{out:?}");
     assert!(!String::from_utf8_lossy(&out.stdout).contains("aunit-runner-reached"));
+}
+
+#[test]
+fn installed_aunit_replays_reference_cases() {
+    if !tool_present("gprbuild", "--version") {
+        return;
+    }
+    let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("ada");
+    let build = std::process::Command::new("nice")
+        .args([
+            "-n",
+            "10",
+            "gprbuild",
+            "-q",
+            "-p",
+            "-j2",
+            "-P",
+            "tests/ricemath_blackhole_tests.gpr",
+        ])
+        .current_dir(&root)
+        .output()
+        .unwrap();
+    assert!(build.status.success(), "{build:?}");
+    let replay = std::process::Command::new(root.join("tests/bin/run_tests"))
+        .current_dir(root)
+        .output()
+        .unwrap();
+    assert!(replay.status.success(), "{replay:?}");
 }
