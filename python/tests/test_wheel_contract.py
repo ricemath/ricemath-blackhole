@@ -98,8 +98,13 @@ class TestWheelContract(unittest.TestCase):
             z.extractall(empty)
         env = {k: v for k, v in os.environ.items() if k not in ("PYRMATHBLACKHOLE_LIB", "PYTHONPATH")}
         code = ("import sys; sys.path.insert(0, sys.argv[1]); import pyrmathblackhole as rb; "
-                "assert rb.__file__.startswith(sys.argv[1]), rb.__file__; print(rb.kerr.isco_radius_rg(0.0))")
-        run = subprocess.run([sys.executable, "-I", "-c", code, empty], capture_output=True, text=True,
+                "assert rb.__file__.startswith(sys.argv[1]), rb.__file__; print(rb.kerr.isco_radius_rg(0.0)); "
+                "from importlib.resources import files; "
+                "assert files('pyrmathblackhole').joinpath('assistant.json').read_bytes() == "
+                "open(sys.argv[2], 'rb').read()")
+        catalog = os.path.join(REPO, "docs", "assistant", "functions.json")
+        run = subprocess.run([sys.executable, "-I", "-c", code, empty, catalog],
+                             capture_output=True, text=True,
                              env=env, cwd=empty, check=False)
         self.assertEqual(run.returncode, 0, run.stderr[-2000:])
         self.assertEqual(run.stdout.strip(), "6.0")
