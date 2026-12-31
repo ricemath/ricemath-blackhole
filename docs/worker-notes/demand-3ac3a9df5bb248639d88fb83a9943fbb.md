@@ -4,3 +4,5 @@ Preserve checker behavior and generated data; verify focused checks, lint, and t
 Reproduced all five Pyright errors; added callable/AST narrowing and structural types without changing catalog checks.
 Focused checks pass: Pyright (zero errors), strict Ruff, 65-function/49-question checker and self-test, Rust catalog test, and four offline wheel tests. Full gate is running.
 The catalog generator ran successfully after parser narrowing; regenerated examples with the checker. Full gate has passed package tests and lint standard checks.
+Generator and --write checks passed; catalog copies remain identical. Gate has passed crate-package tests, strict lint, Clippy, and the catalog packaging test.
+Regeneration preserved catalog contents; final Pyright and strict Ruff are clean. Full gate has passed Rust tests and doctests and reached no_std builds.
