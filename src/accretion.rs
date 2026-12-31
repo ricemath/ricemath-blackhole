@@ -30,10 +30,6 @@
     reason = "the written form of a formula must stay as in its paper; fused forms change the bits"
 )]
 #![expect(
-    clippy::manual_range_contains,
-    reason = "the comparison keeps the written form of the formula"
-)]
-#![expect(
     clippy::trivially_copy_pass_by_ref,
     reason = "the signatures are the public API"
 )]

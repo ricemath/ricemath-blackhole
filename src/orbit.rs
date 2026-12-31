@@ -37,10 +37,6 @@
     clippy::suboptimal_flops,
     reason = "the written form of a formula must stay as in its paper; fused forms change the bits"
 )]
-#![expect(
-    clippy::manual_range_contains,
-    reason = "the comparison keeps the written form of the formula"
-)]
 
 use crate::accretion::{Eval, finite, forms, positive, svar, unc};
 use crate::binary::forms_plain;
