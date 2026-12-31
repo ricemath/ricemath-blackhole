@@ -12,7 +12,7 @@ use ricemath_blackhole::{Measured, Settings, kerr};
 ///
 /// # Errors
 /// Returns an error if a library call rejects the example inputs.
-pub(crate) fn output() -> Result<String, Box<dyn std::error::Error>> {
+pub(crate) fn output() -> Result<String, Box<dyn core::error::Error>> {
     let plain = kerr::gravitational_radius(10.0)?;
     let mass = Measured::new(10.0, 0.5)?;
     let u = kerr::gravitational_radius_u(&Settings::DEFAULT, mass)?;
@@ -40,7 +40,7 @@ pub(crate) fn output() -> Result<String, Box<dyn std::error::Error>> {
 }
 
 #[cfg(not(test))]
-fn main() -> Result<(), Box<dyn std::error::Error>> {
+fn main() -> Result<(), Box<dyn core::error::Error>> {
     use std::io::Write;
     std::io::stdout().lock().write_all(output()?.as_bytes())?;
     Ok(())
