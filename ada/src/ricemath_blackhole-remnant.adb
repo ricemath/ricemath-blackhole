@@ -70,7 +70,7 @@ package body Ricemath_Blackhole.Remnant is
          return Fail ("spin1_parallel");
       elsif not Within (Spin2_Parallel, -1.0, 1.0) then
          return Fail ("spin2_parallel");
-      elsif not (Finite (S4) and Finite (S5) and Finite (T0) and Finite (T2) and Finite (T3)) then
+      elsif not (Finite (S4) and then Finite (S5) and then Finite (T0) and then Finite (T2) and then Finite (T3)) then
          return Fail ("remnant_spin");
       end if;
       Q2 := Mass_Ratio * Mass_Ratio;
@@ -102,7 +102,7 @@ package body Ricemath_Blackhole.Remnant is
          return Fail ("mass_ratio");
       elsif Bad /= "" then
          return Fail (Bad);
-      elsif not (Finite (S4) and Finite (S5) and Finite (T0) and Finite (T2) and Finite (T3)) then
+      elsif not (Finite (S4) and then Finite (S5) and then Finite (T0) and then Finite (T2) and then Finite (T3)) then
          return Fail ("remnant_spin");
       end if;
       Ct := Chi_Tilde (Mass_Ratio, Spin1, Spin2, Tilt1_Rad, Tilt2_Rad, Delta_Phi_Rad);
@@ -168,7 +168,7 @@ package body Ricemath_Blackhole.Remnant is
          return Fail ("spin1_parallel");
       elsif not Within (Spin2_Parallel, -1.0, 1.0) then
          return Fail ("spin2_parallel");
-      elsif not (Finite (P0) and Finite (P1)) then
+      elsif not (Finite (P0) and then Finite (P1)) then
          return Fail ("radiated_energy");
       end if;
       Opq2 := (Mass_Ratio + 1.0) * (Mass_Ratio + 1.0);
@@ -206,8 +206,8 @@ package body Ricemath_Blackhole.Remnant is
          return Fail (Bad);
       elsif not Finite (Phase_Rad) then
          return Fail ("phase_rad");
-      elsif not (Finite (A) and Finite (B) and Finite (H) and Finite (V11) and Finite (Va) and Finite (Vb)
-                 and Finite (Vc) and Finite (C2) and Finite (C3) and Finite (Zeta))
+      elsif not (Finite (A) and then Finite (B) and then Finite (H) and then Finite (V11) and then Finite (Va) and then Finite (Vb)
+                 and then Finite (Vc) and then Finite (C2) and then Finite (C3) and then Finite (Zeta))
       then
          return Fail ("recoil");
       end if;

@@ -56,6 +56,7 @@ package body Ricemath_Blackhole.Settings is
    function Std_Dev_Ok (V : Real) return Boolean is (V'Valid and then abs V <= Real'Last and then V >= 0.0);
 
    --  Reads decimal text, or a fraction "a/b" of two integers (b above 0, both within 2**53).
+   pragma Annotate (Gnatcheck, Exempt_On, "Metrics_Cyclomatic_Complexity", "one flat scan of the number text, a split would change the order of the checks");
    procedure Parse_Number (Text : String; V : out Real; Good : out Boolean) is
       T : constant String := Norm (Text);
       Slash : constant Natural := Ada.Strings.Fixed.Index (T, "/");
@@ -160,6 +161,7 @@ package body Ricemath_Blackhole.Settings is
          end;
       end;
    end Parse_Number;
+   pragma Annotate (Gnatcheck, Exempt_Off, "Metrics_Cyclomatic_Complexity");
 
    --  The shortest text of an exact decimal form (no exponent) that gives V back.
    function Format_Number (V : Real) return String is
@@ -433,6 +435,7 @@ package body Ricemath_Blackhole.Settings is
      (Failure (Kind, Argument, Reason, Line));
 
    --  Reads the subset of YAML of spec/settings.md section 3.1 and gives the lines of the section.
+   pragma Annotate (Gnatcheck, Exempt_On, "Metrics_Cyclomatic_Complexity", "one pass over the lines of the YAML subset; a split would change the order of the checks");
    procedure Parse_Yaml (Text : String; Entries : out Entry_Vectors.Vector; Outcome : out Result) is
       T : constant String := Norm (Text);
       Start : Positive := 1;
@@ -475,13 +478,14 @@ package body Ricemath_Blackhole.Settings is
                      Level : Positive := 1;
                      Full : Unbounded_String;
                   begin
+                     Once : loop
                      if Pending > 0 and then Indent <= Pending_Indent then
                         Outcome := Bad (Bad_Syntax, "text", "a key without a value", Pending);
                         return;
                      end if;
                      if Indent = 0 then
                         if Content = "---" and then not Started then
-                           goto Next_Line;
+                           exit Once;
                         end if;
                         Started := True;
                         In_Section := False;
@@ -494,7 +498,7 @@ package body Ricemath_Blackhole.Settings is
                            return;
                         end if;
                         if Key /= "blackhole" then
-                           goto Next_Line;
+                           exit Once;
                         end if;
                         if Saw_Section then
                            Outcome := Bad (Duplicate_Section, "blackhole", "the section appears two times", Number);
@@ -508,10 +512,10 @@ package body Ricemath_Blackhole.Settings is
                         end if;
                         Saw_Section := True;
                         In_Section := True;
-                        goto Next_Line;
+                        exit Once;
                      end if;
                      if not In_Section then
-                        goto Next_Line;
+                        exit Once;
                      end if;
                      if Content = "-" or else Starts_With (Content, "- ") then
                         Outcome := Bad (Not_Supported, "text", "a list", Number);
@@ -556,7 +560,7 @@ package body Ricemath_Blackhole.Settings is
                         if Level = 1 then
                            Header := Key;
                         end if;
-                        goto Next_Line;
+                        exit Once;
                      end if;
                      if Level = 1 then
                         Header := Null_Unbounded_String;
@@ -575,16 +579,18 @@ package body Ricemath_Blackhole.Settings is
                         end if;
                         Entries.Append (Config_Entry'(Number, Full, Unquoted, Null_Unbounded_String));
                      end;
+                     exit Once;
+                     end loop Once;
                   end;
                end;
             end if;
-            <<Next_Line>> null;
          end;
       end loop;
       if Pending > 0 then
          Outcome := Bad (Bad_Syntax, "text", "a key without a value", Pending);
       end if;
    end Parse_Yaml;
+   pragma Annotate (Gnatcheck, Exempt_Off, "Metrics_Cyclomatic_Complexity");
 
    function Env_Key (Name : String) return String is
       Key : constant String := Lower (Name (Name'First + Env_Prefix'Length .. Name'Last));
