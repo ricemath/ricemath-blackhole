@@ -102,4 +102,71 @@ fn replay_checks_the_shared_library_against_a_baseline_build_before_packing() {
     assert!(text.contains("target/baseline"));
     assert!(text.contains("CAN_RUN"));
     assert!(text.contains("*.txt) continue"));
+    for name in [
+        "Run the staged library from a folder with no build folder",
+        "Compile and link the staged Unix libraries",
+        "Compile, link and run the staged Windows DLL",
+    ] {
+        let step = text.split(&format!("- name: {name}")).nth(1).expect("step");
+        let condition = step.lines().nth(1).expect("condition");
+        assert!(condition.contains("env.CAN_RUN == 'true'"), "{name}");
+    }
+    let replay = text
+        .find("python -I tools/c_archive_replay.py")
+        .expect("replay");
+    assert!(replay < text.find("- name: Pack with stable").expect("pack"));
+    assert!(text.contains("gh release edit"));
+    assert!(text.contains("--notes-file release-notes.txt"));
+}
+
+/// The replay must reject different output bits, even when both libraries return success.
+#[cfg(target_os = "linux")]
+#[test]
+fn shared_library_replay_accepts_matching_bits_and_rejects_changed_bits() {
+    use std::process::Command;
+
+    let root = PathBuf::from(env!("CARGO_MANIFEST_DIR"));
+    let folder = std::env::temp_dir().join(format!("c-archive-replay-{}", std::process::id()));
+    fs::create_dir_all(&folder).expect("temporary folder");
+    let header = fs::read_to_string(root.join("capi/include/ricemath_blackhole.h"))
+        .expect("generated header");
+    for (name, sign) in [("baseline", ""), ("changed", "-")] {
+        let mut source = String::from("#include \"ricemath_blackhole.h\"\n");
+        for declaration in header.lines().filter(|line| {
+            line.starts_with("int32_t rm_blackhole_")
+                && line.ends_with("double* out, rm_blackhole_detail* detail);")
+        }) {
+            source.push_str(declaration.trim_end_matches(';'));
+            source.push_str(&format!(
+                " {{ *out = {sign}(double)sizeof(double); return 0; }}\n"
+            ));
+        }
+        let path = folder.join(format!("{name}.c"));
+        fs::write(&path, source).expect("C replay stub");
+        assert!(
+            Command::new("cc")
+                .args(["-shared", "-fPIC", "-I"])
+                .arg(root.join("capi/include"))
+                .arg(path)
+                .arg("-o")
+                .arg(folder.join(format!("{name}.so")))
+                .status()
+                .expect("compile replay stub")
+                .success()
+        );
+    }
+    for (name, success) in [("baseline", true), ("changed", false)] {
+        let output = Command::new("python3")
+            .arg("-I")
+            .arg(root.join("tools/c_archive_replay.py"))
+            .arg(folder.join("baseline.so"))
+            .arg(folder.join(format!("{name}.so")))
+            .output()
+            .expect("shared library replay");
+        assert_eq!(output.status.success(), success, "{output:?}");
+        if !success {
+            assert!(String::from_utf8_lossy(&output.stderr).contains("!= baseline"));
+        }
+    }
+    fs::remove_dir_all(folder).expect("remove replay test artifacts");
 }

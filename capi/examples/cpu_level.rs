@@ -20,12 +20,13 @@ fn supported(level: &str) -> bool {
             && std::is_x86_feature_detected!("xsave");
         match level {
             "x86-64-v3" => v3,
-            "x86-64-v4" => v3
-                && std::is_x86_feature_detected!("avx512f")
-                && std::is_x86_feature_detected!("avx512bw")
-                && std::is_x86_feature_detected!("avx512cd")
-                && std::is_x86_feature_detected!("avx512dq")
-                && std::is_x86_feature_detected!("avx512vl"),
+            "x86-64-v4" => {
+                v3 && std::is_x86_feature_detected!("avx512f")
+                    && std::is_x86_feature_detected!("avx512bw")
+                    && std::is_x86_feature_detected!("avx512cd")
+                    && std::is_x86_feature_detected!("avx512dq")
+                    && std::is_x86_feature_detected!("avx512vl")
+            }
             _ => false,
         }
     }
@@ -37,7 +38,10 @@ fn supported(level: &str) -> bool {
 }
 
 fn main() -> std::process::ExitCode {
-    if std::env::args().nth(1).is_some_and(|level| supported(&level)) {
+    if std::env::args()
+        .nth(1)
+        .is_some_and(|level| supported(&level))
+    {
         std::process::ExitCode::SUCCESS
     } else {
         std::process::ExitCode::FAILURE

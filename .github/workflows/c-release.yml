@@ -109,7 +109,10 @@ jobs:
       - name: Check whether this processor can run the level
         run: |
           mkdir -p dist
-          if [[ "$LEVEL" == baseline ]] || RUSTFLAGS='' cargo run --offline --locked --release --target "$TARGET" --target-dir target/baseline -p "$LIB_CAPI_PACKAGE" --example cpu_level -- "$LEVEL"; then
+          if [[ "$LEVEL" != baseline ]]; then
+            RUSTFLAGS='' cargo build --offline --locked --release --target "$TARGET" --target-dir target/baseline -p "$LIB_CAPI_PACKAGE" --example cpu_level
+          fi
+          if [[ "$LEVEL" == baseline ]] || "target/baseline/$TARGET/release/examples/cpu_level" "$LEVEL"; then
             echo 'CAN_RUN=true' >> "$GITHUB_ENV"
           else
             echo 'CAN_RUN=false' >> "$GITHUB_ENV"
