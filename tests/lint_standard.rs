@@ -112,6 +112,9 @@ fn cleared_files_have_no_lint_exemptions() {
         "tests/tool_present/mod.rs",
     ] {
         let text = fs::read_to_string(root().join(file)).unwrap();
-        assert!(!text.contains("expect("), "{file}");
+        assert!(
+            !text.contains("#![expect(") && !text.contains("#[expect("),
+            "{file}"
+        );
     }
 }

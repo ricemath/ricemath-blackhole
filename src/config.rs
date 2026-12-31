@@ -287,6 +287,15 @@ impl<'a> YamlScan<'a> {
         Ok(())
     }
 
+    fn check_pending(&mut self, indent: usize) -> Result<(), ConfigError> {
+        if let Some(p) = self.pending.take() {
+            if !(self.in_section && self.indent2.is_some_and(|i2| indent > i2)) {
+                return Err(p);
+            }
+        }
+        Ok(())
+    }
+
     fn line(
         &mut self,
         text: &'a str,
@@ -300,11 +309,7 @@ impl<'a> YamlScan<'a> {
         if content.trim().is_empty() {
             return Ok(None);
         }
-        if let Some(p) = self.pending.take() {
-            if !(self.in_section && self.indent2.is_some_and(|i2| indent > i2)) {
-                return Err(p);
-            }
-        }
+        self.check_pending(indent)?;
         if self.in_section && rest.starts_with('\t') {
             return Err(err(
                 ConfigErrorKind::BadSyntax,
