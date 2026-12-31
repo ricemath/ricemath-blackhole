@@ -9,7 +9,6 @@ import java.lang.foreign.SymbolLookup;
 import java.lang.foreign.ValueLayout;
 import java.lang.invoke.MethodHandle;
 import java.nio.charset.StandardCharsets;
-import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.ConcurrentHashMap;
@@ -28,11 +27,7 @@ final class Native {
     }
 
     private static SymbolLookup open() {
-        String path = System.getProperty("ricemath.blackhole.lib");
-        if (path != null && !path.isEmpty()) {
-            return SymbolLookup.libraryLookup(Path.of(path), Arena.global());
-        }
-        return SymbolLookup.libraryLookup(System.mapLibraryName("ricemath_blackhole_capi"), Arena.global());
+        return NativeLibrary.open();
     }
 
     /**
