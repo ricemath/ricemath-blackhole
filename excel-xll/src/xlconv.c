@@ -651,7 +651,9 @@ LPXLOPER12 rmx_xl_settings_update(int form, LPXLOPER12 key, LPXLOPER12 value, LP
         status = rm_blackhole_settings_set_named(own.p, (const uint8_t *)k, strlen(k), (const uint8_t *)named, strlen(named), &d);
     }
     if (status != 0) {
-        if (e.status == 0) {
+        if (e.status == 0 && d.kind == 0) {
+            rmx_error_set(&e, status, "value", "is missing");
+        } else if (e.status == 0) {
             rmx_error_from_detail(&e, status, &d);
         }
         return block_text(&own, status, &e);
