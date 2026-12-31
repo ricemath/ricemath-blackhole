@@ -10,7 +10,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/ricemath/ricemath-blackhole/go/internal/fixture"
+	"ricemath.com/blackhole/internal/fixture"
 )
 
 func TestModuleFile(t *testing.T) {
@@ -19,7 +19,7 @@ func TestModuleFile(t *testing.T) {
 		t.Fatal(err)
 	}
 	text := string(data)
-	if !strings.Contains(text, "module github.com/ricemath/ricemath-blackhole/go\n") || !strings.Contains(text, "\ngo 1.24\n") ||
+	if !strings.Contains(text, "module ricemath.com/blackhole\n") || !strings.Contains(text, "\ngo 1.24\n") ||
 		strings.Contains(text, "require") || strings.Contains(text, "toolchain") {
 		t.Fatalf("bad go.mod:\n%s", text)
 	}

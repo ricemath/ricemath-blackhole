@@ -12,8 +12,8 @@ also take numbers with an uncertainty. The library is pure Go: standard library 
 The library is in the folder `go/` of the source tree. Use a `replace` line in the `go.mod` file of your program:
 
 ```text
-require github.com/ricemath/ricemath-blackhole/go v0.0.0
-replace github.com/ricemath/ricemath-blackhole/go => /path/to/ricemath-blackhole/go
+require ricemath.com/blackhole v0.0.0
+replace ricemath.com/blackhole => /path/to/ricemath-blackhole/go
 ```
 
 You need Go 1.24 or later. The library has no other dependency.
@@ -28,7 +28,7 @@ import (
 	"errors"
 	"fmt"
 
-	blackhole "github.com/ricemath/ricemath-blackhole/go"
+	blackhole "ricemath.com/blackhole"
 )
 
 func main() {
