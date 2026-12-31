@@ -60,13 +60,13 @@ def read_gaps() -> dict[str, str]:
 def measure() -> dict[str, tuple[float, float]]:
     """Run the fixture tests and return, for each function, its largest difference and limit."""
     result: dict[str, tuple[float, float]] = {}
-    env = {**os.environ, "RICEMATH_VALIDATION_PRINT": "1"}
+    env = os.environ | {"RICEMATH_VALIDATION_PRINT": "1"}
     for test in TESTS:
         command = [
             "nice", "-n", "10", "cargo", "test", "-j", "2", "--offline", "--locked",
             "--test", test, "fixtures", "--", "--nocapture",
         ]
-        done = subprocess.run(  # noqa: S603
+        done = subprocess.run(
             command, cwd=ROOT, env=env, capture_output=True, text=True, check=False,
         )
         if done.returncode != 0:
