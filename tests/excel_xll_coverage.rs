@@ -191,7 +191,15 @@ fn settings_and_batch_gaps_have_worksheet_exports_or_documented_names() {
         let name = rest.split('(').next().expect("header function name");
         if !(name.ends_with("_with")
             || name.starts_with("batch_")
-            || ["settings_set", "settings_set_fraction", "settings_set_named", "settings_validate", "settings_fingerprint"].contains(&name)) {
+            || [
+                "settings_set",
+                "settings_set_fraction",
+                "settings_set_named",
+                "settings_validate",
+                "settings_fingerprint",
+            ]
+            .contains(&name))
+        {
             continue;
         }
         assert!(
