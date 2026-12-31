@@ -1,0 +1,1 @@
+- Input numbers for the `_ratio` forms: `ExactNumber` is implemented for `i32`, `u32`, `i64`, `u64`, `Fraction` and the pair `(i64, i64)`; an integer that `f64` cannot hold, or a pair with denominator 0, is refused with an error and not rounded.
