@@ -6,6 +6,8 @@ Formulas of black hole theory with cited, settable constants and uncertainty.
 
 This library holds the short formulas of black hole theory that papers and simulations repeat: Kerr radii, orbits and frequencies, thin disc and Bondi accretion, wind feedback and the subgrid rules of simulations, tidal disruption scalings, binary evolution and gravitational-wave formulas, merger remnants and ringdown, and the post-Newtonian terms of orbits near a black hole.
 
+Guides for common tasks: [the guide index](docs/guide/index.md).
+
 ## Install
 
 There is no release yet: `publish = false` is set in `Cargo.toml`. When the crate is published, you add it with:

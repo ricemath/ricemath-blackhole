@@ -94,10 +94,7 @@ pub(crate) fn chirp_mass(out: &mut String) {
 /// The text of all pages, in the order of the list in the test.
 #[cfg_attr(
     test,
-    expect(
-        dead_code,
-        reason = "the test module uses the functions, not main"
-    )
+    expect(dead_code, reason = "the test module uses the functions, not main")
 )]
 fn main() {
     let mut out = String::new();

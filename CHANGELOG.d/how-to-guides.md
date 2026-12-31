@@ -1,0 +1,1 @@
+- Guides: five task pages in `docs/guide/` with an index; `tests/guide_pages.rs` runs their examples.

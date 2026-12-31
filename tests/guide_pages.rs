@@ -1,0 +1,122 @@
+//! The task pages of docs/guide/: the Rust block of each page is a region of
+//! `examples/guide_tasks.rs`, the output block is the output of that code, and the index
+//! links each page. The test skips when the folder docs/guide is not there (unpacked crate).
+
+#[path = "../examples/guide_tasks.rs"]
+mod guide;
+
+use std::path::PathBuf;
+
+const EXAMPLE: &str = include_str!("../examples/guide_tasks.rs");
+
+type Run = fn(&mut String);
+
+const PAGES: [(&str, &str, Run); 5] = [
+    (
+        "horizon-radius-of-a-spinning-black-hole",
+        "horizon_radius",
+        guide::horizon_radius,
+    ),
+    (
+        "isco-radius-and-efficiency-of-a-spinning-black-hole",
+        "isco",
+        guide::isco,
+    ),
+    (
+        "gravitational-radius-of-a-mass",
+        "gravitational_radius",
+        guide::gravitational_radius,
+    ),
+    (
+        "eddington-luminosity-of-a-black-hole",
+        "eddington",
+        guide::eddington,
+    ),
+    ("chirp-mass-of-a-binary", "chirp_mass", guide::chirp_mass),
+];
+
+fn guide_dir() -> Option<PathBuf> {
+    let dir = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("docs/guide");
+    if dir.is_dir() {
+        Some(dir)
+    } else {
+        eprintln!("docs/guide is not here: the guide test is skipped");
+        None
+    }
+}
+
+/// The lines of a region of the example, without the 4 spaces of indent.
+fn region(name: &str) -> String {
+    let begin = format!("    // begin: {name}\n");
+    let end = format!("    // end: {name}\n");
+    let rest = EXAMPLE.split_once(&begin).expect("begin marker").1;
+    let body = rest.split_once(&end).expect("end marker").0;
+    body.lines()
+        .map(|l| format!("{}\n", l.strip_prefix("    ").unwrap_or(l)))
+        .collect()
+}
+
+/// The first block with this fence in the page.
+fn block(page: &str, fence: &str) -> String {
+    let start = format!("```{fence}\n");
+    let rest = page.split_once(&start).expect("block is there").1;
+    rest.split_once("```").expect("block ends").0.to_owned()
+}
+
+#[test]
+fn rust_and_output_blocks_are_the_example() {
+    let Some(dir) = guide_dir() else { return };
+    for (slug, name, run) in PAGES {
+        let page = std::fs::read_to_string(dir.join(format!("{slug}.md"))).expect("page");
+        assert_eq!(block(&page, "rust"), region(name), "Rust block of {slug}");
+        let mut out = String::new();
+        run(&mut out);
+        assert_eq!(block(&page, "text"), out, "output block of {slug}");
+    }
+}
+
+#[test]
+fn pages_have_the_sections_and_a_python_call() {
+    let Some(dir) = guide_dir() else { return };
+    for (slug, name, _) in PAGES {
+        let page = std::fs::read_to_string(dir.join(format!("{slug}.md"))).expect("page");
+        assert!(page.lines().count() <= 70, "{slug} is too long");
+        for part in [
+            "## Rust",
+            "## Python",
+            "## Inputs",
+            "## Errors",
+            "## Pitfalls",
+            "## Related",
+        ] {
+            assert!(page.contains(part), "{slug} lacks {part}");
+        }
+        let python = block(&page, "python");
+        let call = region(name);
+        // The Python block calls the function that the Rust block calls.
+        let function = call
+            .split("::")
+            .nth(1)
+            .and_then(|s| s.split('(').next())
+            .expect("function name");
+        assert!(
+            python.contains(function),
+            "{slug}: Python block lacks {function}"
+        );
+    }
+}
+
+#[test]
+fn index_links_every_page() {
+    let Some(dir) = guide_dir() else { return };
+    let index = std::fs::read_to_string(dir.join("index.md")).expect("index");
+    assert!(index.contains("## Which function do I need?"));
+    for (slug, _, _) in PAGES {
+        assert!(
+            index.contains(&format!("]({slug}.md)")),
+            "{slug} not linked"
+        );
+        assert!(dir.join(format!("{slug}.md")).is_file());
+    }
+    assert!(index.contains("](numbers-with-an-uncertainty.md)"));
+}
