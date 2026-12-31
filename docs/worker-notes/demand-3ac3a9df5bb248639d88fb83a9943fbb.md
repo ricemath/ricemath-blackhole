@@ -37,3 +37,4 @@ Direct Swift gate confirmed sandbox-only warnings: user configuration/security/c
 Swift was rerun through an untracked tool wrapper that only adds its documented cache/config/security directory options; all warning and test checks are preserved.
 Swift now passes all 16 tests and its README example with no warnings. Starting the full gate with both sandbox runtime/cache adjustments; no committed checks changed.
 Final full-gate rerun is active with writable Ada runtime and Swift cache/config/security directories. Both former environment blockers have passed their direct checks.
+Final rerun continues with all completed checks green. No code changed after the catalog, wheel test, and gate integration passed focused validation.
