@@ -39,3 +39,4 @@ Swift now passes all 16 tests and its README example with no warnings. Starting 
 Final full-gate rerun is active with writable Ada runtime and Swift cache/config/security directories. Both former environment blockers have passed their direct checks.
 Final rerun continues with all completed checks green. No code changed after the catalog, wheel test, and gate integration passed focused validation.
 The final full gate passed Python and type checks again and moved into the binding replays. Assistant acceptance checks remain complete and unchanged.
+Final rerun has passed R, COBOL, Fortran and Perl again and is continuing through MATLAB and Excel bindings. No additional source changes or lint exceptions were introduced.
