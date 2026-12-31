@@ -131,6 +131,14 @@ fn names_are_those_of_this_repository() {
         assert!(cr.contains(n), "c-release.yml lacks {n}");
     }
     assert!(root().join("capi/include/ricemath_blackhole.h").is_file());
+    let maven = get("maven.yml");
+    for name in [
+        "ricemath-blackhole-capi",
+        "ricemath_blackhole_capi",
+        "com.ricemath.blackhole.ReplayTest",
+    ] {
+        assert!(maven.contains(name), "maven.yml lacks {name}");
+    }
     for (name, text) in &all {
         for other in ["roots", "beams", "knots"] {
             assert!(
