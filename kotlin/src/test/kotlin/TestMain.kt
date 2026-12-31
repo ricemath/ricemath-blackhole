@@ -84,7 +84,7 @@ private fun replay() {
     val byShort = plain.associateBy { it.name.substring(it.name.indexOf('_') + 1) }
     val seen = HashSet<String>()
     var count = 0
-    File(root, "tests/data").listFiles { f -> f.name.endsWith(".tsv") }!!.sortedBy { it.name }.forEach { file ->
+    File(root, "tests/data").listFiles { f -> f.name.endsWith(".tsv") && f.name != "plain_api.tsv" }!!.sortedBy { it.name }.forEach { file ->
         file.readLines().forEach { line ->
             val cells = line.split('\t')
             if (cells[0] == "function" || cells[0].startsWith("check_")) return@forEach
