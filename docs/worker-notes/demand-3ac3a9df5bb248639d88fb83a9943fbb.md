@@ -15,3 +15,4 @@ Workspace tests and documentation examples passed in the full gate; SIMD and cro
 The final installed-wheel resource check passed again after the test formatting change. All task work is written; only the full gate completion remains.
 Full gate passed workspace and SIMD tests plus both no_std builds. Waiting for ARM64 and binding checks before recording the final gate outcome.
 ARM64 scalar/SIMD replay and C boundary tests passed. Full gate has reached Python package tests; the standalone wheel checks have already passed.
+The full gate also passed all 35 Python tests and reported 100 percent Python type completeness. WebAssembly and the remaining language gates are running.
