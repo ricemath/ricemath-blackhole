@@ -48,6 +48,8 @@ internal static partial class Tests
                 }
             }
 
+            double[] singleton = call(inputs.Select(a => new[] { a[0] }).ToArray(), defaults);
+            Require(singleton.Length == 1 && singleton[0] == valid[0].Fn.PlainCall(valid[0].Mode, valid[0].X, defaults), shortName + ": singleton");
             Require(call(inputs.Select(_ => Array.Empty<double>()).ToArray(), defaults).Length == 0, shortName + ": empty batch");
             double[][] bad = inputs.Select(a => a.ToArray()).ToArray();
             bad[0][0] = double.NaN;
@@ -58,8 +60,12 @@ internal static partial class Tests
                 Assert<BlackholeException>(() => call(bad, defaults), shortName + ": unequal lengths");
             }
 
-            bad[0] = null!;
-            Assert<ArgumentNullException>(() => call(bad, defaults), shortName + ": null input");
+            for (int i = 0; i < inputs.Length; i++)
+            {
+                double[][] nullInput = inputs.Select(a => a.ToArray()).ToArray();
+                nullInput[i] = null!;
+                Assert<ArgumentNullException>(() => call(nullInput, defaults), shortName + ": null input");
+            }
         }
     }
 
@@ -102,6 +108,7 @@ internal static partial class Tests
         }
 
         Require(checkedCases > 0, "no exact fraction cases replayed");
+        Require(start.Fingerprint() != start.WithFraction("constants.speed_of_light", 1, 1).Fingerprint(), "changed settings must change fingerprint");
         Assert<BlackholeException>(() => start.WithFraction("unknown_key", 1, 1), "unknown fraction key");
         Require(start.Fingerprint() == before, "failed fraction changed original");
     }

@@ -146,6 +146,19 @@ internal static partial class Tests
             File.Copy(Path.Combine(source, "README.md"), Path.Combine(copy, "README.md"));
             string header = Path.Combine(root, "capi", "include", "ricemath_blackhole.h");
             Require(Missing(copy, header).Count == 0, "the copy must be complete first");
+            foreach (string method in new[] { "BatchHorizonRadiusRg", "BatchIscoRadiusRg", "BatchPhotonOrbitRadiusRg",
+                "BatchIscoEfficiency", "BatchOrbitalFrequencyHz", "BatchGwFrequencyHz", "BatchStrainAmplitudeFaceOn",
+                "WithFraction", "Fingerprint", "Validate" })
+            {
+                string relative = method.StartsWith("Batch", StringComparison.Ordinal) ? "generated/Functions.g.cs" : "src/Settings.cs";
+                string target = Path.Combine(copy, relative);
+                string original = File.ReadAllText(target);
+                File.WriteAllText(target, original.Replace(method + "(", method + "Gone(", StringComparison.Ordinal));
+                var gaps = Missing(copy, header);
+                Require(gaps.Count == 1 && gaps[0] == method, "coverage did not detect removed " + method);
+                File.WriteAllText(target, original);
+            }
+
             string file = Path.Combine(copy, "generated", "Functions.g.cs");
             File.WriteAllText(file, File.ReadAllText(file).Replace("KerrIscoRadiusRgU(", "KerrIscoRadiusRgGone(", StringComparison.Ordinal));
             var missing = Missing(copy, header);
