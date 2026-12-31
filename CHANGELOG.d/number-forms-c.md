@@ -1,0 +1,1 @@
+- Add generated C float, signed integer and ratio forms, with index coverage and unchanged outputs on error.
