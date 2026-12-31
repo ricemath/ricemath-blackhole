@@ -326,7 +326,7 @@ def number_forms():
              "unsafe { $call }", "}}; }"]
     for row in rows:
         mod, name = row["module"], row["function"]
-        if mod not in ("kerr", "accretion", "winds", "subgrid", "tde", "binary", "gw", "remnant", "orbit") or (row["f32"] == "-" and row["ratio"] == "-"):
+        if mod not in ("kerr", "accretion", "winds", "subgrid", "tde", "binary", "gw", "remnant", "orbit") or row["f32"] == row["ratio"] == "-":
             continue
         f = functions[mod, name]
         if any(p.kind != "real" and p.type not in ("&Settings", "&QuasinormalMode") for p in f.params):
