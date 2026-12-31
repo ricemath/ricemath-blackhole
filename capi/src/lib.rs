@@ -1736,4 +1736,4 @@ mod number_forms;
 mod number_forms_generated;
 pub use number_forms::RmRatio;
 pub use number_forms_generated::*;
-use number_forms::{ratio_input, ratio_output};
+use number_forms::ratio_input;
