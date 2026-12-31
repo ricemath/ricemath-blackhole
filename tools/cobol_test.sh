@@ -33,7 +33,7 @@ for prog in cobol/tests/*.cob cobol/examples/*.cob; do
     fi
 done
 export RMB_REPO_ROOT="$ROOT"
-RMB_DATA_FILES="$(for f in tests/data/*.tsv; do basename "$f" .tsv; done | tr '\n' ' ')"
+RMB_DATA_FILES="$(for f in tests/data/*.tsv; do basename "$f" .tsv; done | grep -vx plain_api | tr '\n' ' ')"
 export RMB_DATA_FILES
 unset RICEMATH_CONFIG
 for prog in cobol/tests/*.cob; do

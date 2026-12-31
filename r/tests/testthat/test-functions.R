@@ -5,6 +5,7 @@ reference_rows <- function() {
   out <- list()
   for (path in Sys.glob(file.path(repo_root(), "tests", "data", "*.tsv"))) {
     stem <- sub("\\.tsv$", "", basename(path))
+    if (stem == "plain_api") next  # the pins of tests/plain_api.rs
     for (cells in read_tsv_lines(path)) {
       if (cells[[1L]] == "function") next
       id <- cells[[1L]]

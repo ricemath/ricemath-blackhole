@@ -37,6 +37,9 @@ $replayed = [];
 $files = glob(root() . '/tests/data/*.tsv') ?: [];
 sort($files);
 foreach ($files as $file) {
+    if (basename($file) === 'plain_api.tsv') {
+        continue; // the pins of tests/plain_api.rs
+    }
     foreach (file($file, FILE_IGNORE_NEW_LINES) ?: [] as $line) {
         $cells = explode("\t", $line);
         if ($cells[0] === 'function' || str_starts_with($cells[0], 'check_')) {

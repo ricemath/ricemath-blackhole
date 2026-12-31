@@ -26,6 +26,9 @@ public final class ReplayTest {
         }
         try (var files = Files.list(Check.root().resolve("tests/data"))) {
             for (Path file : files.sorted().toList()) {
+                if (file.getFileName().toString().equals("plain_api.tsv")) {
+                    continue; // the pins of tests/plain_api.rs
+                }
                 for (String line : Files.readAllLines(file)) {
                     String[] cells = line.split("\t", -1);
                     if (cells[0].equals("function") || cells[0].startsWith("check_")) {

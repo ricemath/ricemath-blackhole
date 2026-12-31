@@ -67,7 +67,7 @@
 - Module `remnant`: final spin (aligned and tilted), final mass fraction, recoil speed and quasinormal mode frequency and quality factor; four setting kinds and 10 named sets.
 - Module `orbit`: Kepler equation, true anomaly, sky offsets, radial velocity, Schwarzschild precession, redshift, Roemer and Shapiro delays; no new setting.
 
-## Unreleased
+## 0.1.0
 - A review (variable `SKYBUILD_REVIEW_BASE`) runs only the gate steps of the languages that the change touches (`tools/gate_scope.py`); the merge gate runs every step.
 - Ada crate `ricemath_blackhole` pins AUnit `^26.0.0` in `ada/alire.toml` (AUnit 27.0.0 crashes in its text reporter after the tests pass).
 - COBOL package in `cobol/` (GnuCOBOL, direct `CALL` of the C library): copybooks, the dispatcher `RMBDISP` for each function and form (plain, with settings, uncertain, propagate), the settings reader `RMBENV`, replay, invalid-input and settings tests, a coverage test of the C header, the user page `cobol/README.md`; `tools/gen_cobol.py`, `tools/cobol_test.sh`.
