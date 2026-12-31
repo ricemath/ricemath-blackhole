@@ -20,6 +20,7 @@ pub(crate) fn output() -> String {
     )
 }
 
+#[cfg(not(test))]
 fn main() {
     print!("{}", output());
 }

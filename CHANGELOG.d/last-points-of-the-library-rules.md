@@ -1,0 +1,1 @@
+- Pages of Perl and Excel (docs/perl.md, docs/excel.md) now have the user-page mark, the language line and the footer; docs/pages/examples.md has three examples that the tests run.
