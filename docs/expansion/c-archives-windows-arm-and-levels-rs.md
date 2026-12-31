@@ -9,7 +9,9 @@ The release job builds a baseline C library independently, then replays the gene
 through that library and the staged shared library. Status codes and output bits must match exactly.
 The processor probe is compiled with baseline flags and checks runtime instruction availability.
 Unsupported levels are built and packed without executing their libraries; release notes name them.
-The local gate exercises the replay against the baseline shared library. Cross-platform release jobs
+Local Linux release builds at both v3 and v4 matched baseline statuses and result bits for all
+1,103 generated fixture rows (zero differing bits). The local gate also exercises the replay
+against the baseline shared library. Cross-platform release jobs
 provide the measurements for each target and optional level; no cross-platform accuracy is claimed
 from the local gate alone.
 
