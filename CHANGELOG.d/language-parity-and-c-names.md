@@ -1,0 +1,1 @@
+- New check `tools/check_language_functions.py` compares each language folder and the compiled C library with the C header. The list of open functions is `tools/language_gaps.txt`; the user page is `docs/language-coverage.md`.
