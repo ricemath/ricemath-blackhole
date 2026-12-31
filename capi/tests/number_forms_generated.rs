@@ -21,11 +21,13 @@ fn accretion_eddington_luminosity_erg_s_f32_example() {
     let mut out = 0.0_f32;
     let before = out;
     let status = c_call!(rm_blackhole_accretion_eddington_luminosity_erg_s_f32(
-        1.0_f32,
+        f32::from_bits(0x3f80_0000),
         &raw mut out,
         null_mut()
     ));
-    if let Ok(value) = ricemath_blackhole::accretion::eddington_luminosity_erg_s_f32(1.0_f32) {
+    if let Ok(value) =
+        ricemath_blackhole::accretion::eddington_luminosity_erg_s_f32(f32::from_bits(0x3f80_0000))
+    {
         assert_eq!(status, 0);
         assert_eq!(out, value);
     } else {
@@ -34,7 +36,7 @@ fn accretion_eddington_luminosity_erg_s_f32_example() {
     }
     assert_eq!(
         c_call!(rm_blackhole_accretion_eddington_luminosity_erg_s_f32(
-            1.0_f32,
+            f32::from_bits(0x3f80_0000),
             null_mut(),
             null_mut()
         )),
@@ -119,13 +121,13 @@ fn accretion_eddington_accretion_rate_msun_yr_f32_example() {
     let mut out = 0.0_f32;
     let before = out;
     let status = c_call!(rm_blackhole_accretion_eddington_accretion_rate_msun_yr_f32(
-        100_000_000.0_f32,
+        f32::from_bits(0x4cbe_bc20),
         &raw mut out,
         null_mut()
     ));
-    if let Ok(value) =
-        ricemath_blackhole::accretion::eddington_accretion_rate_msun_yr_f32(100_000_000.0_f32)
-    {
+    if let Ok(value) = ricemath_blackhole::accretion::eddington_accretion_rate_msun_yr_f32(
+        f32::from_bits(0x4cbe_bc20),
+    ) {
         assert_eq!(status, 0);
         assert_eq!(out, value);
     } else {
@@ -134,7 +136,7 @@ fn accretion_eddington_accretion_rate_msun_yr_f32_example() {
     }
     assert_eq!(
         c_call!(rm_blackhole_accretion_eddington_accretion_rate_msun_yr_f32(
-            100_000_000.0_f32,
+            f32::from_bits(0x4cbe_bc20),
             null_mut(),
             null_mut()
         )),
@@ -232,16 +234,19 @@ fn accretion_thin_disc_flux_f32_example() {
     let mut out = 0.0_f32;
     let before = out;
     let status = c_call!(rm_blackhole_accretion_thin_disc_flux_f32(
-        10.0_f32,
-        1.0e-8_f32,
-        6.0_f32,
-        6.0_f32,
+        f32::from_bits(0x4120_0000),
+        f32::from_bits(0x322b_cc77),
+        f32::from_bits(0x40c0_0000),
+        f32::from_bits(0x40c0_0000),
         &raw mut out,
         null_mut()
     ));
-    if let Ok(value) =
-        ricemath_blackhole::accretion::thin_disc_flux_f32(10.0_f32, 1.0e-8_f32, 6.0_f32, 6.0_f32)
-    {
+    if let Ok(value) = ricemath_blackhole::accretion::thin_disc_flux_f32(
+        f32::from_bits(0x4120_0000),
+        f32::from_bits(0x322b_cc77),
+        f32::from_bits(0x40c0_0000),
+        f32::from_bits(0x40c0_0000),
+    ) {
         assert_eq!(status, 0);
         assert_eq!(out, value);
     } else {
@@ -250,10 +255,10 @@ fn accretion_thin_disc_flux_f32_example() {
     }
     assert_eq!(
         c_call!(rm_blackhole_accretion_thin_disc_flux_f32(
-            10.0_f32,
-            1.0e-8_f32,
-            6.0_f32,
-            6.0_f32,
+            f32::from_bits(0x4120_0000),
+            f32::from_bits(0x322b_cc77),
+            f32::from_bits(0x40c0_0000),
+            f32::from_bits(0x40c0_0000),
             null_mut(),
             null_mut()
         )),
@@ -361,15 +366,18 @@ fn accretion_thin_disc_temperature_f32_example() {
     let mut out = 0.0_f32;
     let before = out;
     let status = c_call!(rm_blackhole_accretion_thin_disc_temperature_f32(
-        10.0_f32,
-        1.0e-8_f32,
-        6.0_f32,
-        6.0_f32,
+        f32::from_bits(0x4120_0000),
+        f32::from_bits(0x322b_cc77),
+        f32::from_bits(0x40c0_0000),
+        f32::from_bits(0x40c0_0000),
         &raw mut out,
         null_mut()
     ));
     if let Ok(value) = ricemath_blackhole::accretion::thin_disc_temperature_f32(
-        10.0_f32, 1.0e-8_f32, 6.0_f32, 6.0_f32,
+        f32::from_bits(0x4120_0000),
+        f32::from_bits(0x322b_cc77),
+        f32::from_bits(0x40c0_0000),
+        f32::from_bits(0x40c0_0000),
     ) {
         assert_eq!(status, 0);
         assert_eq!(out, value);
@@ -379,10 +387,10 @@ fn accretion_thin_disc_temperature_f32_example() {
     }
     assert_eq!(
         c_call!(rm_blackhole_accretion_thin_disc_temperature_f32(
-            10.0_f32,
-            1.0e-8_f32,
-            6.0_f32,
-            6.0_f32,
+            f32::from_bits(0x4120_0000),
+            f32::from_bits(0x322b_cc77),
+            f32::from_bits(0x40c0_0000),
+            f32::from_bits(0x40c0_0000),
             null_mut(),
             null_mut()
         )),
@@ -490,15 +498,18 @@ fn accretion_disc_viscous_time_yr_f32_example() {
     let mut out = 0.0_f32;
     let before = out;
     let status = c_call!(rm_blackhole_accretion_disc_viscous_time_yr_f32(
-        10.0_f32,
-        100.0_f32,
-        1.0_f32,
-        1.0_f32,
+        f32::from_bits(0x4120_0000),
+        f32::from_bits(0x42c8_0000),
+        f32::from_bits(0x3f80_0000),
+        f32::from_bits(0x3f80_0000),
         &raw mut out,
         null_mut()
     ));
     if let Ok(value) = ricemath_blackhole::accretion::disc_viscous_time_yr_f32(
-        10.0_f32, 100.0_f32, 1.0_f32, 1.0_f32,
+        f32::from_bits(0x4120_0000),
+        f32::from_bits(0x42c8_0000),
+        f32::from_bits(0x3f80_0000),
+        f32::from_bits(0x3f80_0000),
     ) {
         assert_eq!(status, 0);
         assert_eq!(out, value);
@@ -508,10 +519,10 @@ fn accretion_disc_viscous_time_yr_f32_example() {
     }
     assert_eq!(
         c_call!(rm_blackhole_accretion_disc_viscous_time_yr_f32(
-            10.0_f32,
-            100.0_f32,
-            1.0_f32,
-            1.0_f32,
+            f32::from_bits(0x4120_0000),
+            f32::from_bits(0x42c8_0000),
+            f32::from_bits(0x3f80_0000),
+            f32::from_bits(0x3f80_0000),
             null_mut(),
             null_mut()
         )),
@@ -613,15 +624,17 @@ fn accretion_toomre_q_gas_f32_example() {
     let mut out = 0.0_f32;
     let before = out;
     let status = c_call!(rm_blackhole_accretion_toomre_q_gas_f32(
-        10_000.0_f32,
-        1.0e-10_f32,
-        1_000.0_f32,
+        f32::from_bits(0x461c_4000),
+        f32::from_bits(0x2edb_e6ff),
+        f32::from_bits(0x447a_0000),
         &raw mut out,
         null_mut()
     ));
-    if let Ok(value) =
-        ricemath_blackhole::accretion::toomre_q_gas_f32(10_000.0_f32, 1.0e-10_f32, 1_000.0_f32)
-    {
+    if let Ok(value) = ricemath_blackhole::accretion::toomre_q_gas_f32(
+        f32::from_bits(0x461c_4000),
+        f32::from_bits(0x2edb_e6ff),
+        f32::from_bits(0x447a_0000),
+    ) {
         assert_eq!(status, 0);
         assert_eq!(out, value);
     } else {
@@ -630,9 +643,9 @@ fn accretion_toomre_q_gas_f32_example() {
     }
     assert_eq!(
         c_call!(rm_blackhole_accretion_toomre_q_gas_f32(
-            10_000.0_f32,
-            1.0e-10_f32,
-            1_000.0_f32,
+            f32::from_bits(0x461c_4000),
+            f32::from_bits(0x2edb_e6ff),
+            f32::from_bits(0x447a_0000),
             null_mut(),
             null_mut()
         )),
@@ -741,14 +754,15 @@ fn accretion_bondi_radius_f32_example() {
     let mut out = 0.0_f32;
     let before = out;
     let status = c_call!(rm_blackhole_accretion_bondi_radius_f32(
-        1_000_000.0_f32,
-        100_000.0_f32,
+        f32::from_bits(0x4974_2400),
+        f32::from_bits(0x47c3_5000),
         &raw mut out,
         null_mut()
     ));
-    if let Ok(value) =
-        ricemath_blackhole::accretion::bondi_radius_f32(1_000_000.0_f32, 100_000.0_f32)
-    {
+    if let Ok(value) = ricemath_blackhole::accretion::bondi_radius_f32(
+        f32::from_bits(0x4974_2400),
+        f32::from_bits(0x47c3_5000),
+    ) {
         assert_eq!(status, 0);
         assert_eq!(out, value);
     } else {
@@ -757,8 +771,8 @@ fn accretion_bondi_radius_f32_example() {
     }
     assert_eq!(
         c_call!(rm_blackhole_accretion_bondi_radius_f32(
-            1_000_000.0_f32,
-            100_000.0_f32,
+            f32::from_bits(0x4974_2400),
+            f32::from_bits(0x47c3_5000),
             null_mut(),
             null_mut()
         )),
@@ -861,11 +875,13 @@ fn accretion_bondi_eigenvalue_f32_example() {
     let mut out = 0.0_f32;
     let before = out;
     let status = c_call!(rm_blackhole_accretion_bondi_eigenvalue_f32(
-        1.5_f32,
+        f32::from_bits(0x3fc0_0000),
         &raw mut out,
         null_mut()
     ));
-    if let Ok(value) = ricemath_blackhole::accretion::bondi_eigenvalue_f32(1.5_f32) {
+    if let Ok(value) =
+        ricemath_blackhole::accretion::bondi_eigenvalue_f32(f32::from_bits(0x3fc0_0000))
+    {
         assert_eq!(status, 0);
         assert_eq!(out, value);
     } else {
@@ -874,7 +890,7 @@ fn accretion_bondi_eigenvalue_f32_example() {
     }
     assert_eq!(
         c_call!(rm_blackhole_accretion_bondi_eigenvalue_f32(
-            1.5_f32,
+            f32::from_bits(0x3fc0_0000),
             null_mut(),
             null_mut()
         )),
@@ -957,18 +973,18 @@ fn accretion_bondi_accretion_rate_msun_yr_f32_example() {
     let mut out = 0.0_f32;
     let before = out;
     let status = c_call!(rm_blackhole_accretion_bondi_accretion_rate_msun_yr_f32(
-        1_000_000.0_f32,
-        1.0e-18_f32,
-        100_000.0_f32,
-        1.0_f32,
+        f32::from_bits(0x4974_2400),
+        f32::from_bits(0x2193_92ef),
+        f32::from_bits(0x47c3_5000),
+        f32::from_bits(0x3f80_0000),
         &raw mut out,
         null_mut()
     ));
     if let Ok(value) = ricemath_blackhole::accretion::bondi_accretion_rate_msun_yr_f32(
-        1_000_000.0_f32,
-        1.0e-18_f32,
-        100_000.0_f32,
-        1.0_f32,
+        f32::from_bits(0x4974_2400),
+        f32::from_bits(0x2193_92ef),
+        f32::from_bits(0x47c3_5000),
+        f32::from_bits(0x3f80_0000),
     ) {
         assert_eq!(status, 0);
         assert_eq!(out, value);
@@ -978,10 +994,10 @@ fn accretion_bondi_accretion_rate_msun_yr_f32_example() {
     }
     assert_eq!(
         c_call!(rm_blackhole_accretion_bondi_accretion_rate_msun_yr_f32(
-            1_000_000.0_f32,
-            1.0e-18_f32,
-            100_000.0_f32,
-            1.0_f32,
+            f32::from_bits(0x4974_2400),
+            f32::from_bits(0x2193_92ef),
+            f32::from_bits(0x47c3_5000),
+            f32::from_bits(0x3f80_0000),
             null_mut(),
             null_mut()
         )),
@@ -1105,19 +1121,19 @@ fn accretion_bondi_hoyle_lyttleton_rate_msun_yr_f32_example() {
     let before = out;
     let status = c_call!(
         rm_blackhole_accretion_bondi_hoyle_lyttleton_rate_msun_yr_f32(
-            1_000_000.0_f32,
-            1.0e-18_f32,
-            100_000.0_f32,
-            0.0_f32,
+            f32::from_bits(0x4974_2400),
+            f32::from_bits(0x2193_92ef),
+            f32::from_bits(0x47c3_5000),
+            f32::from_bits(0x0),
             &raw mut out,
             null_mut()
         )
     );
     if let Ok(value) = ricemath_blackhole::accretion::bondi_hoyle_lyttleton_rate_msun_yr_f32(
-        1_000_000.0_f32,
-        1.0e-18_f32,
-        100_000.0_f32,
-        0.0_f32,
+        f32::from_bits(0x4974_2400),
+        f32::from_bits(0x2193_92ef),
+        f32::from_bits(0x47c3_5000),
+        f32::from_bits(0x0),
     ) {
         assert_eq!(status, 0);
         assert_eq!(out, value);
@@ -1128,10 +1144,10 @@ fn accretion_bondi_hoyle_lyttleton_rate_msun_yr_f32_example() {
     assert_eq!(
         c_call!(
             rm_blackhole_accretion_bondi_hoyle_lyttleton_rate_msun_yr_f32(
-                1_000_000.0_f32,
-                1.0e-18_f32,
-                100_000.0_f32,
-                0.0_f32,
+                f32::from_bits(0x4974_2400),
+                f32::from_bits(0x2193_92ef),
+                f32::from_bits(0x47c3_5000),
+                f32::from_bits(0x0),
                 null_mut(),
                 null_mut()
             )
@@ -1263,14 +1279,15 @@ fn binary_chirp_mass_msun_f32_example() {
     let mut out = 0.0_f32;
     let before = out;
     let status = c_call!(rm_blackhole_binary_chirp_mass_msun_f32(
-        100_000_000.0_f32,
-        100_000_000.0_f32,
+        f32::from_bits(0x4cbe_bc20),
+        f32::from_bits(0x4cbe_bc20),
         &raw mut out,
         null_mut()
     ));
-    if let Ok(value) =
-        ricemath_blackhole::binary::chirp_mass_msun_f32(100_000_000.0_f32, 100_000_000.0_f32)
-    {
+    if let Ok(value) = ricemath_blackhole::binary::chirp_mass_msun_f32(
+        f32::from_bits(0x4cbe_bc20),
+        f32::from_bits(0x4cbe_bc20),
+    ) {
         assert_eq!(status, 0);
         assert_eq!(out, value);
     } else {
@@ -1279,8 +1296,8 @@ fn binary_chirp_mass_msun_f32_example() {
     }
     assert_eq!(
         c_call!(rm_blackhole_binary_chirp_mass_msun_f32(
-            100_000_000.0_f32,
-            100_000_000.0_f32,
+            f32::from_bits(0x4cbe_bc20),
+            f32::from_bits(0x4cbe_bc20),
             null_mut(),
             null_mut()
         )),
@@ -1384,11 +1401,12 @@ fn binary_eccentricity_enhancement_f32_example() {
     let mut out = 0.0_f32;
     let before = out;
     let status = c_call!(rm_blackhole_binary_eccentricity_enhancement_f32(
-        0.0_f32,
+        f32::from_bits(0x0),
         &raw mut out,
         null_mut()
     ));
-    if let Ok(value) = ricemath_blackhole::binary::eccentricity_enhancement_f32(0.0_f32) {
+    if let Ok(value) = ricemath_blackhole::binary::eccentricity_enhancement_f32(f32::from_bits(0x0))
+    {
         assert_eq!(status, 0);
         assert_eq!(out, value);
     } else {
@@ -1397,7 +1415,7 @@ fn binary_eccentricity_enhancement_f32_example() {
     }
     assert_eq!(
         c_call!(rm_blackhole_binary_eccentricity_enhancement_f32(
-            0.0_f32,
+            f32::from_bits(0x0),
             null_mut(),
             null_mut()
         )),
@@ -1480,18 +1498,18 @@ fn binary_merger_time_yr_f32_example() {
     let mut out = 0.0_f32;
     let before = out;
     let status = c_call!(rm_blackhole_binary_merger_time_yr_f32(
-        100_000_000.0_f32,
-        100_000_000.0_f32,
-        0.01_f32,
-        0.0_f32,
+        f32::from_bits(0x4cbe_bc20),
+        f32::from_bits(0x4cbe_bc20),
+        f32::from_bits(0x3c23_d70a),
+        f32::from_bits(0x0),
         &raw mut out,
         null_mut()
     ));
     if let Ok(value) = ricemath_blackhole::binary::merger_time_yr_f32(
-        100_000_000.0_f32,
-        100_000_000.0_f32,
-        0.01_f32,
-        0.0_f32,
+        f32::from_bits(0x4cbe_bc20),
+        f32::from_bits(0x4cbe_bc20),
+        f32::from_bits(0x3c23_d70a),
+        f32::from_bits(0x0),
     ) {
         assert_eq!(status, 0);
         assert_eq!(out, value);
@@ -1501,10 +1519,10 @@ fn binary_merger_time_yr_f32_example() {
     }
     assert_eq!(
         c_call!(rm_blackhole_binary_merger_time_yr_f32(
-            100_000_000.0_f32,
-            100_000_000.0_f32,
-            0.01_f32,
-            0.0_f32,
+            f32::from_bits(0x4cbe_bc20),
+            f32::from_bits(0x4cbe_bc20),
+            f32::from_bits(0x3c23_d70a),
+            f32::from_bits(0x0),
             null_mut(),
             null_mut()
         )),
@@ -1622,19 +1640,19 @@ fn binary_merger_time_yr_with_f32_example() {
     let before = out;
     let status = c_call!(rm_blackhole_binary_merger_time_yr_with_f32(
         settings,
-        100_000_000.0_f32,
-        100_000_000.0_f32,
-        0.01_f32,
-        0.0_f32,
+        f32::from_bits(0x4cbe_bc20),
+        f32::from_bits(0x4cbe_bc20),
+        f32::from_bits(0x3c23_d70a),
+        f32::from_bits(0x0),
         &raw mut out,
         null_mut()
     ));
     if let Ok(value) = ricemath_blackhole::binary::merger_time_yr_with_f32(
         &Settings::DEFAULT,
-        100_000_000.0_f32,
-        100_000_000.0_f32,
-        0.01_f32,
-        0.0_f32,
+        f32::from_bits(0x4cbe_bc20),
+        f32::from_bits(0x4cbe_bc20),
+        f32::from_bits(0x3c23_d70a),
+        f32::from_bits(0x0),
     ) {
         assert_eq!(status, 0);
         assert_eq!(out, value);
@@ -1645,10 +1663,10 @@ fn binary_merger_time_yr_with_f32_example() {
     assert_eq!(
         c_call!(rm_blackhole_binary_merger_time_yr_with_f32(
             settings,
-            100_000_000.0_f32,
-            100_000_000.0_f32,
-            0.01_f32,
-            0.0_f32,
+            f32::from_bits(0x4cbe_bc20),
+            f32::from_bits(0x4cbe_bc20),
+            f32::from_bits(0x3c23_d70a),
+            f32::from_bits(0x0),
             null_mut(),
             null_mut()
         )),
@@ -1771,18 +1789,18 @@ fn binary_stellar_hardening_time_yr_f32_example() {
     let mut out = 0.0_f32;
     let before = out;
     let status = c_call!(rm_blackhole_binary_stellar_hardening_time_yr_f32(
-        1.0_f32,
-        100_000.0_f32,
-        200.0_f32,
-        16.0_f32,
+        f32::from_bits(0x3f80_0000),
+        f32::from_bits(0x47c3_5000),
+        f32::from_bits(0x4348_0000),
+        f32::from_bits(0x4180_0000),
         &raw mut out,
         null_mut()
     ));
     if let Ok(value) = ricemath_blackhole::binary::stellar_hardening_time_yr_f32(
-        1.0_f32,
-        100_000.0_f32,
-        200.0_f32,
-        16.0_f32,
+        f32::from_bits(0x3f80_0000),
+        f32::from_bits(0x47c3_5000),
+        f32::from_bits(0x4348_0000),
+        f32::from_bits(0x4180_0000),
     ) {
         assert_eq!(status, 0);
         assert_eq!(out, value);
@@ -1792,10 +1810,10 @@ fn binary_stellar_hardening_time_yr_f32_example() {
     }
     assert_eq!(
         c_call!(rm_blackhole_binary_stellar_hardening_time_yr_f32(
-            1.0_f32,
-            100_000.0_f32,
-            200.0_f32,
-            16.0_f32,
+            f32::from_bits(0x3f80_0000),
+            f32::from_bits(0x47c3_5000),
+            f32::from_bits(0x4348_0000),
+            f32::from_bits(0x4180_0000),
             null_mut(),
             null_mut()
         )),
@@ -1906,12 +1924,15 @@ fn gw_gw_frequency_hz_f32_example() {
     let mut out = 0.0_f32;
     let before = out;
     let status = c_call!(rm_blackhole_gw_gw_frequency_hz_f32(
-        1.0_f32,
-        0.0_f32,
+        f32::from_bits(0x3f80_0000),
+        f32::from_bits(0x0),
         &raw mut out,
         null_mut()
     ));
-    if let Ok(value) = ricemath_blackhole::gw::gw_frequency_hz_f32(1.0_f32, 0.0_f32) {
+    if let Ok(value) = ricemath_blackhole::gw::gw_frequency_hz_f32(
+        f32::from_bits(0x3f80_0000),
+        f32::from_bits(0x0),
+    ) {
         assert_eq!(status, 0);
         assert_eq!(out, value);
     } else {
@@ -1920,8 +1941,8 @@ fn gw_gw_frequency_hz_f32_example() {
     }
     assert_eq!(
         c_call!(rm_blackhole_gw_gw_frequency_hz_f32(
-            1.0_f32,
-            0.0_f32,
+            f32::from_bits(0x3f80_0000),
+            f32::from_bits(0x0),
             null_mut(),
             null_mut()
         )),
@@ -2009,16 +2030,16 @@ fn gw_strain_amplitude_face_on_f32_example() {
     let mut out = 0.0_f32;
     let before = out;
     let status = c_call!(rm_blackhole_gw_strain_amplitude_face_on_f32(
-        1_000_000_000.0_f32,
-        1.0e-8_f32,
-        100.0_f32,
+        f32::from_bits(0x4e6e_6b28),
+        f32::from_bits(0x322b_cc77),
+        f32::from_bits(0x42c8_0000),
         &raw mut out,
         null_mut()
     ));
     if let Ok(value) = ricemath_blackhole::gw::strain_amplitude_face_on_f32(
-        1_000_000_000.0_f32,
-        1.0e-8_f32,
-        100.0_f32,
+        f32::from_bits(0x4e6e_6b28),
+        f32::from_bits(0x322b_cc77),
+        f32::from_bits(0x42c8_0000),
     ) {
         assert_eq!(status, 0);
         assert_eq!(out, value);
@@ -2028,9 +2049,9 @@ fn gw_strain_amplitude_face_on_f32_example() {
     }
     assert_eq!(
         c_call!(rm_blackhole_gw_strain_amplitude_face_on_f32(
-            1_000_000_000.0_f32,
-            1.0e-8_f32,
-            100.0_f32,
+            f32::from_bits(0x4e6e_6b28),
+            f32::from_bits(0x322b_cc77),
+            f32::from_bits(0x42c8_0000),
             null_mut(),
             null_mut()
         )),
@@ -2139,18 +2160,18 @@ fn gw_background_characteristic_strain_f32_example() {
     let mut out = 0.0_f32;
     let before = out;
     let status = c_call!(rm_blackhole_gw_background_characteristic_strain_f32(
-        1.0e-8_f32,
-        1.0e-15_f32,
-        3.0e-8_f32,
-        -0.5_f32,
+        f32::from_bits(0x322b_cc77),
+        f32::from_bits(0x2690_1d7d),
+        f32::from_bits(0x3300_d959),
+        f32::from_bits(0xbf00_0000),
         &raw mut out,
         null_mut()
     ));
     if let Ok(value) = ricemath_blackhole::gw::background_characteristic_strain_f32(
-        1.0e-8_f32,
-        1.0e-15_f32,
-        3.0e-8_f32,
-        -0.5_f32,
+        f32::from_bits(0x322b_cc77),
+        f32::from_bits(0x2690_1d7d),
+        f32::from_bits(0x3300_d959),
+        f32::from_bits(0xbf00_0000),
     ) {
         assert_eq!(status, 0);
         assert_eq!(out, value);
@@ -2160,10 +2181,10 @@ fn gw_background_characteristic_strain_f32_example() {
     }
     assert_eq!(
         c_call!(rm_blackhole_gw_background_characteristic_strain_f32(
-            1.0e-8_f32,
-            1.0e-15_f32,
-            3.0e-8_f32,
-            -0.5_f32,
+            f32::from_bits(0x322b_cc77),
+            f32::from_bits(0x2690_1d7d),
+            f32::from_bits(0x3300_d959),
+            f32::from_bits(0xbf00_0000),
             null_mut(),
             null_mut()
         )),
@@ -2283,11 +2304,11 @@ fn gw_hellings_downs_f32_example() {
     let mut out = 0.0_f32;
     let before = out;
     let status = c_call!(rm_blackhole_gw_hellings_downs_f32(
-        0.0_f32,
+        f32::from_bits(0x0),
         &raw mut out,
         null_mut()
     ));
-    if let Ok(value) = ricemath_blackhole::gw::hellings_downs_f32(0.0_f32) {
+    if let Ok(value) = ricemath_blackhole::gw::hellings_downs_f32(f32::from_bits(0x0)) {
         assert_eq!(status, 0);
         assert_eq!(out, value);
     } else {
@@ -2296,7 +2317,7 @@ fn gw_hellings_downs_f32_example() {
     }
     assert_eq!(
         c_call!(rm_blackhole_gw_hellings_downs_f32(
-            0.0_f32,
+            f32::from_bits(0x0),
             null_mut(),
             null_mut()
         )),
@@ -2379,11 +2400,13 @@ fn kerr_gravitational_radius_f32_example() {
     let mut out = 0.0_f32;
     let before = out;
     let status = c_call!(rm_blackhole_kerr_gravitational_radius_f32(
-        1.0_f32,
+        f32::from_bits(0x3f80_0000),
         &raw mut out,
         null_mut()
     ));
-    if let Ok(value) = ricemath_blackhole::kerr::gravitational_radius_f32(1.0_f32) {
+    if let Ok(value) =
+        ricemath_blackhole::kerr::gravitational_radius_f32(f32::from_bits(0x3f80_0000))
+    {
         assert_eq!(status, 0);
         assert_eq!(out, value);
     } else {
@@ -2392,7 +2415,7 @@ fn kerr_gravitational_radius_f32_example() {
     }
     assert_eq!(
         c_call!(rm_blackhole_kerr_gravitational_radius_f32(
-            1.0_f32,
+            f32::from_bits(0x3f80_0000),
             null_mut(),
             null_mut()
         )),
@@ -2476,13 +2499,14 @@ fn kerr_gravitational_radius_with_f32_example() {
     let before = out;
     let status = c_call!(rm_blackhole_kerr_gravitational_radius_with_f32(
         settings,
-        1.0_f32,
+        f32::from_bits(0x3f80_0000),
         &raw mut out,
         null_mut()
     ));
-    if let Ok(value) =
-        ricemath_blackhole::kerr::gravitational_radius_with_f32(&Settings::DEFAULT, 1.0_f32)
-    {
+    if let Ok(value) = ricemath_blackhole::kerr::gravitational_radius_with_f32(
+        &Settings::DEFAULT,
+        f32::from_bits(0x3f80_0000),
+    ) {
         assert_eq!(status, 0);
         assert_eq!(out, value);
     } else {
@@ -2492,7 +2516,7 @@ fn kerr_gravitational_radius_with_f32_example() {
     assert_eq!(
         c_call!(rm_blackhole_kerr_gravitational_radius_with_f32(
             settings,
-            1.0_f32,
+            f32::from_bits(0x3f80_0000),
             null_mut(),
             null_mut()
         )),
@@ -2584,11 +2608,11 @@ fn kerr_horizon_radius_rg_f32_example() {
     let mut out = 0.0_f32;
     let before = out;
     let status = c_call!(rm_blackhole_kerr_horizon_radius_rg_f32(
-        0.0_f32,
+        f32::from_bits(0x0),
         &raw mut out,
         null_mut()
     ));
-    if let Ok(value) = ricemath_blackhole::kerr::horizon_radius_rg_f32(0.0_f32) {
+    if let Ok(value) = ricemath_blackhole::kerr::horizon_radius_rg_f32(f32::from_bits(0x0)) {
         assert_eq!(status, 0);
         assert_eq!(out, value);
     } else {
@@ -2597,7 +2621,7 @@ fn kerr_horizon_radius_rg_f32_example() {
     }
     assert_eq!(
         c_call!(rm_blackhole_kerr_horizon_radius_rg_f32(
-            0.0_f32,
+            f32::from_bits(0x0),
             null_mut(),
             null_mut()
         )),
@@ -2680,11 +2704,11 @@ fn kerr_isco_radius_rg_f32_example() {
     let mut out = 0.0_f32;
     let before = out;
     let status = c_call!(rm_blackhole_kerr_isco_radius_rg_f32(
-        0.0_f32,
+        f32::from_bits(0x0),
         &raw mut out,
         null_mut()
     ));
-    if let Ok(value) = ricemath_blackhole::kerr::isco_radius_rg_f32(0.0_f32) {
+    if let Ok(value) = ricemath_blackhole::kerr::isco_radius_rg_f32(f32::from_bits(0x0)) {
         assert_eq!(status, 0);
         assert_eq!(out, value);
     } else {
@@ -2693,7 +2717,7 @@ fn kerr_isco_radius_rg_f32_example() {
     }
     assert_eq!(
         c_call!(rm_blackhole_kerr_isco_radius_rg_f32(
-            0.0_f32,
+            f32::from_bits(0x0),
             null_mut(),
             null_mut()
         )),
@@ -2776,11 +2800,11 @@ fn kerr_photon_orbit_radius_rg_f32_example() {
     let mut out = 0.0_f32;
     let before = out;
     let status = c_call!(rm_blackhole_kerr_photon_orbit_radius_rg_f32(
-        0.0_f32,
+        f32::from_bits(0x0),
         &raw mut out,
         null_mut()
     ));
-    if let Ok(value) = ricemath_blackhole::kerr::photon_orbit_radius_rg_f32(0.0_f32) {
+    if let Ok(value) = ricemath_blackhole::kerr::photon_orbit_radius_rg_f32(f32::from_bits(0x0)) {
         assert_eq!(status, 0);
         assert_eq!(out, value);
     } else {
@@ -2789,7 +2813,7 @@ fn kerr_photon_orbit_radius_rg_f32_example() {
     }
     assert_eq!(
         c_call!(rm_blackhole_kerr_photon_orbit_radius_rg_f32(
-            0.0_f32,
+            f32::from_bits(0x0),
             null_mut(),
             null_mut()
         )),
@@ -2872,12 +2896,15 @@ fn kerr_orbit_specific_energy_f32_example() {
     let mut out = 0.0_f32;
     let before = out;
     let status = c_call!(rm_blackhole_kerr_orbit_specific_energy_f32(
-        0.0_f32,
-        4.0_f32,
+        f32::from_bits(0x0),
+        f32::from_bits(0x4080_0000),
         &raw mut out,
         null_mut()
     ));
-    if let Ok(value) = ricemath_blackhole::kerr::orbit_specific_energy_f32(0.0_f32, 4.0_f32) {
+    if let Ok(value) = ricemath_blackhole::kerr::orbit_specific_energy_f32(
+        f32::from_bits(0x0),
+        f32::from_bits(0x4080_0000),
+    ) {
         assert_eq!(status, 0);
         assert_eq!(out, value);
     } else {
@@ -2886,8 +2913,8 @@ fn kerr_orbit_specific_energy_f32_example() {
     }
     assert_eq!(
         c_call!(rm_blackhole_kerr_orbit_specific_energy_f32(
-            0.0_f32,
-            4.0_f32,
+            f32::from_bits(0x0),
+            f32::from_bits(0x4080_0000),
             null_mut(),
             null_mut()
         )),
@@ -2976,11 +3003,11 @@ fn kerr_isco_efficiency_f32_example() {
     let mut out = 0.0_f32;
     let before = out;
     let status = c_call!(rm_blackhole_kerr_isco_efficiency_f32(
-        0.0_f32,
+        f32::from_bits(0x0),
         &raw mut out,
         null_mut()
     ));
-    if let Ok(value) = ricemath_blackhole::kerr::isco_efficiency_f32(0.0_f32) {
+    if let Ok(value) = ricemath_blackhole::kerr::isco_efficiency_f32(f32::from_bits(0x0)) {
         assert_eq!(status, 0);
         assert_eq!(out, value);
     } else {
@@ -2989,7 +3016,7 @@ fn kerr_isco_efficiency_f32_example() {
     }
     assert_eq!(
         c_call!(rm_blackhole_kerr_isco_efficiency_f32(
-            0.0_f32,
+            f32::from_bits(0x0),
             null_mut(),
             null_mut()
         )),
@@ -3072,15 +3099,17 @@ fn kerr_orbital_frequency_hz_f32_example() {
     let mut out = 0.0_f32;
     let before = out;
     let status = c_call!(rm_blackhole_kerr_orbital_frequency_hz_f32(
-        10.0_f32,
-        0.0_f32,
-        6.0_f32,
+        f32::from_bits(0x4120_0000),
+        f32::from_bits(0x0),
+        f32::from_bits(0x40c0_0000),
         &raw mut out,
         null_mut()
     ));
-    if let Ok(value) =
-        ricemath_blackhole::kerr::orbital_frequency_hz_f32(10.0_f32, 0.0_f32, 6.0_f32)
-    {
+    if let Ok(value) = ricemath_blackhole::kerr::orbital_frequency_hz_f32(
+        f32::from_bits(0x4120_0000),
+        f32::from_bits(0x0),
+        f32::from_bits(0x40c0_0000),
+    ) {
         assert_eq!(status, 0);
         assert_eq!(out, value);
     } else {
@@ -3089,9 +3118,9 @@ fn kerr_orbital_frequency_hz_f32_example() {
     }
     assert_eq!(
         c_call!(rm_blackhole_kerr_orbital_frequency_hz_f32(
-            10.0_f32,
-            0.0_f32,
-            6.0_f32,
+            f32::from_bits(0x4120_0000),
+            f32::from_bits(0x0),
+            f32::from_bits(0x40c0_0000),
             null_mut(),
             null_mut()
         )),
@@ -3187,17 +3216,17 @@ fn kerr_orbital_frequency_hz_with_f32_example() {
     let before = out;
     let status = c_call!(rm_blackhole_kerr_orbital_frequency_hz_with_f32(
         settings,
-        10.0_f32,
-        0.0_f32,
-        6.0_f32,
+        f32::from_bits(0x4120_0000),
+        f32::from_bits(0x0),
+        f32::from_bits(0x40c0_0000),
         &raw mut out,
         null_mut()
     ));
     if let Ok(value) = ricemath_blackhole::kerr::orbital_frequency_hz_with_f32(
         &Settings::DEFAULT,
-        10.0_f32,
-        0.0_f32,
-        6.0_f32,
+        f32::from_bits(0x4120_0000),
+        f32::from_bits(0x0),
+        f32::from_bits(0x40c0_0000),
     ) {
         assert_eq!(status, 0);
         assert_eq!(out, value);
@@ -3208,9 +3237,9 @@ fn kerr_orbital_frequency_hz_with_f32_example() {
     assert_eq!(
         c_call!(rm_blackhole_kerr_orbital_frequency_hz_with_f32(
             settings,
-            10.0_f32,
-            0.0_f32,
-            6.0_f32,
+            f32::from_bits(0x4120_0000),
+            f32::from_bits(0x0),
+            f32::from_bits(0x40c0_0000),
             null_mut(),
             null_mut()
         )),
@@ -3315,15 +3344,17 @@ fn kerr_radial_epicyclic_frequency_hz_f32_example() {
     let mut out = 0.0_f32;
     let before = out;
     let status = c_call!(rm_blackhole_kerr_radial_epicyclic_frequency_hz_f32(
-        10.0_f32,
-        0.0_f32,
-        12.0_f32,
+        f32::from_bits(0x4120_0000),
+        f32::from_bits(0x0),
+        f32::from_bits(0x4140_0000),
         &raw mut out,
         null_mut()
     ));
-    if let Ok(value) =
-        ricemath_blackhole::kerr::radial_epicyclic_frequency_hz_f32(10.0_f32, 0.0_f32, 12.0_f32)
-    {
+    if let Ok(value) = ricemath_blackhole::kerr::radial_epicyclic_frequency_hz_f32(
+        f32::from_bits(0x4120_0000),
+        f32::from_bits(0x0),
+        f32::from_bits(0x4140_0000),
+    ) {
         assert_eq!(status, 0);
         assert_eq!(out, value);
     } else {
@@ -3332,9 +3363,9 @@ fn kerr_radial_epicyclic_frequency_hz_f32_example() {
     }
     assert_eq!(
         c_call!(rm_blackhole_kerr_radial_epicyclic_frequency_hz_f32(
-            10.0_f32,
-            0.0_f32,
-            12.0_f32,
+            f32::from_bits(0x4120_0000),
+            f32::from_bits(0x0),
+            f32::from_bits(0x4140_0000),
             null_mut(),
             null_mut()
         )),
@@ -3432,17 +3463,17 @@ fn kerr_radial_epicyclic_frequency_hz_with_f32_example() {
     let before = out;
     let status = c_call!(rm_blackhole_kerr_radial_epicyclic_frequency_hz_with_f32(
         settings,
-        10.0_f32,
-        0.0_f32,
-        12.0_f32,
+        f32::from_bits(0x4120_0000),
+        f32::from_bits(0x0),
+        f32::from_bits(0x4140_0000),
         &raw mut out,
         null_mut()
     ));
     if let Ok(value) = ricemath_blackhole::kerr::radial_epicyclic_frequency_hz_with_f32(
         &Settings::DEFAULT,
-        10.0_f32,
-        0.0_f32,
-        12.0_f32,
+        f32::from_bits(0x4120_0000),
+        f32::from_bits(0x0),
+        f32::from_bits(0x4140_0000),
     ) {
         assert_eq!(status, 0);
         assert_eq!(out, value);
@@ -3453,9 +3484,9 @@ fn kerr_radial_epicyclic_frequency_hz_with_f32_example() {
     assert_eq!(
         c_call!(rm_blackhole_kerr_radial_epicyclic_frequency_hz_with_f32(
             settings,
-            10.0_f32,
-            0.0_f32,
-            12.0_f32,
+            f32::from_bits(0x4120_0000),
+            f32::from_bits(0x0),
+            f32::from_bits(0x4140_0000),
             null_mut(),
             null_mut()
         )),
@@ -3560,15 +3591,17 @@ fn kerr_vertical_epicyclic_frequency_hz_f32_example() {
     let mut out = 0.0_f32;
     let before = out;
     let status = c_call!(rm_blackhole_kerr_vertical_epicyclic_frequency_hz_f32(
-        10.0_f32,
-        0.0_f32,
-        6.0_f32,
+        f32::from_bits(0x4120_0000),
+        f32::from_bits(0x0),
+        f32::from_bits(0x40c0_0000),
         &raw mut out,
         null_mut()
     ));
-    if let Ok(value) =
-        ricemath_blackhole::kerr::vertical_epicyclic_frequency_hz_f32(10.0_f32, 0.0_f32, 6.0_f32)
-    {
+    if let Ok(value) = ricemath_blackhole::kerr::vertical_epicyclic_frequency_hz_f32(
+        f32::from_bits(0x4120_0000),
+        f32::from_bits(0x0),
+        f32::from_bits(0x40c0_0000),
+    ) {
         assert_eq!(status, 0);
         assert_eq!(out, value);
     } else {
@@ -3577,9 +3610,9 @@ fn kerr_vertical_epicyclic_frequency_hz_f32_example() {
     }
     assert_eq!(
         c_call!(rm_blackhole_kerr_vertical_epicyclic_frequency_hz_f32(
-            10.0_f32,
-            0.0_f32,
-            6.0_f32,
+            f32::from_bits(0x4120_0000),
+            f32::from_bits(0x0),
+            f32::from_bits(0x40c0_0000),
             null_mut(),
             null_mut()
         )),
@@ -3677,17 +3710,17 @@ fn kerr_vertical_epicyclic_frequency_hz_with_f32_example() {
     let before = out;
     let status = c_call!(rm_blackhole_kerr_vertical_epicyclic_frequency_hz_with_f32(
         settings,
-        10.0_f32,
-        0.0_f32,
-        6.0_f32,
+        f32::from_bits(0x4120_0000),
+        f32::from_bits(0x0),
+        f32::from_bits(0x40c0_0000),
         &raw mut out,
         null_mut()
     ));
     if let Ok(value) = ricemath_blackhole::kerr::vertical_epicyclic_frequency_hz_with_f32(
         &Settings::DEFAULT,
-        10.0_f32,
-        0.0_f32,
-        6.0_f32,
+        f32::from_bits(0x4120_0000),
+        f32::from_bits(0x0),
+        f32::from_bits(0x40c0_0000),
     ) {
         assert_eq!(status, 0);
         assert_eq!(out, value);
@@ -3698,9 +3731,9 @@ fn kerr_vertical_epicyclic_frequency_hz_with_f32_example() {
     assert_eq!(
         c_call!(rm_blackhole_kerr_vertical_epicyclic_frequency_hz_with_f32(
             settings,
-            10.0_f32,
-            0.0_f32,
-            6.0_f32,
+            f32::from_bits(0x4120_0000),
+            f32::from_bits(0x0),
+            f32::from_bits(0x40c0_0000),
             null_mut(),
             null_mut()
         )),
@@ -3809,11 +3842,13 @@ fn kerr_spin_from_isco_efficiency_f32_example() {
     let mut out = 0.0_f32;
     let before = out;
     let status = c_call!(rm_blackhole_kerr_spin_from_isco_efficiency_f32(
-        0.1_f32,
+        f32::from_bits(0x3dcc_cccd),
         &raw mut out,
         null_mut()
     ));
-    if let Ok(value) = ricemath_blackhole::kerr::spin_from_isco_efficiency_f32(0.1_f32) {
+    if let Ok(value) =
+        ricemath_blackhole::kerr::spin_from_isco_efficiency_f32(f32::from_bits(0x3dcc_cccd))
+    {
         assert_eq!(status, 0);
         assert_eq!(out, value);
     } else {
@@ -3822,7 +3857,7 @@ fn kerr_spin_from_isco_efficiency_f32_example() {
     }
     assert_eq!(
         c_call!(rm_blackhole_kerr_spin_from_isco_efficiency_f32(
-            0.1_f32,
+            f32::from_bits(0x3dcc_cccd),
             null_mut(),
             null_mut()
         )),
@@ -3905,12 +3940,15 @@ fn orbit_orbital_period_yr_f32_example() {
     let mut out = 0.0_f32;
     let before = out;
     let status = c_call!(rm_blackhole_orbit_orbital_period_yr_f32(
-        1.0_f32,
-        1.0_f32,
+        f32::from_bits(0x3f80_0000),
+        f32::from_bits(0x3f80_0000),
         &raw mut out,
         null_mut()
     ));
-    if let Ok(value) = ricemath_blackhole::orbit::orbital_period_yr_f32(1.0_f32, 1.0_f32) {
+    if let Ok(value) = ricemath_blackhole::orbit::orbital_period_yr_f32(
+        f32::from_bits(0x3f80_0000),
+        f32::from_bits(0x3f80_0000),
+    ) {
         assert_eq!(status, 0);
         assert_eq!(out, value);
     } else {
@@ -3919,8 +3957,8 @@ fn orbit_orbital_period_yr_f32_example() {
     }
     assert_eq!(
         c_call!(rm_blackhole_orbit_orbital_period_yr_f32(
-            1.0_f32,
-            1.0_f32,
+            f32::from_bits(0x3f80_0000),
+            f32::from_bits(0x3f80_0000),
             null_mut(),
             null_mut()
         )),
@@ -4009,12 +4047,15 @@ fn orbit_eccentric_anomaly_rad_f32_example() {
     let mut out = 0.0_f32;
     let before = out;
     let status = c_call!(rm_blackhole_orbit_eccentric_anomaly_rad_f32(
-        1.0_f32,
-        0.0_f32,
+        f32::from_bits(0x3f80_0000),
+        f32::from_bits(0x0),
         &raw mut out,
         null_mut()
     ));
-    if let Ok(value) = ricemath_blackhole::orbit::eccentric_anomaly_rad_f32(1.0_f32, 0.0_f32) {
+    if let Ok(value) = ricemath_blackhole::orbit::eccentric_anomaly_rad_f32(
+        f32::from_bits(0x3f80_0000),
+        f32::from_bits(0x0),
+    ) {
         assert_eq!(status, 0);
         assert_eq!(out, value);
     } else {
@@ -4023,8 +4064,8 @@ fn orbit_eccentric_anomaly_rad_f32_example() {
     }
     assert_eq!(
         c_call!(rm_blackhole_orbit_eccentric_anomaly_rad_f32(
-            1.0_f32,
-            0.0_f32,
+            f32::from_bits(0x3f80_0000),
+            f32::from_bits(0x0),
             null_mut(),
             null_mut()
         )),
@@ -4113,12 +4154,15 @@ fn orbit_true_anomaly_rad_f32_example() {
     let mut out = 0.0_f32;
     let before = out;
     let status = c_call!(rm_blackhole_orbit_true_anomaly_rad_f32(
-        0.7_f32,
-        0.0_f32,
+        f32::from_bits(0x3f33_3333),
+        f32::from_bits(0x0),
         &raw mut out,
         null_mut()
     ));
-    if let Ok(value) = ricemath_blackhole::orbit::true_anomaly_rad_f32(0.7_f32, 0.0_f32) {
+    if let Ok(value) = ricemath_blackhole::orbit::true_anomaly_rad_f32(
+        f32::from_bits(0x3f33_3333),
+        f32::from_bits(0x0),
+    ) {
         assert_eq!(status, 0);
         assert_eq!(out, value);
     } else {
@@ -4127,8 +4171,8 @@ fn orbit_true_anomaly_rad_f32_example() {
     }
     assert_eq!(
         c_call!(rm_blackhole_orbit_true_anomaly_rad_f32(
-            0.7_f32,
-            0.0_f32,
+            f32::from_bits(0x3f33_3333),
+            f32::from_bits(0x0),
             null_mut(),
             null_mut()
         )),
@@ -4217,17 +4261,22 @@ fn orbit_sky_offset_north_arcsec_f32_example() {
     let mut out = 0.0_f32;
     let before = out;
     let status = c_call!(rm_blackhole_orbit_sky_offset_north_arcsec_f32(
-        0.1_f32,
-        0.0_f32,
-        0.0_f32,
-        0.0_f32,
-        0.0_f32,
-        0.0_f32,
+        f32::from_bits(0x3dcc_cccd),
+        f32::from_bits(0x0),
+        f32::from_bits(0x0),
+        f32::from_bits(0x0),
+        f32::from_bits(0x0),
+        f32::from_bits(0x0),
         &raw mut out,
         null_mut()
     ));
     if let Ok(value) = ricemath_blackhole::orbit::sky_offset_north_arcsec_f32(
-        0.1_f32, 0.0_f32, 0.0_f32, 0.0_f32, 0.0_f32, 0.0_f32,
+        f32::from_bits(0x3dcc_cccd),
+        f32::from_bits(0x0),
+        f32::from_bits(0x0),
+        f32::from_bits(0x0),
+        f32::from_bits(0x0),
+        f32::from_bits(0x0),
     ) {
         assert_eq!(status, 0);
         assert_eq!(out, value);
@@ -4237,12 +4286,12 @@ fn orbit_sky_offset_north_arcsec_f32_example() {
     }
     assert_eq!(
         c_call!(rm_blackhole_orbit_sky_offset_north_arcsec_f32(
-            0.1_f32,
-            0.0_f32,
-            0.0_f32,
-            0.0_f32,
-            0.0_f32,
-            0.0_f32,
+            f32::from_bits(0x3dcc_cccd),
+            f32::from_bits(0x0),
+            f32::from_bits(0x0),
+            f32::from_bits(0x0),
+            f32::from_bits(0x0),
+            f32::from_bits(0x0),
             null_mut(),
             null_mut()
         )),
@@ -4354,17 +4403,22 @@ fn orbit_sky_offset_east_arcsec_f32_example() {
     let mut out = 0.0_f32;
     let before = out;
     let status = c_call!(rm_blackhole_orbit_sky_offset_east_arcsec_f32(
-        0.1_f32,
-        0.0_f32,
-        0.0_f32,
-        0.0_f32,
-        0.0_f32,
-        0.0_f32,
+        f32::from_bits(0x3dcc_cccd),
+        f32::from_bits(0x0),
+        f32::from_bits(0x0),
+        f32::from_bits(0x0),
+        f32::from_bits(0x0),
+        f32::from_bits(0x0),
         &raw mut out,
         null_mut()
     ));
     if let Ok(value) = ricemath_blackhole::orbit::sky_offset_east_arcsec_f32(
-        0.1_f32, 0.0_f32, 0.0_f32, 0.0_f32, 0.0_f32, 0.0_f32,
+        f32::from_bits(0x3dcc_cccd),
+        f32::from_bits(0x0),
+        f32::from_bits(0x0),
+        f32::from_bits(0x0),
+        f32::from_bits(0x0),
+        f32::from_bits(0x0),
     ) {
         assert_eq!(status, 0);
         assert_eq!(out, value);
@@ -4374,12 +4428,12 @@ fn orbit_sky_offset_east_arcsec_f32_example() {
     }
     assert_eq!(
         c_call!(rm_blackhole_orbit_sky_offset_east_arcsec_f32(
-            0.1_f32,
-            0.0_f32,
-            0.0_f32,
-            0.0_f32,
-            0.0_f32,
-            0.0_f32,
+            f32::from_bits(0x3dcc_cccd),
+            f32::from_bits(0x0),
+            f32::from_bits(0x0),
+            f32::from_bits(0x0),
+            f32::from_bits(0x0),
+            f32::from_bits(0x0),
             null_mut(),
             null_mut()
         )),
@@ -4491,17 +4545,22 @@ fn orbit_radial_velocity_km_s_f32_example() {
     let mut out = 0.0_f32;
     let before = out;
     let status = c_call!(rm_blackhole_orbit_radial_velocity_km_s_f32(
-        1.0_f32,
-        1.0_f32,
-        0.0_f32,
-        1.0_f32,
-        0.0_f32,
-        0.0_f32,
+        f32::from_bits(0x3f80_0000),
+        f32::from_bits(0x3f80_0000),
+        f32::from_bits(0x0),
+        f32::from_bits(0x3f80_0000),
+        f32::from_bits(0x0),
+        f32::from_bits(0x0),
         &raw mut out,
         null_mut()
     ));
     if let Ok(value) = ricemath_blackhole::orbit::radial_velocity_km_s_f32(
-        1.0_f32, 1.0_f32, 0.0_f32, 1.0_f32, 0.0_f32, 0.0_f32,
+        f32::from_bits(0x3f80_0000),
+        f32::from_bits(0x3f80_0000),
+        f32::from_bits(0x0),
+        f32::from_bits(0x3f80_0000),
+        f32::from_bits(0x0),
+        f32::from_bits(0x0),
     ) {
         assert_eq!(status, 0);
         assert_eq!(out, value);
@@ -4511,12 +4570,12 @@ fn orbit_radial_velocity_km_s_f32_example() {
     }
     assert_eq!(
         c_call!(rm_blackhole_orbit_radial_velocity_km_s_f32(
-            1.0_f32,
-            1.0_f32,
-            0.0_f32,
-            1.0_f32,
-            0.0_f32,
-            0.0_f32,
+            f32::from_bits(0x3f80_0000),
+            f32::from_bits(0x3f80_0000),
+            f32::from_bits(0x0),
+            f32::from_bits(0x3f80_0000),
+            f32::from_bits(0x0),
+            f32::from_bits(0x0),
             null_mut(),
             null_mut()
         )),
@@ -4628,16 +4687,16 @@ fn orbit_schwarzschild_precession_rad_f32_example() {
     let mut out = 0.0_f32;
     let before = out;
     let status = c_call!(rm_blackhole_orbit_schwarzschild_precession_rad_f32(
-        4_000_000.0_f32,
-        1_000.0_f32,
-        0.0_f32,
+        f32::from_bits(0x4a74_2400),
+        f32::from_bits(0x447a_0000),
+        f32::from_bits(0x0),
         &raw mut out,
         null_mut()
     ));
     if let Ok(value) = ricemath_blackhole::orbit::schwarzschild_precession_rad_f32(
-        4_000_000.0_f32,
-        1_000.0_f32,
-        0.0_f32,
+        f32::from_bits(0x4a74_2400),
+        f32::from_bits(0x447a_0000),
+        f32::from_bits(0x0),
     ) {
         assert_eq!(status, 0);
         assert_eq!(out, value);
@@ -4647,9 +4706,9 @@ fn orbit_schwarzschild_precession_rad_f32_example() {
     }
     assert_eq!(
         c_call!(rm_blackhole_orbit_schwarzschild_precession_rad_f32(
-            4_000_000.0_f32,
-            1_000.0_f32,
-            0.0_f32,
+            f32::from_bits(0x4a74_2400),
+            f32::from_bits(0x447a_0000),
+            f32::from_bits(0x0),
             null_mut(),
             null_mut()
         )),
@@ -4754,18 +4813,18 @@ fn orbit_relativistic_redshift_f32_example() {
     let mut out = 0.0_f32;
     let before = out;
     let status = c_call!(rm_blackhole_orbit_relativistic_redshift_f32(
-        4_000_000.0_f32,
-        1_000.0_f32,
-        0.5_f32,
-        0.0_f32,
+        f32::from_bits(0x4a74_2400),
+        f32::from_bits(0x447a_0000),
+        f32::from_bits(0x3f00_0000),
+        f32::from_bits(0x0),
         &raw mut out,
         null_mut()
     ));
     if let Ok(value) = ricemath_blackhole::orbit::relativistic_redshift_f32(
-        4_000_000.0_f32,
-        1_000.0_f32,
-        0.5_f32,
-        0.0_f32,
+        f32::from_bits(0x4a74_2400),
+        f32::from_bits(0x447a_0000),
+        f32::from_bits(0x3f00_0000),
+        f32::from_bits(0x0),
     ) {
         assert_eq!(status, 0);
         assert_eq!(out, value);
@@ -4775,10 +4834,10 @@ fn orbit_relativistic_redshift_f32_example() {
     }
     assert_eq!(
         c_call!(rm_blackhole_orbit_relativistic_redshift_f32(
-            4_000_000.0_f32,
-            1_000.0_f32,
-            0.5_f32,
-            0.0_f32,
+            f32::from_bits(0x4a74_2400),
+            f32::from_bits(0x447a_0000),
+            f32::from_bits(0x3f00_0000),
+            f32::from_bits(0x0),
             null_mut(),
             null_mut()
         )),
@@ -4889,17 +4948,21 @@ fn orbit_roemer_delay_s_f32_example() {
     let mut out = 0.0_f32;
     let before = out;
     let status = c_call!(rm_blackhole_orbit_roemer_delay_s_f32(
-        1.0_f32,
-        0.0_f32,
-        1.0_f32,
-        1.0_f32,
-        0.0_f32,
+        f32::from_bits(0x3f80_0000),
+        f32::from_bits(0x0),
+        f32::from_bits(0x3f80_0000),
+        f32::from_bits(0x3f80_0000),
+        f32::from_bits(0x0),
         &raw mut out,
         null_mut()
     ));
-    if let Ok(value) =
-        ricemath_blackhole::orbit::roemer_delay_s_f32(1.0_f32, 0.0_f32, 1.0_f32, 1.0_f32, 0.0_f32)
-    {
+    if let Ok(value) = ricemath_blackhole::orbit::roemer_delay_s_f32(
+        f32::from_bits(0x3f80_0000),
+        f32::from_bits(0x0),
+        f32::from_bits(0x3f80_0000),
+        f32::from_bits(0x3f80_0000),
+        f32::from_bits(0x0),
+    ) {
         assert_eq!(status, 0);
         assert_eq!(out, value);
     } else {
@@ -4908,11 +4971,11 @@ fn orbit_roemer_delay_s_f32_example() {
     }
     assert_eq!(
         c_call!(rm_blackhole_orbit_roemer_delay_s_f32(
-            1.0_f32,
-            0.0_f32,
-            1.0_f32,
-            1.0_f32,
-            0.0_f32,
+            f32::from_bits(0x3f80_0000),
+            f32::from_bits(0x0),
+            f32::from_bits(0x3f80_0000),
+            f32::from_bits(0x3f80_0000),
+            f32::from_bits(0x0),
             null_mut(),
             null_mut()
         )),
@@ -5019,20 +5082,20 @@ fn orbit_shapiro_delay_s_f32_example() {
     let mut out = 0.0_f32;
     let before = out;
     let status = c_call!(rm_blackhole_orbit_shapiro_delay_s_f32(
-        4_000_000.0_f32,
-        0.0_f32,
-        0.0_f32,
-        0.0_f32,
-        1.0_f32,
+        f32::from_bits(0x4a74_2400),
+        f32::from_bits(0x0),
+        f32::from_bits(0x0),
+        f32::from_bits(0x0),
+        f32::from_bits(0x3f80_0000),
         &raw mut out,
         null_mut()
     ));
     if let Ok(value) = ricemath_blackhole::orbit::shapiro_delay_s_f32(
-        4_000_000.0_f32,
-        0.0_f32,
-        0.0_f32,
-        0.0_f32,
-        1.0_f32,
+        f32::from_bits(0x4a74_2400),
+        f32::from_bits(0x0),
+        f32::from_bits(0x0),
+        f32::from_bits(0x0),
+        f32::from_bits(0x3f80_0000),
     ) {
         assert_eq!(status, 0);
         assert_eq!(out, value);
@@ -5042,11 +5105,11 @@ fn orbit_shapiro_delay_s_f32_example() {
     }
     assert_eq!(
         c_call!(rm_blackhole_orbit_shapiro_delay_s_f32(
-            4_000_000.0_f32,
-            0.0_f32,
-            0.0_f32,
-            0.0_f32,
-            1.0_f32,
+            f32::from_bits(0x4a74_2400),
+            f32::from_bits(0x0),
+            f32::from_bits(0x0),
+            f32::from_bits(0x0),
+            f32::from_bits(0x3f80_0000),
             null_mut(),
             null_mut()
         )),
@@ -5159,15 +5222,17 @@ fn remnant_final_spin_aligned_f32_example() {
     let mut out = 0.0_f32;
     let before = out;
     let status = c_call!(rm_blackhole_remnant_final_spin_aligned_f32(
-        1.0_f32,
-        0.0_f32,
-        0.0_f32,
+        f32::from_bits(0x3f80_0000),
+        f32::from_bits(0x0),
+        f32::from_bits(0x0),
         &raw mut out,
         null_mut()
     ));
-    if let Ok(value) =
-        ricemath_blackhole::remnant::final_spin_aligned_f32(1.0_f32, 0.0_f32, 0.0_f32)
-    {
+    if let Ok(value) = ricemath_blackhole::remnant::final_spin_aligned_f32(
+        f32::from_bits(0x3f80_0000),
+        f32::from_bits(0x0),
+        f32::from_bits(0x0),
+    ) {
         assert_eq!(status, 0);
         assert_eq!(out, value);
     } else {
@@ -5176,9 +5241,9 @@ fn remnant_final_spin_aligned_f32_example() {
     }
     assert_eq!(
         c_call!(rm_blackhole_remnant_final_spin_aligned_f32(
-            1.0_f32,
-            0.0_f32,
-            0.0_f32,
+            f32::from_bits(0x3f80_0000),
+            f32::from_bits(0x0),
+            f32::from_bits(0x0),
             null_mut(),
             null_mut()
         )),
@@ -5274,17 +5339,17 @@ fn remnant_final_spin_aligned_with_f32_example() {
     let before = out;
     let status = c_call!(rm_blackhole_remnant_final_spin_aligned_with_f32(
         settings,
-        1.0_f32,
-        0.0_f32,
-        0.0_f32,
+        f32::from_bits(0x3f80_0000),
+        f32::from_bits(0x0),
+        f32::from_bits(0x0),
         &raw mut out,
         null_mut()
     ));
     if let Ok(value) = ricemath_blackhole::remnant::final_spin_aligned_with_f32(
         &Settings::DEFAULT,
-        1.0_f32,
-        0.0_f32,
-        0.0_f32,
+        f32::from_bits(0x3f80_0000),
+        f32::from_bits(0x0),
+        f32::from_bits(0x0),
     ) {
         assert_eq!(status, 0);
         assert_eq!(out, value);
@@ -5295,9 +5360,9 @@ fn remnant_final_spin_aligned_with_f32_example() {
     assert_eq!(
         c_call!(rm_blackhole_remnant_final_spin_aligned_with_f32(
             settings,
-            1.0_f32,
-            0.0_f32,
-            0.0_f32,
+            f32::from_bits(0x3f80_0000),
+            f32::from_bits(0x0),
+            f32::from_bits(0x0),
             null_mut(),
             null_mut()
         )),
@@ -5402,17 +5467,22 @@ fn remnant_final_spin_f32_example() {
     let mut out = 0.0_f32;
     let before = out;
     let status = c_call!(rm_blackhole_remnant_final_spin_f32(
-        1.0_f32,
-        0.0_f32,
-        0.0_f32,
-        0.0_f32,
-        0.0_f32,
-        0.0_f32,
+        f32::from_bits(0x3f80_0000),
+        f32::from_bits(0x0),
+        f32::from_bits(0x0),
+        f32::from_bits(0x0),
+        f32::from_bits(0x0),
+        f32::from_bits(0x0),
         &raw mut out,
         null_mut()
     ));
     if let Ok(value) = ricemath_blackhole::remnant::final_spin_f32(
-        1.0_f32, 0.0_f32, 0.0_f32, 0.0_f32, 0.0_f32, 0.0_f32,
+        f32::from_bits(0x3f80_0000),
+        f32::from_bits(0x0),
+        f32::from_bits(0x0),
+        f32::from_bits(0x0),
+        f32::from_bits(0x0),
+        f32::from_bits(0x0),
     ) {
         assert_eq!(status, 0);
         assert_eq!(out, value);
@@ -5422,12 +5492,12 @@ fn remnant_final_spin_f32_example() {
     }
     assert_eq!(
         c_call!(rm_blackhole_remnant_final_spin_f32(
-            1.0_f32,
-            0.0_f32,
-            0.0_f32,
-            0.0_f32,
-            0.0_f32,
-            0.0_f32,
+            f32::from_bits(0x3f80_0000),
+            f32::from_bits(0x0),
+            f32::from_bits(0x0),
+            f32::from_bits(0x0),
+            f32::from_bits(0x0),
+            f32::from_bits(0x0),
             null_mut(),
             null_mut()
         )),
@@ -5540,23 +5610,23 @@ fn remnant_final_spin_with_f32_example() {
     let before = out;
     let status = c_call!(rm_blackhole_remnant_final_spin_with_f32(
         settings,
-        1.0_f32,
-        0.0_f32,
-        0.0_f32,
-        0.0_f32,
-        0.0_f32,
-        0.0_f32,
+        f32::from_bits(0x3f80_0000),
+        f32::from_bits(0x0),
+        f32::from_bits(0x0),
+        f32::from_bits(0x0),
+        f32::from_bits(0x0),
+        f32::from_bits(0x0),
         &raw mut out,
         null_mut()
     ));
     if let Ok(value) = ricemath_blackhole::remnant::final_spin_with_f32(
         &Settings::DEFAULT,
-        1.0_f32,
-        0.0_f32,
-        0.0_f32,
-        0.0_f32,
-        0.0_f32,
-        0.0_f32,
+        f32::from_bits(0x3f80_0000),
+        f32::from_bits(0x0),
+        f32::from_bits(0x0),
+        f32::from_bits(0x0),
+        f32::from_bits(0x0),
+        f32::from_bits(0x0),
     ) {
         assert_eq!(status, 0);
         assert_eq!(out, value);
@@ -5567,12 +5637,12 @@ fn remnant_final_spin_with_f32_example() {
     assert_eq!(
         c_call!(rm_blackhole_remnant_final_spin_with_f32(
             settings,
-            1.0_f32,
-            0.0_f32,
-            0.0_f32,
-            0.0_f32,
-            0.0_f32,
-            0.0_f32,
+            f32::from_bits(0x3f80_0000),
+            f32::from_bits(0x0),
+            f32::from_bits(0x0),
+            f32::from_bits(0x0),
+            f32::from_bits(0x0),
+            f32::from_bits(0x0),
             null_mut(),
             null_mut()
         )),
@@ -5695,15 +5765,17 @@ fn remnant_final_mass_fraction_f32_example() {
     let mut out = 0.0_f32;
     let before = out;
     let status = c_call!(rm_blackhole_remnant_final_mass_fraction_f32(
-        1.0_f32,
-        0.0_f32,
-        0.0_f32,
+        f32::from_bits(0x3f80_0000),
+        f32::from_bits(0x0),
+        f32::from_bits(0x0),
         &raw mut out,
         null_mut()
     ));
-    if let Ok(value) =
-        ricemath_blackhole::remnant::final_mass_fraction_f32(1.0_f32, 0.0_f32, 0.0_f32)
-    {
+    if let Ok(value) = ricemath_blackhole::remnant::final_mass_fraction_f32(
+        f32::from_bits(0x3f80_0000),
+        f32::from_bits(0x0),
+        f32::from_bits(0x0),
+    ) {
         assert_eq!(status, 0);
         assert_eq!(out, value);
     } else {
@@ -5712,9 +5784,9 @@ fn remnant_final_mass_fraction_f32_example() {
     }
     assert_eq!(
         c_call!(rm_blackhole_remnant_final_mass_fraction_f32(
-            1.0_f32,
-            0.0_f32,
-            0.0_f32,
+            f32::from_bits(0x3f80_0000),
+            f32::from_bits(0x0),
+            f32::from_bits(0x0),
             null_mut(),
             null_mut()
         )),
@@ -5810,17 +5882,17 @@ fn remnant_final_mass_fraction_with_f32_example() {
     let before = out;
     let status = c_call!(rm_blackhole_remnant_final_mass_fraction_with_f32(
         settings,
-        1.0_f32,
-        0.0_f32,
-        0.0_f32,
+        f32::from_bits(0x3f80_0000),
+        f32::from_bits(0x0),
+        f32::from_bits(0x0),
         &raw mut out,
         null_mut()
     ));
     if let Ok(value) = ricemath_blackhole::remnant::final_mass_fraction_with_f32(
         &Settings::DEFAULT,
-        1.0_f32,
-        0.0_f32,
-        0.0_f32,
+        f32::from_bits(0x3f80_0000),
+        f32::from_bits(0x0),
+        f32::from_bits(0x0),
     ) {
         assert_eq!(status, 0);
         assert_eq!(out, value);
@@ -5831,9 +5903,9 @@ fn remnant_final_mass_fraction_with_f32_example() {
     assert_eq!(
         c_call!(rm_blackhole_remnant_final_mass_fraction_with_f32(
             settings,
-            1.0_f32,
-            0.0_f32,
-            0.0_f32,
+            f32::from_bits(0x3f80_0000),
+            f32::from_bits(0x0),
+            f32::from_bits(0x0),
             null_mut(),
             null_mut()
         )),
@@ -5938,18 +6010,24 @@ fn remnant_recoil_speed_km_s_f32_example() {
     let mut out = 0.0_f32;
     let before = out;
     let status = c_call!(rm_blackhole_remnant_recoil_speed_km_s_f32(
-        0.36_f32,
-        0.0_f32,
-        0.0_f32,
-        0.0_f32,
-        0.0_f32,
-        0.0_f32,
-        0.0_f32,
+        f32::from_bits(0x3eb8_51ec),
+        f32::from_bits(0x0),
+        f32::from_bits(0x0),
+        f32::from_bits(0x0),
+        f32::from_bits(0x0),
+        f32::from_bits(0x0),
+        f32::from_bits(0x0),
         &raw mut out,
         null_mut()
     ));
     if let Ok(value) = ricemath_blackhole::remnant::recoil_speed_km_s_f32(
-        0.36_f32, 0.0_f32, 0.0_f32, 0.0_f32, 0.0_f32, 0.0_f32, 0.0_f32,
+        f32::from_bits(0x3eb8_51ec),
+        f32::from_bits(0x0),
+        f32::from_bits(0x0),
+        f32::from_bits(0x0),
+        f32::from_bits(0x0),
+        f32::from_bits(0x0),
+        f32::from_bits(0x0),
     ) {
         assert_eq!(status, 0);
         assert_eq!(out, value);
@@ -5959,13 +6037,13 @@ fn remnant_recoil_speed_km_s_f32_example() {
     }
     assert_eq!(
         c_call!(rm_blackhole_remnant_recoil_speed_km_s_f32(
-            0.36_f32,
-            0.0_f32,
-            0.0_f32,
-            0.0_f32,
-            0.0_f32,
-            0.0_f32,
-            0.0_f32,
+            f32::from_bits(0x3eb8_51ec),
+            f32::from_bits(0x0),
+            f32::from_bits(0x0),
+            f32::from_bits(0x0),
+            f32::from_bits(0x0),
+            f32::from_bits(0x0),
+            f32::from_bits(0x0),
             null_mut(),
             null_mut()
         )),
@@ -6083,25 +6161,25 @@ fn remnant_recoil_speed_km_s_with_f32_example() {
     let before = out;
     let status = c_call!(rm_blackhole_remnant_recoil_speed_km_s_with_f32(
         settings,
-        0.36_f32,
-        0.0_f32,
-        0.0_f32,
-        0.0_f32,
-        0.0_f32,
-        0.0_f32,
-        0.0_f32,
+        f32::from_bits(0x3eb8_51ec),
+        f32::from_bits(0x0),
+        f32::from_bits(0x0),
+        f32::from_bits(0x0),
+        f32::from_bits(0x0),
+        f32::from_bits(0x0),
+        f32::from_bits(0x0),
         &raw mut out,
         null_mut()
     ));
     if let Ok(value) = ricemath_blackhole::remnant::recoil_speed_km_s_with_f32(
         &Settings::DEFAULT,
-        0.36_f32,
-        0.0_f32,
-        0.0_f32,
-        0.0_f32,
-        0.0_f32,
-        0.0_f32,
-        0.0_f32,
+        f32::from_bits(0x3eb8_51ec),
+        f32::from_bits(0x0),
+        f32::from_bits(0x0),
+        f32::from_bits(0x0),
+        f32::from_bits(0x0),
+        f32::from_bits(0x0),
+        f32::from_bits(0x0),
     ) {
         assert_eq!(status, 0);
         assert_eq!(out, value);
@@ -6112,13 +6190,13 @@ fn remnant_recoil_speed_km_s_with_f32_example() {
     assert_eq!(
         c_call!(rm_blackhole_remnant_recoil_speed_km_s_with_f32(
             settings,
-            0.36_f32,
-            0.0_f32,
-            0.0_f32,
-            0.0_f32,
-            0.0_f32,
-            0.0_f32,
-            0.0_f32,
+            f32::from_bits(0x3eb8_51ec),
+            f32::from_bits(0x0),
+            f32::from_bits(0x0),
+            f32::from_bits(0x0),
+            f32::from_bits(0x0),
+            f32::from_bits(0x0),
+            f32::from_bits(0x0),
             null_mut(),
             null_mut()
         )),
@@ -6249,15 +6327,15 @@ fn remnant_qnm_frequency_hz_f32_example() {
     let status = c_call!(rm_blackhole_remnant_qnm_frequency_hz_f32(
         Settings::DEFAULT.quasinormal_mode.key.as_ptr(),
         Settings::DEFAULT.quasinormal_mode.key.len(),
-        10.0_f32,
-        0.0_f32,
+        f32::from_bits(0x4120_0000),
+        f32::from_bits(0x0),
         &raw mut out,
         null_mut()
     ));
     if let Ok(value) = ricemath_blackhole::remnant::qnm_frequency_hz_f32(
         &Settings::DEFAULT.quasinormal_mode,
-        10.0_f32,
-        0.0_f32,
+        f32::from_bits(0x4120_0000),
+        f32::from_bits(0x0),
     ) {
         assert_eq!(status, 0);
         assert_eq!(out, value);
@@ -6269,8 +6347,8 @@ fn remnant_qnm_frequency_hz_f32_example() {
         c_call!(rm_blackhole_remnant_qnm_frequency_hz_f32(
             Settings::DEFAULT.quasinormal_mode.key.as_ptr(),
             Settings::DEFAULT.quasinormal_mode.key.len(),
-            10.0_f32,
-            0.0_f32,
+            f32::from_bits(0x4120_0000),
+            f32::from_bits(0x0),
             null_mut(),
             null_mut()
         )),
@@ -6376,16 +6454,16 @@ fn remnant_qnm_frequency_hz_with_f32_example() {
         settings,
         Settings::DEFAULT.quasinormal_mode.key.as_ptr(),
         Settings::DEFAULT.quasinormal_mode.key.len(),
-        10.0_f32,
-        0.0_f32,
+        f32::from_bits(0x4120_0000),
+        f32::from_bits(0x0),
         &raw mut out,
         null_mut()
     ));
     if let Ok(value) = ricemath_blackhole::remnant::qnm_frequency_hz_with_f32(
         &Settings::DEFAULT,
         &Settings::DEFAULT.quasinormal_mode,
-        10.0_f32,
-        0.0_f32,
+        f32::from_bits(0x4120_0000),
+        f32::from_bits(0x0),
     ) {
         assert_eq!(status, 0);
         assert_eq!(out, value);
@@ -6398,8 +6476,8 @@ fn remnant_qnm_frequency_hz_with_f32_example() {
             settings,
             Settings::DEFAULT.quasinormal_mode.key.as_ptr(),
             Settings::DEFAULT.quasinormal_mode.key.len(),
-            10.0_f32,
-            0.0_f32,
+            f32::from_bits(0x4120_0000),
+            f32::from_bits(0x0),
             null_mut(),
             null_mut()
         )),
@@ -6510,13 +6588,13 @@ fn remnant_qnm_quality_factor_f32_example() {
     let status = c_call!(rm_blackhole_remnant_qnm_quality_factor_f32(
         Settings::DEFAULT.quasinormal_mode.key.as_ptr(),
         Settings::DEFAULT.quasinormal_mode.key.len(),
-        0.0_f32,
+        f32::from_bits(0x0),
         &raw mut out,
         null_mut()
     ));
     if let Ok(value) = ricemath_blackhole::remnant::qnm_quality_factor_f32(
         &Settings::DEFAULT.quasinormal_mode,
-        0.0_f32,
+        f32::from_bits(0x0),
     ) {
         assert_eq!(status, 0);
         assert_eq!(out, value);
@@ -6528,7 +6606,7 @@ fn remnant_qnm_quality_factor_f32_example() {
         c_call!(rm_blackhole_remnant_qnm_quality_factor_f32(
             Settings::DEFAULT.quasinormal_mode.key.as_ptr(),
             Settings::DEFAULT.quasinormal_mode.key.len(),
-            0.0_f32,
+            f32::from_bits(0x0),
             null_mut(),
             null_mut()
         )),
@@ -6625,20 +6703,20 @@ fn subgrid_capped_bondi_rate_msun_yr_f32_example() {
     let mut out = 0.0_f32;
     let before = out;
     let status = c_call!(rm_blackhole_subgrid_capped_bondi_rate_msun_yr_f32(
-        1_000_000.0_f32,
-        1.0e-18_f32,
-        100_000.0_f32,
-        0.0_f32,
-        1.0_f32,
+        f32::from_bits(0x4974_2400),
+        f32::from_bits(0x2193_92ef),
+        f32::from_bits(0x47c3_5000),
+        f32::from_bits(0x0),
+        f32::from_bits(0x3f80_0000),
         &raw mut out,
         null_mut()
     ));
     if let Ok(value) = ricemath_blackhole::subgrid::capped_bondi_rate_msun_yr_f32(
-        1_000_000.0_f32,
-        1.0e-18_f32,
-        100_000.0_f32,
-        0.0_f32,
-        1.0_f32,
+        f32::from_bits(0x4974_2400),
+        f32::from_bits(0x2193_92ef),
+        f32::from_bits(0x47c3_5000),
+        f32::from_bits(0x0),
+        f32::from_bits(0x3f80_0000),
     ) {
         assert_eq!(status, 0);
         assert_eq!(out, value);
@@ -6648,11 +6726,11 @@ fn subgrid_capped_bondi_rate_msun_yr_f32_example() {
     }
     assert_eq!(
         c_call!(rm_blackhole_subgrid_capped_bondi_rate_msun_yr_f32(
-            1_000_000.0_f32,
-            1.0e-18_f32,
-            100_000.0_f32,
-            0.0_f32,
-            1.0_f32,
+            f32::from_bits(0x4974_2400),
+            f32::from_bits(0x2193_92ef),
+            f32::from_bits(0x47c3_5000),
+            f32::from_bits(0x0),
+            f32::from_bits(0x3f80_0000),
             null_mut(),
             null_mut()
         )),
@@ -6782,21 +6860,21 @@ fn subgrid_capped_bondi_rate_msun_yr_with_f32_example() {
     let before = out;
     let status = c_call!(rm_blackhole_subgrid_capped_bondi_rate_msun_yr_with_f32(
         settings,
-        1_000_000.0_f32,
-        1.0e-18_f32,
-        100_000.0_f32,
-        0.0_f32,
-        1.0_f32,
+        f32::from_bits(0x4974_2400),
+        f32::from_bits(0x2193_92ef),
+        f32::from_bits(0x47c3_5000),
+        f32::from_bits(0x0),
+        f32::from_bits(0x3f80_0000),
         &raw mut out,
         null_mut()
     ));
     if let Ok(value) = ricemath_blackhole::subgrid::capped_bondi_rate_msun_yr_with_f32(
         &Settings::DEFAULT,
-        1_000_000.0_f32,
-        1.0e-18_f32,
-        100_000.0_f32,
-        0.0_f32,
-        1.0_f32,
+        f32::from_bits(0x4974_2400),
+        f32::from_bits(0x2193_92ef),
+        f32::from_bits(0x47c3_5000),
+        f32::from_bits(0x0),
+        f32::from_bits(0x3f80_0000),
     ) {
         assert_eq!(status, 0);
         assert_eq!(out, value);
@@ -6807,11 +6885,11 @@ fn subgrid_capped_bondi_rate_msun_yr_with_f32_example() {
     assert_eq!(
         c_call!(rm_blackhole_subgrid_capped_bondi_rate_msun_yr_with_f32(
             settings,
-            1_000_000.0_f32,
-            1.0e-18_f32,
-            100_000.0_f32,
-            0.0_f32,
-            1.0_f32,
+            f32::from_bits(0x4974_2400),
+            f32::from_bits(0x2193_92ef),
+            f32::from_bits(0x47c3_5000),
+            f32::from_bits(0x0),
+            f32::from_bits(0x3f80_0000),
             null_mut(),
             null_mut()
         )),
@@ -6946,16 +7024,16 @@ fn subgrid_rotation_limited_accretion_factor_f32_example() {
     let mut out = 0.0_f32;
     let before = out;
     let status = c_call!(rm_blackhole_subgrid_rotation_limited_accretion_factor_f32(
-        1_000_000.0_f32,
-        1_000.0_f32,
-        1.0_f32,
+        f32::from_bits(0x4974_2400),
+        f32::from_bits(0x447a_0000),
+        f32::from_bits(0x3f80_0000),
         &raw mut out,
         null_mut()
     ));
     if let Ok(value) = ricemath_blackhole::subgrid::rotation_limited_accretion_factor_f32(
-        1_000_000.0_f32,
-        1_000.0_f32,
-        1.0_f32,
+        f32::from_bits(0x4974_2400),
+        f32::from_bits(0x447a_0000),
+        f32::from_bits(0x3f80_0000),
     ) {
         assert_eq!(status, 0);
         assert_eq!(out, value);
@@ -6965,9 +7043,9 @@ fn subgrid_rotation_limited_accretion_factor_f32_example() {
     }
     assert_eq!(
         c_call!(rm_blackhole_subgrid_rotation_limited_accretion_factor_f32(
-            1_000_000.0_f32,
-            1_000.0_f32,
-            1.0_f32,
+            f32::from_bits(0x4974_2400),
+            f32::from_bits(0x447a_0000),
+            f32::from_bits(0x3f80_0000),
             null_mut(),
             null_mut()
         )),
@@ -7076,11 +7154,13 @@ fn subgrid_density_boost_factor_f32_example() {
     let mut out = 0.0_f32;
     let before = out;
     let status = c_call!(rm_blackhole_subgrid_density_boost_factor_f32(
-        1.0_f32,
+        f32::from_bits(0x3f80_0000),
         &raw mut out,
         null_mut()
     ));
-    if let Ok(value) = ricemath_blackhole::subgrid::density_boost_factor_f32(1.0_f32) {
+    if let Ok(value) =
+        ricemath_blackhole::subgrid::density_boost_factor_f32(f32::from_bits(0x3f80_0000))
+    {
         assert_eq!(status, 0);
         assert_eq!(out, value);
     } else {
@@ -7089,7 +7169,7 @@ fn subgrid_density_boost_factor_f32_example() {
     }
     assert_eq!(
         c_call!(rm_blackhole_subgrid_density_boost_factor_f32(
-            1.0_f32,
+            f32::from_bits(0x3f80_0000),
             null_mut(),
             null_mut()
         )),
@@ -7173,13 +7253,14 @@ fn subgrid_density_boost_factor_with_f32_example() {
     let before = out;
     let status = c_call!(rm_blackhole_subgrid_density_boost_factor_with_f32(
         settings,
-        1.0_f32,
+        f32::from_bits(0x3f80_0000),
         &raw mut out,
         null_mut()
     ));
-    if let Ok(value) =
-        ricemath_blackhole::subgrid::density_boost_factor_with_f32(&Settings::DEFAULT, 1.0_f32)
-    {
+    if let Ok(value) = ricemath_blackhole::subgrid::density_boost_factor_with_f32(
+        &Settings::DEFAULT,
+        f32::from_bits(0x3f80_0000),
+    ) {
         assert_eq!(status, 0);
         assert_eq!(out, value);
     } else {
@@ -7189,7 +7270,7 @@ fn subgrid_density_boost_factor_with_f32_example() {
     assert_eq!(
         c_call!(rm_blackhole_subgrid_density_boost_factor_with_f32(
             settings,
-            1.0_f32,
+            f32::from_bits(0x3f80_0000),
             null_mut(),
             null_mut()
         )),
@@ -7281,11 +7362,13 @@ fn subgrid_thermal_feedback_power_erg_s_f32_example() {
     let mut out = 0.0_f32;
     let before = out;
     let status = c_call!(rm_blackhole_subgrid_thermal_feedback_power_erg_s_f32(
-        1.0e-8_f32,
+        f32::from_bits(0x322b_cc77),
         &raw mut out,
         null_mut()
     ));
-    if let Ok(value) = ricemath_blackhole::subgrid::thermal_feedback_power_erg_s_f32(1.0e-8_f32) {
+    if let Ok(value) =
+        ricemath_blackhole::subgrid::thermal_feedback_power_erg_s_f32(f32::from_bits(0x322b_cc77))
+    {
         assert_eq!(status, 0);
         assert_eq!(out, value);
     } else {
@@ -7294,7 +7377,7 @@ fn subgrid_thermal_feedback_power_erg_s_f32_example() {
     }
     assert_eq!(
         c_call!(rm_blackhole_subgrid_thermal_feedback_power_erg_s_f32(
-            1.0e-8_f32,
+            f32::from_bits(0x322b_cc77),
             null_mut(),
             null_mut()
         )),
@@ -7385,11 +7468,13 @@ fn subgrid_black_hole_growth_rate_msun_yr_f32_example() {
     let mut out = 0.0_f32;
     let before = out;
     let status = c_call!(rm_blackhole_subgrid_black_hole_growth_rate_msun_yr_f32(
-        2.0_f32,
+        f32::from_bits(0x4000_0000),
         &raw mut out,
         null_mut()
     ));
-    if let Ok(value) = ricemath_blackhole::subgrid::black_hole_growth_rate_msun_yr_f32(2.0_f32) {
+    if let Ok(value) =
+        ricemath_blackhole::subgrid::black_hole_growth_rate_msun_yr_f32(f32::from_bits(0x4000_0000))
+    {
         assert_eq!(status, 0);
         assert_eq!(out, value);
     } else {
@@ -7398,7 +7483,7 @@ fn subgrid_black_hole_growth_rate_msun_yr_f32_example() {
     }
     assert_eq!(
         c_call!(rm_blackhole_subgrid_black_hole_growth_rate_msun_yr_f32(
-            2.0_f32,
+            f32::from_bits(0x4000_0000),
             null_mut(),
             null_mut()
         )),
@@ -7483,14 +7568,17 @@ fn tde_tidal_radius_f32_example() {
     let mut out = 0.0_f32;
     let before = out;
     let status = c_call!(rm_blackhole_tde_tidal_radius_f32(
-        1_000_000.0_f32,
-        1.0_f32,
-        1.0_f32,
+        f32::from_bits(0x4974_2400),
+        f32::from_bits(0x3f80_0000),
+        f32::from_bits(0x3f80_0000),
         &raw mut out,
         null_mut()
     ));
-    if let Ok(value) = ricemath_blackhole::tde::tidal_radius_f32(1_000_000.0_f32, 1.0_f32, 1.0_f32)
-    {
+    if let Ok(value) = ricemath_blackhole::tde::tidal_radius_f32(
+        f32::from_bits(0x4974_2400),
+        f32::from_bits(0x3f80_0000),
+        f32::from_bits(0x3f80_0000),
+    ) {
         assert_eq!(status, 0);
         assert_eq!(out, value);
     } else {
@@ -7499,9 +7587,9 @@ fn tde_tidal_radius_f32_example() {
     }
     assert_eq!(
         c_call!(rm_blackhole_tde_tidal_radius_f32(
-            1_000_000.0_f32,
-            1.0_f32,
-            1.0_f32,
+            f32::from_bits(0x4974_2400),
+            f32::from_bits(0x3f80_0000),
+            f32::from_bits(0x3f80_0000),
             null_mut(),
             null_mut()
         )),
@@ -7602,15 +7690,17 @@ fn tde_tidal_radius_rg_f32_example() {
     let mut out = 0.0_f32;
     let before = out;
     let status = c_call!(rm_blackhole_tde_tidal_radius_rg_f32(
-        1_000_000.0_f32,
-        1.0_f32,
-        1.0_f32,
+        f32::from_bits(0x4974_2400),
+        f32::from_bits(0x3f80_0000),
+        f32::from_bits(0x3f80_0000),
         &raw mut out,
         null_mut()
     ));
-    if let Ok(value) =
-        ricemath_blackhole::tde::tidal_radius_rg_f32(1_000_000.0_f32, 1.0_f32, 1.0_f32)
-    {
+    if let Ok(value) = ricemath_blackhole::tde::tidal_radius_rg_f32(
+        f32::from_bits(0x4974_2400),
+        f32::from_bits(0x3f80_0000),
+        f32::from_bits(0x3f80_0000),
+    ) {
         assert_eq!(status, 0);
         assert_eq!(out, value);
     } else {
@@ -7619,9 +7709,9 @@ fn tde_tidal_radius_rg_f32_example() {
     }
     assert_eq!(
         c_call!(rm_blackhole_tde_tidal_radius_rg_f32(
-            1_000_000.0_f32,
-            1.0_f32,
-            1.0_f32,
+            f32::from_bits(0x4974_2400),
+            f32::from_bits(0x3f80_0000),
+            f32::from_bits(0x3f80_0000),
             null_mut(),
             null_mut()
         )),
@@ -7722,16 +7812,19 @@ fn tde_penetration_factor_f32_example() {
     let mut out = 0.0_f32;
     let before = out;
     let status = c_call!(rm_blackhole_tde_penetration_factor_f32(
-        1_000_000.0_f32,
-        1.0_f32,
-        1.0_f32,
-        1.0_f32,
+        f32::from_bits(0x4974_2400),
+        f32::from_bits(0x3f80_0000),
+        f32::from_bits(0x3f80_0000),
+        f32::from_bits(0x3f80_0000),
         &raw mut out,
         null_mut()
     ));
-    if let Ok(value) =
-        ricemath_blackhole::tde::penetration_factor_f32(1_000_000.0_f32, 1.0_f32, 1.0_f32, 1.0_f32)
-    {
+    if let Ok(value) = ricemath_blackhole::tde::penetration_factor_f32(
+        f32::from_bits(0x4974_2400),
+        f32::from_bits(0x3f80_0000),
+        f32::from_bits(0x3f80_0000),
+        f32::from_bits(0x3f80_0000),
+    ) {
         assert_eq!(status, 0);
         assert_eq!(out, value);
     } else {
@@ -7740,10 +7833,10 @@ fn tde_penetration_factor_f32_example() {
     }
     assert_eq!(
         c_call!(rm_blackhole_tde_penetration_factor_f32(
-            1_000_000.0_f32,
-            1.0_f32,
-            1.0_f32,
-            1.0_f32,
+            f32::from_bits(0x4974_2400),
+            f32::from_bits(0x3f80_0000),
+            f32::from_bits(0x3f80_0000),
+            f32::from_bits(0x3f80_0000),
             null_mut(),
             null_mut()
         )),
@@ -7851,12 +7944,15 @@ fn tde_hills_mass_msun_f32_example() {
     let mut out = 0.0_f32;
     let before = out;
     let status = c_call!(rm_blackhole_tde_hills_mass_msun_f32(
-        1.0_f32,
-        1.0_f32,
+        f32::from_bits(0x3f80_0000),
+        f32::from_bits(0x3f80_0000),
         &raw mut out,
         null_mut()
     ));
-    if let Ok(value) = ricemath_blackhole::tde::hills_mass_msun_f32(1.0_f32, 1.0_f32) {
+    if let Ok(value) = ricemath_blackhole::tde::hills_mass_msun_f32(
+        f32::from_bits(0x3f80_0000),
+        f32::from_bits(0x3f80_0000),
+    ) {
         assert_eq!(status, 0);
         assert_eq!(out, value);
     } else {
@@ -7865,8 +7961,8 @@ fn tde_hills_mass_msun_f32_example() {
     }
     assert_eq!(
         c_call!(rm_blackhole_tde_hills_mass_msun_f32(
-            1.0_f32,
-            1.0_f32,
+            f32::from_bits(0x3f80_0000),
+            f32::from_bits(0x3f80_0000),
             null_mut(),
             null_mut()
         )),
@@ -7955,15 +8051,17 @@ fn tde_debris_energy_spread_f32_example() {
     let mut out = 0.0_f32;
     let before = out;
     let status = c_call!(rm_blackhole_tde_debris_energy_spread_f32(
-        1_000_000.0_f32,
-        1.0_f32,
-        1.0_f32,
+        f32::from_bits(0x4974_2400),
+        f32::from_bits(0x3f80_0000),
+        f32::from_bits(0x3f80_0000),
         &raw mut out,
         null_mut()
     ));
-    if let Ok(value) =
-        ricemath_blackhole::tde::debris_energy_spread_f32(1_000_000.0_f32, 1.0_f32, 1.0_f32)
-    {
+    if let Ok(value) = ricemath_blackhole::tde::debris_energy_spread_f32(
+        f32::from_bits(0x4974_2400),
+        f32::from_bits(0x3f80_0000),
+        f32::from_bits(0x3f80_0000),
+    ) {
         assert_eq!(status, 0);
         assert_eq!(out, value);
     } else {
@@ -7972,9 +8070,9 @@ fn tde_debris_energy_spread_f32_example() {
     }
     assert_eq!(
         c_call!(rm_blackhole_tde_debris_energy_spread_f32(
-            1_000_000.0_f32,
-            1.0_f32,
-            1.0_f32,
+            f32::from_bits(0x4974_2400),
+            f32::from_bits(0x3f80_0000),
+            f32::from_bits(0x3f80_0000),
             null_mut(),
             null_mut()
         )),
@@ -8077,15 +8175,17 @@ fn tde_fallback_time_yr_f32_example() {
     let mut out = 0.0_f32;
     let before = out;
     let status = c_call!(rm_blackhole_tde_fallback_time_yr_f32(
-        1_000_000.0_f32,
-        1.0_f32,
-        1.0_f32,
+        f32::from_bits(0x4974_2400),
+        f32::from_bits(0x3f80_0000),
+        f32::from_bits(0x3f80_0000),
         &raw mut out,
         null_mut()
     ));
-    if let Ok(value) =
-        ricemath_blackhole::tde::fallback_time_yr_f32(1_000_000.0_f32, 1.0_f32, 1.0_f32)
-    {
+    if let Ok(value) = ricemath_blackhole::tde::fallback_time_yr_f32(
+        f32::from_bits(0x4974_2400),
+        f32::from_bits(0x3f80_0000),
+        f32::from_bits(0x3f80_0000),
+    ) {
         assert_eq!(status, 0);
         assert_eq!(out, value);
     } else {
@@ -8094,9 +8194,9 @@ fn tde_fallback_time_yr_f32_example() {
     }
     assert_eq!(
         c_call!(rm_blackhole_tde_fallback_time_yr_f32(
-            1_000_000.0_f32,
-            1.0_f32,
-            1.0_f32,
+            f32::from_bits(0x4974_2400),
+            f32::from_bits(0x3f80_0000),
+            f32::from_bits(0x3f80_0000),
             null_mut(),
             null_mut()
         )),
@@ -8198,15 +8298,17 @@ fn tde_peak_fallback_rate_msun_yr_f32_example() {
     let mut out = 0.0_f32;
     let before = out;
     let status = c_call!(rm_blackhole_tde_peak_fallback_rate_msun_yr_f32(
-        1_000_000.0_f32,
-        1.0_f32,
-        1.0_f32,
+        f32::from_bits(0x4974_2400),
+        f32::from_bits(0x3f80_0000),
+        f32::from_bits(0x3f80_0000),
         &raw mut out,
         null_mut()
     ));
-    if let Ok(value) =
-        ricemath_blackhole::tde::peak_fallback_rate_msun_yr_f32(1_000_000.0_f32, 1.0_f32, 1.0_f32)
-    {
+    if let Ok(value) = ricemath_blackhole::tde::peak_fallback_rate_msun_yr_f32(
+        f32::from_bits(0x4974_2400),
+        f32::from_bits(0x3f80_0000),
+        f32::from_bits(0x3f80_0000),
+    ) {
         assert_eq!(status, 0);
         assert_eq!(out, value);
     } else {
@@ -8215,9 +8317,9 @@ fn tde_peak_fallback_rate_msun_yr_f32_example() {
     }
     assert_eq!(
         c_call!(rm_blackhole_tde_peak_fallback_rate_msun_yr_f32(
-            1_000_000.0_f32,
-            1.0_f32,
-            1.0_f32,
+            f32::from_bits(0x4974_2400),
+            f32::from_bits(0x3f80_0000),
+            f32::from_bits(0x3f80_0000),
             null_mut(),
             null_mut()
         )),
@@ -8320,18 +8422,18 @@ fn tde_fallback_rate_msun_yr_f32_example() {
     let mut out = 0.0_f32;
     let before = out;
     let status = c_call!(rm_blackhole_tde_fallback_rate_msun_yr_f32(
-        1.0_f32,
-        1_000_000.0_f32,
-        1.0_f32,
-        1.0_f32,
+        f32::from_bits(0x3f80_0000),
+        f32::from_bits(0x4974_2400),
+        f32::from_bits(0x3f80_0000),
+        f32::from_bits(0x3f80_0000),
         &raw mut out,
         null_mut()
     ));
     if let Ok(value) = ricemath_blackhole::tde::fallback_rate_msun_yr_f32(
-        1.0_f32,
-        1_000_000.0_f32,
-        1.0_f32,
-        1.0_f32,
+        f32::from_bits(0x3f80_0000),
+        f32::from_bits(0x4974_2400),
+        f32::from_bits(0x3f80_0000),
+        f32::from_bits(0x3f80_0000),
     ) {
         assert_eq!(status, 0);
         assert_eq!(out, value);
@@ -8341,10 +8443,10 @@ fn tde_fallback_rate_msun_yr_f32_example() {
     }
     assert_eq!(
         c_call!(rm_blackhole_tde_fallback_rate_msun_yr_f32(
-            1.0_f32,
-            1_000_000.0_f32,
-            1.0_f32,
-            1.0_f32,
+            f32::from_bits(0x3f80_0000),
+            f32::from_bits(0x4974_2400),
+            f32::from_bits(0x3f80_0000),
+            f32::from_bits(0x3f80_0000),
             null_mut(),
             null_mut()
         )),
@@ -8453,19 +8555,19 @@ fn tde_fallback_rate_msun_yr_with_f32_example() {
     let before = out;
     let status = c_call!(rm_blackhole_tde_fallback_rate_msun_yr_with_f32(
         settings,
-        1.0_f32,
-        1_000_000.0_f32,
-        1.0_f32,
-        1.0_f32,
+        f32::from_bits(0x3f80_0000),
+        f32::from_bits(0x4974_2400),
+        f32::from_bits(0x3f80_0000),
+        f32::from_bits(0x3f80_0000),
         &raw mut out,
         null_mut()
     ));
     if let Ok(value) = ricemath_blackhole::tde::fallback_rate_msun_yr_with_f32(
         &Settings::DEFAULT,
-        1.0_f32,
-        1_000_000.0_f32,
-        1.0_f32,
-        1.0_f32,
+        f32::from_bits(0x3f80_0000),
+        f32::from_bits(0x4974_2400),
+        f32::from_bits(0x3f80_0000),
+        f32::from_bits(0x3f80_0000),
     ) {
         assert_eq!(status, 0);
         assert_eq!(out, value);
@@ -8476,10 +8578,10 @@ fn tde_fallback_rate_msun_yr_with_f32_example() {
     assert_eq!(
         c_call!(rm_blackhole_tde_fallback_rate_msun_yr_with_f32(
             settings,
-            1.0_f32,
-            1_000_000.0_f32,
-            1.0_f32,
-            1.0_f32,
+            f32::from_bits(0x3f80_0000),
+            f32::from_bits(0x4974_2400),
+            f32::from_bits(0x3f80_0000),
+            f32::from_bits(0x3f80_0000),
             null_mut(),
             null_mut()
         )),
@@ -8596,16 +8698,16 @@ fn tde_peak_fallback_eddington_ratio_f32_example() {
     let mut out = 0.0_f32;
     let before = out;
     let status = c_call!(rm_blackhole_tde_peak_fallback_eddington_ratio_f32(
-        1_000_000.0_f32,
-        1.0_f32,
-        1.0_f32,
+        f32::from_bits(0x4974_2400),
+        f32::from_bits(0x3f80_0000),
+        f32::from_bits(0x3f80_0000),
         &raw mut out,
         null_mut()
     ));
     if let Ok(value) = ricemath_blackhole::tde::peak_fallback_eddington_ratio_f32(
-        1_000_000.0_f32,
-        1.0_f32,
-        1.0_f32,
+        f32::from_bits(0x4974_2400),
+        f32::from_bits(0x3f80_0000),
+        f32::from_bits(0x3f80_0000),
     ) {
         assert_eq!(status, 0);
         assert_eq!(out, value);
@@ -8615,9 +8717,9 @@ fn tde_peak_fallback_eddington_ratio_f32_example() {
     }
     assert_eq!(
         c_call!(rm_blackhole_tde_peak_fallback_eddington_ratio_f32(
-            1_000_000.0_f32,
-            1.0_f32,
-            1.0_f32,
+            f32::from_bits(0x4974_2400),
+            f32::from_bits(0x3f80_0000),
+            f32::from_bits(0x3f80_0000),
             null_mut(),
             null_mut()
         )),
@@ -8720,15 +8822,17 @@ fn tde_super_eddington_end_time_yr_f32_example() {
     let mut out = 0.0_f32;
     let before = out;
     let status = c_call!(rm_blackhole_tde_super_eddington_end_time_yr_f32(
-        1_000_000.0_f32,
-        1.0_f32,
-        1.0_f32,
+        f32::from_bits(0x4974_2400),
+        f32::from_bits(0x3f80_0000),
+        f32::from_bits(0x3f80_0000),
         &raw mut out,
         null_mut()
     ));
-    if let Ok(value) =
-        ricemath_blackhole::tde::super_eddington_end_time_yr_f32(1_000_000.0_f32, 1.0_f32, 1.0_f32)
-    {
+    if let Ok(value) = ricemath_blackhole::tde::super_eddington_end_time_yr_f32(
+        f32::from_bits(0x4974_2400),
+        f32::from_bits(0x3f80_0000),
+        f32::from_bits(0x3f80_0000),
+    ) {
         assert_eq!(status, 0);
         assert_eq!(out, value);
     } else {
@@ -8737,9 +8841,9 @@ fn tde_super_eddington_end_time_yr_f32_example() {
     }
     assert_eq!(
         c_call!(rm_blackhole_tde_super_eddington_end_time_yr_f32(
-            1_000_000.0_f32,
-            1.0_f32,
-            1.0_f32,
+            f32::from_bits(0x4974_2400),
+            f32::from_bits(0x3f80_0000),
+            f32::from_bits(0x3f80_0000),
             null_mut(),
             null_mut()
         )),
@@ -8842,14 +8946,15 @@ fn winds_momentum_driven_critical_mass_msun_f32_example() {
     let mut out = 0.0_f32;
     let before = out;
     let status = c_call!(rm_blackhole_winds_momentum_driven_critical_mass_msun_f32(
-        200.0_f32,
-        0.16_f32,
+        f32::from_bits(0x4348_0000),
+        f32::from_bits(0x3e23_d70a),
         &raw mut out,
         null_mut()
     ));
-    if let Ok(value) =
-        ricemath_blackhole::winds::momentum_driven_critical_mass_msun_f32(200.0_f32, 0.16_f32)
-    {
+    if let Ok(value) = ricemath_blackhole::winds::momentum_driven_critical_mass_msun_f32(
+        f32::from_bits(0x4348_0000),
+        f32::from_bits(0x3e23_d70a),
+    ) {
         assert_eq!(status, 0);
         assert_eq!(out, value);
     } else {
@@ -8858,8 +8963,8 @@ fn winds_momentum_driven_critical_mass_msun_f32_example() {
     }
     assert_eq!(
         c_call!(rm_blackhole_winds_momentum_driven_critical_mass_msun_f32(
-            200.0_f32,
-            0.16_f32,
+            f32::from_bits(0x4348_0000),
+            f32::from_bits(0x3e23_d70a),
             null_mut(),
             null_mut()
         )),
@@ -8951,15 +9056,17 @@ fn winds_energy_driven_shell_speed_km_s_f32_example() {
     let mut out = 0.0_f32;
     let before = out;
     let status = c_call!(rm_blackhole_winds_energy_driven_shell_speed_km_s_f32(
-        200.0_f32,
-        1.0_f32,
-        1.0_f32,
+        f32::from_bits(0x4348_0000),
+        f32::from_bits(0x3f80_0000),
+        f32::from_bits(0x3f80_0000),
         &raw mut out,
         null_mut()
     ));
-    if let Ok(value) =
-        ricemath_blackhole::winds::energy_driven_shell_speed_km_s_f32(200.0_f32, 1.0_f32, 1.0_f32)
-    {
+    if let Ok(value) = ricemath_blackhole::winds::energy_driven_shell_speed_km_s_f32(
+        f32::from_bits(0x4348_0000),
+        f32::from_bits(0x3f80_0000),
+        f32::from_bits(0x3f80_0000),
+    ) {
         assert_eq!(status, 0);
         assert_eq!(out, value);
     } else {
@@ -8968,9 +9075,9 @@ fn winds_energy_driven_shell_speed_km_s_f32_example() {
     }
     assert_eq!(
         c_call!(rm_blackhole_winds_energy_driven_shell_speed_km_s_f32(
-            200.0_f32,
-            1.0_f32,
-            1.0_f32,
+            f32::from_bits(0x4348_0000),
+            f32::from_bits(0x3f80_0000),
+            f32::from_bits(0x3f80_0000),
             null_mut(),
             null_mut()
         )),
@@ -9067,18 +9174,18 @@ fn winds_energy_driven_outflow_speed_km_s_f32_example() {
     let mut out = 0.0_f32;
     let before = out;
     let status = c_call!(rm_blackhole_winds_energy_driven_outflow_speed_km_s_f32(
-        200.0_f32,
-        1.0_f32,
-        1.0_f32,
-        1.666_666_666_666_666_7_f32,
+        f32::from_bits(0x4348_0000),
+        f32::from_bits(0x3f80_0000),
+        f32::from_bits(0x3f80_0000),
+        f32::from_bits(0x3fd5_5555),
         &raw mut out,
         null_mut()
     ));
     if let Ok(value) = ricemath_blackhole::winds::energy_driven_outflow_speed_km_s_f32(
-        200.0_f32,
-        1.0_f32,
-        1.0_f32,
-        1.666_666_666_666_666_7_f32,
+        f32::from_bits(0x4348_0000),
+        f32::from_bits(0x3f80_0000),
+        f32::from_bits(0x3f80_0000),
+        f32::from_bits(0x3fd5_5555),
     ) {
         assert_eq!(status, 0);
         assert_eq!(out, value);
@@ -9088,10 +9195,10 @@ fn winds_energy_driven_outflow_speed_km_s_f32_example() {
     }
     assert_eq!(
         c_call!(rm_blackhole_winds_energy_driven_outflow_speed_km_s_f32(
-            200.0_f32,
-            1.0_f32,
-            1.0_f32,
-            1.666_666_666_666_666_7_f32,
+            f32::from_bits(0x4348_0000),
+            f32::from_bits(0x3f80_0000),
+            f32::from_bits(0x3f80_0000),
+            f32::from_bits(0x3fd5_5555),
             null_mut(),
             null_mut()
         )),

@@ -6,8 +6,8 @@ Usage: gen_capi.py          write the header
 import csv
 import re
 import runpy
-import subprocess
 import struct
+import subprocess
 import sys
 from pathlib import Path
 
@@ -256,8 +256,9 @@ def form_parameters(f, examples, suffix, exact, helpers):
             value = helpers["number"](example)
             if suffix == "f32":
                 args.append(arg)
-                testargs.append(helpers["literal"](value) + "_f32")
-                rustargs.append(helpers["literal"](value) + "_f32")
+                single = f"f32::from_bits(0x{struct.unpack('!I', struct.pack('!f', float(value)))[0]:_x})"
+                testargs.append(single)
+                rustargs.append(single)
             elif suffix == "ratio":
                 checks.append(f'let {arg} = tri!(ratio_input({arg}, "{arg}", {str(not exact).lower()}, detail));')
                 args.append(arg)
