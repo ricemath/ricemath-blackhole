@@ -811,21 +811,12 @@ fn the_mode_forms_replay_with_the_bits_of_the_rust_calls() {
                     *rm.first().expect("the fixture has each required input"),
                     *rm.get(1).expect("the fixture has each required input"),
                 );
-                let p = remnant::qnm_frequency_hz_propagate(
-                    &s,
-                    &mode,
-                    &[
-                        *x.first().expect("the fixture has each required input"),
-                        *x.get(1).expect("the fixture has each required input"),
-                    ],
-                    &[
-                        *sd.first().expect("the fixture has each required input"),
-                        *sd.get(1).expect("the fixture has each required input"),
-                    ],
-                    None,
-                )
-                .map(|p| (p.output, p.gradient.to_vec()));
-                let (cu, cp) = mode_frequency_calls(sp, k, &cm, &x, &sd);
+                let values = x.as_slice().try_into().expect("two mode inputs");
+                let deviations = sd.as_slice().try_into().expect("two mode deviations");
+                let p = remnant::qnm_frequency_hz_propagate(&s, &mode, values, deviations, None)
+                    .map(|p| (p.output, p.gradient.to_vec()));
+                let inputs = cm.as_slice().try_into().expect("two measured mode inputs");
+                let (cu, cp) = mode_frequency_calls(sp, k, inputs, &x, &sd);
                 ((rust, p), (cu.0, cp.0))
             } else {
                 let rust = remnant::qnm_quality_factor_u(
@@ -964,18 +955,19 @@ fn crate_forms() -> (BTreeSet<String>, Vec<String>) {
 fn mode_frequency_calls(
     sp: *const RmBlackholeSettings,
     k: &[u8],
-    cm: &[RmBlackholeMeasured],
+    cm: &[RmBlackholeMeasured; 2],
     x: &[f64],
     sd: &[f64],
 ) -> ((Outcome, RmBlackholeDetail), (Outcome, RmBlackholeDetail)) {
+    let [mass, spin] = *cm;
     // SAFETY: valid key and locals.
     let cu = run_c(0, |_, o, d| {
         c_call!(rm_blackhole_remnant_qnm_frequency_hz_u(
             sp,
             k.as_ptr(),
             k.len(),
-            *cm.first().expect("the fixture has each required input"),
-            *cm.get(1).expect("the fixture has each required input"),
+            mass,
+            spin,
             o,
             d,
         ))

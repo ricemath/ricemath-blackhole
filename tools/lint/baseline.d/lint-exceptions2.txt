@@ -1,2 +1,4 @@
 capi/tests/batch_calls.rs 1
 capi/tests/c_calls.rs 1
+capi/tests/module_calls.rs 1
+capi/tests/uncertain_calls.rs 1
