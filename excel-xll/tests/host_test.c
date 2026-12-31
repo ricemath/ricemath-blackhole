@@ -494,6 +494,14 @@ static void settings_updates(void)
     LPXLOPER12 checked = rmx_xl_settings_check(edited, 0);
     CHECK(num(checked) == 1, "validate edited settings");
     rmx_xl_free(checked);
+    LPXLOPER12 missing = rmx_xl_settings_update(0, key, NULL, NULL, NULL);
+    CHECK(is_err(missing, xlerrValue) && strcmp(rmx_error_last()->argument, "value") == 0, "missing numeric setting names its argument");
+    rmx_xl_free(missing);
+    LPXLOPER12 negative = rmx_make_num(-num(value));
+    missing = rmx_xl_settings_update(0, key, value, negative, NULL);
+    CHECK(is_err(missing, xlerrValue), "negative setting standard deviation");
+    rmx_xl_free(missing);
+    rmx_xl_free(negative);
     LPXLOPER12 got = rmx_xl_settings_get(key, edited);
     CHECK(num(got) == num(value), "numeric setter readback");
     rmx_xl_free(got);
