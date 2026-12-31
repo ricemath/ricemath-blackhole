@@ -106,14 +106,14 @@ jobs:
         run: cargo fetch --locked --target "$TARGET"
       - name: Build the C libraries
         run: cargo build --offline --locked --release --target "$TARGET" -p "$LIB_CAPI_PACKAGE"
-      - name: Replay the fixtures on the library of this level
+      - name: Check whether this processor can run the level
         run: |
           mkdir -p dist
-          if [[ "$LEVEL" == baseline ]]; then exit 0; fi
-          if python tools/cpu_level.py "$LEVEL"; then
-            cargo test --offline --locked --release --target "$TARGET" -p "$LIB_CAPI_PACKAGE" --test module_calls --test uncertain_calls
+          if [[ "$LEVEL" == baseline ]] || RUSTFLAGS='' cargo run --offline --locked --release --target "$TARGET" --target-dir target/baseline -p "$LIB_CAPI_PACKAGE" --example cpu_level -- "$LEVEL"; then
+            echo 'CAN_RUN=true' >> "$GITHUB_ENV"
           else
-            echo "The archive for $TARGET at level $LEVEL was built but not run: the build machine has no $LEVEL." > "dist/NOTE-${TARGET}-${LEVEL}.txt"
+            echo 'CAN_RUN=false' >> "$GITHUB_ENV"
+            echo "The archive for $TARGET at level $LEVEL was built but not run: the processor does not support $LEVEL." > "dist/NOTE-${TARGET}-${LEVEL}.txt"
           fi
       - name: Name the library files
         run: |
@@ -137,6 +137,11 @@ jobs:
           if [[ "$RUNNER_OS" == Windows ]]; then
             cp "target/$TARGET/release/${LIB_CAPI_FILE}.dll.lib" "$package/lib/"
           fi
+      - name: Replay fixtures through the shared library against baseline bits
+        if: env.CAN_RUN == 'true'
+        run: |
+          RUSTFLAGS='' cargo build --offline --locked --release --target "$TARGET" --target-dir target/baseline -p "$LIB_CAPI_PACKAGE"
+          python -I tools/c_archive_replay.py "target/baseline/$TARGET/release/$SHARED" "$PACKAGE/lib/$SHARED"
       - name: Check the name of the staged shared library
         if: runner.os != 'Windows'
         run: |
@@ -148,7 +153,7 @@ jobs:
             [[ "$name" == "lib${LIB_CAPI_FILE}.so" ]] || { echo "ERROR: SONAME is $name" >&2; exit 1; }
           fi
       - name: Run the staged library from a folder with no build folder
-        if: runner.os != 'Windows'
+        if: runner.os != 'Windows' && env.CAN_RUN == 'true'
         run: |
           flags=()
           libs=(-lm)
@@ -167,7 +172,7 @@ jobs:
         if: runner.os != 'Windows'
         run: python3 -I tools/c_pkg_config.py "$PACKAGE" "$LIB_CAPI_FILE"
       - name: Compile and link the staged Unix libraries
-        if: runner.os != 'Windows'
+        if: runner.os != 'Windows' && env.CAN_RUN == 'true'
         run: |
           flags=()
           libs=(-lm)
@@ -180,7 +185,7 @@ jobs:
             LD_LIBRARY_PATH="$PWD/$PACKAGE/lib" DYLD_LIBRARY_PATH="$PWD/$PACKAGE/lib" target/capi-smoke-shared
           fi
       - name: Compile, link and run the staged Windows DLL
-        if: runner.os == 'Windows'
+        if: runner.os == 'Windows' && env.CAN_RUN == 'true'
         shell: pwsh
         run: |
           $vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
@@ -231,6 +236,7 @@ jobs:
             size=$(wc -c < "$f")
             [ "$size" -lt "$limit" ] || { echo "ERROR: $f is 2 GiB or more" >&2; exit 1; }
             case "$f" in
+              *.txt) continue ;;
               *.zip) python -m zipfile -l "$f" > listing.txt ;;
               *) tar -tzf "$f" > listing.txt ;;
             esac
@@ -301,5 +307,13 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh release view "$GITHUB_REF_NAME" || gh release create "$GITHUB_REF_NAME" --verify-tag --title "$GITHUB_REF_NAME" --notes "$(printf 'Prebuilt C libraries. Verify the archives with SHA256SUMS.txt.\n\n'; cat dist/NOTE-*.txt 2>/dev/null || true)"
+          printf 'Prebuilt C libraries. Verify the archives with SHA256SUMS.txt.\n\n' > release-notes.txt
+          for note in dist/NOTE-*.txt; do
+            if [[ -f "$note" ]]; then cat "$note" >> release-notes.txt; fi
+          done
+          if gh release view "$GITHUB_REF_NAME"; then
+            gh release edit "$GITHUB_REF_NAME" --notes-file release-notes.txt
+          else
+            gh release create "$GITHUB_REF_NAME" --verify-tag --title "$GITHUB_REF_NAME" --notes-file release-notes.txt
+          fi
           gh release upload "$GITHUB_REF_NAME" dist/*.tar.gz dist/*.zip dist/SHA256SUMS.txt dist/ricemath-blackhole-capi.cdx.json --clobber

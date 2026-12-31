@@ -92,7 +92,7 @@ fn the_release_job_counts_ten_archives_and_vsdevcmd_takes_the_target_architectur
     assert!(text.contains(r#"test "${#archives[@]}" -eq 10"#));
     assert!(text.contains("-arch=$arch"));
     assert!(text.contains("'arm64'"));
-    assert!(text.contains("python tools/cpu_level.py"));
+    assert!(text.contains("--example cpu_level"));
 }
 
 #[test]
