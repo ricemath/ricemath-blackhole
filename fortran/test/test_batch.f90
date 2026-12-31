@@ -8,7 +8,7 @@ program test_batch
     "horizon_radius_rg", "isco_radius_rg", "photon_orbit_radius_rg", "isco_efficiency", &
     "orbital_frequency_hz", "gw_frequency_hz", "strain_amplitude_face_on"]
   integer, parameter :: arities(*) = [1, 1, 1, 1, 3, 2, 3]
-  real(dp) :: x(3, 512), want(512), got(512), storage(1024), scalar, saved
+  real(dp) :: x(3, 512), want(512), got(512), storage(1024), scalar, saved, relative_error
   type(settings_t) :: s, unset_settings
   type(measured) :: light
   character(len=:), allocatable :: text, lines(:), stem
@@ -45,9 +45,13 @@ program test_batch
     ! When all generated rows are batched, every result agrees with the oracle.
     call invoke(f, x(:, :n), got(:n), st, errmsg)
     call check(st == 0 .and. len_trim(errmsg) == 0, trim(names(f)) // ": replay status: " // trim(errmsg))
-    call check(all(abs(got(:n) - want(:n)) <= 1.0d-6 * abs(want(:n)) + 1.0d-12), &
-               trim(names(f)) // ": reference replay")
-    print '(a,a,a,i0)', 'batch replay: ', trim(names(f)), ' rows=', n
+    relative_error = maxval(abs(got(:n) - want(:n)) / max(abs(want(:n)), tiny(1.0_dp)))
+    call check(relative_error <= 1.0d-12, trim(names(f)) // ": reference replay")
+    print '(a,a,a,i0,a,es12.5)', 'batch replay: ', trim(names(f)), ' rows=', n, ' max relative error=', relative_error
+    do i = 1, n
+      call invoke_scalar(f, x(:, i), scalar, st, errmsg)
+      call check(st == 0 .and. abs(got(i) - scalar) <= 0, "default batch matches scalar value")
+    end do
 
     ! Strided inputs and outputs must copy back only the selected output elements.
     storage = 0
@@ -90,7 +94,7 @@ program test_batch
     call check(st == 0, "explicit settings status")
     do i = 1, n
       call invoke_scalar(f, x(:, i), scalar, st, errmsg, settings=s)
-      call check(st == 0 .and. abs(got(i) - scalar) <= 0, "explicit settings match scalar bits")
+      call check(st == 0 .and. abs(got(i) - scalar) <= 0, "explicit settings match scalar value")
     end do
     want(:n) = got(:n)
     call set_default_settings(s)
