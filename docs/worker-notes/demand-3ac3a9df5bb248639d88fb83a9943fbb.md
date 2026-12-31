@@ -20,3 +20,4 @@ Full gate rerun continues with writable temporary Swift caches; waiting for fina
 Full gate rerun continues with writable temporary Swift caches; waiting for final status.
 Full gate rerun continues with writable temporary Swift caches; waiting for final status.
 Full gate rerun continues with writable temporary Swift caches; waiting for final status.
+Finished: all five Pyright findings fixed; strict Ruff and focused checks passed. Full tools/gate.sh rerun exited 0 with final line GATE GREEN using writable temporary Swift caches. No gate checks changed.
