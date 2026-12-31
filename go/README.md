@@ -303,7 +303,6 @@ Each line names a function of the C library that has no function of the same nam
 <!-- C number forms: generated -->
 The C number forms below are excluded from this Go package:
 
-- `tde_peak_fallback_eddington_ratio`: the forms of this language come with its own task
 - `accretion_eddington_luminosity_erg_s_f32`: the forms of this language come with its own task
 - `accretion_eddington_luminosity_erg_s_ratio`: the forms of this language come with its own task
 - `accretion_eddington_luminosity_erg_s_i64`: the forms of this language come with its own task
