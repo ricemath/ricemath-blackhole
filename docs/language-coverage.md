@@ -17,3 +17,13 @@ The command only takes lines away that the sources prove.
 
 | language | function | reason |
 | --- | --- | --- |
+| ada | batch_gw_frequency_hz_with | a C entry point for arrays and lengths; an Ada program loops over the plain function |
+| ada | batch_horizon_radius_rg | a C entry point for arrays and lengths; an Ada program loops over the plain function |
+| ada | batch_isco_efficiency | a C entry point for arrays and lengths; an Ada program loops over the plain function |
+| ada | batch_isco_radius_rg | a C entry point for arrays and lengths; an Ada program loops over the plain function |
+| ada | batch_orbital_frequency_hz_with | a C entry point for arrays and lengths; an Ada program loops over the plain function |
+| ada | batch_photon_orbit_radius_rg | a C entry point for arrays and lengths; an Ada program loops over the plain function |
+| ada | batch_strain_amplitude_face_on_with | a C entry point for arrays and lengths; an Ada program loops over the plain function |
+| ada | settings_info | Settings_Describe gives all descriptions in one array, so an index call is not needed |
+| ada | settings_info_count | Settings_Describe gives all descriptions in one array, so a count call is not needed |
+| ada | settings_set_fraction | Settings_Apply_Yaml accepts a fraction as text (a/b), so Ada needs no second call for it |

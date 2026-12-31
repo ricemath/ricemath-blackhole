@@ -1,0 +1,1 @@
+- docs: the 10 Ada functions without an entry point (7 batch calls, settings_info, settings_info_count, settings_set_fraction) now have a technical reason in docs/language-coverage.md.
