@@ -58,7 +58,6 @@ const want = /Output:\n\n```text\n([\s\S]*?)```/.exec(readme);
 assert.ok(code && want, "example and output block");
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), "blackhole-js-"));
 const src = code[1]
-  .replace('"@ricemath/blackhole/blackhole.wasm"', JSON.stringify(pathToFileURL(wasmPath).href))
   .replace('"@ricemath/blackhole"', JSON.stringify(pathToFileURL(path.join(js, "index.js")).href));
 const file = path.join(dir, "example.mjs");
 fs.writeFileSync(file, src);
