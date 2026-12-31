@@ -451,7 +451,7 @@ fn the_reference_rows_replay_with_the_bits_of_the_rust_calls() {
         let some: Vec<f64> = x.iter().map(|v| v.abs() / 100.0).collect();
         for sd in [&zero, &some] {
             let label = format!("{name} {x:?} {sd:?}");
-            let (rm, cm) = measured(&x, sd);
+            let (rm, cm) = measured(&x, sd).expect("the generated deviations are valid");
             let rust = from_rust((f.rust_u)(&s, &rm).map(|u| (u, vec![])));
             let (c, _) = run_c(0, |_, o, d| (f.c_u)(sp, &cm, o, d));
             assert_eq!(c, rust, "_u {label}");
@@ -463,7 +463,7 @@ fn the_reference_rows_replay_with_the_bits_of_the_rust_calls() {
             }
         }
         // An exact input gives the value of the plain call (or the status of its error).
-        let (_, cm) = measured(&x, &zero);
+        let (_, cm) = measured(&x, &zero).expect("the generated deviations are valid");
         let (c, _) = run_c(0, |_, o, d| (f.c_u)(sp, &cm, o, d));
         match (f.rust_plain)(&s, &x) {
             Ok(v) => {
@@ -496,7 +496,7 @@ fn each_form_has_the_value_of_the_plain_call_at_a_valid_input() {
             .iter()
             .find(|(n, x)| n == f.name && x.len() == f.n && (f.rust_plain)(&s, x).is_ok());
         let Some((_, x)) = ok else { continue };
-        let (_, cm) = measured(x, &vec![0.0; f.n]);
+        let (_, cm) = measured(x, &vec![0.0; f.n]).expect("the generated deviations are valid");
         let (c, _) = run_c(0, |_, o, d| (f.c_u)(sp, &cm, o, d));
         assert_eq!(c.status, 0, "{}", f.name);
         assert_eq!(
