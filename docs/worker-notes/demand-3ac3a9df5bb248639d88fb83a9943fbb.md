@@ -42,3 +42,4 @@ The final full gate passed Python and type checks again and moved into the bindi
 Final rerun has passed R, COBOL, Fortran and Perl again and is continuing through MATLAB and Excel bindings. No additional source changes or lint exceptions were introduced.
 C# is the current full-gate step; earlier sandbox fixes are in place for Ada and Swift. All completed steps of this final rerun are green.
 Waiting for the final rerun to finish C# and proceed through the remaining cached checks. The working tree still contains only the authorized assistant-task changes.
+C# and Go passed in the final rerun; Java and Ada are next. Full gate completion is the only remaining acceptance check.
