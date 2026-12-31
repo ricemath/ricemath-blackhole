@@ -58,12 +58,27 @@ final class NativeLibrary {
                     PosixFilePermissions.fromString("rwx------")))
                 : Files.createTempDirectory("ricemath-blackhole-");
             library = directory.resolve(Path.of(resource).getFileName());
-            // Delete-on-exit runs in reverse registration order: file before directory.
-            // Windows can retain a loaded DLL until the process releases its mapping.
-            directory.toFile().deleteOnExit();
-            library.toFile().deleteOnExit();
             Files.copy(input, library);
-            return SymbolLookup.libraryLookup(library, Arena.global());
+            Arena arena = Arena.ofShared();
+            try {
+                SymbolLookup lookup = SymbolLookup.libraryLookup(library, arena);
+                Path extracted = library;
+                Path folder = directory;
+                Runtime.getRuntime().addShutdownHook(new Thread(() -> {
+                    // Unload before deletion, including on Windows where loaded DLLs are locked.
+                    arena.close();
+                    try {
+                        Files.deleteIfExists(extracted);
+                        Files.deleteIfExists(folder);
+                    } catch (IOException ignored) {
+                        // Cleanup is best effort if the filesystem changes during shutdown.
+                    }
+                }, "ricemath-blackhole-cleanup"));
+                return lookup;
+            } catch (RuntimeException | Error error) {
+                arena.close();
+                throw error;
+            }
         } catch (IOException | RuntimeException | Error error) {
             try {
                 if (library != null) {
