@@ -1,0 +1,11 @@
+function	f64	f32	uncertain	ratio	integer	formula	example	reason
+orbital_period_yr	yes	rounded	yes	rounded	yes		1.0, 1.0	all forms available
+eccentric_anomaly_rad	yes	rounded	yes	rounded	yes		1.0, 0.0	all forms available
+true_anomaly_rad	yes	rounded	yes	rounded	yes		0.7, 0.0	all forms available
+sky_offset_north_arcsec	yes	rounded	yes	rounded	yes		0.1, 0.0, 0.0, 0.0, 0.0, 0.0	all forms available
+sky_offset_east_arcsec	yes	rounded	yes	rounded	yes		0.1, 0.0, 0.0, 0.0, 0.0, 0.0	all forms available
+radial_velocity_km_s	yes	rounded	yes	rounded	yes		1.0, 1.0, 0.0, 1.0, 0.0, 0.0	all forms available
+schwarzschild_precession_rad	yes	rounded	yes	rounded	yes		4.0e6, 1000.0, 0.0	all forms available
+relativistic_redshift	yes	rounded	yes	rounded	yes		4.0e6, 1000.0, 0.5, 0.0	all forms available
+roemer_delay_s	yes	rounded	yes	rounded	yes		1.0, 0.0, 1.0, 1.0, 0.0	all forms available
+shapiro_delay_s	yes	rounded	yes	rounded	yes		4.0e6, 0.0, 0.0, 0.0, 1.0	all forms available

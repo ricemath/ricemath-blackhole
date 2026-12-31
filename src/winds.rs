@@ -15,7 +15,7 @@
     reason = "the errors of each function are in the shared error table of the module docs"
 )]
 
-use crate::accretion::{Eval, finite, forms, positive, svar, unc};
+use crate::accretion::{Eval, finite, measured_forms, positive, svar, unc};
 use crate::kerr::combine;
 use crate::{Error, Measured, Propagated, Settings, Uncertain, UncertainError};
 use core::f64::consts::PI;
@@ -117,7 +117,7 @@ pub fn momentum_driven_critical_mass_msun(
     )
 }
 
-forms! {
+measured_forms! {
     plain momentum_driven_critical_mass_msun, with momentum_driven_critical_mass_msun_with, u momentum_driven_critical_mass_msun_u, propagate momentum_driven_critical_mass_msun_propagate,
     eval eval_m_sigma, n 2, args (velocity_dispersion_km_s, gas_fraction)
 }
@@ -184,7 +184,7 @@ pub fn energy_driven_shell_speed_km_s(
     )
 }
 
-forms! {
+measured_forms! {
     plain energy_driven_shell_speed_km_s, with energy_driven_shell_speed_km_s_with, u energy_driven_shell_speed_km_s_u, propagate energy_driven_shell_speed_km_s_propagate,
     eval eval_shell, n 3, args (velocity_dispersion_km_s, eddington_ratio, gas_fraction_ratio)
 }
@@ -246,7 +246,12 @@ pub fn energy_driven_outflow_speed_km_s(
     )
 }
 
-forms! {
+measured_forms! {
     plain energy_driven_outflow_speed_km_s, with energy_driven_outflow_speed_km_s_with, u energy_driven_outflow_speed_km_s_u, propagate energy_driven_outflow_speed_km_s_propagate,
     eval eval_outflow, n 4, args (velocity_dispersion_km_s, eddington_ratio, gas_fraction_ratio, adiabatic_index)
 }
+
+#[rustfmt::skip]
+#[path = "generated/winds.rs"]
+mod forms;
+pub use forms::*;
