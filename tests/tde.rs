@@ -22,6 +22,9 @@ use ricemath_blackhole::{
     Error, Measured, Settings, UncertainError, WarningKind, accretion, tde as t,
 };
 
+#[path = "support/validation.rs"]
+mod validation;
+
 const DATA: &str = include_str!("data/tde.tsv");
 const YEAR: f64 = 31_557_600.0;
 
@@ -105,6 +108,7 @@ fn fixtures_values_and_derivatives() {
             .collect();
         let want: f64 = f[5].parse().unwrap();
         let (value, grad) = run(f[0], &x);
+        validation::note(f[0], value, want, 1e-12);
         assert!(
             close(value, want, 1e-12),
             "{} {x:?}: {value} vs {want}",

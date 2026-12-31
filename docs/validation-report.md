@@ -1,0 +1,136 @@
+# Validation report
+
+Made by `tools/validation_report.py`; do not edit. Each row is a public function checked
+against expected values from a reference program that shares no code with the crate.
+The difference is relative (absolute when the expected value is 0).
+
+| Function | Points | Source | Largest difference | Limit of the test |
+| --- | ---: | --- | ---: | ---: |
+
+## Functions with no test data against an independent source
+
+- `ConfigErrorKind::text`: settings or measured-number call: compared in tests/settings_data.rs, tests/config_text.rs and pinned in tests/plain_api.rs
+- `Constants::by_key`: settings or measured-number call: compared in tests/settings_data.rs, tests/config_text.rs and pinned in tests/plain_api.rs
+- `Constants::solar_mass`: settings or measured-number call: compared in tests/settings_data.rs, tests/config_text.rs and pinned in tests/plain_api.rs
+- `DensityBoost::by_key`: settings or measured-number call: compared in tests/settings_data.rs, tests/config_text.rs and pinned in tests/plain_api.rs
+- `EccentricMergerTime::by_key`: settings or measured-number call: compared in tests/settings_data.rs, tests/config_text.rs and pinned in tests/plain_api.rs
+- `QuasinormalMode::by_key`: settings or measured-number call: compared in tests/settings_data.rs, tests/config_text.rs and pinned in tests/plain_api.rs
+- `RadiatedEnergy::by_key`: settings or measured-number call: compared in tests/settings_data.rs, tests/config_text.rs and pinned in tests/plain_api.rs
+- `Recoil::by_key`: settings or measured-number call: compared in tests/settings_data.rs, tests/config_text.rs and pinned in tests/plain_api.rs
+- `RemnantSpin::by_key`: settings or measured-number call: compared in tests/settings_data.rs, tests/config_text.rs and pinned in tests/plain_api.rs
+- `Settings::apply_env_text`: settings or measured-number call: compared in tests/settings_data.rs, tests/config_text.rs and pinned in tests/plain_api.rs
+- `Settings::apply_env_var`: settings or measured-number call: compared in tests/settings_data.rs, tests/config_text.rs and pinned in tests/plain_api.rs
+- `Settings::apply_yaml`: settings or measured-number call: compared in tests/settings_data.rs, tests/config_text.rs and pinned in tests/plain_api.rs
+- `Settings::fingerprint`: settings or measured-number call: compared in tests/settings_data.rs, tests/config_text.rs and pinned in tests/plain_api.rs
+- `Settings::from_yaml`: settings or measured-number call: compared in tests/settings_data.rs, tests/config_text.rs and pinned in tests/plain_api.rs
+- `Settings::get`: settings or measured-number call: compared in tests/settings_data.rs, tests/config_text.rs and pinned in tests/plain_api.rs
+- `Settings::info`: settings or measured-number call: compared in tests/settings_data.rs, tests/config_text.rs and pinned in tests/plain_api.rs
+- `Settings::set`: settings or measured-number call: compared in tests/settings_data.rs, tests/config_text.rs and pinned in tests/plain_api.rs
+- `Settings::set_fraction`: settings or measured-number call: compared in tests/settings_data.rs, tests/config_text.rs and pinned in tests/plain_api.rs
+- `Settings::set_named`: settings or measured-number call: compared in tests/settings_data.rs, tests/config_text.rs and pinned in tests/plain_api.rs
+- `Settings::validate`: settings or measured-number call: compared in tests/settings_data.rs, tests/config_text.rs and pinned in tests/plain_api.rs
+- `Settings::yaml`: settings or measured-number call: compared in tests/settings_data.rs, tests/config_text.rs and pinned in tests/plain_api.rs
+- `ThermalFeedback::by_key`: settings or measured-number call: compared in tests/settings_data.rs, tests/config_text.rs and pinned in tests/plain_api.rs
+- `apply_env_text`: settings or measured-number call: compared in tests/settings_data.rs, tests/config_text.rs and pinned in tests/plain_api.rs
+- `apply_env_var`: settings or measured-number call: compared in tests/settings_data.rs, tests/config_text.rs and pinned in tests/plain_api.rs
+- `apply_yaml`: settings or measured-number call: compared in tests/settings_data.rs, tests/config_text.rs and pinned in tests/plain_api.rs
+- `background_characteristic_strain`: checked against generated reference data in tests/gw.rs and pinned in tests/plain_api.rs
+- `batch_kernel`: returns the name of the active batch kernel, no number: checked in tests/batch.rs and tests/batch_simd.rs
+- `black_hole_growth_rate_msun_yr`: checked against generated reference data in tests/subgrid.rs and pinned in tests/plain_api.rs
+- `bondi_accretion_rate_msun_yr`: checked against generated reference data in tests/accretion.rs and pinned in tests/plain_api.rs
+- `bondi_eigenvalue`: checked against generated reference data in tests/accretion.rs and pinned in tests/plain_api.rs
+- `bondi_hoyle_lyttleton_rate_msun_yr`: checked against generated reference data in tests/accretion.rs and pinned in tests/plain_api.rs
+- `bondi_radius`: checked against generated reference data in tests/accretion.rs and pinned in tests/plain_api.rs
+- `capped_bondi_rate_msun_yr`: checked against generated reference data in tests/subgrid.rs and pinned in tests/plain_api.rs
+- `chirp_mass_msun`: checked against generated reference data in tests/binary.rs and pinned in tests/plain_api.rs
+- `debris_energy_spread`: checked against generated reference data in tests/tde.rs and pinned in tests/plain_api.rs
+- `density_boost_factor`: checked against generated reference data in tests/subgrid.rs and pinned in tests/plain_api.rs
+- `disc_viscous_time_yr`: checked against generated reference data in tests/accretion.rs and pinned in tests/plain_api.rs
+- `eccentric_anomaly_rad`: checked against generated reference data in tests/orbit.rs and pinned in tests/plain_api.rs
+- `eccentricity_enhancement`: checked against generated reference data in tests/binary.rs and pinned in tests/plain_api.rs
+- `eddington_accretion_rate_msun_yr`: checked against generated reference data in tests/accretion.rs and pinned in tests/plain_api.rs
+- `eddington_luminosity_erg_s`: checked against generated reference data in tests/accretion.rs and pinned in tests/plain_api.rs
+- `energy_driven_outflow_speed_km_s`: checked against generated reference data in tests/winds.rs and pinned in tests/plain_api.rs
+- `energy_driven_shell_speed_km_s`: checked against generated reference data in tests/winds.rs and pinned in tests/plain_api.rs
+- `fallback_rate_msun_yr`: checked against generated reference data in tests/tde.rs and pinned in tests/plain_api.rs
+- `fallback_time_yr`: checked against generated reference data in tests/tde.rs and pinned in tests/plain_api.rs
+- `final_mass_fraction`: checked against generated reference data in tests/remnant.rs and pinned in tests/plain_api.rs
+- `final_spin`: checked against generated reference data in tests/remnant.rs and pinned in tests/plain_api.rs
+- `final_spin_aligned`: checked against generated reference data in tests/remnant.rs and pinned in tests/plain_api.rs
+- `fingerprint`: settings or measured-number call: compared in tests/settings_data.rs, tests/config_text.rs and pinned in tests/plain_api.rs
+- `force_scalar_kernel`: switches the batch kernel, no number: checked in tests/batch_simd.rs
+- `fraction`: checked against generated reference data in tests/exact.rs and pinned in tests/plain_api.rs
+- `from_yaml`: settings or measured-number call: compared in tests/settings_data.rs, tests/config_text.rs and pinned in tests/plain_api.rs
+- `get`: settings or measured-number call: compared in tests/settings_data.rs, tests/config_text.rs and pinned in tests/plain_api.rs
+- `gravitational_radius`: checked against generated reference data in tests/kerr.rs and pinned in tests/plain_api.rs
+- `gw_frequency_hz`: checked against generated reference data in tests/gw.rs and pinned in tests/plain_api.rs
+- `gw_frequency_hz_batch`: batch form: compared bit for bit with the scalar fixture rows in tests/batch.rs
+- `hellings_downs`: checked against generated reference data in tests/gw.rs and pinned in tests/plain_api.rs
+- `hills_mass_msun`: checked against generated reference data in tests/tde.rs and pinned in tests/plain_api.rs
+- `horizon_radius_rg`: checked against generated reference data in tests/kerr.rs and pinned in tests/plain_api.rs
+- `horizon_radius_rg_batch`: batch form: compared bit for bit with the scalar fixture rows in tests/batch.rs
+- `info`: settings or measured-number call: compared in tests/settings_data.rs, tests/config_text.rs and pinned in tests/plain_api.rs
+- `isco_efficiency`: checked against generated reference data in tests/kerr.rs and pinned in tests/plain_api.rs
+- `isco_efficiency_batch`: batch form: compared bit for bit with the scalar fixture rows in tests/batch.rs
+- `isco_radius_rg`: checked against generated reference data in tests/kerr.rs and pinned in tests/plain_api.rs
+- `isco_radius_rg_batch`: batch form: compared bit for bit with the scalar fixture rows in tests/batch.rs
+- `linear_from_log10`: exact conversion with exp10 (libm): checked by round trip and fixed values in tests/config_text.rs
+- `log10_from_linear`: exact conversion with log10 (libm): checked by round trip and fixed values in tests/config_text.rs
+- `merger_time_yr`: checked against generated reference data in tests/binary.rs and pinned in tests/plain_api.rs
+- `momentum_driven_critical_mass_msun`: checked against generated reference data in tests/winds.rs and pinned in tests/plain_api.rs
+- `named_set_value`: reads a shipped calibration field, no computation: compared with fixed values in tests/binary.rs and tests/remnant.rs
+- `orbit_specific_energy`: checked against generated reference data in tests/kerr.rs and pinned in tests/plain_api.rs
+- `orbital_frequency_hz`: checked against generated reference data in tests/kerr.rs and pinned in tests/plain_api.rs
+- `orbital_frequency_hz_batch`: batch form: compared bit for bit with the scalar fixture rows in tests/batch.rs
+- `orbital_period_yr`: checked against generated reference data in tests/orbit.rs and pinned in tests/plain_api.rs
+- `peak_fallback_eddington_ratio`: checked against generated reference data in tests/tde.rs and pinned in tests/plain_api.rs
+- `peak_fallback_rate_msun_yr`: checked against generated reference data in tests/tde.rs and pinned in tests/plain_api.rs
+- `penetration_factor`: checked against generated reference data in tests/tde.rs and pinned in tests/plain_api.rs
+- `photon_orbit_radius_rg`: checked against generated reference data in tests/kerr.rs and pinned in tests/plain_api.rs
+- `photon_orbit_radius_rg_batch`: batch form: compared bit for bit with the scalar fixture rows in tests/batch.rs
+- `qnm_frequency_hz`: checked against generated reference data in tests/remnant.rs and pinned in tests/plain_api.rs
+- `qnm_quality_factor`: checked against generated reference data in tests/remnant.rs and pinned in tests/plain_api.rs
+- `radial_epicyclic_frequency_hz`: checked against generated reference data in tests/kerr.rs and pinned in tests/plain_api.rs
+- `radial_velocity_km_s`: checked against generated reference data in tests/orbit.rs and pinned in tests/plain_api.rs
+- `recoil_speed_km_s`: checked against generated reference data in tests/remnant.rs and pinned in tests/plain_api.rs
+- `relativistic_redshift`: checked against generated reference data in tests/orbit.rs and pinned in tests/plain_api.rs
+- `roemer_delay_s`: checked against generated reference data in tests/orbit.rs and pinned in tests/plain_api.rs
+- `rotation_limited_accretion_factor`: checked against generated reference data in tests/subgrid.rs and pinned in tests/plain_api.rs
+- `schwarzschild_precession_rad`: checked against generated reference data in tests/orbit.rs and pinned in tests/plain_api.rs
+- `set`: settings or measured-number call: compared in tests/settings_data.rs, tests/config_text.rs and pinned in tests/plain_api.rs
+- `set_fraction`: settings or measured-number call: compared in tests/settings_data.rs, tests/config_text.rs and pinned in tests/plain_api.rs
+- `set_named`: settings or measured-number call: compared in tests/settings_data.rs, tests/config_text.rs and pinned in tests/plain_api.rs
+- `settings_align`: C name of a settings call: tested in tests/settings_data.rs and tests/config_text.rs
+- `settings_apply_env_text`: C name of a settings call: tested in tests/settings_data.rs and tests/config_text.rs
+- `settings_apply_env_var`: C name of a settings call: tested in tests/settings_data.rs and tests/config_text.rs
+- `settings_apply_yaml`: C name of a settings call: tested in tests/settings_data.rs and tests/config_text.rs
+- `settings_default`: C name of a settings call: tested in tests/settings_data.rs and tests/config_text.rs
+- `settings_fingerprint`: C name of a settings call: tested in tests/settings_data.rs and tests/config_text.rs
+- `settings_get`: C name of a settings call: tested in tests/settings_data.rs and tests/config_text.rs
+- `settings_info`: C name of a settings call: tested in tests/settings_data.rs and tests/config_text.rs
+- `settings_info_count`: C name of a settings call: tested in tests/settings_data.rs and tests/config_text.rs
+- `settings_set`: C name of a settings call: tested in tests/settings_data.rs and tests/config_text.rs
+- `settings_set_fraction`: C name of a settings call: tested in tests/settings_data.rs and tests/config_text.rs
+- `settings_set_named`: C name of a settings call: tested in tests/settings_data.rs and tests/config_text.rs
+- `settings_size`: C name of a settings call: tested in tests/settings_data.rs and tests/config_text.rs
+- `settings_validate`: C name of a settings call: tested in tests/settings_data.rs and tests/config_text.rs
+- `settings_yaml`: C name of a settings call: tested in tests/settings_data.rs and tests/config_text.rs
+- `shapiro_delay_s`: checked against generated reference data in tests/orbit.rs and pinned in tests/plain_api.rs
+- `sky_offset_east_arcsec`: checked against generated reference data in tests/orbit.rs and pinned in tests/plain_api.rs
+- `sky_offset_north_arcsec`: checked against generated reference data in tests/orbit.rs and pinned in tests/plain_api.rs
+- `solar_mass`: settings or measured-number call: compared in tests/settings_data.rs, tests/config_text.rs and pinned in tests/plain_api.rs
+- `spin_from_isco_efficiency`: checked against generated reference data in tests/kerr.rs and pinned in tests/plain_api.rs
+- `stellar_hardening_time_yr`: checked against generated reference data in tests/binary.rs and pinned in tests/plain_api.rs
+- `strain_amplitude_face_on`: checked against generated reference data in tests/gw.rs and pinned in tests/plain_api.rs
+- `strain_amplitude_face_on_batch`: batch form: compared bit for bit with the scalar fixture rows in tests/batch.rs
+- `super_eddington_end_time_yr`: checked against generated reference data in tests/tde.rs and pinned in tests/plain_api.rs
+- `thermal_feedback_power_erg_s`: checked against generated reference data in tests/subgrid.rs and pinned in tests/plain_api.rs
+- `thin_disc_flux`: checked against generated reference data in tests/accretion.rs and pinned in tests/plain_api.rs
+- `thin_disc_temperature`: checked against generated reference data in tests/accretion.rs and pinned in tests/plain_api.rs
+- `tidal_radius`: checked against generated reference data in tests/tde.rs and pinned in tests/plain_api.rs
+- `tidal_radius_rg`: checked against generated reference data in tests/tde.rs and pinned in tests/plain_api.rs
+- `toomre_q_gas`: checked against generated reference data in tests/accretion.rs and pinned in tests/plain_api.rs
+- `true_anomaly_rad`: checked against generated reference data in tests/orbit.rs and pinned in tests/plain_api.rs
+- `validate`: settings or measured-number call: compared in tests/settings_data.rs, tests/config_text.rs and pinned in tests/plain_api.rs
+- `vertical_epicyclic_frequency_hz`: checked against generated reference data in tests/kerr.rs and pinned in tests/plain_api.rs
+- `yaml`: settings or measured-number call: compared in tests/settings_data.rs, tests/config_text.rs and pinned in tests/plain_api.rs

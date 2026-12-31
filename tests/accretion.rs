@@ -25,6 +25,9 @@
 use ricemath_blackhole::accretion as a;
 use ricemath_blackhole::{Error, Measured, Settings, UncertainError, WarningKind, exact};
 
+#[path = "support/validation.rs"]
+mod validation;
+
 const DATA: &str = include_str!("data/accretion.tsv");
 
 fn num(text: &str) -> f64 {
@@ -127,6 +130,7 @@ fn fixtures_agree_with_the_oracle() {
         }
         let value = num(c[5]);
         let (plain, exact_sd) = run(c[0], &x, &[0.0; 4]);
+        validation::note(c[0], plain, value, 1e-11);
         assert!(
             close(plain, value, 1e-11),
             "{line}: value {plain} vs {value}"

@@ -1,0 +1,1 @@
+- Validation report: `tools/validation_report.py` writes `docs/validation-report.json` and `docs/validation-report.md` (points, source, largest difference and limit for each public function); `docs/validation-gaps.tsv` lists the functions with no independent test data; `--check` is a gate step.

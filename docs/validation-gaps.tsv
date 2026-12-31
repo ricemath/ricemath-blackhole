@@ -1,4 +1,17 @@
-# function	reason; no generator of docs/validation-report.json exists in this repository
+# function<TAB>reason: a public function with no test data against an independent source
+# function<TAB>reason: a public function with no test data against an independent source
+gw_frequency_hz_batch	batch form: compared bit for bit with the scalar fixture rows in tests/batch.rs
+horizon_radius_rg_batch	batch form: compared bit for bit with the scalar fixture rows in tests/batch.rs
+isco_efficiency_batch	batch form: compared bit for bit with the scalar fixture rows in tests/batch.rs
+isco_radius_rg_batch	batch form: compared bit for bit with the scalar fixture rows in tests/batch.rs
+orbital_frequency_hz_batch	batch form: compared bit for bit with the scalar fixture rows in tests/batch.rs
+photon_orbit_radius_rg_batch	batch form: compared bit for bit with the scalar fixture rows in tests/batch.rs
+strain_amplitude_face_on_batch	batch form: compared bit for bit with the scalar fixture rows in tests/batch.rs
+batch_kernel	returns the name of the active batch kernel, no number: checked in tests/batch.rs and tests/batch_simd.rs
+force_scalar_kernel	switches the batch kernel, no number: checked in tests/batch_simd.rs
+linear_from_log10	exact conversion with exp10 (libm): checked by round trip and fixed values in tests/config_text.rs
+log10_from_linear	exact conversion with log10 (libm): checked by round trip and fixed values in tests/config_text.rs
+named_set_value	reads a shipped calibration field, no computation: compared with fixed values in tests/binary.rs and tests/remnant.rs
 ConfigErrorKind::text	settings or measured-number call: compared in tests/settings_data.rs, tests/config_text.rs and pinned in tests/plain_api.rs
 Constants::by_key	settings or measured-number call: compared in tests/settings_data.rs, tests/config_text.rs and pinned in tests/plain_api.rs
 Constants::solar_mass	settings or measured-number call: compared in tests/settings_data.rs, tests/config_text.rs and pinned in tests/plain_api.rs
@@ -25,7 +38,6 @@ apply_env_text	settings or measured-number call: compared in tests/settings_data
 apply_env_var	settings or measured-number call: compared in tests/settings_data.rs, tests/config_text.rs and pinned in tests/plain_api.rs
 apply_yaml	settings or measured-number call: compared in tests/settings_data.rs, tests/config_text.rs and pinned in tests/plain_api.rs
 background_characteristic_strain	checked against generated reference data in tests/gw.rs and pinned in tests/plain_api.rs
-batch_kernel	gives a text that names the kernel
 black_hole_growth_rate_msun_yr	checked against generated reference data in tests/subgrid.rs and pinned in tests/plain_api.rs
 bondi_accretion_rate_msun_yr	checked against generated reference data in tests/accretion.rs and pinned in tests/plain_api.rs
 bondi_eigenvalue	checked against generated reference data in tests/accretion.rs and pinned in tests/plain_api.rs
@@ -48,7 +60,6 @@ final_mass_fraction	checked against generated reference data in tests/remnant.rs
 final_spin	checked against generated reference data in tests/remnant.rs and pinned in tests/plain_api.rs
 final_spin_aligned	checked against generated reference data in tests/remnant.rs and pinned in tests/plain_api.rs
 fingerprint	settings or measured-number call: compared in tests/settings_data.rs, tests/config_text.rs and pinned in tests/plain_api.rs
-force_scalar_kernel	a switch with no number; kernels compared bit for bit in tests/batch_simd.rs
 fraction	checked against generated reference data in tests/exact.rs and pinned in tests/plain_api.rs
 from_yaml	settings or measured-number call: compared in tests/settings_data.rs, tests/config_text.rs and pinned in tests/plain_api.rs
 get	settings or measured-number call: compared in tests/settings_data.rs, tests/config_text.rs and pinned in tests/plain_api.rs
@@ -60,11 +71,8 @@ horizon_radius_rg	checked against generated reference data in tests/kerr.rs and 
 info	settings or measured-number call: compared in tests/settings_data.rs, tests/config_text.rs and pinned in tests/plain_api.rs
 isco_efficiency	checked against generated reference data in tests/kerr.rs and pinned in tests/plain_api.rs
 isco_radius_rg	checked against generated reference data in tests/kerr.rs and pinned in tests/plain_api.rs
-linear_from_log10	settings or measured-number call: compared in tests/settings_data.rs, tests/config_text.rs and pinned in tests/plain_api.rs
-log10_from_linear	settings or measured-number call: compared in tests/settings_data.rs, tests/config_text.rs and pinned in tests/plain_api.rs
 merger_time_yr	checked against generated reference data in tests/binary.rs and pinned in tests/plain_api.rs
 momentum_driven_critical_mass_msun	checked against generated reference data in tests/winds.rs and pinned in tests/plain_api.rs
-named_set_value	settings or measured-number call: compared in tests/settings_data.rs, tests/config_text.rs and pinned in tests/plain_api.rs
 orbit_specific_energy	checked against generated reference data in tests/kerr.rs and pinned in tests/plain_api.rs
 orbital_frequency_hz	checked against generated reference data in tests/kerr.rs and pinned in tests/plain_api.rs
 orbital_period_yr	checked against generated reference data in tests/orbit.rs and pinned in tests/plain_api.rs

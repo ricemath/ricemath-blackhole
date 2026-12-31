@@ -24,6 +24,9 @@ use ricemath_blackhole::{
     Error, Measured, QuasinormalMode, Settings, UncertainError, WarningKind, named_set_value,
 };
 
+#[path = "support/validation.rs"]
+mod validation;
+
 const DATA: &str = include_str!("data/remnant.tsv");
 
 fn close(got: f64, want: f64, rel: f64) -> bool {
@@ -118,6 +121,7 @@ fn fixtures_values_and_derivatives() {
             continue;
         }
         let (value, grad) = run(&name, &x);
+        validation::note(&name, value, want, 1e-12);
         assert!(close(value, want, 1e-12), "{name} {x:?}: {value} vs {want}");
         assert_eq!(grad.len(), ders.len());
         for (i, (g, d)) in grad.iter().zip(&ders).enumerate() {

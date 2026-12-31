@@ -91,6 +91,8 @@ python3 -I tools/check_exact_numbers.py --self-test
 python3 -I tools/check_exact_numbers.py
 python3 -I tools/list_uncertain_forms.py --check
 python3 -I tools/bibliography.py --check
+step "Validation report"
+python3 -I tools/validation_report.py --check
 step "Made files: C API"
 python3 -I tools/gen_capi.py --check
 step "Python: made files"

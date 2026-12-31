@@ -22,6 +22,9 @@ use ricemath_blackhole::{
     Error, Measured, Settings, WarningKind, accretion, subgrid as g, winds as w,
 };
 
+#[path = "support/validation.rs"]
+mod validation;
+
 const DATA: &str = include_str!("data/winds.tsv");
 
 fn close(got: f64, want: f64, rel: f64) -> bool {
@@ -100,6 +103,7 @@ fn fixtures_values_and_derivatives() {
             .collect();
         let want: f64 = f[6].parse().unwrap();
         let (value, grad) = run(f[0], &x);
+        validation::note(f[0], value, want, 1e-12);
         assert!(
             close(value, want, 1e-12),
             "{} {x:?}: {value} vs {want}",
