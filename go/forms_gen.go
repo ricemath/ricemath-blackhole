@@ -58,7 +58,6 @@ var forms = []FormInfo{
 	{"tde", "fallback_time_yr", []string{"mass_msun", "star_mass_msun", "star_radius_rsun"}, true, evalFallbackTimeYr},
 	{"tde", "peak_fallback_rate_msun_yr", []string{"mass_msun", "star_mass_msun", "star_radius_rsun"}, true, evalPeakFallbackRateMsunYr},
 	{"tde", "fallback_rate_msun_yr", []string{"time_yr", "mass_msun", "star_mass_msun", "star_radius_rsun"}, true, evalFallbackRateMsunYr},
-	{"tde", "peak_fallback_eddington_ratio", []string{"mass_msun", "star_mass_msun", "star_radius_rsun"}, true, evalPeakFallbackEddingtonRatio},
 	{"tde", "super_eddington_end_time_yr", []string{"mass_msun", "star_mass_msun", "star_radius_rsun"}, true, evalSuperEddingtonEndTimeYr},
 	{"winds", "momentum_driven_critical_mass_msun", []string{"velocity_dispersion_km_s", "gas_fraction"}, true, evalMomentumDrivenCriticalMassMsun},
 	{"winds", "energy_driven_shell_speed_km_s", []string{"velocity_dispersion_km_s", "eddington_ratio", "gas_fraction_ratio"}, true, evalEnergyDrivenShellSpeedKmS},
@@ -1108,25 +1107,6 @@ func FallbackRateMsunYrPropagate(values, stdDevs []float64, correlation [][]floa
 		return Propagated{}, err
 	}
 	return callPropagate(evalFallbackRateMsunYr, settingsOf(settings), values, stdDevs, correlation)
-}
-
-// PeakFallbackEddingtonRatio is `tde::peak_fallback_eddington_ratio` with the optional settings (the default settings when none).
-func PeakFallbackEddingtonRatio(massMsun, starMassMsun, starRadiusRsun float64, settings ...*Settings) (float64, error) {
-	return callPlain(evalPeakFallbackEddingtonRatio, settingsOf(settings), massMsun, starMassMsun, starRadiusRsun)
-}
-
-// PeakFallbackEddingtonRatioU is `tde::peak_fallback_eddington_ratio_u`: one Measured for each input; result with standard deviation and warning.
-func PeakFallbackEddingtonRatioU(massMsun, starMassMsun, starRadiusRsun Measured, settings ...*Settings) (Uncertain, error) {
-	return callU(evalPeakFallbackEddingtonRatio, settingsOf(settings), massMsun, starMassMsun, starRadiusRsun)
-}
-
-// PeakFallbackEddingtonRatioPropagate is `tde::peak_fallback_eddington_ratio_propagate`: values, standard deviations, an optional correlation
-// matrix (nil for none), and the gradient with the result.
-func PeakFallbackEddingtonRatioPropagate(values, stdDevs []float64, correlation [][]float64, settings ...*Settings) (Propagated, error) {
-	if err := needLen(3, values, stdDevs); err != nil {
-		return Propagated{}, err
-	}
-	return callPropagate(evalPeakFallbackEddingtonRatio, settingsOf(settings), values, stdDevs, correlation)
 }
 
 // SuperEddingtonEndTimeYr is `tde::super_eddington_end_time_yr` with the optional settings (the default settings when none).

@@ -12,8 +12,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 HEADER = ROOT / "capi" / "include" / "ricemath_blackhole.h"
 OUT = ROOT / "go" / "forms_gen.go"
+PAGE = ROOT / "go" / "README.md"
+NUMBER_SUFFIXES = ("_f32", "_ratio", "_i64")
+PAGE_START = "<!-- C number forms: generated -->"
+PAGE_END = "<!-- C number forms: end -->"
 MODULES = ["kerr", "accretion", "binary", "gw", "orbit", "remnant", "subgrid", "tde", "winds"]
-SUFFIXES = ("_with", "_u", "_propagate")
+SUFFIXES = ("_with", "_u", "_propagate", *NUMBER_SUFFIXES)
 # Functions with a text argument (the mode key) are written by hand in go/remnant_qnm.go.
 HAND_WRITTEN = ("remnant_qnm_frequency_hz", "remnant_qnm_quality_factor")
 
@@ -86,10 +90,26 @@ def build():
 
 def main():
     text = build()
+    reasons = [PAGE_START,
+               "The C number forms below are excluded from this Go package:", ""]
+    reasons.extend(f"- `{name}`: the forms of this language come with its own task"
+                   for name in declarations() if name.endswith(NUMBER_SUFFIXES))
+    reasons.append(PAGE_END)
+    block = "\n".join(reasons)
+    page = PAGE.read_text(encoding="utf-8")
+    if PAGE_START in page:
+        start = page.index(PAGE_START)
+        end = page.index(PAGE_END, start) + len(PAGE_END)
+        page = page[:start] + block + page[end:]
+    else:
+        page = page.replace("## Release notes", block + "\n\n## Release notes", 1)
     if "--check" not in sys.argv:
         OUT.write_text(text, encoding="utf-8")
+        PAGE.write_text(page, encoding="utf-8")
     elif OUT.read_text(encoding="utf-8") != text:
         sys.exit("gen_go_forms: go/forms_gen.go differs; run tools/gen_go_forms.py")
+    elif PAGE.read_text(encoding="utf-8") != page:
+        sys.exit("gen_go_forms: go/README.md differs; run tools/gen_go_forms.py")
     else:
         print("gen_go_forms: go/forms_gen.go is current")
 
