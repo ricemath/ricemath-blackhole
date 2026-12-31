@@ -1,11 +1,11 @@
 function	f64	f32	uncertain	ratio	integer	formula	example	reason
-eddington_luminosity_erg_s	yes	rounded	yes	rounded	yes		1.0	
-eddington_accretion_rate_msun_yr	yes	rounded	yes	rounded	yes		1.0e8	
-thin_disc_flux	yes	rounded	yes	rounded	yes		10.0, 1e-8, 6.0, 6.0	
-thin_disc_temperature	yes	rounded	yes	rounded	yes		10.0, 1e-8, 6.0, 6.0	
-disc_viscous_time_yr	yes	rounded	yes	rounded	yes		10.0, 100.0, 1.0, 1.0	
-toomre_q_gas	yes	rounded	yes	rounded	yes		1.0e4, 1.0e-10, 1.0e3	
-bondi_radius	yes	rounded	yes	rounded	yes		1.0e6, 1.0e5	
-bondi_eigenvalue	yes	rounded	yes	rounded	yes		1.5	
-bondi_accretion_rate_msun_yr	yes	rounded	yes	rounded	yes		1.0e6, 1.0e-18, 1.0e5, 1.0	
-bondi_hoyle_lyttleton_rate_msun_yr	yes	rounded	yes	rounded	yes		1.0e6, 1.0e-18, 1.0e5, 0.0	
+eddington_luminosity_erg_s	yes	rounded	yes	rounded	yes		1.0	all forms available
+eddington_accretion_rate_msun_yr	yes	rounded	yes	rounded	yes		1.0e8	all forms available
+thin_disc_flux	yes	rounded	yes	rounded	yes		10.0, 1e-8, 6.0, 6.0	all forms available
+thin_disc_temperature	yes	rounded	yes	rounded	yes		10.0, 1e-8, 6.0, 6.0	all forms available
+disc_viscous_time_yr	yes	rounded	yes	rounded	yes		10.0, 100.0, 1.0, 1.0	all forms available
+toomre_q_gas	yes	rounded	yes	rounded	yes		1.0e4, 1.0e-10, 1.0e3	all forms available
+bondi_radius	yes	rounded	yes	rounded	yes		1.0e6, 1.0e5	all forms available
+bondi_eigenvalue	yes	rounded	yes	rounded	yes		1.5	all forms available
+bondi_accretion_rate_msun_yr	yes	rounded	yes	rounded	yes		1.0e6, 1.0e-18, 1.0e5, 1.0	all forms available
+bondi_hoyle_lyttleton_rate_msun_yr	yes	rounded	yes	rounded	yes		1.0e6, 1.0e-18, 1.0e5, 0.0	all forms available

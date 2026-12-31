@@ -1,5 +1,5 @@
 function	f64	f32	uncertain	ratio	integer	formula	example	reason
-gw_frequency_hz	yes	rounded	yes	rounded	yes		1.0, 0.0	
-strain_amplitude_face_on	yes	rounded	yes	rounded	yes		1.0e9, 1.0e-8, 100.0	
-background_characteristic_strain	yes	rounded	yes	rounded	yes		1.0e-8, 1.0e-15, 3.0e-8, -0.5	
-hellings_downs	yes	rounded	yes	rounded	yes		0.0	
+gw_frequency_hz	yes	rounded	yes	rounded	yes		1.0, 0.0	all forms available
+strain_amplitude_face_on	yes	rounded	yes	rounded	yes		1.0e9, 1.0e-8, 100.0	all forms available
+background_characteristic_strain	yes	rounded	yes	rounded	yes		1.0e-8, 1.0e-15, 3.0e-8, -0.5	all forms available
+hellings_downs	yes	rounded	yes	rounded	yes		0.0	all forms available

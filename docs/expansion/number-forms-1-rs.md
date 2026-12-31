@@ -1,6 +1,6 @@
 # Number forms for the scalar modules
 
-The module lists in `docs/number-forms/` record the signatures, examples and reasons for
+The module lists in `docs/number-forms/` record the forms, examples and reasons for
 accretion, binary, exact, gw, kerr, orbit, remnant, settings, subgrid, tde, uncertain and winds.
 The generator writes `name_f32` and `name_ratio` beside the existing module paths.
 A ratio argument accepts `i32`, `u32`, `i64`, `u64`, `Fraction`, or an `(i64, i64)` pair.

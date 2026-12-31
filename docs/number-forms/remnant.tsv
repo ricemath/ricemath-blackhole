@@ -1,12 +1,12 @@
 function	f64	f32	uncertain	ratio	integer	formula	example	reason
-final_spin_aligned	yes	rounded	yes	rounded	yes		1.0, 0.0, 0.0	
+final_spin_aligned	yes	rounded	yes	rounded	yes		1.0, 0.0, 0.0	all forms available
 final_spin_aligned_with	yes	rounded	-	rounded	yes		&Settings::DEFAULT, 1.0, 0.0, 0.0	uncertain: to do
-final_spin	yes	rounded	yes	rounded	yes		1.0, 0.0, 0.0, 0.0, 0.0, 0.0	
+final_spin	yes	rounded	yes	rounded	yes		1.0, 0.0, 0.0, 0.0, 0.0, 0.0	all forms available
 final_spin_with	yes	rounded	-	rounded	yes		&Settings::DEFAULT, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0	uncertain: to do
-final_mass_fraction	yes	rounded	yes	rounded	yes		1.0, 0.0, 0.0	
+final_mass_fraction	yes	rounded	yes	rounded	yes		1.0, 0.0, 0.0	all forms available
 final_mass_fraction_with	yes	rounded	-	rounded	yes		&Settings::DEFAULT, 1.0, 0.0, 0.0	uncertain: to do
-recoil_speed_km_s	yes	rounded	yes	rounded	yes		0.36, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0	
+recoil_speed_km_s	yes	rounded	yes	rounded	yes		0.36, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0	all forms available
 recoil_speed_km_s_with	yes	rounded	-	rounded	yes		&Settings::DEFAULT, 0.36, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0	uncertain: to do
-qnm_frequency_hz	yes	rounded	yes	rounded	yes		&Settings::DEFAULT.quasinormal_mode, 10.0, 0.0	
+qnm_frequency_hz	yes	rounded	yes	rounded	yes		&Settings::DEFAULT.quasinormal_mode, 10.0, 0.0	all forms available
 qnm_frequency_hz_with	yes	rounded	-	rounded	yes		&Settings::DEFAULT, &Settings::DEFAULT.quasinormal_mode, 10.0, 0.0	uncertain: to do
-qnm_quality_factor	yes	rounded	yes	rounded	yes		&Settings::DEFAULT.quasinormal_mode, 0.0	
+qnm_quality_factor	yes	rounded	yes	rounded	yes		&Settings::DEFAULT.quasinormal_mode, 0.0	all forms available
