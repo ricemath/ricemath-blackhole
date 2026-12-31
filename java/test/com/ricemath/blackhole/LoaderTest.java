@@ -1,5 +1,7 @@
 package com.ricemath.blackhole;
 
+import com.ricemath.blackhole.Native.NativeLibrary;
+
 /** Checks platform aliases and diagnostics without substituting numeric fixtures. */
 public final class LoaderTest {
     private LoaderTest() {
