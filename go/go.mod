@@ -1,3 +1,3 @@
-module github.com/ricemath/ricemath-blackhole/go
+module ricemath.com/blackhole
 
 go 1.24

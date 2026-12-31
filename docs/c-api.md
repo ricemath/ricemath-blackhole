@@ -189,8 +189,41 @@ single thread (`capi/tests/batch_calls.rs`, four threads).
 ## Use a release archive
 
 A version tag (`v*` or `c-v*`) starts `.github/workflows/c-release.yml`. It builds one archive for
-each of five targets and attaches them to the tag release with `SHA256SUMS.txt`. A start by hand
+each of six targets, and two more levels for Linux and Windows on x86-64 (ten archives), and attaches them to the tag release with `SHA256SUMS.txt`. A start by hand
 builds the archives and attaches nothing.
+
+Archive names start with `ricemath-blackhole-capi-<version>-`. Choose a baseline archive first;
+these are the normal, recommended downloads.
+
+| Archive suffix | Processor requirement |
+|---|---|
+| `x86_64-unknown-linux-gnu.tar.gz` | Baseline Linux x86-64 (recommended). |
+| `aarch64-unknown-linux-gnu.tar.gz` | Baseline Linux ARM64 (recommended). |
+| `x86_64-apple-darwin.tar.gz` | Baseline macOS x86-64 (recommended). |
+| `aarch64-apple-darwin.tar.gz` | Baseline macOS ARM64 (recommended). |
+| `x86_64-pc-windows-msvc.zip` | Baseline Windows x86-64 (recommended). |
+| `aarch64-pc-windows-msvc.zip` | Baseline Windows ARM64 (recommended). |
+| `x86_64-unknown-linux-gnu-x86-64-v3.tar.gz` | Linux x86-64-v3. |
+| `x86_64-unknown-linux-gnu-x86-64-v4.tar.gz` | Linux x86-64-v4. |
+| `x86_64-pc-windows-msvc-x86-64-v3.zip` | Windows x86-64-v3. |
+| `x86_64-pc-windows-msvc-x86-64-v4.zip` | Windows x86-64-v4. |
+
+The optional level archives use `-C target-cpu=<level> -C target-feature=-fma`.
+Before packing, CI replays fixture inputs through the staged shared library and an independent
+baseline build; status codes and result bits must match. If the processor cannot run a level,
+CI builds and packs it without executing it and names that archive in the release text.
+
+To check processor support on Linux or Windows from a source checkout with Rust installed, run:
+
+```sh
+cargo run --release -p ricemath-blackhole-capi --example cpu_level -- x86-64-v3
+cargo run --release -p ricemath-blackhole-capi --example cpu_level -- x86-64-v4
+```
+
+Use baseline compiler flags for these commands (clear any custom `RUSTFLAGS`). Exit status 0 means
+the level is supported; exit status 1 means it is not. The probe checks instruction support and
+operating-system support for vector registers. AVX2 or AVX-512F alone does not prove a complete level.
+When unsure, use the normal archive.
 
 1. Download the archive of your target, for example `ricemath-blackhole-capi-<version>-x86_64-unknown-linux-gnu.tar.gz`
    (`.zip` on Windows), and `SHA256SUMS.txt`.
