@@ -1,0 +1,29 @@
+benches/batch.rs 3
+capi/tests/batch_calls.rs 7
+capi/tests/c_calls.rs 7
+capi/tests/module_calls.rs 9
+capi/tests/uncertain_calls.rs 9
+-examples/dbg_keys.rs
+-examples/quick_start.rs
+-examples/read_config.rs
+src/accretion.rs 5
+src/binary.rs 3
+src/gw.rs 4
+src/kerr.rs 6
+src/orbit.rs 3
+src/remnant.rs 4
+src/settings.rs 2
+src/subgrid.rs 4
+src/tde.rs 4
+src/winds.rs 1
+tests/accretion.rs 1
+tests/binary.rs 1
+-tests/excel_xll_coverage.rs
+tests/kerr.rs 1
+tests/orbit.rs 1
+tests/remnant.rs 1
+tests/tde.rs 1
+tests/winds.rs 1
+wasm/examples/dump_bits.rs 2
+wasm/src/lib.rs 1
+wasm/tests/host.rs 2
