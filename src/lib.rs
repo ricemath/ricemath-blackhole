@@ -14,6 +14,8 @@
 //! 3. The library is `no_std`, does not allocate memory and has two dependencies: `libm` for elementary
 //!    functions and `ricemath-core` for shared measured and uncertainty types, errors and fractions.
 //!
+//! The `_f32` forms take `f32`. The `_ratio` forms take integers and exact ratios ([`ExactNumber`]).
+//!
 //! To build without the standard library, add the crate with `default-features = false`:
 //!
 //! ```toml
@@ -42,6 +44,7 @@ mod error;
 pub mod exact;
 pub mod gw;
 pub mod kerr;
+mod number;
 /// Post-Newtonian terms of orbits near a black hole: Kepler's equation, sky position, radial velocity,
 /// precession, redshift and the Roemer and Shapiro delays.
 pub mod orbit;
@@ -65,6 +68,7 @@ pub mod winds;
 pub use batch::BatchError;
 pub use config::{ConfigError, ConfigErrorKind};
 pub use error::Error;
+pub use number::ExactNumber;
 pub use settings::{
     Constants, DensityBoost, EccentricMergerTime, QuasinormalMode, RadiatedEnergy, Recoil,
     RemnantSpin, SettingInfo, Settings, ThermalFeedback, named_set_value,

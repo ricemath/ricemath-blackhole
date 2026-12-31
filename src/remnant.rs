@@ -21,20 +21,12 @@
     reason = "numeric code indexes fixed-size arrays and slices with checked lengths"
 )]
 #![expect(
-    clippy::many_single_char_names,
-    reason = "formulas keep the one-letter names of their papers"
-)]
-#![expect(
     clippy::missing_errors_doc,
     reason = "the errors of each function are in the shared error table of the module docs"
 )]
 #![expect(
     clippy::suboptimal_flops,
     reason = "the written form of a formula must stay as in its paper; fused forms change the bits"
-)]
-#![expect(
-    clippy::manual_range_contains,
-    reason = "the comparison keeps the written form of the formula"
 )]
 #![expect(
     clippy::trivially_copy_pass_by_ref,
@@ -1042,7 +1034,7 @@ pub fn recoil_speed_km_s_propagate(
 // e. qnm_frequency_hz and f. qnm_quality_factor
 
 fn spin_final(j: f64) -> Result<(), Error> {
-    if j.is_finite() && j >= 0.0 && j < 1.0 {
+    if j.is_finite() && (0.0..1.0).contains(&j) {
         Ok(())
     } else {
         Err(Error::OutOfRange {

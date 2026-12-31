@@ -1,0 +1,5 @@
+Revision history for Math-RiceMath-Blackhole
+
+v0.1.0
+    Complete CPAN archive with optional Alien and system shared-library discovery.
+    Test the unpacked archive outside the source checkout.

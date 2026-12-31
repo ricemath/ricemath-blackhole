@@ -1,5 +1,5 @@
 // @ricemath/blackhole: JavaScript package over the wasm build (wasm/src/lib.rs).
-// The package reads no file and no environment. The caller gives the bytes of the wasm file to `init`.
+// load() reads the bundled wasm file; init(bytes) also accepts caller-provided bytes.
 import { FUNCTIONS } from "./functions.js";
 
 let X = null;
@@ -40,12 +40,22 @@ export class ConfigError extends BlackholeError {
 }
 
 function ready() {
-  if (X === null) throw new BlackholeError("Internal", "call `await init(wasmBytes)` first");
+  if (X === null) throw new BlackholeError("Internal", "call `await load()` or `await init(wasmBytes)` first");
   return X;
 }
 
 export async function init(source) {
-  const src = await source;
+  let src = await source;
+  if (src === undefined) {
+    const url = new URL("./blackhole.wasm", import.meta.url);
+    if (url.protocol === "file:" && globalThis.process?.versions?.node) {
+      const { readFile } = await import("node:fs/promises");
+      src = await readFile(url);
+    } else {
+      src = await fetch(url);
+      if (!src.ok) throw new Error(`Cannot load WebAssembly: HTTP ${src.status}`);
+    }
+  }
   let r;
   if (typeof Response !== "undefined" && src instanceof Response) {
     r = await WebAssembly.instantiate(await src.arrayBuffer(), {});
@@ -56,6 +66,8 @@ export async function init(source) {
   X = X.exports;
   DEFAULT_HANDLE = X.rmw_settings_new();
 }
+
+export { init as load };
 
 /** The size of the wasm memory in bytes (the tests use it to see that calls give their memory back). */
 export function memoryBytes() {

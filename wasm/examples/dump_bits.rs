@@ -4,24 +4,17 @@
 
 #![expect(
     clippy::expect_used,
-    reason = "test and example code: the lint is normal here"
+    reason = "missing fixture files or malformed rows must stop bit-pattern generation"
 )]
 #![expect(
     clippy::indexing_slicing,
-    reason = "test and example code: the lint is normal here"
-)]
-#![expect(
-    clippy::print_stdout,
-    reason = "test and example code: the lint is normal here"
-)]
-#![expect(
-    clippy::std_instead_of_core,
-    reason = "test and example code: the lint is normal here"
+    reason = "fixture columns and caller-owned buffers have lengths checked by the test"
 )]
 
+use core::fmt::Write as _;
 use ricemath_blackhole::{QuasinormalMode, Settings, remnant};
 use ricemath_blackhole_wasm::{NATIVE_PLAIN, NATIVE_U};
-use std::fmt::Write as _;
+use std::io::Write as IoWrite;
 
 fn num(t: &str) -> f64 {
     match t {
@@ -146,5 +139,5 @@ fn main() {
     let mut out = String::new();
     data_rows(&root, &mut out);
     config_rows(&root, &mut out);
-    print!("{out}");
+    let _ = std::io::stdout().write_all(out.as_bytes());
 }

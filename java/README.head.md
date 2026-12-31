@@ -10,17 +10,37 @@ same bits as the result of the C library.
 
 ## Install
 
-You need Java 22 or later and a C library file. Build the C library, then compile the package from the source
-folder:
+Use Java 22 or later. The Maven jar contains the native libraries; no separate C installation is needed.
+Allow native access when you start Java: `--enable-native-access=ALL-UNNAMED`.
 
-```sh
-cargo build --release -p ricemath-blackhole-capi
-javac --release 22 -d out $(find java/src java/generated -name '*.java')
+Maven:
+
+```xml
+<dependency>
+  <groupId>com.ricemath</groupId>
+  <artifactId>ricemath-blackhole</artifactId>
+  <version>0.1.0</version>
+</dependency>
 ```
 
-Run your program with the class folder `out` on the class path. Give the C library file and allow native access:
+Gradle:
+
+```groovy
+implementation com.ricemath:ricemath-blackhole:0.1.0
+```
+
+Bundled platforms: Linux x86_64 and aarch64 (glibc), macOS x86_64 and aarch64, Windows x86_64.
+Windows aarch64 and other platforms need an explicit native library path.
+The jar reads `native/<os>-<arch>/<file>`, extracts the library into a private temporary directory,
+and removes it when Java exits. The system property `ricemath.blackhole.lib` takes precedence over
+`RICEMATH_BLACKHOLE_LIB`; either can select your own native library. A missing platform names the
+platform and the system property in its error.
+
+To build from source instead:
 
 ```sh
+cargo build --offline --locked --release -j 2 -p ricemath-blackhole-capi
+javac --release 22 -d out $(find java/src java/generated -name *.java)
 java --enable-native-access=ALL-UNNAMED -Dricemath.blackhole.lib=target/release/libricemath_blackhole_capi.so -cp out:. Example
 ```
 

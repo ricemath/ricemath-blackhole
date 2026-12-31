@@ -26,10 +26,6 @@
 //! constant of the settings.
 
 #![expect(
-    clippy::many_single_char_names,
-    reason = "formulas keep the one-letter names of their papers"
-)]
-#![expect(
     clippy::similar_names,
     reason = "formulas keep the names of their papers"
 )]
@@ -40,10 +36,6 @@
 #![expect(
     clippy::suboptimal_flops,
     reason = "the written form of a formula must stay as in its paper; fused forms change the bits"
-)]
-#![expect(
-    clippy::manual_range_contains,
-    reason = "the comparison keeps the written form of the formula"
 )]
 
 use crate::accretion::{Eval, finite, forms, positive, svar, unc};
@@ -56,7 +48,7 @@ use libm::{atan, cos, fabs, log, round, sin, sqrt};
 const INF: f64 = f64::INFINITY;
 
 fn eccentricity(e: f64) -> Result<(), Error> {
-    if e.is_finite() && e >= 0.0 && e < 1.0 {
+    if e.is_finite() && (0.0..1.0).contains(&e) {
         Ok(())
     } else {
         Err(Error::OutOfRange {
@@ -66,7 +58,7 @@ fn eccentricity(e: f64) -> Result<(), Error> {
 }
 
 fn inclination(i: f64) -> Result<(), Error> {
-    if i.is_finite() && i >= 0.0 && i <= PI {
+    if i.is_finite() && (0.0..=PI).contains(&i) {
         Ok(())
     } else {
         Err(Error::OutOfRange {

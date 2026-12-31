@@ -1,0 +1,1 @@
+- Package Java as one Maven jar with bundled native libraries, explicit path overrides, private extraction and shutdown cleanup; replay the assembled jar before tag publication.

@@ -2,19 +2,6 @@
 //! functions. The exports are plain Rust functions, so they run on the host. `tools/wasm_replay.mjs`
 //! replays the reference files against the built .wasm file.
 
-#![expect(
-    clippy::multiple_unsafe_ops_per_block,
-    reason = "test and example code: the lint is normal here"
-)]
-#![expect(
-    clippy::semicolon_if_nothing_returned,
-    reason = "test and example code: the lint is normal here"
-)]
-#![expect(
-    clippy::std_instead_of_core,
-    reason = "test and example code: the lint is normal here"
-)]
-
 use ricemath_blackhole::kerr;
 use ricemath_blackhole_wasm::*;
 use std::collections::HashSet;
@@ -25,18 +12,18 @@ fn put(vals: &[f64]) -> usize {
     assert_ne!(p, 0);
     for (i, v) in vals.iter().enumerate() {
         // SAFETY: the block has room for `vals.len()` doubles and is 16-byte aligned.
-        unsafe {
-            std::ptr::with_exposed_provenance_mut::<f64>(p)
-                .add(i)
-                .write(*v)
-        };
+        let element = unsafe { core::ptr::with_exposed_provenance_mut::<f64>(p).add(i) };
+        // SAFETY: element points to the current double inside the live block.
+        unsafe { element.write(*v) };
     }
     p
 }
 
 fn get(p: usize, i: usize) -> f64 {
     // SAFETY: the tests read only inside a live block of doubles.
-    unsafe { std::ptr::with_exposed_provenance::<f64>(p).add(i).read() }
+    let element = unsafe { core::ptr::with_exposed_provenance::<f64>(p).add(i) };
+    // SAFETY: element points to the requested double inside a live block.
+    unsafe { element.read() }
 }
 
 #[test]
@@ -127,11 +114,11 @@ fn settings_handles_and_config_text() {
     let t = rmw_alloc(text.len());
     // SAFETY: the block has `text.len()` bytes.
     unsafe {
-        std::ptr::copy_nonoverlapping(
+        core::ptr::copy_nonoverlapping(
             text.as_ptr(),
-            std::ptr::with_exposed_provenance_mut::<u8>(t),
+            core::ptr::with_exposed_provenance_mut::<u8>(t),
             text.len(),
-        )
+        );
     };
     let applied = rmw_alloc(4);
     let detail = rmw_alloc(12);
@@ -151,11 +138,11 @@ fn settings_handles_and_config_text() {
     let k = rmw_alloc(key.len());
     // SAFETY: the block has `key.len()` bytes.
     unsafe {
-        std::ptr::copy_nonoverlapping(
+        core::ptr::copy_nonoverlapping(
             key.as_ptr(),
-            std::ptr::with_exposed_provenance_mut::<u8>(k),
+            core::ptr::with_exposed_provenance_mut::<u8>(k),
             key.len(),
-        )
+        );
     };
     let out = put(&[0.0; 2]);
     assert_eq!(rmw_settings_get(h, k, key.len(), out), RMW_OK);

@@ -5,8 +5,10 @@ use FindBin;
 use lib "$FindBin::Bin/lib";
 use File::Spec;
 use File::Temp qw( tempdir );
-use RmbTest    qw( repo_root read_tsv );
+use RmbTest    qw( repo_root require_repo read_tsv );
 use Math::RiceMath::Blackhole ':all';
+
+require_repo('spec');
 
 sub unescape {
     my ($x) = @_;

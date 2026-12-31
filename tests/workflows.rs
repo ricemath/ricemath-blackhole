@@ -122,6 +122,13 @@ fn names_are_those_of_this_repository() {
         assert!(wh.contains(n), "wheels.yml lacks {n}");
     }
     assert!(wh.contains("publish:"), "wheels.yml lacks the job publish");
+    let nuget = get("nuget.yml");
+    for n in [
+        "LIB_CAPI_PACKAGE: ricemath-blackhole-capi",
+        "LIB_CAPI_FILE: ricemath_blackhole_capi",
+    ] {
+        assert!(nuget.contains(n), "nuget.yml lacks {n}");
+    }
     let cr = get("c-release.yml");
     for n in [
         "LIB_CAPI_PACKAGE: ricemath-blackhole-capi",
@@ -131,6 +138,14 @@ fn names_are_those_of_this_repository() {
         assert!(cr.contains(n), "c-release.yml lacks {n}");
     }
     assert!(root().join("capi/include/ricemath_blackhole.h").is_file());
+    let maven = get("maven.yml");
+    for name in [
+        "ricemath-blackhole-capi",
+        "ricemath_blackhole_capi",
+        "com.ricemath.blackhole.ReplayTest",
+    ] {
+        assert!(maven.contains(name), "maven.yml lacks {name}");
+    }
     for (name, text) in &all {
         for other in ["roots", "beams", "knots"] {
             assert!(

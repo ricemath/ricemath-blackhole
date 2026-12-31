@@ -5,48 +5,47 @@
 //! public plain and `_with` function (the left-out forms are named with the reason).
 #![expect(
     clippy::assert_is_empty,
-    reason = "test and example code: the lint is normal here"
+    reason = "the assertion reports the number of missing exported forms"
 )]
 #![expect(
     clippy::borrow_as_ptr,
-    reason = "test and example code: the lint is normal here"
+    reason = "C exports receive pointers to live local inputs and output values"
 )]
 #![expect(
     clippy::doc_markdown,
-    reason = "test and example code: the lint is normal here"
+    reason = "the test descriptions name C and Rust types in plain prose"
 )]
 #![expect(
     clippy::indexing_slicing,
-    reason = "test and example code: the lint is normal here"
+    reason = "fixture columns and caller-owned buffers have lengths checked by the test"
 )]
 #![expect(
     clippy::multiple_unsafe_ops_per_block,
-    reason = "test and example code: the lint is normal here"
-)]
-#![expect(
-    clippy::std_instead_of_core,
-    reason = "test and example code: the lint is normal here"
+    reason = "each grouped C call uses the same live settings block and output buffers"
 )]
 #![expect(
     clippy::too_many_lines,
-    reason = "test and example code: the lint is normal here"
+    reason = "the replay groups each exported form with its input and status assertions"
 )]
 #![expect(
     clippy::undocumented_unsafe_blocks,
-    reason = "test and example code: the lint is normal here"
+    reason = "the grouped assertions use live caller-owned buffers described by the enclosing test"
 )]
 #![expect(
     clippy::unwrap_used,
-    reason = "test and example code: the lint is normal here"
+    reason = "invalid fixture data or an unsuccessful reference call must fail the replay"
 )]
 // The tests call the exports as a C caller does.
-#![expect(unsafe_code, reason = "test and example code: the lint is normal here")]
+#![expect(
+    unsafe_code,
+    reason = "the tests must call unsafe C exports with caller-owned buffers"
+)]
 
+use core::ptr::null_mut;
 use ricemath_blackhole::{
     Error, Measured, Settings, accretion, binary, gw, kerr, orbit, remnant, subgrid, tde, winds,
 };
 use ricemath_blackhole_capi::*;
-use std::ptr::null_mut;
 
 type RustPlain = fn(&[f64]) -> Result<f64, Error>;
 type RustWith = fn(&Settings, &[f64]) -> Result<f64, Error>;
@@ -753,7 +752,7 @@ fn the_quasinormal_mode_calls_have_invalid_inputs_and_a_wrong_key_gives_the_unkn
         });
         assert_ne!(c.0, 0);
         let c = run_c(|o| {
-            rm_blackhole_remnant_qnm_quality_factor(std::ptr::null(), 0, 0.5, o, null_mut())
+            rm_blackhole_remnant_qnm_quality_factor(core::ptr::null(), 0, 0.5, o, null_mut())
         });
         assert_eq!(c.0, RM_BLACKHOLE_NULL_POINTER);
         let st = rm_blackhole_remnant_qnm_frequency_hz(
@@ -767,7 +766,7 @@ fn the_quasinormal_mode_calls_have_invalid_inputs_and_a_wrong_key_gives_the_unkn
         assert_eq!(st, RM_BLACKHOLE_NULL_POINTER);
         let c = run_c(|o| {
             rm_blackhole_remnant_qnm_frequency_hz_with(
-                std::ptr::null(),
+                core::ptr::null(),
                 good.as_ptr(),
                 good.len(),
                 10.0,
@@ -876,9 +875,9 @@ fn each_function_has_one_invalid_input_and_keeps_its_output() {
         assert!(rust.is_err(), "{}: NaN must be an error", e.name);
         let mut d = RmBlackholeDetail {
             kind: 0,
-            argument: std::ptr::null(),
+            argument: core::ptr::null(),
             argument_len: 0,
-            reason: std::ptr::null(),
+            reason: core::ptr::null(),
             reason_len: 0,
             line: 0,
             start: 0,
@@ -896,7 +895,7 @@ fn each_function_has_one_invalid_input_and_keeps_its_output() {
                 run_c(|o| cw(p, &x, o, null_mut())),
             );
             // A null settings block, a null output and a null settings output pointer.
-            let c = run_c(|o| cw(std::ptr::null(), &x, o, null_mut()));
+            let c = run_c(|o| cw(core::ptr::null(), &x, o, null_mut()));
             assert_eq!(c.0, RM_BLACKHOLE_NULL_POINTER, "{}", e.name);
             assert_eq!(c.1, SENTINEL.to_bits());
             let st = cw(p, &x, null_mut(), null_mut());

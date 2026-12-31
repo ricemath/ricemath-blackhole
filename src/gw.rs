@@ -18,10 +18,6 @@
     reason = "the written form of a formula must stay as in its paper; fused forms change the bits"
 )]
 #![expect(
-    clippy::manual_range_contains,
-    reason = "the comparison keeps the written form of the formula"
-)]
-#![expect(
     clippy::trivially_copy_pass_by_ref,
     reason = "the signatures are the public API"
 )]
@@ -237,7 +233,7 @@ forms_plain! {
 
 fn eval_hd(_s: &Settings, x: &[f64; 1]) -> Result<Eval<1>, Error> {
     let t = x[0];
-    if !(t.is_finite() && t >= 0.0 && t <= PI) {
+    if !(t.is_finite() && (0.0..=PI).contains(&t)) {
         return Err(Error::OutOfRange {
             argument: "separation_rad",
         });

@@ -1,0 +1,1 @@
+- Build RiceMath.Blackhole NuGet packages with native libraries, local-package replay, and a five-platform artifact workflow.

@@ -1,0 +1,49 @@
+How much gas can a black hole swallow before radiation balances gravity?	accretion.eddington_accretion_rate_msun_yr
+What luminosity balances gravity against electron scattering?	accretion.eddington_luminosity_erg_s
+How hot is the surface of a thin accretion disk?	accretion.thin_disc_temperature
+How long does gas take to drift through a viscous disk?	accretion.disc_viscous_time_yr
+Is this gas disk stable against its own gravity?	accretion.toomre_q_gas
+At what distance does gravity capture gas from its sound speed?	accretion.bondi_radius
+How quickly does a moving black hole accrete surrounding gas?	accretion.bondi_hoyle_lyttleton_rate_msun_yr
+How long until these two black holes merge through gravitational radiation?	binary.merger_time_yr
+What combination of the two masses sets the gravitational wave chirp?	binary.chirp_mass_msun
+How much faster does an eccentric binary radiate than a circular one?	binary.eccentricity_enhancement
+How long do stellar encounters take to shrink a binary orbit?	binary.stellar_hardening_time_yr
+What observed wave frequency comes from this orbital period and redshift?	gw.gw_frequency_hz
+How large is the strain from a circular binary viewed along its axis?	gw.strain_amplitude_face_on
+What is the angular correlation between two different pulsars?	gw.hellings_downs
+What is the strain spectrum of a stochastic gravitational wave background?	gw.background_characteristic_strain
+How big is the event horizon for a spinning black hole?	kerr.horizon_radius_rg
+Where is the innermost stable circular orbit for this spin?	kerr.isco_radius_rg
+What fraction of rest mass can a thin disk radiate?	kerr.isco_efficiency
+What spin would explain a measured disk radiative efficiency?	kerr.spin_from_isco_efficiency
+How often does a circular orbit turn as seen by a distant observer?	kerr.orbital_frequency_hz
+Where can photons orbit a spinning black hole?	kerr.photon_orbit_radius_rg
+How many metres correspond to the gravitational length of this mass?	kerr.gravitational_radius
+How long does a star take to orbit at this semimajor axis?	orbit.orbital_period_yr
+What is the star velocity along the line of sight?	orbit.radial_velocity_km_s
+How far east on the sky is the orbiting star?	orbit.sky_offset_east_arcsec
+How much does the pericentre advance each revolution in general relativity?	orbit.schwarzschild_precession_rad
+What extra light travel time comes from curved spacetime?	orbit.shapiro_delay_s
+What light travel delay comes from the star position along the line of sight?	orbit.roemer_delay_s
+How fast does the merged black hole spin when the initial spins are aligned?	remnant.final_spin_aligned
+What fraction of the initial total mass survives a merger?	remnant.final_mass_fraction
+How fast is the black hole kicked after coalescence?	remnant.recoil_speed_km_s
+What is the ringing frequency after the merger?	remnant.qnm_frequency_hz
+How strongly damped is a black hole ringing mode?	remnant.qnm_quality_factor
+What accretion boost applies above the hydrogen density threshold?	subgrid.density_boost_factor
+How much power does accretion deposit as thermal feedback?	subgrid.thermal_feedback_power_erg_s
+How much does the hole grow after subtracting radiated mass?	subgrid.black_hole_growth_rate_msun_yr
+How much does rotating gas suppress accretion?	subgrid.rotation_limited_accretion_factor
+At what distance is a star torn apart by tides?	tde.tidal_radius
+What is the largest black hole that disrupts a star before swallowing it?	tde.hills_mass_msun
+When does the first stellar debris return after disruption?	tde.fallback_time_yr
+How quickly is stellar debris returning at this time?	tde.fallback_rate_msun_yr
+When does the returning debris fall below the radiation limited accretion rate?	tde.super_eddington_end_time_yr
+How deeply does the star pass inside its tidal disruption radius?	tde.penetration_factor
+What is the critical black hole mass for a momentum driven wind?	winds.momentum_driven_critical_mass_msun
+How fast does the swept up shell move in an energy driven wind?	winds.energy_driven_shell_speed_km_s
+How fast is the shocked gas outflow beyond the shell?	winds.energy_driven_outflow_speed_km_s
+Which fitted calibration sets are available and what are their citations?	calibrations
+How do I read a dotenv file without changing the process environment?	load_env_file
+What settings will a single call use with my overrides?	resolve

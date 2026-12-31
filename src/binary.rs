@@ -10,20 +10,12 @@
 //! Functions that use no setting have `name`, `name_u` and `name_propagate` (no `settings` argument).
 
 #![expect(
-    clippy::many_single_char_names,
-    reason = "formulas keep the one-letter names of their papers"
-)]
-#![expect(
     clippy::missing_errors_doc,
     reason = "the errors of each function are in the shared error table of the module docs"
 )]
 #![expect(
     clippy::suboptimal_flops,
     reason = "the written form of a formula must stay as in its paper; fused forms change the bits"
-)]
-#![expect(
-    clippy::manual_range_contains,
-    reason = "the comparison keeps the written form of the formula"
 )]
 #![expect(
     clippy::trivially_copy_pass_by_ref,
@@ -69,7 +61,7 @@ macro_rules! forms_plain {
 pub(crate) use forms_plain;
 
 fn eccentricity(e: f64) -> Result<(), Error> {
-    if e.is_finite() && e >= 0.0 && e < 1.0 {
+    if e.is_finite() && (0.0..1.0).contains(&e) {
         Ok(())
     } else {
         Err(Error::OutOfRange {

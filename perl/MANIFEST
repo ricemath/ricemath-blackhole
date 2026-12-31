@@ -14,3 +14,10 @@ t/03-uncertain.t
 t/04-settings.t
 t/05-coverage.t
 t/06-readme.t
+Changes
+LICENSE
+.perlcriticrc
+.perltidyrc
+lib/Math/RiceMath/Blackhole/Loader.pm
+t/07-loader.t
+t/08-distribution.t

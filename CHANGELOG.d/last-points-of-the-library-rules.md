@@ -1,0 +1,2 @@
+- Pages of Perl and Excel (docs/perl.md, docs/excel.md) now have the user-page mark, the language line and the footer; docs/pages/examples.md has three examples that the tests run.
+- Check every shared page part for Perl and Excel; build the offline Ada checks with the installed GPRbuild and AUnit projects, and preserve compiler and test failure statuses.

@@ -202,7 +202,7 @@ public final class Settings {
     public int applyEnv(Map<String, String> environment) {
         List<String> names = new ArrayList<>();
         for (String n : environment.keySet()) {
-            if (n.startsWith(ENV_PREFIX)) {
+            if (n.startsWith(ENV_PREFIX) && !n.equals("RICEMATH_BLACKHOLE_LIB")) {
                 names.add(n);
             }
         }

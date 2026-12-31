@@ -21,17 +21,14 @@
     clippy::indexing_slicing,
     reason = "the exports check each pointer and length before they index a block"
 )]
-#![expect(
-    clippy::std_instead_of_core,
-    reason = "the allocator and the mutex of the module are in std"
-)]
 
+use core::alloc::Layout;
 use core::ptr;
 use ricemath_blackhole::{
     ConfigError, ConfigErrorKind, Error, Measured, Settings, UncertainError, WarningKind,
     batch::{self, BatchError},
 };
-use std::alloc::{Layout, alloc_zeroed, dealloc};
+use std::alloc::{alloc_zeroed, dealloc};
 use std::sync::{Mutex, MutexGuard, PoisonError};
 
 /// Success.

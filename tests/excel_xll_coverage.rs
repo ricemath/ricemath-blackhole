@@ -113,10 +113,6 @@ fn files() -> [String; 5] {
 }
 
 #[test]
-#[expect(
-    clippy::many_single_char_names,
-    reason = "test and example code: the lint is normal here"
-)]
 fn the_add_in_has_each_function_of_the_header() {
     let [h, l, u, w, r] = files();
     assert!(
@@ -127,10 +123,6 @@ fn the_add_in_has_each_function_of_the_header() {
 }
 
 #[test]
-#[expect(
-    clippy::many_single_char_names,
-    reason = "test and example code: the lint is normal here"
-)]
 fn a_copy_without_one_function_fails_and_names_it() {
     let [h, l, u, w, r] = files();
     let victim = "kerr_isco_radius_rg";

@@ -3,19 +3,7 @@
 
 #![expect(
     clippy::float_cmp,
-    reason = "test and example code: the lint is normal here"
-)]
-#![expect(
-    clippy::many_single_char_names,
-    reason = "test and example code: the lint is normal here"
-)]
-#![expect(
-    clippy::cast_precision_loss,
-    reason = "test and example code: the lint is normal here"
-)]
-#![expect(
-    clippy::unreadable_literal,
-    reason = "test and example code: the lint is normal here"
+    reason = "fixture identities and zero uncertainty are compared exactly; computed results use tolerances"
 )]
 
 use ricemath_blackhole::{
@@ -322,13 +310,20 @@ fn seam_gives_warning_and_larger_sd() {
 
 struct Lcg(u64);
 
+/// A `u64` below 2^53 as an exact `f64`.
+fn exact_f64(x: u64) -> f64 {
+    let hi = u32::try_from(x >> 32).unwrap_or(u32::MAX);
+    let lo = u32::try_from(x & 0xFFFF_FFFF).unwrap_or(u32::MAX);
+    f64::from(hi) * 4_294_967_296.0 + f64::from(lo)
+}
+
 impl Lcg {
     fn uniform(&mut self) -> f64 {
         self.0 = self
             .0
-            .wrapping_mul(6364136223846793005)
-            .wrapping_add(1442695040888963407);
-        ((self.0 >> 11) as f64 + 0.5) / (1u64 << 53) as f64
+            .wrapping_mul(6_364_136_223_846_793_005)
+            .wrapping_add(1_442_695_040_888_963_407);
+        (exact_f64(self.0 >> 11) + 0.5) / 9_007_199_254_740_992.0
     }
     fn normal(&mut self) -> f64 {
         let (a, b) = (self.uniform(), self.uniform());

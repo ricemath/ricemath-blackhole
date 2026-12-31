@@ -52,6 +52,14 @@ Each field of `Settings` has a line in spec/settings.tsv. Each coefficient of a 
 a line in spec/calibrations/shipped.tsv. tests/settings_data.rs compares these files with the code.
 A function specification is spec/functions/<name>.yaml with the keys name, signature, formula, units, range,
 errors, settings, derivatives and citation. Other data files in spec/ end in .tsv or .md, never in .yaml.
+
+## Number forms
+
+Each public function with real numbers has the forms `name` (`f64`), `name_f32`, `name_u` (measured numbers) and `name_ratio`
+(integers of 32 and 64 bits and exact ratios). `tools/gen_number_forms.py --write MODULE` writes `name_f32` and `name_ratio` to
+src/generated/ and the list to docs/number-forms/MODULE.tsv. Edit only the columns formula, example and reason of that list. Never
+edit a generated file. When you change a public function, run `--write` for its module, then `--join` when
+docs/number-forms.tsv exists.
 A fetched document goes to docs/sources/ and is never in the package. Copy no sentence and no whole table.
 A new public function comes with its entry in `docs/bibliography/functions.toml` and its section in `docs/methods/<module>.md`
 (or a line in `docs/missing-citations.txt`, never a new name in `docs/bibliography/first-gaps.txt`). `tools/bibliography.py --write`
@@ -79,9 +87,9 @@ builds the file, which is never in git. The gate builds it and `tools/wasm_repla
 
 ## The JavaScript package (wasm/js/)
 
-`wasm/js/` is the package `@ricemath/blackhole` (`"private": true`; never published). `tools/gen_js.py` writes
+`wasm/js/` is the package `@ricemath/blackhole`; only the npm tag workflow publishes it. `tools/gen_js.py` writes
 `wasm/js/functions.js` and `wasm/js/index.d.ts` from `wasm/src/generated.rs`; the gate fails when they differ.
-`index.js` reads no file and no environment. The gate runs `tsc --strict` on `index.d.ts` and `test/api.test.js`,
+`load()` reads the bundled WebAssembly file (Node) or fetches it (browser); explicit bytes also work. The gate runs `tsc --strict` on `index.d.ts` and `test/api.test.js`,
 runs `test/run.mjs` (tests, names against the Rust functions, the example of `wasm/js/README.md`).
 
 ## The Fortran package (fortran/)

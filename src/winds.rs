@@ -11,10 +11,6 @@
 //! deviation) and `_propagate` (value, exact gradient and a correlation matrix).
 
 #![expect(
-    clippy::many_single_char_names,
-    reason = "formulas keep the one-letter names of their papers"
-)]
-#![expect(
     clippy::missing_errors_doc,
     reason = "the errors of each function are in the shared error table of the module docs"
 )]
