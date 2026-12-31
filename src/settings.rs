@@ -1676,7 +1676,3 @@ pub fn named_set_value(set_key: &str, coefficient: &str) -> Option<Measured<f64>
     Some((SLOTS[slot].get)(&probe))
 }
 
-#[rustfmt::skip]
-#[path = "generated/settings.rs"]
-mod forms;
-pub use forms::*;

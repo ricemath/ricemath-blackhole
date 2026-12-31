@@ -533,7 +533,7 @@ pub fn thermal_feedback_power_erg_s(accretion_rate_msun_yr: f64) -> Result<f64, 
     thermal_feedback_power_erg_s_with(&Settings::DEFAULT, accretion_rate_msun_yr)
 }
 
-crate::accretion::forms! {
+crate::accretion::measured_forms! {
     plain thermal_feedback_power_erg_s, with thermal_feedback_power_erg_s_with, u thermal_feedback_power_erg_s_u, propagate thermal_feedback_power_erg_s_propagate,
     eval eval_feedback_power, n 1, args (accretion_rate_msun_yr)
 }
@@ -557,7 +557,7 @@ pub fn black_hole_growth_rate_msun_yr(accretion_rate_msun_yr: f64) -> Result<f64
     black_hole_growth_rate_msun_yr_with(&Settings::DEFAULT, accretion_rate_msun_yr)
 }
 
-crate::accretion::forms! {
+crate::accretion::measured_forms! {
     plain black_hole_growth_rate_msun_yr, with black_hole_growth_rate_msun_yr_with, u black_hole_growth_rate_msun_yr_u, propagate black_hole_growth_rate_msun_yr_propagate,
     eval eval_growth, n 1, args (accretion_rate_msun_yr)
 }

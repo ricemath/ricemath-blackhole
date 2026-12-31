@@ -115,7 +115,7 @@ pub(crate) fn finite(value: f64) -> Result<f64, Error> {
 }
 
 /// Writes the plain call, `_with`, `_u` and `_propagate` of one function from its `eval` function.
-macro_rules! forms {
+macro_rules! measured_forms {
     (
         plain $plain:ident, with $with:ident, u $u:ident, propagate $prop:ident,
         eval $eval:ident, n $n:literal, args ($($a:ident),+)
@@ -149,7 +149,7 @@ macro_rules! forms {
     };
 }
 
-pub(crate) use forms;
+pub(crate) use measured_forms;
 
 // ---------------------------------------------------------------------------------------------------
 // a. Eddington luminosity
@@ -204,7 +204,7 @@ pub fn eddington_luminosity_erg_s(mass_msun: f64) -> Result<f64, Error> {
     eddington_luminosity_erg_s_with(&Settings::DEFAULT, mass_msun)
 }
 
-forms! {
+measured_forms! {
     plain eddington_luminosity_erg_s, with eddington_luminosity_erg_s_with, u eddington_luminosity_erg_s_u, propagate eddington_luminosity_erg_s_propagate,
     eval eval_l_edd, n 1, args (mass_msun)
 }
@@ -262,7 +262,7 @@ pub fn eddington_accretion_rate_msun_yr(mass_msun: f64) -> Result<f64, Error> {
     eddington_accretion_rate_msun_yr_with(&Settings::DEFAULT, mass_msun)
 }
 
-forms! {
+measured_forms! {
     plain eddington_accretion_rate_msun_yr, with eddington_accretion_rate_msun_yr_with, u eddington_accretion_rate_msun_yr_u, propagate eddington_accretion_rate_msun_yr_propagate,
     eval eval_mdot_edd, n 1, args (mass_msun)
 }
@@ -379,7 +379,7 @@ pub fn thin_disc_flux(
     )
 }
 
-forms! {
+measured_forms! {
     plain thin_disc_flux, with thin_disc_flux_with, u thin_disc_flux_u, propagate thin_disc_flux_propagate,
     eval eval_flux, n 4, args (mass_msun, accretion_rate_msun_yr, radius_rg, inner_radius_rg)
 }
@@ -450,7 +450,7 @@ pub fn thin_disc_temperature(
     )
 }
 
-forms! {
+measured_forms! {
     plain thin_disc_temperature, with thin_disc_temperature_with, u thin_disc_temperature_u, propagate thin_disc_temperature_propagate,
     eval eval_temperature, n 4, args (mass_msun, accretion_rate_msun_yr, radius_rg, inner_radius_rg)
 }
@@ -524,7 +524,7 @@ pub fn disc_viscous_time_yr(
     )
 }
 
-forms! {
+measured_forms! {
     plain disc_viscous_time_yr, with disc_viscous_time_yr_with, u disc_viscous_time_yr_u, propagate disc_viscous_time_yr_propagate,
     eval eval_viscous, n 4, args (mass_msun, radius_rg, viscosity_alpha, aspect_ratio)
 }
@@ -579,7 +579,7 @@ pub fn toomre_q_gas(
     )
 }
 
-forms! {
+measured_forms! {
     plain toomre_q_gas, with toomre_q_gas_with, u toomre_q_gas_u, propagate toomre_q_gas_propagate,
     eval eval_toomre, n 3, args (sound_speed, epicyclic_frequency, surface_density)
 }
@@ -626,7 +626,7 @@ pub fn bondi_radius(mass_msun: f64, sound_speed: f64) -> Result<f64, Error> {
     bondi_radius_with(&Settings::DEFAULT, mass_msun, sound_speed)
 }
 
-forms! {
+measured_forms! {
     plain bondi_radius, with bondi_radius_with, u bondi_radius_u, propagate bondi_radius_propagate,
     eval eval_bondi_radius, n 2, args (mass_msun, sound_speed)
 }
@@ -794,7 +794,7 @@ pub fn bondi_accretion_rate_msun_yr(
     )
 }
 
-forms! {
+measured_forms! {
     plain bondi_accretion_rate_msun_yr, with bondi_accretion_rate_msun_yr_with, u bondi_accretion_rate_msun_yr_u, propagate bondi_accretion_rate_msun_yr_propagate,
     eval eval_bondi_rate, n 4, args (mass_msun, density, sound_speed, adiabatic_index)
 }
@@ -877,7 +877,7 @@ pub fn bondi_hoyle_lyttleton_rate_msun_yr(
     )
 }
 
-forms! {
+measured_forms! {
     plain bondi_hoyle_lyttleton_rate_msun_yr, with bondi_hoyle_lyttleton_rate_msun_yr_with, u bondi_hoyle_lyttleton_rate_msun_yr_u, propagate bondi_hoyle_lyttleton_rate_msun_yr_propagate,
     eval eval_bhl, n 4, args (mass_msun, density, sound_speed, relative_speed)
 }
