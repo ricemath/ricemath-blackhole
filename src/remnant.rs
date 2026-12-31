@@ -99,6 +99,7 @@ macro_rules! dual_op {
                 for ((target, $ad), $bd) in d.iter_mut().zip($a.d).zip($b.d) {
                     let ($ai, $bi) = (&$a, &$b);
                     let _ = ($ai, $bi);
+                    let _ = ($ai, $bi);
                     *target = $d;
                 }
                 D { v: $v, d }
