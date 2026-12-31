@@ -1,0 +1,1 @@
+- Add short explanations for function pages, with a check for missing, empty, copied and repeated text.
