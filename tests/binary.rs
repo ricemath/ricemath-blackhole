@@ -326,7 +326,7 @@ fn outside_calibration_warning() {
     let m = |v: f64| Measured::exact(v);
     let inside = b::merger_time_yr_u(&s, m(1e8), m(1e8), m(0.01), m(0.5)).unwrap();
     assert!(inside.warning.is_none());
-    let outside = b::merger_time_yr_u(&s, m(1e8), m(1e8), m(0.01), m(0.999995)).unwrap();
+    let outside = b::merger_time_yr_u(&s, m(1e8), m(1e8), m(0.01), m(0.999_995)).unwrap();
     assert_eq!(
         outside.warning.unwrap().kind,
         WarningKind::OutsideCalibration
@@ -334,7 +334,7 @@ fn outside_calibration_warning() {
     assert_eq!(outside.warning.unwrap().input, "eccentricity");
     assert_eq!(
         outside.value,
-        b::merger_time_yr(1e8, 1e8, 0.01, 0.999995).unwrap()
+        b::merger_time_yr(1e8, 1e8, 0.01, 0.999_995).unwrap()
     );
 }
 
@@ -406,8 +406,8 @@ impl Lcg {
     fn uniform(&mut self) -> f64 {
         self.0 = self
             .0
-            .wrapping_mul(6364136223846793005)
-            .wrapping_add(1442695040888963407);
+            .wrapping_mul(6_364_136_223_846_793_005)
+            .wrapping_add(1_442_695_040_888_963_407);
         ((self.0 >> 11) as f64 + 0.5) / (1u64 << 53) as f64
     }
     fn normal(&mut self) -> f64 {
