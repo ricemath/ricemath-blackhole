@@ -54,17 +54,20 @@ def words(value: object) -> list[str]:
 def public(package: ModuleType) -> dict[str, Function]:
     """Return plain public functions, including this package's public function modules."""
     every = {
-        n: f for n, f in vars(package).items()
-        if inspect.isfunction(f) and not n.startswith("_")
+        n: f for n, f in vars(package).items() if inspect.isfunction(f) and not n.startswith("_")
     }
     for name in package.__all__:
         module = getattr(package, name)
         if isinstance(module, ModuleType) and module.__name__.startswith(package.__name__ + "."):
-            every.update({
-                f"{name}.{n}": f for n, f in vars(module).items()
-                if inspect.isfunction(f) and not n.startswith("_")
-                and f.__module__ == module.__name__
-            })
+            every.update(
+                {
+                    f"{name}.{n}": f
+                    for n, f in vars(module).items()
+                    if inspect.isfunction(f)
+                    and not n.startswith("_")
+                    and f.__module__ == module.__name__
+                }
+            )
     bases = {n: next((n.removesuffix(e) for e in FORMS if n.endswith(e)), "") for n in every}
     return {n: f for n, f in every.items() if bases[n] not in every}
 
