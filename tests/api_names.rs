@@ -8,7 +8,7 @@ use std::path::Path;
 /// The start of each function name of the C header.
 const PREFIX: &str = "rm_blackhole_";
 /// Endings of a second form of a function. The plain function has the test.
-const FORMS: [&str; 6] = ["_u", "_propagate", "_f32", "_batch", "_exact", "_with"];
+const FORMS: [&str; 8] = ["_u", "_propagate", "_f32", "_batch", "_exact", "_with", "_ratio", "_i64"];
 /// The modules of the library. The C name of a function starts with its module; the Rust name does not.
 const MODULES: [&str; 10] = [
     "kerr",
