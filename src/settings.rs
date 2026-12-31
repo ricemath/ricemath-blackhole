@@ -8,10 +8,6 @@
     clippy::indexing_slicing,
     reason = "numeric code indexes fixed-size arrays and slices with checked lengths"
 )]
-#![expect(
-    clippy::unreadable_literal,
-    reason = "the literals are the text of spec/constants.tsv"
-)]
 
 use crate::config::{ConfigError, ConfigErrorKind};
 use crate::uncertain::Measured;

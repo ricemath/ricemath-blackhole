@@ -1,16 +1,16 @@
 //! Prints each setting key with its default value.
-#![expect(
-    clippy::print_stdout,
-    reason = "test and example code: the lint is normal here"
-)]
+
+use std::io::Write;
 
 use ricemath_blackhole::Settings;
 
-fn main() {
+fn main() -> std::io::Result<()> {
+    let mut out = std::io::stdout().lock();
     for i in Settings::info() {
         match Settings::DEFAULT.get(i.key) {
-            Some(m) => println!("{} {}", i.key, m.value()),
-            None => println!("{} (a named set)", i.key),
+            Some(m) => writeln!(out, "{} {}", i.key, m.value())?,
+            None => writeln!(out, "{} (a named set)", i.key)?,
         }
     }
+    Ok(())
 }

@@ -7,11 +7,8 @@ capi/tests/batch_calls.rs 8
 capi/tests/c_calls.rs 8
 capi/tests/module_calls.rs 10
 capi/tests/uncertain_calls.rs 10
-examples/dbg_keys.rs 1
 examples/guide_numbers.rs 3
 examples/guide_ratio.rs 3
-examples/quick_start.rs 2
-examples/read_config.rs 2
 src/accretion.rs 7
 src/binary.rs 5
 src/config.rs 5
