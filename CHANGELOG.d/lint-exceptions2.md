@@ -1,0 +1,1 @@
+- Remove twelve Clippy exceptions from the C batch and settings replay tests; keep the unsafe C boundary exception with its reason and check the reduced counts.
