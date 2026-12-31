@@ -8404,7 +8404,8 @@ contains
     character(len=*), intent(out), optional :: errmsg
     type(c_detail) :: det
     integer(c_int32_t) :: st
-    if (size(out) /= size(spin)) then
+    if ( &
+      size(out) /= size(spin)) then
       call fail_text(rmb_bad_argument, "length", &
         "all input and output arrays must have the same length", stat, errmsg)
       return
@@ -8421,7 +8422,8 @@ contains
     character(len=*), intent(out), optional :: errmsg
     type(c_detail) :: det
     integer(c_int32_t) :: st
-    if (size(out) /= size(spin)) then
+    if ( &
+      size(out) /= size(spin)) then
       call fail_text(rmb_bad_argument, "length", &
         "all input and output arrays must have the same length", stat, errmsg)
       return
@@ -8438,7 +8440,8 @@ contains
     character(len=*), intent(out), optional :: errmsg
     type(c_detail) :: det
     integer(c_int32_t) :: st
-    if (size(out) /= size(spin)) then
+    if ( &
+      size(out) /= size(spin)) then
       call fail_text(rmb_bad_argument, "length", &
         "all input and output arrays must have the same length", stat, errmsg)
       return
@@ -8455,7 +8458,8 @@ contains
     character(len=*), intent(out), optional :: errmsg
     type(c_detail) :: det
     integer(c_int32_t) :: st
-    if (size(out) /= size(spin)) then
+    if ( &
+      size(out) /= size(spin)) then
       call fail_text(rmb_bad_argument, "length", &
         "all input and output arrays must have the same length", stat, errmsg)
       return
@@ -8478,7 +8482,9 @@ contains
     type(c_detail) :: det
     integer(c_int32_t) :: st
     if ( &
-      size(spin) /= size(mass_msun) .or. size(radius_rg) /= size(mass_msun) .or. size(out) /= size(mass_msun)) then
+      size(spin) /= size(mass_msun) .or. &
+      size(radius_rg) /= size(mass_msun) .or. &
+      size(out) /= size(mass_msun)) then
       call fail_text(rmb_bad_argument, "length", &
         "all input and output arrays must have the same length", stat, errmsg)
       return
@@ -8500,7 +8506,9 @@ contains
     character(len=*), intent(out), optional :: errmsg
     type(c_detail) :: det
     integer(c_int32_t) :: st
-    if (size(redshift) /= size(orbital_period_yr) .or. size(out) /= size(orbital_period_yr)) then
+    if ( &
+      size(redshift) /= size(orbital_period_yr) .or. &
+      size(out) /= size(orbital_period_yr)) then
       call fail_text(rmb_bad_argument, "length", &
         "all input and output arrays must have the same length", stat, errmsg)
       return
@@ -8525,7 +8533,9 @@ contains
     type(c_detail) :: det
     integer(c_int32_t) :: st
     if ( &
-      size(gw_frequency_hz) /= size(chirp_mass_msun) .or. size(distance_mpc) /= size(chirp_mass_msun) .or. size(out) /= size(chirp_mass_msun)) then
+      size(gw_frequency_hz) /= size(chirp_mass_msun) .or. &
+      size(distance_mpc) /= size(chirp_mass_msun) .or. &
+      size(out) /= size(chirp_mass_msun)) then
       call fail_text(rmb_bad_argument, "length", &
         "all input and output arrays must have the same length", stat, errmsg)
       return

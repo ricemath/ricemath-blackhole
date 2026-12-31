@@ -201,7 +201,9 @@ def render_batch(name, params):
              "    character(len=*), intent(out), optional :: errmsg",
              "    type(c_detail) :: det", "    integer(c_int32_t) :: st"]
     lengths = [f"size({a}) /= size({inputs[0]})" for a in inputs[1:] + ["out"]]
-    body += wrap("    if (", [" .or. ".join(lengths)], ") then")
+    body.append("    if ( &")
+    body += ["      " + condition + (" .or. &" if i < len(lengths) - 1 else ") then")
+             for i, condition in enumerate(lengths)]
     body += ['      call fail_text(rmb_bad_argument, "length", &',
              '        "all input and output arrays must have the same length", stat, errmsg)',
              "      return", "    end if"]
