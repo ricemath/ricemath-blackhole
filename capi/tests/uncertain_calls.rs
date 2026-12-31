@@ -139,24 +139,19 @@ macro_rules! call_cp {
 type Arrays<const N: usize> = ([f64; N], [f64; N], Option<[[f64; N]; N]>);
 
 fn arrays<const N: usize>(v: &[f64], sd: &[f64], c: Option<&[f64]>) -> Arrays<N> {
-    let m = c.map(|c| {
-        let mut r = [[0.0; N]; N];
-        for (i, row) in r.iter_mut().enumerate() {
-            for (j, e) in row.iter_mut().enumerate() {
-                *e = *c
-                    .get(i * N + j)
-                    .expect("the correlation matrix has N squared entries");
-            }
+    let mut values = [0.0; N];
+    let mut deviations = [0.0; N];
+    values.copy_from_slice(v);
+    deviations.copy_from_slice(sd);
+    let matrix = c.map(|c| {
+        assert_eq!(c.len(), N * N, "the correlation matrix is square");
+        let mut matrix = [[0.0; N]; N];
+        for (row, source) in matrix.iter_mut().zip(c.chunks_exact(N)) {
+            row.copy_from_slice(source);
         }
-        r
+        matrix
     });
-    (
-        v.try_into()
-            .expect("fixture data and reference calls are valid"),
-        sd.try_into()
-            .expect("fixture data and reference calls are valid"),
-        m,
-    )
+    (values, deviations, matrix)
 }
 
 macro_rules! entries {
@@ -272,8 +267,13 @@ fn text(p: *const u8, len: usize) -> String {
         return String::new();
     }
     // SAFETY: the detail and the warning give static texts of this length.
-    String::from_utf8({ c_call!(core::slice::from_raw_parts(p, len)) }.to_vec())
-        .expect("fixture data and reference calls are valid")
+    let bytes = c_call!(core::slice::from_raw_parts(p, len));
+    let text = String::from_utf8_lossy(bytes);
+    assert!(
+        matches!(text, std::borrow::Cow::Borrowed(_)),
+        "exported text is UTF-8"
+    );
+    text.into_owned()
 }
 
 /// Runs a C call with sentinel outputs. After an error the outputs must be unchanged.
@@ -300,7 +300,7 @@ fn run_c(
             text(out.warning_input, out.warning_input_len),
         )
     });
-    let gradient = g[..n_gradient].iter().map(|v| v.to_bits()).collect();
+    let gradient = g.iter().take(n_gradient).map(|v| v.to_bits()).collect();
     (
         Outcome {
             status,
@@ -313,32 +313,28 @@ fn run_c(
     )
 }
 
-fn measured(x: &[f64], sd: &[f64]) -> (Vec<Measured<f64>>, Vec<RmBlackholeMeasured>) {
+type MeasuredInputs = (Vec<Measured<f64>>, Vec<RmBlackholeMeasured>);
+
+fn measured(x: &[f64], sd: &[f64]) -> Result<MeasuredInputs, UncertainError> {
     // A bad standard deviation is checked in its own test: here the values are valid.
     let r = x
         .iter()
         .zip(sd)
-        .map(|(&value, &std_dev)| {
-            Measured::new(value, std_dev).expect("fixture data and reference calls are valid")
-        })
-        .collect();
+        .map(|(&value, &std_dev)| Measured::new(value, std_dev).map_err(UncertainError::from))
+        .collect::<Result<Vec<_>, _>>()?;
     let c = x
         .iter()
         .zip(sd)
         .map(|(&value, &std_dev)| RmBlackholeMeasured { value, std_dev })
         .collect();
-    (r, c)
+    Ok((r, c))
 }
 
 /// An equal correlation of 0.3 between each two inputs (row by row).
 fn correlation(n: usize) -> Vec<f64> {
-    let mut c = vec![0.0; n * n];
-    for i in 0..n {
-        for j in 0..n {
-            c[i * n + j] = if i == j { 1.0 } else { 0.3 };
-        }
-    }
-    c
+    (0..n)
+        .flat_map(|i| (0..n).map(move |j| if i == j { 1.0 } else { 0.3 }))
+        .collect()
 }
 
 /// The rows of a reference file: function name and the inputs (`default_n` columns without a header line).
@@ -380,45 +376,7 @@ fn all_rows() -> Result<Vec<(String, Vec<f64>)>, String> {
 
 #[test]
 fn the_table_equals_the_public_forms_of_the_crate() {
-    let sources = [
-        ("kerr", include_str!("../../src/kerr.rs")),
-        ("accretion", include_str!("../../src/accretion.rs")),
-        ("winds", include_str!("../../src/winds.rs")),
-        ("subgrid", include_str!("../../src/subgrid.rs")),
-        ("tde", include_str!("../../src/tde.rs")),
-        ("binary", include_str!("../../src/binary.rs")),
-        ("gw", include_str!("../../src/gw.rs")),
-        ("remnant", include_str!("../../src/remnant.rs")),
-        ("orbit", include_str!("../../src/orbit.rs")),
-    ];
-    // The public forms: `pub fn name_u(`, `pub fn name_propagate(`, and the names after `u ` and
-    // `propagate ` in the `forms!` calls.
-    let mut crate_forms = BTreeSet::new();
-    let mut budget = vec![];
-    for (module, src) in sources {
-        let code: String = src
-            .lines()
-            .filter(|l| !l.trim_start().starts_with("//"))
-            .collect::<Vec<_>>()
-            .join("\n");
-        let words: Vec<&str> = code
-            .split(|c: char| !(c.is_ascii_alphanumeric() || c == '_'))
-            .filter(|w| !w.is_empty())
-            .collect();
-        for pair in words.windows(2) {
-            let [first, second] = pair else { continue };
-            let named = matches!(*first, "fn" | "u" | "propagate");
-            if named
-                && (second.ends_with("_u") || second.ends_with("_propagate"))
-                && *second != "_u"
-            {
-                crate_forms.insert(format!("{module}::{}", *second));
-            }
-            if *first == "fn" && second.ends_with("_budget") {
-                budget.push(format!("{module}::{}", *second));
-            }
-        }
-    }
+    let (crate_forms, budget) = crate_forms();
     let header = include_str!("../include/ricemath_blackhole.h");
     let mut exported = BTreeSet::new();
     for f in UNCERTAIN_FORMS {
@@ -498,7 +456,7 @@ fn the_reference_rows_replay_with_the_bits_of_the_rust_calls() {
             let (c, _) = run_c(0, |_, o, d| (f.c_u)(sp, &cm, o, d));
             assert_eq!(c, rust, "_u {label}");
             for corr in [None, Some(correlation(f.n))] {
-                let cp = corr.as_ref().map_or(null(), |c| c.as_ptr());
+                let cp = corr.as_ref().map_or(null(), Vec::as_ptr);
                 let rust = from_rust((f.rust_p)(&s, &x, sd, corr.as_deref()));
                 let (c, _) = run_c(f.n, |g, o, d| (f.c_p)(sp, &x, sd, cp, g, o, d));
                 assert_eq!(c, rust, "_propagate {label} correlation {}", corr.is_some());
@@ -750,6 +708,10 @@ fn bad_standard_deviations_correlations_and_pointers_have_statuses() {
     });
     assert_eq!(c.status, RM_BLACKHOLE_ERROR_OUT_OF_RANGE);
     assert_eq!(text(d.argument, d.argument_len), "spin");
+}
+
+#[test]
+fn null_output_gradient_values_and_settings_have_statuses() {
     // Null pointers: out, gradient, values and the settings block.
     let (v, sd) = ([0.5], [0.0]);
     let mut out = sentinel();
@@ -841,7 +803,7 @@ fn the_mode_forms_replay_with_the_bits_of_the_rust_calls() {
         let k = key.as_bytes();
         let some: Vec<f64> = x.iter().map(|v| v.abs() / 100.0).collect();
         for sd in [vec![0.0; x.len()], some] {
-            let (rm, cm) = measured(&x, &sd);
+            let (rm, cm) = measured(&x, &sd).expect("the generated deviations are valid");
             let (rust, c) = if name == "qnm_frequency_hz" {
                 let rust = remnant::qnm_frequency_hz_u(
                     &s,
@@ -863,32 +825,7 @@ fn the_mode_forms_replay_with_the_bits_of_the_rust_calls() {
                     None,
                 )
                 .map(|p| (p.output, p.gradient.to_vec()));
-                // SAFETY: valid key and locals.
-                let cu = run_c(0, |_, o, d| {
-                    c_call!(rm_blackhole_remnant_qnm_frequency_hz_u(
-                        sp,
-                        k.as_ptr(),
-                        k.len(),
-                        *cm.first().expect("the fixture has each required input"),
-                        *cm.get(1).expect("the fixture has each required input"),
-                        o,
-                        d,
-                    ))
-                });
-                // SAFETY: valid key and locals.
-                let cp = run_c(2, |g, o, d| {
-                    c_call!(rm_blackhole_remnant_qnm_frequency_hz_propagate(
-                        sp,
-                        k.as_ptr(),
-                        k.len(),
-                        x.as_ptr(),
-                        sd.as_ptr(),
-                        null(),
-                        g,
-                        o,
-                        d,
-                    ))
-                });
+                let (cu, cp) = mode_frequency_calls(sp, k, &cm, &x, &sd);
                 ((rust, p), (cu.0, cp.0))
             } else {
                 let rust = remnant::qnm_quality_factor_u(
@@ -933,6 +870,10 @@ fn the_mode_forms_replay_with_the_bits_of_the_rust_calls() {
         }
     }
     assert!(count >= 4, "{count} mode rows");
+}
+
+#[test]
+fn mode_keys_and_calibration_ranges_have_statuses() {
     // A wrong key has its own status; the mode forms warn outside the calibration.
     let key = "no_such_set";
     let (c, _) = run_c(0, |_, o, d| {
@@ -975,4 +916,83 @@ fn the_mode_forms_replay_with_the_bits_of_the_rust_calls() {
             Some(RM_BLACKHOLE_WARNING_OUTSIDE_CALIBRATION)
         );
     }
+}
+
+fn crate_forms() -> (BTreeSet<String>, Vec<String>) {
+    let sources = [
+        ("kerr", include_str!("../../src/kerr.rs")),
+        ("accretion", include_str!("../../src/accretion.rs")),
+        ("winds", include_str!("../../src/winds.rs")),
+        ("subgrid", include_str!("../../src/subgrid.rs")),
+        ("tde", include_str!("../../src/tde.rs")),
+        ("binary", include_str!("../../src/binary.rs")),
+        ("gw", include_str!("../../src/gw.rs")),
+        ("remnant", include_str!("../../src/remnant.rs")),
+        ("orbit", include_str!("../../src/orbit.rs")),
+    ];
+    // The public forms: `pub fn name_u(`, `pub fn name_propagate(`, and the names after `u ` and
+    // `propagate ` in the `forms!` calls.
+    let mut crate_forms = BTreeSet::new();
+    let mut budget = vec![];
+    for (module, src) in sources {
+        let code: String = src
+            .lines()
+            .filter(|l| !l.trim_start().starts_with("//"))
+            .collect::<Vec<_>>()
+            .join("\n");
+        let words: Vec<&str> = code
+            .split(|c: char| !(c.is_ascii_alphanumeric() || c == '_'))
+            .filter(|w| !w.is_empty())
+            .collect();
+        for pair in words.windows(2) {
+            let [first, second] = pair else { continue };
+            let named = matches!(*first, "fn" | "u" | "propagate");
+            if named
+                && (second.ends_with("_u") || second.ends_with("_propagate"))
+                && *second != "_u"
+            {
+                crate_forms.insert(format!("{module}::{}", *second));
+            }
+            if *first == "fn" && second.ends_with("_budget") {
+                budget.push(format!("{module}::{}", *second));
+            }
+        }
+    }
+    (crate_forms, budget)
+}
+
+fn mode_frequency_calls(
+    sp: *const RmBlackholeSettings,
+    k: &[u8],
+    cm: &[RmBlackholeMeasured],
+    x: &[f64],
+    sd: &[f64],
+) -> ((Outcome, RmBlackholeDetail), (Outcome, RmBlackholeDetail)) {
+    // SAFETY: valid key and locals.
+    let cu = run_c(0, |_, o, d| {
+        c_call!(rm_blackhole_remnant_qnm_frequency_hz_u(
+            sp,
+            k.as_ptr(),
+            k.len(),
+            *cm.first().expect("the fixture has each required input"),
+            *cm.get(1).expect("the fixture has each required input"),
+            o,
+            d,
+        ))
+    });
+    // SAFETY: valid key and locals.
+    let cp = run_c(2, |g, o, d| {
+        c_call!(rm_blackhole_remnant_qnm_frequency_hz_propagate(
+            sp,
+            k.as_ptr(),
+            k.len(),
+            x.as_ptr(),
+            sd.as_ptr(),
+            null(),
+            g,
+            o,
+            d,
+        ))
+    });
+    (cu, cp)
 }
