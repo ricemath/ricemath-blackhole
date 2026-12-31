@@ -1,6 +1,6 @@
 // Runtime of the Excel (Office.js) functions: the calls go to the package of wasm/js/.
 import * as bh from "../../wasm/js/index.js";
-import { TABLE } from "../generated/table.ts";
+import { TABLE, VALUE_SETTINGS } from "../generated/table.ts";
 import { ExcelError, type Entry } from "./types.ts";
 
 export { ExcelError, TABLE };
@@ -122,7 +122,7 @@ export const SETTINGS_FUNCTIONS: Record<string, Excel> = {
     await ready();
     return guard("settings", () => withSettings(settings, (s) => { s.validate(); return true; }));
   },
-  SETTINGS: async () => { await ready(); return build(defaultYaml).yaml(); },
+  SETTINGS: async () => { await ready(); return guard("settings", () => withSettings(undefined, settingsYaml)); },
   SETTINGS_FROM_YAML: async (text) => { await ready(); return fromText("applyYaml", text); },
   SETTINGS_FROM_ENV: async (text) => { await ready(); return fromText("applyEnvText", text); },
   SETTINGS_SET_DEFAULT: async (text) => {
@@ -131,12 +131,21 @@ export const SETTINGS_FUNCTIONS: Record<string, Excel> = {
     defaultYaml = typeof text === "string" ? text : "";
     return yaml;
   },
-  SETTINGS_YAML: async (settings) => { await ready(); return guard("settings", () => withSettings(settings, (s) => s.yaml())); },
+  SETTINGS_YAML: async (settings) => { await ready(); return guard("settings", () => withSettings(settings, (s) => settingsYaml(s))); },
   DESCRIBE_SETTINGS: async (settings) => {
     await ready();
     return guard("settings", () => withSettings(settings, (s) => describe(s)));
   },
 };
+
+// The backend writer emits named sets. Preserve its flat numeric fields as worksheet text too.
+function settingsYaml(s: bh.Settings): string {
+  const flat = VALUE_SETTINGS.flatMap((key) => {
+    const value = s.get(key);
+    return [`  ${key}: ${value.value}\n`, `  ${key}_sd: ${value.stdDev}\n`];
+  }).join("");
+  return s.yaml() + flat;
+}
 
 function textCell(value: Cell, argument: string): string {
   if (typeof value !== "string") throw new ExcelError("#VALUE!", `text is needed (argument ${argument})`, argument);
@@ -159,10 +168,10 @@ function integerCell(value: Cell, argument: string): number {
 // Mutate a fresh copy so failed edits and successful edits both leave cached settings intact.
 function editSettings(text: Cell, edit: (s: bh.Settings) => unknown): string {
   return guard("settings", () => withSettings(text, (source) => {
-    const copy = build(source.yaml());
+    const copy = build(settingsYaml(source));
     try {
       edit(copy);
-      return copy.yaml();
+      return settingsYaml(copy);
     } finally {
       copy.free();
     }
@@ -175,7 +184,7 @@ function fromText(method: "applyYaml" | "applyEnvText", text: Cell): string {
     const s = new bh.Settings();
     try {
       s[method](text);
-      return s.yaml();
+      return settingsYaml(s);
     } finally {
       s.free();
     }
@@ -193,7 +202,7 @@ function guard<T>(argument: string, body: () => T): T {
 /** The table key, value, std_dev: the keys are those of the YAML text of the settings. */
 export function describe(s: bh.Settings): unknown[][] {
   const rows: unknown[][] = [["key", "value", "std_dev"]];
-  for (const key of yamlKeys(s.yaml())) {
+  for (const key of [...yamlKeys(s.yaml()), ...VALUE_SETTINGS]) {
     const g = s.get(key);
     rows.push([key, g.value, g.stdDev]);
   }

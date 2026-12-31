@@ -7,6 +7,7 @@ Files in excel/generated/: table.ts (one row for each function), functions.json 
 metadata) and manifest.xml (the add-in manifest). Input: capi/include/ricemath_blackhole.h and
 spec/functions/<name>.yaml, read with the helpers of tools/gen_pywrap.py.
 """
+import csv
 import json
 import sys
 from pathlib import Path
@@ -52,7 +53,10 @@ def render_table(rows):
     for r in rows:
         out.append("  " + json.dumps({k: r[k] for k in ("id", "module", "js", "args", "text", "with", "u", "propagate")},
                                       separators=(", ", ": ")) + ",")
-    out += ["];", ""]
+    with (ROOT / "spec" / "settings.tsv").open() as source:
+        keys = [row["key"] for row in csv.DictReader(source, delimiter="\t") if row["kind"] == "value"]
+    out += ["];", "", "// Numeric fields outside named sets must also survive worksheet YAML round trips.",
+            "export const VALUE_SETTINGS: string[] = " + json.dumps(keys) + ";", ""]
     return "\n".join(out)
 
 
