@@ -15,3 +15,4 @@ Full gate stopped at Swift: sandbox denied user cache/configuration writes, and 
 Final validation window: rerunning the unchanged full gate with supported Swift cache/config/security paths redirected to /tmp by a temporary launcher; no repository gate changes or check suppression.
 Full gate rerun continues with writable temporary Swift caches; waiting for final status.
 Full gate rerun continues with writable temporary Swift caches; waiting for final status.
+Full gate rerun continues with writable temporary Swift caches; waiting for final status.
