@@ -224,19 +224,6 @@ Each function below has the three forms of "Use". The units of the arguments are
 
 <!-- functions:end -->
 
-## Not offered
-
-The batch calls of the C library are not offered. A Fortran array expression calls the plain function for each
-element, so a batch call adds nothing.
-
-- `rm_blackhole_batch_horizon_radius_rg`. Reason: a loop over the plain function gives the same result.
-- `rm_blackhole_batch_isco_radius_rg`. Reason: a loop over the plain function gives the same result.
-- `rm_blackhole_batch_photon_orbit_radius_rg`. Reason: a loop over the plain function gives the same result.
-- `rm_blackhole_batch_isco_efficiency`. Reason: a loop over the plain function gives the same result.
-- `rm_blackhole_batch_orbital_frequency_hz_with`. Reason: a loop over the plain function gives the same result.
-- `rm_blackhole_batch_gw_frequency_hz_with`. Reason: a loop over the plain function gives the same result.
-- `rm_blackhole_batch_strain_amplitude_face_on_with`. Reason: a loop over the plain function gives the same result.
-
 ## Release notes
 
 - First version: all functions of the C library, with settings and uncertain numbers.
