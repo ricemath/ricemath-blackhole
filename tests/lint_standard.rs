@@ -58,7 +58,7 @@ fn check_refuses_an_allow_attribute() {
 #[test]
 fn c_replays_only_exempt_the_unsafe_boundary() {
     let root = Path::new(env!("CARGO_MANIFEST_DIR"));
-    for name in ["batch_calls", "c_calls"] {
+    for name in ["batch_calls", "c_calls", "module_calls", "uncertain_calls"] {
         let text = fs::read_to_string(root.join(format!("capi/tests/{name}.rs")))
             .expect("the C replay test exists");
         assert!(

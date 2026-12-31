@@ -2,3 +2,4 @@ I will inspect the current lint exceptions and the retained implementation befor
 I will clear avoidable exceptions in whole files and keep precise reasons for necessary ones.
 I will preserve public names, signatures, and result bits and update only task-scoped files.
 I will run focused checks through the available test runner; the full gate is reserved for merge tests.
+The baseline has 104 remaining exceptions; I extended the existing regression to the two largest remaining C replay files and will run it before changing them.
