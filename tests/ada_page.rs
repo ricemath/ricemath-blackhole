@@ -104,10 +104,8 @@ fn each_header_function_is_listed_or_has_a_reason() {
 #[cfg(unix)]
 fn offline_build_status(build_fails: bool) -> std::process::Output {
     use std::os::unix::fs::PermissionsExt;
-    let root = std::env::temp_dir().join(format!(
-        "ada_offline_{}_{build_fails}",
-        std::process::id()
-    ));
+    let root =
+        std::env::temp_dir().join(format!("ada_offline_{}_{build_fails}", std::process::id()));
     fs::create_dir_all(root.join("ada/tests/bin")).unwrap();
     fs::create_dir_all(root.join("tools")).unwrap();
     fs::write(root.join("ada/gate.sh"), read("ada/gate.sh")).unwrap();
@@ -118,9 +116,15 @@ fn offline_build_status(build_fails: bool) -> std::process::Output {
     };
     for (name, script) in [
         ("tools/gnat", "#!/bin/sh\nexit 0\n"),
-        ("tools/alr", "#!/bin/sh\necho unexpected-alire-resolution\nexit 23\n"),
+        (
+            "tools/alr",
+            "#!/bin/sh\necho unexpected-alire-resolution\nexit 23\n",
+        ),
         ("tools/gprbuild", builder),
-        ("ada/tests/bin/run_tests", "#!/bin/sh\necho aunit-runner-reached\nexit 17\n"),
+        (
+            "ada/tests/bin/run_tests",
+            "#!/bin/sh\necho aunit-runner-reached\nexit 17\n",
+        ),
     ] {
         let path = root.join(name);
         fs::write(&path, script).unwrap();
@@ -128,7 +132,10 @@ fn offline_build_status(build_fails: bool) -> std::process::Output {
     }
     let out = std::process::Command::new("/bin/sh")
         .arg(root.join("ada/gate.sh"))
-        .env("PATH", format!("{}:/usr/bin:/bin", root.join("tools").display()))
+        .env(
+            "PATH",
+            format!("{}:/usr/bin:/bin", root.join("tools").display()),
+        )
         .output()
         .unwrap();
     fs::remove_dir_all(root).unwrap();
@@ -142,7 +149,10 @@ fn offline_build_runs_aunit_and_propagates_its_failure() {
     let text = String::from_utf8_lossy(&out.stdout);
     assert_eq!(out.status.code(), Some(17), "{out:?}");
     assert!(text.contains("ricemath_blackhole.gpr"), "{text}");
-    assert!(text.contains("tests/ricemath_blackhole_tests.gpr"), "{text}");
+    assert!(
+        text.contains("tests/ricemath_blackhole_tests.gpr"),
+        "{text}"
+    );
     assert!(text.contains("aunit-runner-reached"), "{text}");
     assert!(!text.contains("unexpected-alire-resolution"), "{text}");
 }
