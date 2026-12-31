@@ -1,0 +1,1 @@
+- Add Windows ARM C archives and optional Linux/Windows x86-64-v3 and x86-64-v4 archives, with baseline shared-library bit comparisons, runtime CPU checks and unsupported-level release notes.

@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/ricemath/ricemath-blackhole/go/internal/fixture"
+	"ricemath.com/blackhole/internal/fixture"
 )
 
 func TestConfigCases(t *testing.T) {

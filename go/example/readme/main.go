@@ -5,7 +5,7 @@ import (
 	"errors"
 	"fmt"
 
-	blackhole "github.com/ricemath/ricemath-blackhole/go"
+	blackhole "ricemath.com/blackhole"
 )
 
 func main() {

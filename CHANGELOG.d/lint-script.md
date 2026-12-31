@@ -1,0 +1,1 @@
+- Lint script: `tools/lint.sh` lints the languages other than Rust and Python (with no argument, only the languages that the branch changed); the gate runs `sh tools/lint.sh --all`. `ada/gnatcheck.rules` holds the Ada rules.

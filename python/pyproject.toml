@@ -20,4 +20,4 @@ Repository = "https://github.com/ricemath/ricemath-blackhole"
 packages = ["pyrmathblackhole"]
 
 [tool.setuptools.package-data]
-pyrmathblackhole = ["py.typed", "_lib/*"]
+pyrmathblackhole = ["py.typed", "_lib/*", "assistant.json"]

@@ -1,0 +1,1 @@
+- Add assistant descriptions for every Python public function, executable examples, natural-language search questions and an installed package catalog.

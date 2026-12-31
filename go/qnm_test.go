@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/ricemath/ricemath-blackhole/go/internal/fixture"
+	"ricemath.com/blackhole/internal/fixture"
 )
 
 // The reference rows of the mode functions: the function name has the mode key after a colon.

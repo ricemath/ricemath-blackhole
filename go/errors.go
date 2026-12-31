@@ -1,5 +1,3 @@
-// Package blackhole is a pure Go port of the ricemath blackhole library: formulas of black hole
-// theory with cited, settable constants. Settings follow spec/settings.md.
 package blackhole
 
 import (
