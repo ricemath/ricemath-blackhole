@@ -1,5 +1,5 @@
 """Writes ada/src/ricemath_blackhole-settings_data.ads from spec/settings.tsv, spec/constants.tsv and
-spec/calibrations/shipped.tsv.
+spec/calibrations/shipped.tsv, and C number form exclusions in ada/README.md from the C header.
 
 Usage: python3 -I tools/gen_ada.py [--check]
 No constant, default or calibration value is typed here: each one is read from the files of spec/.
