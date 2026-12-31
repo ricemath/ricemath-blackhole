@@ -2,3 +2,4 @@ I will inspect the existing JavaScript package, WebAssembly build and workflow c
 I will add an installable archive with default loading and a trusted-publishing workflow.
 I will verify the installed archive offline and run focused Rust and lint checks.
 The full gate remains for merge testing, as required by the task.
+Inspection found init(bytes), an existing explicit package file list and a build script that only returns the target artifact; default loading and npm workflow are absent. Added the initial failing Rust workflow test.
