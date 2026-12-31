@@ -1,0 +1,89 @@
+module	function	f64	f32	uncertain	ratio	integer	formula	example	reason
+accretion	eddington_luminosity_erg_s	yes	rounded	yes	rounded	yes		1.0	all forms available
+accretion	eddington_accretion_rate_msun_yr	yes	rounded	yes	rounded	yes		1.0e8	all forms available
+accretion	thin_disc_flux	yes	rounded	yes	rounded	yes		10.0, 1e-8, 6.0, 6.0	all forms available
+accretion	thin_disc_temperature	yes	rounded	yes	rounded	yes		10.0, 1e-8, 6.0, 6.0	all forms available
+accretion	disc_viscous_time_yr	yes	rounded	yes	rounded	yes		10.0, 100.0, 1.0, 1.0	all forms available
+accretion	toomre_q_gas	yes	rounded	yes	rounded	yes		1.0e4, 1.0e-10, 1.0e3	all forms available
+accretion	bondi_radius	yes	rounded	yes	rounded	yes		1.0e6, 1.0e5	all forms available
+accretion	bondi_eigenvalue	yes	rounded	yes	rounded	yes		1.5	all forms available
+accretion	bondi_accretion_rate_msun_yr	yes	rounded	yes	rounded	yes		1.0e6, 1.0e-18, 1.0e5, 1.0	all forms available
+accretion	bondi_hoyle_lyttleton_rate_msun_yr	yes	rounded	yes	rounded	yes		1.0e6, 1.0e-18, 1.0e5, 0.0	all forms available
+batch	batch_kernel	-	-	-	-	-			no real number
+batch	force_scalar_kernel	-	-	-	-	-			no real number
+batch	horizon_radius_rg_batch	yes	-	-	-	-		&[0.0, 0.5], &mut [0.0; 2]	no scalar form: a slice is already the most direct interface
+batch	isco_radius_rg_batch	yes	-	-	-	-		&[0.0, 0.5], &mut [0.0; 2]	no scalar form: a slice is already the most direct interface
+batch	photon_orbit_radius_rg_batch	yes	-	-	-	-		&[0.0, 0.5], &mut [0.0; 2]	no scalar form: a slice is already the most direct interface
+batch	isco_efficiency_batch	yes	-	-	-	-		&[0.0, 0.5], &mut [0.0; 2]	no scalar form: a slice is already the most direct interface
+batch	orbital_frequency_hz_batch	yes	-	-	-	-		&[1.0, 2.0], &[1.0, 2.0], &mut [0.0; 2]	no scalar form: a slice is already the most direct interface
+batch	gw_frequency_hz_batch	yes	-	-	-	-		&[1.0, 2.0], &mut [0.0; 2]	no scalar form: a slice is already the most direct interface
+batch	strain_amplitude_face_on_batch	yes	-	-	-	-		&[1.0, 2.0], &[1.0, 2.0], &[1.0, 2.0], &mut [0.0; 2]	no scalar form: a slice is already the most direct interface
+binary	chirp_mass_msun	yes	rounded	yes	rounded	yes		1.0e8, 1.0e8	all forms available
+binary	eccentricity_enhancement	yes	rounded	yes	rounded	yes		0.0	all forms available
+binary	merger_time_yr	yes	rounded	yes	rounded	yes		1.0e8, 1.0e8, 0.01, 0.0	all forms available
+binary	merger_time_yr_with	yes	rounded	-	rounded	yes		&Settings::DEFAULT, 1.0e8, 1.0e8, 0.01, 0.0	uncertain: to do
+binary	stellar_hardening_time_yr	yes	rounded	yes	rounded	yes		1.0, 1.0e5, 200.0, 16.0	all forms available
+exact	fraction	yes	rounded	-	-	-		1, 4	ratio and integer: fraction already takes integer numerator and denominator; uncertain: exact integer inputs have no measurement uncertainty
+gw	gw_frequency_hz	yes	rounded	yes	rounded	yes		1.0, 0.0	all forms available
+gw	strain_amplitude_face_on	yes	rounded	yes	rounded	yes		1.0e9, 1.0e-8, 100.0	all forms available
+gw	background_characteristic_strain	yes	rounded	yes	rounded	yes		1.0e-8, 1.0e-15, 3.0e-8, -0.5	all forms available
+gw	hellings_downs	yes	rounded	yes	rounded	yes		0.0	all forms available
+kerr	gravitational_radius	yes	rounded	yes	rounded	yes		1.0	all forms available
+kerr	gravitational_radius_with	yes	rounded	-	rounded	yes		&Settings::DEFAULT, 1.0	uncertain: to do
+kerr	horizon_radius_rg	yes	rounded	yes	rounded	yes		0.0	all forms available
+kerr	isco_radius_rg	yes	rounded	yes	rounded	yes		0.0	all forms available
+kerr	photon_orbit_radius_rg	yes	rounded	yes	rounded	yes		0.0	all forms available
+kerr	orbit_specific_energy	yes	rounded	yes	rounded	yes		0.0, 4.0	all forms available
+kerr	isco_efficiency	yes	rounded	yes	rounded	yes		0.0	all forms available
+kerr	orbital_frequency_hz	yes	rounded	yes	rounded	yes		10.0, 0.0, 6.0	all forms available
+kerr	orbital_frequency_hz_with	yes	rounded	-	rounded	yes		&Settings::DEFAULT, 10.0, 0.0, 6.0	uncertain: to do
+kerr	radial_epicyclic_frequency_hz	yes	rounded	yes	rounded	yes		10.0, 0.0, 12.0	all forms available
+kerr	radial_epicyclic_frequency_hz_with	yes	rounded	-	rounded	yes		&Settings::DEFAULT, 10.0, 0.0, 12.0	uncertain: to do
+kerr	vertical_epicyclic_frequency_hz	yes	rounded	yes	rounded	yes		10.0, 0.0, 6.0	all forms available
+kerr	vertical_epicyclic_frequency_hz_with	yes	rounded	-	rounded	yes		&Settings::DEFAULT, 10.0, 0.0, 6.0	uncertain: to do
+kerr	spin_from_isco_efficiency	yes	rounded	yes	rounded	yes		0.1	all forms available
+orbit	orbital_period_yr	yes	rounded	yes	rounded	yes		1.0, 1.0	all forms available
+orbit	eccentric_anomaly_rad	yes	rounded	yes	rounded	yes		1.0, 0.0	all forms available
+orbit	true_anomaly_rad	yes	rounded	yes	rounded	yes		0.7, 0.0	all forms available
+orbit	sky_offset_north_arcsec	yes	rounded	yes	rounded	yes		0.1, 0.0, 0.0, 0.0, 0.0, 0.0	all forms available
+orbit	sky_offset_east_arcsec	yes	rounded	yes	rounded	yes		0.1, 0.0, 0.0, 0.0, 0.0, 0.0	all forms available
+orbit	radial_velocity_km_s	yes	rounded	yes	rounded	yes		1.0, 1.0, 0.0, 1.0, 0.0, 0.0	all forms available
+orbit	schwarzschild_precession_rad	yes	rounded	yes	rounded	yes		4.0e6, 1000.0, 0.0	all forms available
+orbit	relativistic_redshift	yes	rounded	yes	rounded	yes		4.0e6, 1000.0, 0.5, 0.0	all forms available
+orbit	roemer_delay_s	yes	rounded	yes	rounded	yes		1.0, 0.0, 1.0, 1.0, 0.0	all forms available
+orbit	shapiro_delay_s	yes	rounded	yes	rounded	yes		4.0e6, 0.0, 0.0, 0.0, 1.0	all forms available
+remnant	final_spin_aligned	yes	rounded	yes	rounded	yes		1.0, 0.0, 0.0	all forms available
+remnant	final_spin_aligned_with	yes	rounded	-	rounded	yes		&Settings::DEFAULT, 1.0, 0.0, 0.0	uncertain: to do
+remnant	final_spin	yes	rounded	yes	rounded	yes		1.0, 0.0, 0.0, 0.0, 0.0, 0.0	all forms available
+remnant	final_spin_with	yes	rounded	-	rounded	yes		&Settings::DEFAULT, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0	uncertain: to do
+remnant	final_mass_fraction	yes	rounded	yes	rounded	yes		1.0, 0.0, 0.0	all forms available
+remnant	final_mass_fraction_with	yes	rounded	-	rounded	yes		&Settings::DEFAULT, 1.0, 0.0, 0.0	uncertain: to do
+remnant	recoil_speed_km_s	yes	rounded	yes	rounded	yes		0.36, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0	all forms available
+remnant	recoil_speed_km_s_with	yes	rounded	-	rounded	yes		&Settings::DEFAULT, 0.36, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0	uncertain: to do
+remnant	qnm_frequency_hz	yes	rounded	yes	rounded	yes		&Settings::DEFAULT.quasinormal_mode, 10.0, 0.0	all forms available
+remnant	qnm_frequency_hz_with	yes	rounded	-	rounded	yes		&Settings::DEFAULT, &Settings::DEFAULT.quasinormal_mode, 10.0, 0.0	uncertain: to do
+remnant	qnm_quality_factor	yes	rounded	yes	rounded	yes		&Settings::DEFAULT.quasinormal_mode, 0.0	all forms available
+settings	named_set_value	yes	-	-	-	-		"codata2022_iau2015", "gravitational_constant"	f32: generated wrapper has an unused crate import under -D warnings; ratio and integer: lookup takes text keys; uncertain: result already carries uncertainty
+subgrid	capped_bondi_rate_msun_yr	yes	rounded	yes	rounded	yes		1.0e6, 1.0e-18, 1.0e5, 0.0, 1.0	all forms available
+subgrid	capped_bondi_rate_msun_yr_with	yes	rounded	-	rounded	yes		&Settings::DEFAULT, 1.0e6, 1.0e-18, 1.0e5, 0.0, 1.0	uncertain: to do
+subgrid	rotation_limited_accretion_factor	yes	rounded	yes	rounded	yes		1.0e6, 1.0e3, 1.0	all forms available
+subgrid	density_boost_factor	yes	rounded	yes	rounded	yes		1.0	all forms available
+subgrid	density_boost_factor_with	yes	rounded	-	rounded	yes		&Settings::DEFAULT, 1.0	uncertain: to do
+subgrid	thermal_feedback_power_erg_s	yes	rounded	yes	rounded	yes		1.0e-8	all forms available
+subgrid	black_hole_growth_rate_msun_yr	yes	rounded	yes	rounded	yes		2.0	all forms available
+tde	tidal_radius	yes	rounded	yes	rounded	yes		1.0e6, 1.0, 1.0	all forms available
+tde	tidal_radius_rg	yes	rounded	yes	rounded	yes		1.0e6, 1.0, 1.0	all forms available
+tde	penetration_factor	yes	rounded	yes	rounded	yes		1.0e6, 1.0, 1.0, 1.0	all forms available
+tde	hills_mass_msun	yes	rounded	yes	rounded	yes		1.0, 1.0	all forms available
+tde	debris_energy_spread	yes	rounded	yes	rounded	yes		1.0e6, 1.0, 1.0	all forms available
+tde	fallback_time_yr	yes	rounded	yes	rounded	yes		1.0e6, 1.0, 1.0	all forms available
+tde	peak_fallback_rate_msun_yr	yes	rounded	yes	rounded	yes		1.0e6, 1.0, 1.0	all forms available
+tde	fallback_rate_msun_yr	yes	rounded	yes	rounded	yes		1.0, 1.0e6, 1.0, 1.0	all forms available
+tde	fallback_rate_msun_yr_with	yes	rounded	-	rounded	yes		&Settings::DEFAULT, 1.0, 1.0e6, 1.0, 1.0	uncertain: to do
+tde	peak_fallback_eddington_ratio	yes	rounded	yes	rounded	yes		1.0e6, 1.0, 1.0	all forms available
+tde	super_eddington_end_time_yr	yes	rounded	yes	rounded	yes		1.0e6, 1.0, 1.0	all forms available
+uncertain	linear_from_log10	yes	-	-	-	-			f32 and ratio: takes Measured<f64>, not a plain real; uncertain: input already carries uncertainty
+uncertain	log10_from_linear	yes	-	-	-	-			f32 and ratio: takes Measured<f64>, not a plain real; uncertain: input already carries uncertainty
+winds	momentum_driven_critical_mass_msun	yes	rounded	yes	rounded	yes		200.0, 0.16	all forms available
+winds	energy_driven_shell_speed_km_s	yes	rounded	yes	rounded	yes		200.0, 1.0, 1.0	all forms available
+winds	energy_driven_outflow_speed_km_s	yes	rounded	yes	rounded	yes		200.0, 1.0, 1.0, 5.0 / 3.0	all forms available
