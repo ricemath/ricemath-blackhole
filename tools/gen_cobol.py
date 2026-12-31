@@ -25,7 +25,8 @@ def parse():
     text = HEADER.read_text()
     found = {}
     for name, params in re.findall(r"^int32_t rm_blackhole_(\w+)\((.*?)\);", text, re.MULTILINE):
-        if name.startswith("settings_"):
+        if name.startswith("settings_") or (name.endswith(("_f32", "_ratio", "_i64"))
+                and any(t in params for t in ("float", "rm_ratio", "int64_t"))):
             continue
         form = "plain"
         for suffix, key in (("_propagate", "propagate"), ("_u", "u"), ("_with", "with")):

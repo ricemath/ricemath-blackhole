@@ -3,160 +3,188 @@
 use core::ptr::null_mut;
 use ricemath_blackhole::Settings;
 use ricemath_blackhole_capi::*;
+macro_rules! c_call {
+    ($call:expr) => {{
+        // SAFETY: each test supplies live aligned settings and writable outputs, or null pointers.
+        unsafe { $call }
+    }};
+}
 #[test]
 fn accretion_eddington_luminosity_erg_s_f32_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f32;
-        let before = out;
-        let status =
-            rm_blackhole_accretion_eddington_luminosity_erg_s_f32(1.0_f32, &mut out, null_mut());
-        match ricemath_blackhole::accretion::eddington_luminosity_erg_s_f32(1.0_f32) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f32;
+    let before = out;
+    let status = c_call!(rm_blackhole_accretion_eddington_luminosity_erg_s_f32(
+        1.0_f32,
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::accretion::eddington_luminosity_erg_s_f32(1.0_f32) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
         }
-        assert_eq!(
-            rm_blackhole_accretion_eddington_luminosity_erg_s_f32(1.0_f32, null_mut(), null_mut()),
-            RM_BLACKHOLE_NULL_POINTER
-        );
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
     }
+    assert_eq!(
+        c_call!(rm_blackhole_accretion_eddington_luminosity_erg_s_f32(
+            1.0_f32,
+            null_mut(),
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn accretion_eddington_luminosity_erg_s_ratio_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f64;
-        let before = out;
-        let status = rm_blackhole_accretion_eddington_luminosity_erg_s_ratio(
-            RmRatio { num: 1, den: 1 },
-            &mut out,
-            null_mut(),
-        );
-        match ricemath_blackhole::accretion::eddington_luminosity_erg_s_ratio((1_i64, 1_i64)) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f64;
+    let before = out;
+    let status = c_call!(rm_blackhole_accretion_eddington_luminosity_erg_s_ratio(
+        RmRatio { num: 1, den: 1 },
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::accretion::eddington_luminosity_erg_s_ratio((1_i64, 1_i64)) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
         }
-        assert_eq!(
-            rm_blackhole_accretion_eddington_luminosity_erg_s_ratio(
-                RmRatio { num: 1, den: 1 },
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
     }
+    assert_eq!(
+        c_call!(rm_blackhole_accretion_eddington_luminosity_erg_s_ratio(
+            RmRatio { num: 1, den: 1 },
+            null_mut(),
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn accretion_eddington_luminosity_erg_s_i64_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f64;
-        let before = out;
-        let status =
-            rm_blackhole_accretion_eddington_luminosity_erg_s_i64(1_i64, &mut out, null_mut());
-        match ricemath_blackhole::accretion::eddington_luminosity_erg_s_ratio(1_i64) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f64;
+    let before = out;
+    let status = c_call!(rm_blackhole_accretion_eddington_luminosity_erg_s_i64(
+        1_i64,
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::accretion::eddington_luminosity_erg_s_ratio(1_i64) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
         }
-        assert_eq!(
-            rm_blackhole_accretion_eddington_luminosity_erg_s_i64(1_i64, null_mut(), null_mut()),
-            RM_BLACKHOLE_NULL_POINTER
-        );
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
     }
+    assert_eq!(
+        c_call!(rm_blackhole_accretion_eddington_luminosity_erg_s_i64(
+            1_i64,
+            null_mut(),
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn accretion_eddington_accretion_rate_msun_yr_f32_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f32;
-        let before = out;
-        let status = rm_blackhole_accretion_eddington_accretion_rate_msun_yr_f32(
-            100_000_000.0_f32,
-            &mut out,
-            null_mut(),
-        );
-        match ricemath_blackhole::accretion::eddington_accretion_rate_msun_yr_f32(100_000_000.0_f32)
-        {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f32;
+    let before = out;
+    let status = c_call!(rm_blackhole_accretion_eddington_accretion_rate_msun_yr_f32(
+        100_000_000.0_f32,
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::accretion::eddington_accretion_rate_msun_yr_f32(100_000_000.0_f32) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
         }
-        assert_eq!(
-            rm_blackhole_accretion_eddington_accretion_rate_msun_yr_f32(
-                100_000_000.0_f32,
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
     }
+    assert_eq!(
+        c_call!(rm_blackhole_accretion_eddington_accretion_rate_msun_yr_f32(
+            100_000_000.0_f32,
+            null_mut(),
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn accretion_eddington_accretion_rate_msun_yr_ratio_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f64;
-        let before = out;
-        let status = rm_blackhole_accretion_eddington_accretion_rate_msun_yr_ratio(
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f64;
+    let before = out;
+    let status = c_call!(
+        rm_blackhole_accretion_eddington_accretion_rate_msun_yr_ratio(
             RmRatio {
                 num: 100_000_000,
-                den: 1,
+                den: 1
             },
-            &mut out,
-            null_mut(),
-        );
-        match ricemath_blackhole::accretion::eddington_accretion_rate_msun_yr_ratio((
-            100_000_000_i64,
-            1_i64,
-        )) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
+            &raw mut out,
+            null_mut()
+        )
+    );
+    match ricemath_blackhole::accretion::eddington_accretion_rate_msun_yr_ratio((
+        100_000_000_i64,
+        1_i64,
+    )) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
         }
-        assert_eq!(
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
+    }
+    assert_eq!(
+        c_call!(
             rm_blackhole_accretion_eddington_accretion_rate_msun_yr_ratio(
                 RmRatio {
                     num: 100_000_000,
@@ -164,972 +192,1005 @@ fn accretion_eddington_accretion_rate_msun_yr_ratio_example() {
                 },
                 null_mut(),
                 null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
-    }
+            )
+        ),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn accretion_eddington_accretion_rate_msun_yr_i64_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f64;
-        let before = out;
-        let status = rm_blackhole_accretion_eddington_accretion_rate_msun_yr_i64(
-            100_000_000_i64,
-            &mut out,
-            null_mut(),
-        );
-        match ricemath_blackhole::accretion::eddington_accretion_rate_msun_yr_ratio(100_000_000_i64)
-        {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f64;
+    let before = out;
+    let status = c_call!(rm_blackhole_accretion_eddington_accretion_rate_msun_yr_i64(
+        100_000_000_i64,
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::accretion::eddington_accretion_rate_msun_yr_ratio(100_000_000_i64) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
         }
-        assert_eq!(
-            rm_blackhole_accretion_eddington_accretion_rate_msun_yr_i64(
-                100_000_000_i64,
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
     }
+    assert_eq!(
+        c_call!(rm_blackhole_accretion_eddington_accretion_rate_msun_yr_i64(
+            100_000_000_i64,
+            null_mut(),
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn accretion_thin_disc_flux_f32_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f32;
-        let before = out;
-        let status = rm_blackhole_accretion_thin_disc_flux_f32(
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f32;
+    let before = out;
+    let status = c_call!(rm_blackhole_accretion_thin_disc_flux_f32(
+        10.0_f32,
+        1.0e-8_f32,
+        6.0_f32,
+        6.0_f32,
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::accretion::thin_disc_flux_f32(10.0_f32, 1.0e-8_f32, 6.0_f32, 6.0_f32)
+    {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
+        }
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
+    }
+    assert_eq!(
+        c_call!(rm_blackhole_accretion_thin_disc_flux_f32(
             10.0_f32,
             1.0e-8_f32,
             6.0_f32,
             6.0_f32,
-            &mut out,
             null_mut(),
-        );
-        match ricemath_blackhole::accretion::thin_disc_flux_f32(
-            10.0_f32, 1.0e-8_f32, 6.0_f32, 6.0_f32,
-        ) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
-        }
-        assert_eq!(
-            rm_blackhole_accretion_thin_disc_flux_f32(
-                10.0_f32,
-                1.0e-8_f32,
-                6.0_f32,
-                6.0_f32,
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
-    }
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn accretion_thin_disc_flux_ratio_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f64;
-        let before = out;
-        let status = rm_blackhole_accretion_thin_disc_flux_ratio(
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f64;
+    let before = out;
+    let status = c_call!(rm_blackhole_accretion_thin_disc_flux_ratio(
+        RmRatio { num: 10, den: 1 },
+        RmRatio {
+            num: 1,
+            den: 100_000_000
+        },
+        RmRatio { num: 6, den: 1 },
+        RmRatio { num: 6, den: 1 },
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::accretion::thin_disc_flux_ratio(
+        (10_i64, 1_i64),
+        (1_i64, 100_000_000_i64),
+        (6_i64, 1_i64),
+        (6_i64, 1_i64),
+    ) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
+        }
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
+    }
+    assert_eq!(
+        c_call!(rm_blackhole_accretion_thin_disc_flux_ratio(
             RmRatio { num: 10, den: 1 },
             RmRatio {
                 num: 1,
-                den: 100_000_000,
+                den: 100_000_000
             },
             RmRatio { num: 6, den: 1 },
             RmRatio { num: 6, den: 1 },
-            &mut out,
             null_mut(),
-        );
-        match ricemath_blackhole::accretion::thin_disc_flux_ratio(
-            (10_i64, 1_i64),
-            (1_i64, 100_000_000_i64),
-            (6_i64, 1_i64),
-            (6_i64, 1_i64),
-        ) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
-        }
-        assert_eq!(
-            rm_blackhole_accretion_thin_disc_flux_ratio(
-                RmRatio { num: 10, den: 1 },
-                RmRatio {
-                    num: 1,
-                    den: 100_000_000
-                },
-                RmRatio { num: 6, den: 1 },
-                RmRatio { num: 6, den: 1 },
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
-    }
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn accretion_thin_disc_flux_i64_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f64;
-        let before = out;
-        let status = rm_blackhole_accretion_thin_disc_flux_i64(
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f64;
+    let before = out;
+    let status = c_call!(rm_blackhole_accretion_thin_disc_flux_i64(
+        10_i64,
+        0_i64,
+        6_i64,
+        6_i64,
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::accretion::thin_disc_flux_ratio(10_i64, 0_i64, 6_i64, 6_i64) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
+        }
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
+    }
+    assert_eq!(
+        c_call!(rm_blackhole_accretion_thin_disc_flux_i64(
             10_i64,
             0_i64,
             6_i64,
             6_i64,
-            &mut out,
             null_mut(),
-        );
-        match ricemath_blackhole::accretion::thin_disc_flux_ratio(10_i64, 0_i64, 6_i64, 6_i64) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
-        }
-        assert_eq!(
-            rm_blackhole_accretion_thin_disc_flux_i64(
-                10_i64,
-                0_i64,
-                6_i64,
-                6_i64,
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
-    }
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn accretion_thin_disc_temperature_f32_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f32;
-        let before = out;
-        let status = rm_blackhole_accretion_thin_disc_temperature_f32(
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f32;
+    let before = out;
+    let status = c_call!(rm_blackhole_accretion_thin_disc_temperature_f32(
+        10.0_f32,
+        1.0e-8_f32,
+        6.0_f32,
+        6.0_f32,
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::accretion::thin_disc_temperature_f32(
+        10.0_f32, 1.0e-8_f32, 6.0_f32, 6.0_f32,
+    ) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
+        }
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
+    }
+    assert_eq!(
+        c_call!(rm_blackhole_accretion_thin_disc_temperature_f32(
             10.0_f32,
             1.0e-8_f32,
             6.0_f32,
             6.0_f32,
-            &mut out,
             null_mut(),
-        );
-        match ricemath_blackhole::accretion::thin_disc_temperature_f32(
-            10.0_f32, 1.0e-8_f32, 6.0_f32, 6.0_f32,
-        ) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
-        }
-        assert_eq!(
-            rm_blackhole_accretion_thin_disc_temperature_f32(
-                10.0_f32,
-                1.0e-8_f32,
-                6.0_f32,
-                6.0_f32,
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
-    }
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn accretion_thin_disc_temperature_ratio_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f64;
-        let before = out;
-        let status = rm_blackhole_accretion_thin_disc_temperature_ratio(
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f64;
+    let before = out;
+    let status = c_call!(rm_blackhole_accretion_thin_disc_temperature_ratio(
+        RmRatio { num: 10, den: 1 },
+        RmRatio {
+            num: 1,
+            den: 100_000_000
+        },
+        RmRatio { num: 6, den: 1 },
+        RmRatio { num: 6, den: 1 },
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::accretion::thin_disc_temperature_ratio(
+        (10_i64, 1_i64),
+        (1_i64, 100_000_000_i64),
+        (6_i64, 1_i64),
+        (6_i64, 1_i64),
+    ) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
+        }
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
+    }
+    assert_eq!(
+        c_call!(rm_blackhole_accretion_thin_disc_temperature_ratio(
             RmRatio { num: 10, den: 1 },
             RmRatio {
                 num: 1,
-                den: 100_000_000,
+                den: 100_000_000
             },
             RmRatio { num: 6, den: 1 },
             RmRatio { num: 6, den: 1 },
-            &mut out,
             null_mut(),
-        );
-        match ricemath_blackhole::accretion::thin_disc_temperature_ratio(
-            (10_i64, 1_i64),
-            (1_i64, 100_000_000_i64),
-            (6_i64, 1_i64),
-            (6_i64, 1_i64),
-        ) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
-        }
-        assert_eq!(
-            rm_blackhole_accretion_thin_disc_temperature_ratio(
-                RmRatio { num: 10, den: 1 },
-                RmRatio {
-                    num: 1,
-                    den: 100_000_000
-                },
-                RmRatio { num: 6, den: 1 },
-                RmRatio { num: 6, den: 1 },
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
-    }
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn accretion_thin_disc_temperature_i64_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f64;
-        let before = out;
-        let status = rm_blackhole_accretion_thin_disc_temperature_i64(
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f64;
+    let before = out;
+    let status = c_call!(rm_blackhole_accretion_thin_disc_temperature_i64(
+        10_i64,
+        0_i64,
+        6_i64,
+        6_i64,
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::accretion::thin_disc_temperature_ratio(10_i64, 0_i64, 6_i64, 6_i64) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
+        }
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
+    }
+    assert_eq!(
+        c_call!(rm_blackhole_accretion_thin_disc_temperature_i64(
             10_i64,
             0_i64,
             6_i64,
             6_i64,
-            &mut out,
             null_mut(),
-        );
-        match ricemath_blackhole::accretion::thin_disc_temperature_ratio(
-            10_i64, 0_i64, 6_i64, 6_i64,
-        ) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
-        }
-        assert_eq!(
-            rm_blackhole_accretion_thin_disc_temperature_i64(
-                10_i64,
-                0_i64,
-                6_i64,
-                6_i64,
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
-    }
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn accretion_disc_viscous_time_yr_f32_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f32;
-        let before = out;
-        let status = rm_blackhole_accretion_disc_viscous_time_yr_f32(
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f32;
+    let before = out;
+    let status = c_call!(rm_blackhole_accretion_disc_viscous_time_yr_f32(
+        10.0_f32,
+        100.0_f32,
+        1.0_f32,
+        1.0_f32,
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::accretion::disc_viscous_time_yr_f32(
+        10.0_f32, 100.0_f32, 1.0_f32, 1.0_f32,
+    ) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
+        }
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
+    }
+    assert_eq!(
+        c_call!(rm_blackhole_accretion_disc_viscous_time_yr_f32(
             10.0_f32,
             100.0_f32,
             1.0_f32,
             1.0_f32,
-            &mut out,
             null_mut(),
-        );
-        match ricemath_blackhole::accretion::disc_viscous_time_yr_f32(
-            10.0_f32, 100.0_f32, 1.0_f32, 1.0_f32,
-        ) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
-        }
-        assert_eq!(
-            rm_blackhole_accretion_disc_viscous_time_yr_f32(
-                10.0_f32,
-                100.0_f32,
-                1.0_f32,
-                1.0_f32,
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
-    }
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn accretion_disc_viscous_time_yr_ratio_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f64;
-        let before = out;
-        let status = rm_blackhole_accretion_disc_viscous_time_yr_ratio(
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f64;
+    let before = out;
+    let status = c_call!(rm_blackhole_accretion_disc_viscous_time_yr_ratio(
+        RmRatio { num: 10, den: 1 },
+        RmRatio { num: 100, den: 1 },
+        RmRatio { num: 1, den: 1 },
+        RmRatio { num: 1, den: 1 },
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::accretion::disc_viscous_time_yr_ratio(
+        (10_i64, 1_i64),
+        (100_i64, 1_i64),
+        (1_i64, 1_i64),
+        (1_i64, 1_i64),
+    ) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
+        }
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
+    }
+    assert_eq!(
+        c_call!(rm_blackhole_accretion_disc_viscous_time_yr_ratio(
             RmRatio { num: 10, den: 1 },
             RmRatio { num: 100, den: 1 },
             RmRatio { num: 1, den: 1 },
             RmRatio { num: 1, den: 1 },
-            &mut out,
             null_mut(),
-        );
-        match ricemath_blackhole::accretion::disc_viscous_time_yr_ratio(
-            (10_i64, 1_i64),
-            (100_i64, 1_i64),
-            (1_i64, 1_i64),
-            (1_i64, 1_i64),
-        ) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
-        }
-        assert_eq!(
-            rm_blackhole_accretion_disc_viscous_time_yr_ratio(
-                RmRatio { num: 10, den: 1 },
-                RmRatio { num: 100, den: 1 },
-                RmRatio { num: 1, den: 1 },
-                RmRatio { num: 1, den: 1 },
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
-    }
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn accretion_disc_viscous_time_yr_i64_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f64;
-        let before = out;
-        let status = rm_blackhole_accretion_disc_viscous_time_yr_i64(
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f64;
+    let before = out;
+    let status = c_call!(rm_blackhole_accretion_disc_viscous_time_yr_i64(
+        10_i64,
+        100_i64,
+        1_i64,
+        1_i64,
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::accretion::disc_viscous_time_yr_ratio(10_i64, 100_i64, 1_i64, 1_i64) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
+        }
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
+    }
+    assert_eq!(
+        c_call!(rm_blackhole_accretion_disc_viscous_time_yr_i64(
             10_i64,
             100_i64,
             1_i64,
             1_i64,
-            &mut out,
             null_mut(),
-        );
-        match ricemath_blackhole::accretion::disc_viscous_time_yr_ratio(
-            10_i64, 100_i64, 1_i64, 1_i64,
-        ) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
-        }
-        assert_eq!(
-            rm_blackhole_accretion_disc_viscous_time_yr_i64(
-                10_i64,
-                100_i64,
-                1_i64,
-                1_i64,
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
-    }
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn accretion_toomre_q_gas_f32_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f32;
-        let before = out;
-        let status = rm_blackhole_accretion_toomre_q_gas_f32(
-            10_000.0_f32,
-            1.0e-10_f32,
-            1_000.0_f32,
-            &mut out,
-            null_mut(),
-        );
-        match ricemath_blackhole::accretion::toomre_q_gas_f32(
-            10_000.0_f32,
-            1.0e-10_f32,
-            1_000.0_f32,
-        ) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f32;
+    let before = out;
+    let status = c_call!(rm_blackhole_accretion_toomre_q_gas_f32(
+        10_000.0_f32,
+        1.0e-10_f32,
+        1_000.0_f32,
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::accretion::toomre_q_gas_f32(10_000.0_f32, 1.0e-10_f32, 1_000.0_f32) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
         }
-        assert_eq!(
-            rm_blackhole_accretion_toomre_q_gas_f32(
-                10_000.0_f32,
-                1.0e-10_f32,
-                1_000.0_f32,
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
     }
+    assert_eq!(
+        c_call!(rm_blackhole_accretion_toomre_q_gas_f32(
+            10_000.0_f32,
+            1.0e-10_f32,
+            1_000.0_f32,
+            null_mut(),
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn accretion_toomre_q_gas_ratio_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f64;
-        let before = out;
-        let status = rm_blackhole_accretion_toomre_q_gas_ratio(
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f64;
+    let before = out;
+    let status = c_call!(rm_blackhole_accretion_toomre_q_gas_ratio(
+        RmRatio {
+            num: 10_000,
+            den: 1
+        },
+        RmRatio {
+            num: 1,
+            den: 10_000_000_000
+        },
+        RmRatio { num: 1_000, den: 1 },
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::accretion::toomre_q_gas_ratio(
+        (10_000_i64, 1_i64),
+        (1_i64, 10_000_000_000_i64),
+        (1_000_i64, 1_i64),
+    ) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
+        }
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
+    }
+    assert_eq!(
+        c_call!(rm_blackhole_accretion_toomre_q_gas_ratio(
             RmRatio {
                 num: 10_000,
-                den: 1,
+                den: 1
             },
             RmRatio {
                 num: 1,
-                den: 10_000_000_000,
+                den: 10_000_000_000
             },
             RmRatio { num: 1_000, den: 1 },
-            &mut out,
             null_mut(),
-        );
-        match ricemath_blackhole::accretion::toomre_q_gas_ratio(
-            (10_000_i64, 1_i64),
-            (1_i64, 10_000_000_000_i64),
-            (1_000_i64, 1_i64),
-        ) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
-        }
-        assert_eq!(
-            rm_blackhole_accretion_toomre_q_gas_ratio(
-                RmRatio {
-                    num: 10_000,
-                    den: 1
-                },
-                RmRatio {
-                    num: 1,
-                    den: 10_000_000_000
-                },
-                RmRatio { num: 1_000, den: 1 },
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
-    }
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn accretion_toomre_q_gas_i64_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f64;
-        let before = out;
-        let status = rm_blackhole_accretion_toomre_q_gas_i64(
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f64;
+    let before = out;
+    let status = c_call!(rm_blackhole_accretion_toomre_q_gas_i64(
+        10_000_i64,
+        0_i64,
+        1_000_i64,
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::accretion::toomre_q_gas_ratio(10_000_i64, 0_i64, 1_000_i64) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
+        }
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
+    }
+    assert_eq!(
+        c_call!(rm_blackhole_accretion_toomre_q_gas_i64(
             10_000_i64,
             0_i64,
             1_000_i64,
-            &mut out,
             null_mut(),
-        );
-        match ricemath_blackhole::accretion::toomre_q_gas_ratio(10_000_i64, 0_i64, 1_000_i64) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
-        }
-        assert_eq!(
-            rm_blackhole_accretion_toomre_q_gas_i64(
-                10_000_i64,
-                0_i64,
-                1_000_i64,
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
-    }
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn accretion_bondi_radius_f32_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f32;
-        let before = out;
-        let status = rm_blackhole_accretion_bondi_radius_f32(
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f32;
+    let before = out;
+    let status = c_call!(rm_blackhole_accretion_bondi_radius_f32(
+        1_000_000.0_f32,
+        100_000.0_f32,
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::accretion::bondi_radius_f32(1_000_000.0_f32, 100_000.0_f32) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
+        }
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
+    }
+    assert_eq!(
+        c_call!(rm_blackhole_accretion_bondi_radius_f32(
             1_000_000.0_f32,
             100_000.0_f32,
-            &mut out,
             null_mut(),
-        );
-        match ricemath_blackhole::accretion::bondi_radius_f32(1_000_000.0_f32, 100_000.0_f32) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
-        }
-        assert_eq!(
-            rm_blackhole_accretion_bondi_radius_f32(
-                1_000_000.0_f32,
-                100_000.0_f32,
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
-    }
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn accretion_bondi_radius_ratio_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f64;
-        let before = out;
-        let status = rm_blackhole_accretion_bondi_radius_ratio(
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f64;
+    let before = out;
+    let status = c_call!(rm_blackhole_accretion_bondi_radius_ratio(
+        RmRatio {
+            num: 1_000_000,
+            den: 1
+        },
+        RmRatio {
+            num: 100_000,
+            den: 1
+        },
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::accretion::bondi_radius_ratio(
+        (1_000_000_i64, 1_i64),
+        (100_000_i64, 1_i64),
+    ) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
+        }
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
+    }
+    assert_eq!(
+        c_call!(rm_blackhole_accretion_bondi_radius_ratio(
             RmRatio {
                 num: 1_000_000,
-                den: 1,
+                den: 1
             },
             RmRatio {
                 num: 100_000,
-                den: 1,
+                den: 1
             },
-            &mut out,
             null_mut(),
-        );
-        match ricemath_blackhole::accretion::bondi_radius_ratio(
-            (1_000_000_i64, 1_i64),
-            (100_000_i64, 1_i64),
-        ) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
-        }
-        assert_eq!(
-            rm_blackhole_accretion_bondi_radius_ratio(
-                RmRatio {
-                    num: 1_000_000,
-                    den: 1
-                },
-                RmRatio {
-                    num: 100_000,
-                    den: 1
-                },
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
-    }
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn accretion_bondi_radius_i64_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f64;
-        let before = out;
-        let status = rm_blackhole_accretion_bondi_radius_i64(
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f64;
+    let before = out;
+    let status = c_call!(rm_blackhole_accretion_bondi_radius_i64(
+        1_000_000_i64,
+        100_000_i64,
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::accretion::bondi_radius_ratio(1_000_000_i64, 100_000_i64) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
+        }
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
+    }
+    assert_eq!(
+        c_call!(rm_blackhole_accretion_bondi_radius_i64(
             1_000_000_i64,
             100_000_i64,
-            &mut out,
             null_mut(),
-        );
-        match ricemath_blackhole::accretion::bondi_radius_ratio(1_000_000_i64, 100_000_i64) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
-        }
-        assert_eq!(
-            rm_blackhole_accretion_bondi_radius_i64(
-                1_000_000_i64,
-                100_000_i64,
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
-    }
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn accretion_bondi_eigenvalue_f32_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f32;
-        let before = out;
-        let status = rm_blackhole_accretion_bondi_eigenvalue_f32(1.5_f32, &mut out, null_mut());
-        match ricemath_blackhole::accretion::bondi_eigenvalue_f32(1.5_f32) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f32;
+    let before = out;
+    let status = c_call!(rm_blackhole_accretion_bondi_eigenvalue_f32(
+        1.5_f32,
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::accretion::bondi_eigenvalue_f32(1.5_f32) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
         }
-        assert_eq!(
-            rm_blackhole_accretion_bondi_eigenvalue_f32(1.5_f32, null_mut(), null_mut()),
-            RM_BLACKHOLE_NULL_POINTER
-        );
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
     }
+    assert_eq!(
+        c_call!(rm_blackhole_accretion_bondi_eigenvalue_f32(
+            1.5_f32,
+            null_mut(),
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn accretion_bondi_eigenvalue_ratio_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f64;
-        let before = out;
-        let status = rm_blackhole_accretion_bondi_eigenvalue_ratio(
-            RmRatio { num: 3, den: 2 },
-            &mut out,
-            null_mut(),
-        );
-        match ricemath_blackhole::accretion::bondi_eigenvalue_ratio((3_i64, 2_i64)) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f64;
+    let before = out;
+    let status = c_call!(rm_blackhole_accretion_bondi_eigenvalue_ratio(
+        RmRatio { num: 3, den: 2 },
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::accretion::bondi_eigenvalue_ratio((3_i64, 2_i64)) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
         }
-        assert_eq!(
-            rm_blackhole_accretion_bondi_eigenvalue_ratio(
-                RmRatio { num: 3, den: 2 },
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
     }
+    assert_eq!(
+        c_call!(rm_blackhole_accretion_bondi_eigenvalue_ratio(
+            RmRatio { num: 3, den: 2 },
+            null_mut(),
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn accretion_bondi_eigenvalue_i64_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f64;
-        let before = out;
-        let status = rm_blackhole_accretion_bondi_eigenvalue_i64(1_i64, &mut out, null_mut());
-        match ricemath_blackhole::accretion::bondi_eigenvalue_ratio(1_i64) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f64;
+    let before = out;
+    let status = c_call!(rm_blackhole_accretion_bondi_eigenvalue_i64(
+        1_i64,
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::accretion::bondi_eigenvalue_ratio(1_i64) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
         }
-        assert_eq!(
-            rm_blackhole_accretion_bondi_eigenvalue_i64(1_i64, null_mut(), null_mut()),
-            RM_BLACKHOLE_NULL_POINTER
-        );
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
     }
+    assert_eq!(
+        c_call!(rm_blackhole_accretion_bondi_eigenvalue_i64(
+            1_i64,
+            null_mut(),
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn accretion_bondi_accretion_rate_msun_yr_f32_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f32;
-        let before = out;
-        let status = rm_blackhole_accretion_bondi_accretion_rate_msun_yr_f32(
-            1_000_000.0_f32,
-            1.0e-18_f32,
-            100_000.0_f32,
-            1.0_f32,
-            &mut out,
-            null_mut(),
-        );
-        match ricemath_blackhole::accretion::bondi_accretion_rate_msun_yr_f32(
-            1_000_000.0_f32,
-            1.0e-18_f32,
-            100_000.0_f32,
-            1.0_f32,
-        ) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f32;
+    let before = out;
+    let status = c_call!(rm_blackhole_accretion_bondi_accretion_rate_msun_yr_f32(
+        1_000_000.0_f32,
+        1.0e-18_f32,
+        100_000.0_f32,
+        1.0_f32,
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::accretion::bondi_accretion_rate_msun_yr_f32(
+        1_000_000.0_f32,
+        1.0e-18_f32,
+        100_000.0_f32,
+        1.0_f32,
+    ) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
         }
-        assert_eq!(
-            rm_blackhole_accretion_bondi_accretion_rate_msun_yr_f32(
-                1_000_000.0_f32,
-                1.0e-18_f32,
-                100_000.0_f32,
-                1.0_f32,
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
     }
+    assert_eq!(
+        c_call!(rm_blackhole_accretion_bondi_accretion_rate_msun_yr_f32(
+            1_000_000.0_f32,
+            1.0e-18_f32,
+            100_000.0_f32,
+            1.0_f32,
+            null_mut(),
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn accretion_bondi_accretion_rate_msun_yr_ratio_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f64;
-        let before = out;
-        let status = rm_blackhole_accretion_bondi_accretion_rate_msun_yr_ratio(
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f64;
+    let before = out;
+    let status = c_call!(rm_blackhole_accretion_bondi_accretion_rate_msun_yr_ratio(
+        RmRatio {
+            num: 1_000_000,
+            den: 1
+        },
+        RmRatio {
+            num: 1,
+            den: 1_000_000_000_000_000_000
+        },
+        RmRatio {
+            num: 100_000,
+            den: 1
+        },
+        RmRatio { num: 1, den: 1 },
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::accretion::bondi_accretion_rate_msun_yr_ratio(
+        (1_000_000_i64, 1_i64),
+        (1_i64, 1_000_000_000_000_000_000_i64),
+        (100_000_i64, 1_i64),
+        (1_i64, 1_i64),
+    ) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
+        }
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
+    }
+    assert_eq!(
+        c_call!(rm_blackhole_accretion_bondi_accretion_rate_msun_yr_ratio(
             RmRatio {
                 num: 1_000_000,
-                den: 1,
+                den: 1
             },
             RmRatio {
                 num: 1,
-                den: 1_000_000_000_000_000_000,
+                den: 1_000_000_000_000_000_000
             },
             RmRatio {
                 num: 100_000,
-                den: 1,
+                den: 1
             },
             RmRatio { num: 1, den: 1 },
-            &mut out,
             null_mut(),
-        );
-        match ricemath_blackhole::accretion::bondi_accretion_rate_msun_yr_ratio(
-            (1_000_000_i64, 1_i64),
-            (1_i64, 1_000_000_000_000_000_000_i64),
-            (100_000_i64, 1_i64),
-            (1_i64, 1_i64),
-        ) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
-        }
-        assert_eq!(
-            rm_blackhole_accretion_bondi_accretion_rate_msun_yr_ratio(
-                RmRatio {
-                    num: 1_000_000,
-                    den: 1
-                },
-                RmRatio {
-                    num: 1,
-                    den: 1_000_000_000_000_000_000
-                },
-                RmRatio {
-                    num: 100_000,
-                    den: 1
-                },
-                RmRatio { num: 1, den: 1 },
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
-    }
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn accretion_bondi_accretion_rate_msun_yr_i64_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f64;
-        let before = out;
-        let status = rm_blackhole_accretion_bondi_accretion_rate_msun_yr_i64(
-            1_000_000_i64,
-            0_i64,
-            100_000_i64,
-            1_i64,
-            &mut out,
-            null_mut(),
-        );
-        match ricemath_blackhole::accretion::bondi_accretion_rate_msun_yr_ratio(
-            1_000_000_i64,
-            0_i64,
-            100_000_i64,
-            1_i64,
-        ) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f64;
+    let before = out;
+    let status = c_call!(rm_blackhole_accretion_bondi_accretion_rate_msun_yr_i64(
+        1_000_000_i64,
+        0_i64,
+        100_000_i64,
+        1_i64,
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::accretion::bondi_accretion_rate_msun_yr_ratio(
+        1_000_000_i64,
+        0_i64,
+        100_000_i64,
+        1_i64,
+    ) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
         }
-        assert_eq!(
-            rm_blackhole_accretion_bondi_accretion_rate_msun_yr_i64(
-                1_000_000_i64,
-                0_i64,
-                100_000_i64,
-                1_i64,
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
     }
+    assert_eq!(
+        c_call!(rm_blackhole_accretion_bondi_accretion_rate_msun_yr_i64(
+            1_000_000_i64,
+            0_i64,
+            100_000_i64,
+            1_i64,
+            null_mut(),
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn accretion_bondi_hoyle_lyttleton_rate_msun_yr_f32_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f32;
-        let before = out;
-        let status = rm_blackhole_accretion_bondi_hoyle_lyttleton_rate_msun_yr_f32(
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f32;
+    let before = out;
+    let status = c_call!(
+        rm_blackhole_accretion_bondi_hoyle_lyttleton_rate_msun_yr_f32(
             1_000_000.0_f32,
             1.0e-18_f32,
             100_000.0_f32,
             0.0_f32,
-            &mut out,
-            null_mut(),
-        );
-        match ricemath_blackhole::accretion::bondi_hoyle_lyttleton_rate_msun_yr_f32(
-            1_000_000.0_f32,
-            1.0e-18_f32,
-            100_000.0_f32,
-            0.0_f32,
-        ) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
+            &raw mut out,
+            null_mut()
+        )
+    );
+    match ricemath_blackhole::accretion::bondi_hoyle_lyttleton_rate_msun_yr_f32(
+        1_000_000.0_f32,
+        1.0e-18_f32,
+        100_000.0_f32,
+        0.0_f32,
+    ) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
         }
-        assert_eq!(
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
+    }
+    assert_eq!(
+        c_call!(
             rm_blackhole_accretion_bondi_hoyle_lyttleton_rate_msun_yr_f32(
                 1_000_000.0_f32,
                 1.0e-18_f32,
@@ -1137,53 +1198,58 @@ fn accretion_bondi_hoyle_lyttleton_rate_msun_yr_f32_example() {
                 0.0_f32,
                 null_mut(),
                 null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
-    }
+            )
+        ),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn accretion_bondi_hoyle_lyttleton_rate_msun_yr_ratio_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f64;
-        let before = out;
-        let status = rm_blackhole_accretion_bondi_hoyle_lyttleton_rate_msun_yr_ratio(
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f64;
+    let before = out;
+    let status = c_call!(
+        rm_blackhole_accretion_bondi_hoyle_lyttleton_rate_msun_yr_ratio(
             RmRatio {
                 num: 1_000_000,
-                den: 1,
+                den: 1
             },
             RmRatio {
                 num: 1,
-                den: 1_000_000_000_000_000_000,
+                den: 1_000_000_000_000_000_000
             },
             RmRatio {
                 num: 100_000,
-                den: 1,
+                den: 1
             },
             RmRatio { num: 0, den: 1 },
-            &mut out,
-            null_mut(),
-        );
-        match ricemath_blackhole::accretion::bondi_hoyle_lyttleton_rate_msun_yr_ratio(
-            (1_000_000_i64, 1_i64),
-            (1_i64, 1_000_000_000_000_000_000_i64),
-            (100_000_i64, 1_i64),
-            (0_i64, 1_i64),
-        ) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
+            &raw mut out,
+            null_mut()
+        )
+    );
+    match ricemath_blackhole::accretion::bondi_hoyle_lyttleton_rate_msun_yr_ratio(
+        (1_000_000_i64, 1_i64),
+        (1_i64, 1_000_000_000_000_000_000_i64),
+        (100_000_i64, 1_i64),
+        (0_i64, 1_i64),
+    ) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
         }
-        assert_eq!(
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
+    }
+    assert_eq!(
+        c_call!(
             rm_blackhole_accretion_bondi_hoyle_lyttleton_rate_msun_yr_ratio(
                 RmRatio {
                     num: 1_000_000,
@@ -1200,44 +1266,49 @@ fn accretion_bondi_hoyle_lyttleton_rate_msun_yr_ratio_example() {
                 RmRatio { num: 0, den: 1 },
                 null_mut(),
                 null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
-    }
+            )
+        ),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn accretion_bondi_hoyle_lyttleton_rate_msun_yr_i64_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f64;
-        let before = out;
-        let status = rm_blackhole_accretion_bondi_hoyle_lyttleton_rate_msun_yr_i64(
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f64;
+    let before = out;
+    let status = c_call!(
+        rm_blackhole_accretion_bondi_hoyle_lyttleton_rate_msun_yr_i64(
             1_000_000_i64,
             0_i64,
             100_000_i64,
             0_i64,
-            &mut out,
-            null_mut(),
-        );
-        match ricemath_blackhole::accretion::bondi_hoyle_lyttleton_rate_msun_yr_ratio(
-            1_000_000_i64,
-            0_i64,
-            100_000_i64,
-            0_i64,
-        ) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
+            &raw mut out,
+            null_mut()
+        )
+    );
+    match ricemath_blackhole::accretion::bondi_hoyle_lyttleton_rate_msun_yr_ratio(
+        1_000_000_i64,
+        0_i64,
+        100_000_i64,
+        0_i64,
+    ) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
         }
-        assert_eq!(
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
+    }
+    assert_eq!(
+        c_call!(
             rm_blackhole_accretion_bondi_hoyle_lyttleton_rate_msun_yr_i64(
                 1_000_000_i64,
                 0_i64,
@@ -1245,2455 +1316,2675 @@ fn accretion_bondi_hoyle_lyttleton_rate_msun_yr_i64_example() {
                 0_i64,
                 null_mut(),
                 null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
-    }
+            )
+        ),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn binary_chirp_mass_msun_f32_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f32;
-        let before = out;
-        let status = rm_blackhole_binary_chirp_mass_msun_f32(
-            100_000_000.0_f32,
-            100_000_000.0_f32,
-            &mut out,
-            null_mut(),
-        );
-        match ricemath_blackhole::binary::chirp_mass_msun_f32(100_000_000.0_f32, 100_000_000.0_f32)
-        {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f32;
+    let before = out;
+    let status = c_call!(rm_blackhole_binary_chirp_mass_msun_f32(
+        100_000_000.0_f32,
+        100_000_000.0_f32,
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::binary::chirp_mass_msun_f32(100_000_000.0_f32, 100_000_000.0_f32) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
         }
-        assert_eq!(
-            rm_blackhole_binary_chirp_mass_msun_f32(
-                100_000_000.0_f32,
-                100_000_000.0_f32,
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
     }
+    assert_eq!(
+        c_call!(rm_blackhole_binary_chirp_mass_msun_f32(
+            100_000_000.0_f32,
+            100_000_000.0_f32,
+            null_mut(),
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn binary_chirp_mass_msun_ratio_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f64;
-        let before = out;
-        let status = rm_blackhole_binary_chirp_mass_msun_ratio(
-            RmRatio {
-                num: 100_000_000,
-                den: 1,
-            },
-            RmRatio {
-                num: 100_000_000,
-                den: 1,
-            },
-            &mut out,
-            null_mut(),
-        );
-        match ricemath_blackhole::binary::chirp_mass_msun_ratio(
-            (100_000_000_i64, 1_i64),
-            (100_000_000_i64, 1_i64),
-        ) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f64;
+    let before = out;
+    let status = c_call!(rm_blackhole_binary_chirp_mass_msun_ratio(
+        RmRatio {
+            num: 100_000_000,
+            den: 1
+        },
+        RmRatio {
+            num: 100_000_000,
+            den: 1
+        },
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::binary::chirp_mass_msun_ratio(
+        (100_000_000_i64, 1_i64),
+        (100_000_000_i64, 1_i64),
+    ) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
         }
-        assert_eq!(
-            rm_blackhole_binary_chirp_mass_msun_ratio(
-                RmRatio {
-                    num: 100_000_000,
-                    den: 1
-                },
-                RmRatio {
-                    num: 100_000_000,
-                    den: 1
-                },
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
     }
+    assert_eq!(
+        c_call!(rm_blackhole_binary_chirp_mass_msun_ratio(
+            RmRatio {
+                num: 100_000_000,
+                den: 1
+            },
+            RmRatio {
+                num: 100_000_000,
+                den: 1
+            },
+            null_mut(),
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn binary_chirp_mass_msun_i64_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f64;
-        let before = out;
-        let status = rm_blackhole_binary_chirp_mass_msun_i64(
-            100_000_000_i64,
-            100_000_000_i64,
-            &mut out,
-            null_mut(),
-        );
-        match ricemath_blackhole::binary::chirp_mass_msun_ratio(100_000_000_i64, 100_000_000_i64) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f64;
+    let before = out;
+    let status = c_call!(rm_blackhole_binary_chirp_mass_msun_i64(
+        100_000_000_i64,
+        100_000_000_i64,
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::binary::chirp_mass_msun_ratio(100_000_000_i64, 100_000_000_i64) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
         }
-        assert_eq!(
-            rm_blackhole_binary_chirp_mass_msun_i64(
-                100_000_000_i64,
-                100_000_000_i64,
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
     }
+    assert_eq!(
+        c_call!(rm_blackhole_binary_chirp_mass_msun_i64(
+            100_000_000_i64,
+            100_000_000_i64,
+            null_mut(),
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn binary_eccentricity_enhancement_f32_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f32;
-        let before = out;
-        let status =
-            rm_blackhole_binary_eccentricity_enhancement_f32(0.0_f32, &mut out, null_mut());
-        match ricemath_blackhole::binary::eccentricity_enhancement_f32(0.0_f32) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f32;
+    let before = out;
+    let status = c_call!(rm_blackhole_binary_eccentricity_enhancement_f32(
+        0.0_f32,
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::binary::eccentricity_enhancement_f32(0.0_f32) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
         }
-        assert_eq!(
-            rm_blackhole_binary_eccentricity_enhancement_f32(0.0_f32, null_mut(), null_mut()),
-            RM_BLACKHOLE_NULL_POINTER
-        );
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
     }
+    assert_eq!(
+        c_call!(rm_blackhole_binary_eccentricity_enhancement_f32(
+            0.0_f32,
+            null_mut(),
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn binary_eccentricity_enhancement_ratio_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f64;
-        let before = out;
-        let status = rm_blackhole_binary_eccentricity_enhancement_ratio(
-            RmRatio { num: 0, den: 1 },
-            &mut out,
-            null_mut(),
-        );
-        match ricemath_blackhole::binary::eccentricity_enhancement_ratio((0_i64, 1_i64)) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f64;
+    let before = out;
+    let status = c_call!(rm_blackhole_binary_eccentricity_enhancement_ratio(
+        RmRatio { num: 0, den: 1 },
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::binary::eccentricity_enhancement_ratio((0_i64, 1_i64)) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
         }
-        assert_eq!(
-            rm_blackhole_binary_eccentricity_enhancement_ratio(
-                RmRatio { num: 0, den: 1 },
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
     }
+    assert_eq!(
+        c_call!(rm_blackhole_binary_eccentricity_enhancement_ratio(
+            RmRatio { num: 0, den: 1 },
+            null_mut(),
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn binary_eccentricity_enhancement_i64_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f64;
-        let before = out;
-        let status = rm_blackhole_binary_eccentricity_enhancement_i64(0_i64, &mut out, null_mut());
-        match ricemath_blackhole::binary::eccentricity_enhancement_ratio(0_i64) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f64;
+    let before = out;
+    let status = c_call!(rm_blackhole_binary_eccentricity_enhancement_i64(
+        0_i64,
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::binary::eccentricity_enhancement_ratio(0_i64) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
         }
-        assert_eq!(
-            rm_blackhole_binary_eccentricity_enhancement_i64(0_i64, null_mut(), null_mut()),
-            RM_BLACKHOLE_NULL_POINTER
-        );
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
     }
+    assert_eq!(
+        c_call!(rm_blackhole_binary_eccentricity_enhancement_i64(
+            0_i64,
+            null_mut(),
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn binary_merger_time_yr_f32_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f32;
-        let before = out;
-        let status = rm_blackhole_binary_merger_time_yr_f32(
-            100_000_000.0_f32,
-            100_000_000.0_f32,
-            0.01_f32,
-            0.0_f32,
-            &mut out,
-            null_mut(),
-        );
-        match ricemath_blackhole::binary::merger_time_yr_f32(
-            100_000_000.0_f32,
-            100_000_000.0_f32,
-            0.01_f32,
-            0.0_f32,
-        ) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f32;
+    let before = out;
+    let status = c_call!(rm_blackhole_binary_merger_time_yr_f32(
+        100_000_000.0_f32,
+        100_000_000.0_f32,
+        0.01_f32,
+        0.0_f32,
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::binary::merger_time_yr_f32(
+        100_000_000.0_f32,
+        100_000_000.0_f32,
+        0.01_f32,
+        0.0_f32,
+    ) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
         }
-        assert_eq!(
-            rm_blackhole_binary_merger_time_yr_f32(
-                100_000_000.0_f32,
-                100_000_000.0_f32,
-                0.01_f32,
-                0.0_f32,
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
     }
+    assert_eq!(
+        c_call!(rm_blackhole_binary_merger_time_yr_f32(
+            100_000_000.0_f32,
+            100_000_000.0_f32,
+            0.01_f32,
+            0.0_f32,
+            null_mut(),
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn binary_merger_time_yr_ratio_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f64;
-        let before = out;
-        let status = rm_blackhole_binary_merger_time_yr_ratio(
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f64;
+    let before = out;
+    let status = c_call!(rm_blackhole_binary_merger_time_yr_ratio(
+        RmRatio {
+            num: 100_000_000,
+            den: 1
+        },
+        RmRatio {
+            num: 100_000_000,
+            den: 1
+        },
+        RmRatio { num: 1, den: 100 },
+        RmRatio { num: 0, den: 1 },
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::binary::merger_time_yr_ratio(
+        (100_000_000_i64, 1_i64),
+        (100_000_000_i64, 1_i64),
+        (1_i64, 100_i64),
+        (0_i64, 1_i64),
+    ) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
+        }
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
+    }
+    assert_eq!(
+        c_call!(rm_blackhole_binary_merger_time_yr_ratio(
             RmRatio {
                 num: 100_000_000,
-                den: 1,
+                den: 1
             },
             RmRatio {
                 num: 100_000_000,
-                den: 1,
+                den: 1
             },
             RmRatio { num: 1, den: 100 },
             RmRatio { num: 0, den: 1 },
-            &mut out,
             null_mut(),
-        );
-        match ricemath_blackhole::binary::merger_time_yr_ratio(
-            (100_000_000_i64, 1_i64),
-            (100_000_000_i64, 1_i64),
-            (1_i64, 100_i64),
-            (0_i64, 1_i64),
-        ) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
-        }
-        assert_eq!(
-            rm_blackhole_binary_merger_time_yr_ratio(
-                RmRatio {
-                    num: 100_000_000,
-                    den: 1
-                },
-                RmRatio {
-                    num: 100_000_000,
-                    den: 1
-                },
-                RmRatio { num: 1, den: 100 },
-                RmRatio { num: 0, den: 1 },
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
-    }
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn binary_merger_time_yr_i64_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f64;
-        let before = out;
-        let status = rm_blackhole_binary_merger_time_yr_i64(
-            100_000_000_i64,
-            100_000_000_i64,
-            0_i64,
-            0_i64,
-            &mut out,
-            null_mut(),
-        );
-        match ricemath_blackhole::binary::merger_time_yr_ratio(
-            100_000_000_i64,
-            100_000_000_i64,
-            0_i64,
-            0_i64,
-        ) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f64;
+    let before = out;
+    let status = c_call!(rm_blackhole_binary_merger_time_yr_i64(
+        100_000_000_i64,
+        100_000_000_i64,
+        0_i64,
+        0_i64,
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::binary::merger_time_yr_ratio(
+        100_000_000_i64,
+        100_000_000_i64,
+        0_i64,
+        0_i64,
+    ) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
         }
-        assert_eq!(
-            rm_blackhole_binary_merger_time_yr_i64(
-                100_000_000_i64,
-                100_000_000_i64,
-                0_i64,
-                0_i64,
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
     }
+    assert_eq!(
+        c_call!(rm_blackhole_binary_merger_time_yr_i64(
+            100_000_000_i64,
+            100_000_000_i64,
+            0_i64,
+            0_i64,
+            null_mut(),
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn binary_merger_time_yr_with_f32_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f32;
-        let before = out;
-        let status = rm_blackhole_binary_merger_time_yr_with_f32(
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f32;
+    let before = out;
+    let status = c_call!(rm_blackhole_binary_merger_time_yr_with_f32(
+        settings,
+        100_000_000.0_f32,
+        100_000_000.0_f32,
+        0.01_f32,
+        0.0_f32,
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::binary::merger_time_yr_with_f32(
+        &Settings::DEFAULT,
+        100_000_000.0_f32,
+        100_000_000.0_f32,
+        0.01_f32,
+        0.0_f32,
+    ) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
+        }
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
+    }
+    assert_eq!(
+        c_call!(rm_blackhole_binary_merger_time_yr_with_f32(
             settings,
             100_000_000.0_f32,
             100_000_000.0_f32,
             0.01_f32,
             0.0_f32,
-            &mut out,
             null_mut(),
-        );
-        match ricemath_blackhole::binary::merger_time_yr_with_f32(
-            &Settings::DEFAULT,
-            100_000_000.0_f32,
-            100_000_000.0_f32,
-            0.01_f32,
-            0.0_f32,
-        ) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
-        }
-        assert_eq!(
-            rm_blackhole_binary_merger_time_yr_with_f32(
-                settings,
-                100_000_000.0_f32,
-                100_000_000.0_f32,
-                0.01_f32,
-                0.0_f32,
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
-    }
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn binary_merger_time_yr_with_ratio_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f64;
-        let before = out;
-        let status = rm_blackhole_binary_merger_time_yr_with_ratio(
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f64;
+    let before = out;
+    let status = c_call!(rm_blackhole_binary_merger_time_yr_with_ratio(
+        settings,
+        RmRatio {
+            num: 100_000_000,
+            den: 1
+        },
+        RmRatio {
+            num: 100_000_000,
+            den: 1
+        },
+        RmRatio { num: 1, den: 100 },
+        RmRatio { num: 0, den: 1 },
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::binary::merger_time_yr_with_ratio(
+        &Settings::DEFAULT,
+        (100_000_000_i64, 1_i64),
+        (100_000_000_i64, 1_i64),
+        (1_i64, 100_i64),
+        (0_i64, 1_i64),
+    ) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
+        }
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
+    }
+    assert_eq!(
+        c_call!(rm_blackhole_binary_merger_time_yr_with_ratio(
             settings,
             RmRatio {
                 num: 100_000_000,
-                den: 1,
+                den: 1
             },
             RmRatio {
                 num: 100_000_000,
-                den: 1,
+                den: 1
             },
             RmRatio { num: 1, den: 100 },
             RmRatio { num: 0, den: 1 },
-            &mut out,
             null_mut(),
-        );
-        match ricemath_blackhole::binary::merger_time_yr_with_ratio(
-            &Settings::DEFAULT,
-            (100_000_000_i64, 1_i64),
-            (100_000_000_i64, 1_i64),
-            (1_i64, 100_i64),
-            (0_i64, 1_i64),
-        ) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
-        }
-        assert_eq!(
-            rm_blackhole_binary_merger_time_yr_with_ratio(
-                settings,
-                RmRatio {
-                    num: 100_000_000,
-                    den: 1
-                },
-                RmRatio {
-                    num: 100_000_000,
-                    den: 1
-                },
-                RmRatio { num: 1, den: 100 },
-                RmRatio { num: 0, den: 1 },
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
-    }
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn binary_merger_time_yr_with_i64_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f64;
-        let before = out;
-        let status = rm_blackhole_binary_merger_time_yr_with_i64(
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f64;
+    let before = out;
+    let status = c_call!(rm_blackhole_binary_merger_time_yr_with_i64(
+        settings,
+        100_000_000_i64,
+        100_000_000_i64,
+        0_i64,
+        0_i64,
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::binary::merger_time_yr_with_ratio(
+        &Settings::DEFAULT,
+        100_000_000_i64,
+        100_000_000_i64,
+        0_i64,
+        0_i64,
+    ) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
+        }
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
+    }
+    assert_eq!(
+        c_call!(rm_blackhole_binary_merger_time_yr_with_i64(
             settings,
             100_000_000_i64,
             100_000_000_i64,
             0_i64,
             0_i64,
-            &mut out,
             null_mut(),
-        );
-        match ricemath_blackhole::binary::merger_time_yr_with_ratio(
-            &Settings::DEFAULT,
-            100_000_000_i64,
-            100_000_000_i64,
-            0_i64,
-            0_i64,
-        ) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
-        }
-        assert_eq!(
-            rm_blackhole_binary_merger_time_yr_with_i64(
-                settings,
-                100_000_000_i64,
-                100_000_000_i64,
-                0_i64,
-                0_i64,
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
-    }
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn binary_stellar_hardening_time_yr_f32_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f32;
-        let before = out;
-        let status = rm_blackhole_binary_stellar_hardening_time_yr_f32(
-            1.0_f32,
-            100_000.0_f32,
-            200.0_f32,
-            16.0_f32,
-            &mut out,
-            null_mut(),
-        );
-        match ricemath_blackhole::binary::stellar_hardening_time_yr_f32(
-            1.0_f32,
-            100_000.0_f32,
-            200.0_f32,
-            16.0_f32,
-        ) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f32;
+    let before = out;
+    let status = c_call!(rm_blackhole_binary_stellar_hardening_time_yr_f32(
+        1.0_f32,
+        100_000.0_f32,
+        200.0_f32,
+        16.0_f32,
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::binary::stellar_hardening_time_yr_f32(
+        1.0_f32,
+        100_000.0_f32,
+        200.0_f32,
+        16.0_f32,
+    ) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
         }
-        assert_eq!(
-            rm_blackhole_binary_stellar_hardening_time_yr_f32(
-                1.0_f32,
-                100_000.0_f32,
-                200.0_f32,
-                16.0_f32,
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
     }
+    assert_eq!(
+        c_call!(rm_blackhole_binary_stellar_hardening_time_yr_f32(
+            1.0_f32,
+            100_000.0_f32,
+            200.0_f32,
+            16.0_f32,
+            null_mut(),
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn binary_stellar_hardening_time_yr_ratio_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f64;
-        let before = out;
-        let status = rm_blackhole_binary_stellar_hardening_time_yr_ratio(
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f64;
+    let before = out;
+    let status = c_call!(rm_blackhole_binary_stellar_hardening_time_yr_ratio(
+        RmRatio { num: 1, den: 1 },
+        RmRatio {
+            num: 100_000,
+            den: 1
+        },
+        RmRatio { num: 200, den: 1 },
+        RmRatio { num: 16, den: 1 },
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::binary::stellar_hardening_time_yr_ratio(
+        (1_i64, 1_i64),
+        (100_000_i64, 1_i64),
+        (200_i64, 1_i64),
+        (16_i64, 1_i64),
+    ) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
+        }
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
+    }
+    assert_eq!(
+        c_call!(rm_blackhole_binary_stellar_hardening_time_yr_ratio(
             RmRatio { num: 1, den: 1 },
             RmRatio {
                 num: 100_000,
-                den: 1,
+                den: 1
             },
             RmRatio { num: 200, den: 1 },
             RmRatio { num: 16, den: 1 },
-            &mut out,
             null_mut(),
-        );
-        match ricemath_blackhole::binary::stellar_hardening_time_yr_ratio(
-            (1_i64, 1_i64),
-            (100_000_i64, 1_i64),
-            (200_i64, 1_i64),
-            (16_i64, 1_i64),
-        ) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
-        }
-        assert_eq!(
-            rm_blackhole_binary_stellar_hardening_time_yr_ratio(
-                RmRatio { num: 1, den: 1 },
-                RmRatio {
-                    num: 100_000,
-                    den: 1
-                },
-                RmRatio { num: 200, den: 1 },
-                RmRatio { num: 16, den: 1 },
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
-    }
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn binary_stellar_hardening_time_yr_i64_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f64;
-        let before = out;
-        let status = rm_blackhole_binary_stellar_hardening_time_yr_i64(
-            1_i64,
-            100_000_i64,
-            200_i64,
-            16_i64,
-            &mut out,
-            null_mut(),
-        );
-        match ricemath_blackhole::binary::stellar_hardening_time_yr_ratio(
-            1_i64,
-            100_000_i64,
-            200_i64,
-            16_i64,
-        ) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f64;
+    let before = out;
+    let status = c_call!(rm_blackhole_binary_stellar_hardening_time_yr_i64(
+        1_i64,
+        100_000_i64,
+        200_i64,
+        16_i64,
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::binary::stellar_hardening_time_yr_ratio(
+        1_i64,
+        100_000_i64,
+        200_i64,
+        16_i64,
+    ) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
         }
-        assert_eq!(
-            rm_blackhole_binary_stellar_hardening_time_yr_i64(
-                1_i64,
-                100_000_i64,
-                200_i64,
-                16_i64,
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
     }
+    assert_eq!(
+        c_call!(rm_blackhole_binary_stellar_hardening_time_yr_i64(
+            1_i64,
+            100_000_i64,
+            200_i64,
+            16_i64,
+            null_mut(),
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn gw_gw_frequency_hz_f32_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f32;
-        let before = out;
-        let status = rm_blackhole_gw_gw_frequency_hz_f32(1.0_f32, 0.0_f32, &mut out, null_mut());
-        match ricemath_blackhole::gw::gw_frequency_hz_f32(1.0_f32, 0.0_f32) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f32;
+    let before = out;
+    let status = c_call!(rm_blackhole_gw_gw_frequency_hz_f32(
+        1.0_f32,
+        0.0_f32,
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::gw::gw_frequency_hz_f32(1.0_f32, 0.0_f32) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
         }
-        assert_eq!(
-            rm_blackhole_gw_gw_frequency_hz_f32(1.0_f32, 0.0_f32, null_mut(), null_mut()),
-            RM_BLACKHOLE_NULL_POINTER
-        );
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
     }
+    assert_eq!(
+        c_call!(rm_blackhole_gw_gw_frequency_hz_f32(
+            1.0_f32,
+            0.0_f32,
+            null_mut(),
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn gw_gw_frequency_hz_ratio_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f64;
-        let before = out;
-        let status = rm_blackhole_gw_gw_frequency_hz_ratio(
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f64;
+    let before = out;
+    let status = c_call!(rm_blackhole_gw_gw_frequency_hz_ratio(
+        RmRatio { num: 1, den: 1 },
+        RmRatio { num: 0, den: 1 },
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::gw::gw_frequency_hz_ratio((1_i64, 1_i64), (0_i64, 1_i64)) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
+        }
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
+    }
+    assert_eq!(
+        c_call!(rm_blackhole_gw_gw_frequency_hz_ratio(
             RmRatio { num: 1, den: 1 },
             RmRatio { num: 0, den: 1 },
-            &mut out,
             null_mut(),
-        );
-        match ricemath_blackhole::gw::gw_frequency_hz_ratio((1_i64, 1_i64), (0_i64, 1_i64)) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
-        }
-        assert_eq!(
-            rm_blackhole_gw_gw_frequency_hz_ratio(
-                RmRatio { num: 1, den: 1 },
-                RmRatio { num: 0, den: 1 },
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
-    }
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn gw_gw_frequency_hz_i64_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f64;
-        let before = out;
-        let status = rm_blackhole_gw_gw_frequency_hz_i64(1_i64, 0_i64, &mut out, null_mut());
-        match ricemath_blackhole::gw::gw_frequency_hz_ratio(1_i64, 0_i64) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f64;
+    let before = out;
+    let status = c_call!(rm_blackhole_gw_gw_frequency_hz_i64(
+        1_i64,
+        0_i64,
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::gw::gw_frequency_hz_ratio(1_i64, 0_i64) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
         }
-        assert_eq!(
-            rm_blackhole_gw_gw_frequency_hz_i64(1_i64, 0_i64, null_mut(), null_mut()),
-            RM_BLACKHOLE_NULL_POINTER
-        );
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
     }
+    assert_eq!(
+        c_call!(rm_blackhole_gw_gw_frequency_hz_i64(
+            1_i64,
+            0_i64,
+            null_mut(),
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn gw_strain_amplitude_face_on_f32_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f32;
-        let before = out;
-        let status = rm_blackhole_gw_strain_amplitude_face_on_f32(
-            1_000_000_000.0_f32,
-            1.0e-8_f32,
-            100.0_f32,
-            &mut out,
-            null_mut(),
-        );
-        match ricemath_blackhole::gw::strain_amplitude_face_on_f32(
-            1_000_000_000.0_f32,
-            1.0e-8_f32,
-            100.0_f32,
-        ) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f32;
+    let before = out;
+    let status = c_call!(rm_blackhole_gw_strain_amplitude_face_on_f32(
+        1_000_000_000.0_f32,
+        1.0e-8_f32,
+        100.0_f32,
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::gw::strain_amplitude_face_on_f32(
+        1_000_000_000.0_f32,
+        1.0e-8_f32,
+        100.0_f32,
+    ) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
         }
-        assert_eq!(
-            rm_blackhole_gw_strain_amplitude_face_on_f32(
-                1_000_000_000.0_f32,
-                1.0e-8_f32,
-                100.0_f32,
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
     }
+    assert_eq!(
+        c_call!(rm_blackhole_gw_strain_amplitude_face_on_f32(
+            1_000_000_000.0_f32,
+            1.0e-8_f32,
+            100.0_f32,
+            null_mut(),
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn gw_strain_amplitude_face_on_ratio_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f64;
-        let before = out;
-        let status = rm_blackhole_gw_strain_amplitude_face_on_ratio(
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f64;
+    let before = out;
+    let status = c_call!(rm_blackhole_gw_strain_amplitude_face_on_ratio(
+        RmRatio {
+            num: 1_000_000_000,
+            den: 1
+        },
+        RmRatio {
+            num: 1,
+            den: 100_000_000
+        },
+        RmRatio { num: 100, den: 1 },
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::gw::strain_amplitude_face_on_ratio(
+        (1_000_000_000_i64, 1_i64),
+        (1_i64, 100_000_000_i64),
+        (100_i64, 1_i64),
+    ) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
+        }
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
+    }
+    assert_eq!(
+        c_call!(rm_blackhole_gw_strain_amplitude_face_on_ratio(
             RmRatio {
                 num: 1_000_000_000,
-                den: 1,
+                den: 1
             },
             RmRatio {
                 num: 1,
-                den: 100_000_000,
+                den: 100_000_000
             },
             RmRatio { num: 100, den: 1 },
-            &mut out,
             null_mut(),
-        );
-        match ricemath_blackhole::gw::strain_amplitude_face_on_ratio(
-            (1_000_000_000_i64, 1_i64),
-            (1_i64, 100_000_000_i64),
-            (100_i64, 1_i64),
-        ) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
-        }
-        assert_eq!(
-            rm_blackhole_gw_strain_amplitude_face_on_ratio(
-                RmRatio {
-                    num: 1_000_000_000,
-                    den: 1
-                },
-                RmRatio {
-                    num: 1,
-                    den: 100_000_000
-                },
-                RmRatio { num: 100, den: 1 },
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
-    }
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn gw_strain_amplitude_face_on_i64_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f64;
-        let before = out;
-        let status = rm_blackhole_gw_strain_amplitude_face_on_i64(
-            1_000_000_000_i64,
-            0_i64,
-            100_i64,
-            &mut out,
-            null_mut(),
-        );
-        match ricemath_blackhole::gw::strain_amplitude_face_on_ratio(
-            1_000_000_000_i64,
-            0_i64,
-            100_i64,
-        ) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f64;
+    let before = out;
+    let status = c_call!(rm_blackhole_gw_strain_amplitude_face_on_i64(
+        1_000_000_000_i64,
+        0_i64,
+        100_i64,
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::gw::strain_amplitude_face_on_ratio(1_000_000_000_i64, 0_i64, 100_i64)
+    {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
         }
-        assert_eq!(
-            rm_blackhole_gw_strain_amplitude_face_on_i64(
-                1_000_000_000_i64,
-                0_i64,
-                100_i64,
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
     }
+    assert_eq!(
+        c_call!(rm_blackhole_gw_strain_amplitude_face_on_i64(
+            1_000_000_000_i64,
+            0_i64,
+            100_i64,
+            null_mut(),
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn gw_background_characteristic_strain_f32_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f32;
-        let before = out;
-        let status = rm_blackhole_gw_background_characteristic_strain_f32(
-            1.0e-8_f32,
-            1.0e-15_f32,
-            3.0e-8_f32,
-            -0.5_f32,
-            &mut out,
-            null_mut(),
-        );
-        match ricemath_blackhole::gw::background_characteristic_strain_f32(
-            1.0e-8_f32,
-            1.0e-15_f32,
-            3.0e-8_f32,
-            -0.5_f32,
-        ) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f32;
+    let before = out;
+    let status = c_call!(rm_blackhole_gw_background_characteristic_strain_f32(
+        1.0e-8_f32,
+        1.0e-15_f32,
+        3.0e-8_f32,
+        -0.5_f32,
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::gw::background_characteristic_strain_f32(
+        1.0e-8_f32,
+        1.0e-15_f32,
+        3.0e-8_f32,
+        -0.5_f32,
+    ) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
         }
-        assert_eq!(
-            rm_blackhole_gw_background_characteristic_strain_f32(
-                1.0e-8_f32,
-                1.0e-15_f32,
-                3.0e-8_f32,
-                -0.5_f32,
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
     }
+    assert_eq!(
+        c_call!(rm_blackhole_gw_background_characteristic_strain_f32(
+            1.0e-8_f32,
+            1.0e-15_f32,
+            3.0e-8_f32,
+            -0.5_f32,
+            null_mut(),
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn gw_background_characteristic_strain_ratio_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f64;
-        let before = out;
-        let status = rm_blackhole_gw_background_characteristic_strain_ratio(
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f64;
+    let before = out;
+    let status = c_call!(rm_blackhole_gw_background_characteristic_strain_ratio(
+        RmRatio {
+            num: 1,
+            den: 100_000_000
+        },
+        RmRatio {
+            num: 1,
+            den: 1_000_000_000_000_000
+        },
+        RmRatio {
+            num: 3,
+            den: 100_000_000
+        },
+        RmRatio { num: -1, den: 2 },
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::gw::background_characteristic_strain_ratio(
+        (1_i64, 100_000_000_i64),
+        (1_i64, 1_000_000_000_000_000_i64),
+        (3_i64, 100_000_000_i64),
+        (-1_i64, 2_i64),
+    ) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
+        }
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
+    }
+    assert_eq!(
+        c_call!(rm_blackhole_gw_background_characteristic_strain_ratio(
             RmRatio {
                 num: 1,
-                den: 100_000_000,
+                den: 100_000_000
             },
             RmRatio {
                 num: 1,
-                den: 1_000_000_000_000_000,
+                den: 1_000_000_000_000_000
             },
             RmRatio {
                 num: 3,
-                den: 100_000_000,
+                den: 100_000_000
             },
             RmRatio { num: -1, den: 2 },
-            &mut out,
             null_mut(),
-        );
-        match ricemath_blackhole::gw::background_characteristic_strain_ratio(
-            (1_i64, 100_000_000_i64),
-            (1_i64, 1_000_000_000_000_000_i64),
-            (3_i64, 100_000_000_i64),
-            (-1_i64, 2_i64),
-        ) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
-        }
-        assert_eq!(
-            rm_blackhole_gw_background_characteristic_strain_ratio(
-                RmRatio {
-                    num: 1,
-                    den: 100_000_000
-                },
-                RmRatio {
-                    num: 1,
-                    den: 1_000_000_000_000_000
-                },
-                RmRatio {
-                    num: 3,
-                    den: 100_000_000
-                },
-                RmRatio { num: -1, den: 2 },
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
-    }
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn gw_background_characteristic_strain_i64_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f64;
-        let before = out;
-        let status = rm_blackhole_gw_background_characteristic_strain_i64(
-            0_i64,
-            0_i64,
-            0_i64,
-            0_i64,
-            &mut out,
-            null_mut(),
-        );
-        match ricemath_blackhole::gw::background_characteristic_strain_ratio(
-            0_i64, 0_i64, 0_i64, 0_i64,
-        ) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f64;
+    let before = out;
+    let status = c_call!(rm_blackhole_gw_background_characteristic_strain_i64(
+        0_i64,
+        0_i64,
+        0_i64,
+        0_i64,
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::gw::background_characteristic_strain_ratio(0_i64, 0_i64, 0_i64, 0_i64)
+    {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
         }
-        assert_eq!(
-            rm_blackhole_gw_background_characteristic_strain_i64(
-                0_i64,
-                0_i64,
-                0_i64,
-                0_i64,
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
     }
+    assert_eq!(
+        c_call!(rm_blackhole_gw_background_characteristic_strain_i64(
+            0_i64,
+            0_i64,
+            0_i64,
+            0_i64,
+            null_mut(),
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn gw_hellings_downs_f32_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f32;
-        let before = out;
-        let status = rm_blackhole_gw_hellings_downs_f32(0.0_f32, &mut out, null_mut());
-        match ricemath_blackhole::gw::hellings_downs_f32(0.0_f32) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f32;
+    let before = out;
+    let status = c_call!(rm_blackhole_gw_hellings_downs_f32(
+        0.0_f32,
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::gw::hellings_downs_f32(0.0_f32) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
         }
-        assert_eq!(
-            rm_blackhole_gw_hellings_downs_f32(0.0_f32, null_mut(), null_mut()),
-            RM_BLACKHOLE_NULL_POINTER
-        );
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
     }
+    assert_eq!(
+        c_call!(rm_blackhole_gw_hellings_downs_f32(
+            0.0_f32,
+            null_mut(),
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn gw_hellings_downs_ratio_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f64;
-        let before = out;
-        let status =
-            rm_blackhole_gw_hellings_downs_ratio(RmRatio { num: 0, den: 1 }, &mut out, null_mut());
-        match ricemath_blackhole::gw::hellings_downs_ratio((0_i64, 1_i64)) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f64;
+    let before = out;
+    let status = c_call!(rm_blackhole_gw_hellings_downs_ratio(
+        RmRatio { num: 0, den: 1 },
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::gw::hellings_downs_ratio((0_i64, 1_i64)) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
         }
-        assert_eq!(
-            rm_blackhole_gw_hellings_downs_ratio(
-                RmRatio { num: 0, den: 1 },
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
     }
+    assert_eq!(
+        c_call!(rm_blackhole_gw_hellings_downs_ratio(
+            RmRatio { num: 0, den: 1 },
+            null_mut(),
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn gw_hellings_downs_i64_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f64;
-        let before = out;
-        let status = rm_blackhole_gw_hellings_downs_i64(0_i64, &mut out, null_mut());
-        match ricemath_blackhole::gw::hellings_downs_ratio(0_i64) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f64;
+    let before = out;
+    let status = c_call!(rm_blackhole_gw_hellings_downs_i64(
+        0_i64,
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::gw::hellings_downs_ratio(0_i64) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
         }
-        assert_eq!(
-            rm_blackhole_gw_hellings_downs_i64(0_i64, null_mut(), null_mut()),
-            RM_BLACKHOLE_NULL_POINTER
-        );
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
     }
+    assert_eq!(
+        c_call!(rm_blackhole_gw_hellings_downs_i64(
+            0_i64,
+            null_mut(),
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn kerr_gravitational_radius_f32_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f32;
-        let before = out;
-        let status = rm_blackhole_kerr_gravitational_radius_f32(1.0_f32, &mut out, null_mut());
-        match ricemath_blackhole::kerr::gravitational_radius_f32(1.0_f32) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f32;
+    let before = out;
+    let status = c_call!(rm_blackhole_kerr_gravitational_radius_f32(
+        1.0_f32,
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::kerr::gravitational_radius_f32(1.0_f32) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
         }
-        assert_eq!(
-            rm_blackhole_kerr_gravitational_radius_f32(1.0_f32, null_mut(), null_mut()),
-            RM_BLACKHOLE_NULL_POINTER
-        );
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
     }
+    assert_eq!(
+        c_call!(rm_blackhole_kerr_gravitational_radius_f32(
+            1.0_f32,
+            null_mut(),
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn kerr_gravitational_radius_ratio_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f64;
-        let before = out;
-        let status = rm_blackhole_kerr_gravitational_radius_ratio(
-            RmRatio { num: 1, den: 1 },
-            &mut out,
-            null_mut(),
-        );
-        match ricemath_blackhole::kerr::gravitational_radius_ratio((1_i64, 1_i64)) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f64;
+    let before = out;
+    let status = c_call!(rm_blackhole_kerr_gravitational_radius_ratio(
+        RmRatio { num: 1, den: 1 },
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::kerr::gravitational_radius_ratio((1_i64, 1_i64)) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
         }
-        assert_eq!(
-            rm_blackhole_kerr_gravitational_radius_ratio(
-                RmRatio { num: 1, den: 1 },
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
     }
+    assert_eq!(
+        c_call!(rm_blackhole_kerr_gravitational_radius_ratio(
+            RmRatio { num: 1, den: 1 },
+            null_mut(),
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn kerr_gravitational_radius_i64_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f64;
-        let before = out;
-        let status = rm_blackhole_kerr_gravitational_radius_i64(1_i64, &mut out, null_mut());
-        match ricemath_blackhole::kerr::gravitational_radius_ratio(1_i64) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f64;
+    let before = out;
+    let status = c_call!(rm_blackhole_kerr_gravitational_radius_i64(
+        1_i64,
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::kerr::gravitational_radius_ratio(1_i64) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
         }
-        assert_eq!(
-            rm_blackhole_kerr_gravitational_radius_i64(1_i64, null_mut(), null_mut()),
-            RM_BLACKHOLE_NULL_POINTER
-        );
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
     }
+    assert_eq!(
+        c_call!(rm_blackhole_kerr_gravitational_radius_i64(
+            1_i64,
+            null_mut(),
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn kerr_gravitational_radius_with_f32_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f32;
-        let before = out;
-        let status = rm_blackhole_kerr_gravitational_radius_with_f32(
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f32;
+    let before = out;
+    let status = c_call!(rm_blackhole_kerr_gravitational_radius_with_f32(
+        settings,
+        1.0_f32,
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::kerr::gravitational_radius_with_f32(&Settings::DEFAULT, 1.0_f32) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
+        }
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
+    }
+    assert_eq!(
+        c_call!(rm_blackhole_kerr_gravitational_radius_with_f32(
             settings,
             1.0_f32,
-            &mut out,
             null_mut(),
-        );
-        match ricemath_blackhole::kerr::gravitational_radius_with_f32(&Settings::DEFAULT, 1.0_f32) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
-        }
-        assert_eq!(
-            rm_blackhole_kerr_gravitational_radius_with_f32(
-                settings,
-                1.0_f32,
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
-    }
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn kerr_gravitational_radius_with_ratio_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f64;
-        let before = out;
-        let status = rm_blackhole_kerr_gravitational_radius_with_ratio(
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f64;
+    let before = out;
+    let status = c_call!(rm_blackhole_kerr_gravitational_radius_with_ratio(
+        settings,
+        RmRatio { num: 1, den: 1 },
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::kerr::gravitational_radius_with_ratio(
+        &Settings::DEFAULT,
+        (1_i64, 1_i64),
+    ) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
+        }
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
+    }
+    assert_eq!(
+        c_call!(rm_blackhole_kerr_gravitational_radius_with_ratio(
             settings,
             RmRatio { num: 1, den: 1 },
-            &mut out,
             null_mut(),
-        );
-        match ricemath_blackhole::kerr::gravitational_radius_with_ratio(
-            &Settings::DEFAULT,
-            (1_i64, 1_i64),
-        ) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
-        }
-        assert_eq!(
-            rm_blackhole_kerr_gravitational_radius_with_ratio(
-                settings,
-                RmRatio { num: 1, den: 1 },
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
-    }
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn kerr_gravitational_radius_with_i64_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f64;
-        let before = out;
-        let status =
-            rm_blackhole_kerr_gravitational_radius_with_i64(settings, 1_i64, &mut out, null_mut());
-        match ricemath_blackhole::kerr::gravitational_radius_with_ratio(&Settings::DEFAULT, 1_i64) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f64;
+    let before = out;
+    let status = c_call!(rm_blackhole_kerr_gravitational_radius_with_i64(
+        settings,
+        1_i64,
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::kerr::gravitational_radius_with_ratio(&Settings::DEFAULT, 1_i64) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
         }
-        assert_eq!(
-            rm_blackhole_kerr_gravitational_radius_with_i64(
-                settings,
-                1_i64,
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
     }
+    assert_eq!(
+        c_call!(rm_blackhole_kerr_gravitational_radius_with_i64(
+            settings,
+            1_i64,
+            null_mut(),
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn kerr_horizon_radius_rg_f32_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f32;
-        let before = out;
-        let status = rm_blackhole_kerr_horizon_radius_rg_f32(0.0_f32, &mut out, null_mut());
-        match ricemath_blackhole::kerr::horizon_radius_rg_f32(0.0_f32) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f32;
+    let before = out;
+    let status = c_call!(rm_blackhole_kerr_horizon_radius_rg_f32(
+        0.0_f32,
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::kerr::horizon_radius_rg_f32(0.0_f32) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
         }
-        assert_eq!(
-            rm_blackhole_kerr_horizon_radius_rg_f32(0.0_f32, null_mut(), null_mut()),
-            RM_BLACKHOLE_NULL_POINTER
-        );
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
     }
+    assert_eq!(
+        c_call!(rm_blackhole_kerr_horizon_radius_rg_f32(
+            0.0_f32,
+            null_mut(),
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn kerr_horizon_radius_rg_ratio_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f64;
-        let before = out;
-        let status = rm_blackhole_kerr_horizon_radius_rg_ratio(
-            RmRatio { num: 0, den: 1 },
-            &mut out,
-            null_mut(),
-        );
-        match ricemath_blackhole::kerr::horizon_radius_rg_ratio((0_i64, 1_i64)) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f64;
+    let before = out;
+    let status = c_call!(rm_blackhole_kerr_horizon_radius_rg_ratio(
+        RmRatio { num: 0, den: 1 },
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::kerr::horizon_radius_rg_ratio((0_i64, 1_i64)) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
         }
-        assert_eq!(
-            rm_blackhole_kerr_horizon_radius_rg_ratio(
-                RmRatio { num: 0, den: 1 },
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
     }
+    assert_eq!(
+        c_call!(rm_blackhole_kerr_horizon_radius_rg_ratio(
+            RmRatio { num: 0, den: 1 },
+            null_mut(),
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn kerr_horizon_radius_rg_i64_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f64;
-        let before = out;
-        let status = rm_blackhole_kerr_horizon_radius_rg_i64(0_i64, &mut out, null_mut());
-        match ricemath_blackhole::kerr::horizon_radius_rg_ratio(0_i64) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f64;
+    let before = out;
+    let status = c_call!(rm_blackhole_kerr_horizon_radius_rg_i64(
+        0_i64,
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::kerr::horizon_radius_rg_ratio(0_i64) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
         }
-        assert_eq!(
-            rm_blackhole_kerr_horizon_radius_rg_i64(0_i64, null_mut(), null_mut()),
-            RM_BLACKHOLE_NULL_POINTER
-        );
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
     }
+    assert_eq!(
+        c_call!(rm_blackhole_kerr_horizon_radius_rg_i64(
+            0_i64,
+            null_mut(),
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn kerr_isco_radius_rg_f32_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f32;
-        let before = out;
-        let status = rm_blackhole_kerr_isco_radius_rg_f32(0.0_f32, &mut out, null_mut());
-        match ricemath_blackhole::kerr::isco_radius_rg_f32(0.0_f32) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f32;
+    let before = out;
+    let status = c_call!(rm_blackhole_kerr_isco_radius_rg_f32(
+        0.0_f32,
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::kerr::isco_radius_rg_f32(0.0_f32) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
         }
-        assert_eq!(
-            rm_blackhole_kerr_isco_radius_rg_f32(0.0_f32, null_mut(), null_mut()),
-            RM_BLACKHOLE_NULL_POINTER
-        );
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
     }
+    assert_eq!(
+        c_call!(rm_blackhole_kerr_isco_radius_rg_f32(
+            0.0_f32,
+            null_mut(),
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn kerr_isco_radius_rg_ratio_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f64;
-        let before = out;
-        let status = rm_blackhole_kerr_isco_radius_rg_ratio(
-            RmRatio { num: 0, den: 1 },
-            &mut out,
-            null_mut(),
-        );
-        match ricemath_blackhole::kerr::isco_radius_rg_ratio((0_i64, 1_i64)) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f64;
+    let before = out;
+    let status = c_call!(rm_blackhole_kerr_isco_radius_rg_ratio(
+        RmRatio { num: 0, den: 1 },
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::kerr::isco_radius_rg_ratio((0_i64, 1_i64)) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
         }
-        assert_eq!(
-            rm_blackhole_kerr_isco_radius_rg_ratio(
-                RmRatio { num: 0, den: 1 },
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
     }
+    assert_eq!(
+        c_call!(rm_blackhole_kerr_isco_radius_rg_ratio(
+            RmRatio { num: 0, den: 1 },
+            null_mut(),
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn kerr_isco_radius_rg_i64_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f64;
-        let before = out;
-        let status = rm_blackhole_kerr_isco_radius_rg_i64(0_i64, &mut out, null_mut());
-        match ricemath_blackhole::kerr::isco_radius_rg_ratio(0_i64) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f64;
+    let before = out;
+    let status = c_call!(rm_blackhole_kerr_isco_radius_rg_i64(
+        0_i64,
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::kerr::isco_radius_rg_ratio(0_i64) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
         }
-        assert_eq!(
-            rm_blackhole_kerr_isco_radius_rg_i64(0_i64, null_mut(), null_mut()),
-            RM_BLACKHOLE_NULL_POINTER
-        );
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
     }
+    assert_eq!(
+        c_call!(rm_blackhole_kerr_isco_radius_rg_i64(
+            0_i64,
+            null_mut(),
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn kerr_photon_orbit_radius_rg_f32_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f32;
-        let before = out;
-        let status = rm_blackhole_kerr_photon_orbit_radius_rg_f32(0.0_f32, &mut out, null_mut());
-        match ricemath_blackhole::kerr::photon_orbit_radius_rg_f32(0.0_f32) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f32;
+    let before = out;
+    let status = c_call!(rm_blackhole_kerr_photon_orbit_radius_rg_f32(
+        0.0_f32,
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::kerr::photon_orbit_radius_rg_f32(0.0_f32) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
         }
-        assert_eq!(
-            rm_blackhole_kerr_photon_orbit_radius_rg_f32(0.0_f32, null_mut(), null_mut()),
-            RM_BLACKHOLE_NULL_POINTER
-        );
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
     }
+    assert_eq!(
+        c_call!(rm_blackhole_kerr_photon_orbit_radius_rg_f32(
+            0.0_f32,
+            null_mut(),
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn kerr_photon_orbit_radius_rg_ratio_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f64;
-        let before = out;
-        let status = rm_blackhole_kerr_photon_orbit_radius_rg_ratio(
-            RmRatio { num: 0, den: 1 },
-            &mut out,
-            null_mut(),
-        );
-        match ricemath_blackhole::kerr::photon_orbit_radius_rg_ratio((0_i64, 1_i64)) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f64;
+    let before = out;
+    let status = c_call!(rm_blackhole_kerr_photon_orbit_radius_rg_ratio(
+        RmRatio { num: 0, den: 1 },
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::kerr::photon_orbit_radius_rg_ratio((0_i64, 1_i64)) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
         }
-        assert_eq!(
-            rm_blackhole_kerr_photon_orbit_radius_rg_ratio(
-                RmRatio { num: 0, den: 1 },
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
     }
+    assert_eq!(
+        c_call!(rm_blackhole_kerr_photon_orbit_radius_rg_ratio(
+            RmRatio { num: 0, den: 1 },
+            null_mut(),
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn kerr_photon_orbit_radius_rg_i64_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f64;
-        let before = out;
-        let status = rm_blackhole_kerr_photon_orbit_radius_rg_i64(0_i64, &mut out, null_mut());
-        match ricemath_blackhole::kerr::photon_orbit_radius_rg_ratio(0_i64) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f64;
+    let before = out;
+    let status = c_call!(rm_blackhole_kerr_photon_orbit_radius_rg_i64(
+        0_i64,
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::kerr::photon_orbit_radius_rg_ratio(0_i64) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
         }
-        assert_eq!(
-            rm_blackhole_kerr_photon_orbit_radius_rg_i64(0_i64, null_mut(), null_mut()),
-            RM_BLACKHOLE_NULL_POINTER
-        );
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
     }
+    assert_eq!(
+        c_call!(rm_blackhole_kerr_photon_orbit_radius_rg_i64(
+            0_i64,
+            null_mut(),
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn kerr_orbit_specific_energy_f32_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f32;
-        let before = out;
-        let status =
-            rm_blackhole_kerr_orbit_specific_energy_f32(0.0_f32, 4.0_f32, &mut out, null_mut());
-        match ricemath_blackhole::kerr::orbit_specific_energy_f32(0.0_f32, 4.0_f32) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f32;
+    let before = out;
+    let status = c_call!(rm_blackhole_kerr_orbit_specific_energy_f32(
+        0.0_f32,
+        4.0_f32,
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::kerr::orbit_specific_energy_f32(0.0_f32, 4.0_f32) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
         }
-        assert_eq!(
-            rm_blackhole_kerr_orbit_specific_energy_f32(0.0_f32, 4.0_f32, null_mut(), null_mut()),
-            RM_BLACKHOLE_NULL_POINTER
-        );
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
     }
+    assert_eq!(
+        c_call!(rm_blackhole_kerr_orbit_specific_energy_f32(
+            0.0_f32,
+            4.0_f32,
+            null_mut(),
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn kerr_orbit_specific_energy_ratio_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f64;
-        let before = out;
-        let status = rm_blackhole_kerr_orbit_specific_energy_ratio(
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f64;
+    let before = out;
+    let status = c_call!(rm_blackhole_kerr_orbit_specific_energy_ratio(
+        RmRatio { num: 0, den: 1 },
+        RmRatio { num: 4, den: 1 },
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::kerr::orbit_specific_energy_ratio((0_i64, 1_i64), (4_i64, 1_i64)) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
+        }
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
+    }
+    assert_eq!(
+        c_call!(rm_blackhole_kerr_orbit_specific_energy_ratio(
             RmRatio { num: 0, den: 1 },
             RmRatio { num: 4, den: 1 },
-            &mut out,
             null_mut(),
-        );
-        match ricemath_blackhole::kerr::orbit_specific_energy_ratio((0_i64, 1_i64), (4_i64, 1_i64))
-        {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
-        }
-        assert_eq!(
-            rm_blackhole_kerr_orbit_specific_energy_ratio(
-                RmRatio { num: 0, den: 1 },
-                RmRatio { num: 4, den: 1 },
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
-    }
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn kerr_orbit_specific_energy_i64_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f64;
-        let before = out;
-        let status =
-            rm_blackhole_kerr_orbit_specific_energy_i64(0_i64, 4_i64, &mut out, null_mut());
-        match ricemath_blackhole::kerr::orbit_specific_energy_ratio(0_i64, 4_i64) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f64;
+    let before = out;
+    let status = c_call!(rm_blackhole_kerr_orbit_specific_energy_i64(
+        0_i64,
+        4_i64,
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::kerr::orbit_specific_energy_ratio(0_i64, 4_i64) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
         }
-        assert_eq!(
-            rm_blackhole_kerr_orbit_specific_energy_i64(0_i64, 4_i64, null_mut(), null_mut()),
-            RM_BLACKHOLE_NULL_POINTER
-        );
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
     }
+    assert_eq!(
+        c_call!(rm_blackhole_kerr_orbit_specific_energy_i64(
+            0_i64,
+            4_i64,
+            null_mut(),
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn kerr_isco_efficiency_f32_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f32;
-        let before = out;
-        let status = rm_blackhole_kerr_isco_efficiency_f32(0.0_f32, &mut out, null_mut());
-        match ricemath_blackhole::kerr::isco_efficiency_f32(0.0_f32) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f32;
+    let before = out;
+    let status = c_call!(rm_blackhole_kerr_isco_efficiency_f32(
+        0.0_f32,
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::kerr::isco_efficiency_f32(0.0_f32) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
         }
-        assert_eq!(
-            rm_blackhole_kerr_isco_efficiency_f32(0.0_f32, null_mut(), null_mut()),
-            RM_BLACKHOLE_NULL_POINTER
-        );
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
     }
+    assert_eq!(
+        c_call!(rm_blackhole_kerr_isco_efficiency_f32(
+            0.0_f32,
+            null_mut(),
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn kerr_isco_efficiency_ratio_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f64;
-        let before = out;
-        let status = rm_blackhole_kerr_isco_efficiency_ratio(
-            RmRatio { num: 0, den: 1 },
-            &mut out,
-            null_mut(),
-        );
-        match ricemath_blackhole::kerr::isco_efficiency_ratio((0_i64, 1_i64)) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f64;
+    let before = out;
+    let status = c_call!(rm_blackhole_kerr_isco_efficiency_ratio(
+        RmRatio { num: 0, den: 1 },
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::kerr::isco_efficiency_ratio((0_i64, 1_i64)) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
         }
-        assert_eq!(
-            rm_blackhole_kerr_isco_efficiency_ratio(
-                RmRatio { num: 0, den: 1 },
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
     }
+    assert_eq!(
+        c_call!(rm_blackhole_kerr_isco_efficiency_ratio(
+            RmRatio { num: 0, den: 1 },
+            null_mut(),
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn kerr_isco_efficiency_i64_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f64;
-        let before = out;
-        let status = rm_blackhole_kerr_isco_efficiency_i64(0_i64, &mut out, null_mut());
-        match ricemath_blackhole::kerr::isco_efficiency_ratio(0_i64) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f64;
+    let before = out;
+    let status = c_call!(rm_blackhole_kerr_isco_efficiency_i64(
+        0_i64,
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::kerr::isco_efficiency_ratio(0_i64) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
         }
-        assert_eq!(
-            rm_blackhole_kerr_isco_efficiency_i64(0_i64, null_mut(), null_mut()),
-            RM_BLACKHOLE_NULL_POINTER
-        );
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
     }
+    assert_eq!(
+        c_call!(rm_blackhole_kerr_isco_efficiency_i64(
+            0_i64,
+            null_mut(),
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn kerr_orbital_frequency_hz_f32_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f32;
-        let before = out;
-        let status = rm_blackhole_kerr_orbital_frequency_hz_f32(
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f32;
+    let before = out;
+    let status = c_call!(rm_blackhole_kerr_orbital_frequency_hz_f32(
+        10.0_f32,
+        0.0_f32,
+        6.0_f32,
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::kerr::orbital_frequency_hz_f32(10.0_f32, 0.0_f32, 6.0_f32) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
+        }
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
+    }
+    assert_eq!(
+        c_call!(rm_blackhole_kerr_orbital_frequency_hz_f32(
             10.0_f32,
             0.0_f32,
             6.0_f32,
-            &mut out,
             null_mut(),
-        );
-        match ricemath_blackhole::kerr::orbital_frequency_hz_f32(10.0_f32, 0.0_f32, 6.0_f32) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
-        }
-        assert_eq!(
-            rm_blackhole_kerr_orbital_frequency_hz_f32(
-                10.0_f32,
-                0.0_f32,
-                6.0_f32,
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
-    }
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn kerr_orbital_frequency_hz_ratio_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f64;
-        let before = out;
-        let status = rm_blackhole_kerr_orbital_frequency_hz_ratio(
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f64;
+    let before = out;
+    let status = c_call!(rm_blackhole_kerr_orbital_frequency_hz_ratio(
+        RmRatio { num: 10, den: 1 },
+        RmRatio { num: 0, den: 1 },
+        RmRatio { num: 6, den: 1 },
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::kerr::orbital_frequency_hz_ratio(
+        (10_i64, 1_i64),
+        (0_i64, 1_i64),
+        (6_i64, 1_i64),
+    ) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
+        }
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
+    }
+    assert_eq!(
+        c_call!(rm_blackhole_kerr_orbital_frequency_hz_ratio(
             RmRatio { num: 10, den: 1 },
             RmRatio { num: 0, den: 1 },
             RmRatio { num: 6, den: 1 },
-            &mut out,
             null_mut(),
-        );
-        match ricemath_blackhole::kerr::orbital_frequency_hz_ratio(
-            (10_i64, 1_i64),
-            (0_i64, 1_i64),
-            (6_i64, 1_i64),
-        ) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
-        }
-        assert_eq!(
-            rm_blackhole_kerr_orbital_frequency_hz_ratio(
-                RmRatio { num: 10, den: 1 },
-                RmRatio { num: 0, den: 1 },
-                RmRatio { num: 6, den: 1 },
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
-    }
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn kerr_orbital_frequency_hz_i64_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f64;
-        let before = out;
-        let status =
-            rm_blackhole_kerr_orbital_frequency_hz_i64(10_i64, 0_i64, 6_i64, &mut out, null_mut());
-        match ricemath_blackhole::kerr::orbital_frequency_hz_ratio(10_i64, 0_i64, 6_i64) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f64;
+    let before = out;
+    let status = c_call!(rm_blackhole_kerr_orbital_frequency_hz_i64(
+        10_i64,
+        0_i64,
+        6_i64,
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::kerr::orbital_frequency_hz_ratio(10_i64, 0_i64, 6_i64) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
         }
-        assert_eq!(
-            rm_blackhole_kerr_orbital_frequency_hz_i64(
-                10_i64,
-                0_i64,
-                6_i64,
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
     }
+    assert_eq!(
+        c_call!(rm_blackhole_kerr_orbital_frequency_hz_i64(
+            10_i64,
+            0_i64,
+            6_i64,
+            null_mut(),
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn kerr_orbital_frequency_hz_with_f32_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f32;
-        let before = out;
-        let status = rm_blackhole_kerr_orbital_frequency_hz_with_f32(
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f32;
+    let before = out;
+    let status = c_call!(rm_blackhole_kerr_orbital_frequency_hz_with_f32(
+        settings,
+        10.0_f32,
+        0.0_f32,
+        6.0_f32,
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::kerr::orbital_frequency_hz_with_f32(
+        &Settings::DEFAULT,
+        10.0_f32,
+        0.0_f32,
+        6.0_f32,
+    ) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
+        }
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
+    }
+    assert_eq!(
+        c_call!(rm_blackhole_kerr_orbital_frequency_hz_with_f32(
             settings,
             10.0_f32,
             0.0_f32,
             6.0_f32,
-            &mut out,
             null_mut(),
-        );
-        match ricemath_blackhole::kerr::orbital_frequency_hz_with_f32(
-            &Settings::DEFAULT,
-            10.0_f32,
-            0.0_f32,
-            6.0_f32,
-        ) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
-        }
-        assert_eq!(
-            rm_blackhole_kerr_orbital_frequency_hz_with_f32(
-                settings,
-                10.0_f32,
-                0.0_f32,
-                6.0_f32,
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
-    }
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn kerr_orbital_frequency_hz_with_ratio_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f64;
-        let before = out;
-        let status = rm_blackhole_kerr_orbital_frequency_hz_with_ratio(
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f64;
+    let before = out;
+    let status = c_call!(rm_blackhole_kerr_orbital_frequency_hz_with_ratio(
+        settings,
+        RmRatio { num: 10, den: 1 },
+        RmRatio { num: 0, den: 1 },
+        RmRatio { num: 6, den: 1 },
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::kerr::orbital_frequency_hz_with_ratio(
+        &Settings::DEFAULT,
+        (10_i64, 1_i64),
+        (0_i64, 1_i64),
+        (6_i64, 1_i64),
+    ) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
+        }
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
+    }
+    assert_eq!(
+        c_call!(rm_blackhole_kerr_orbital_frequency_hz_with_ratio(
             settings,
             RmRatio { num: 10, den: 1 },
             RmRatio { num: 0, den: 1 },
             RmRatio { num: 6, den: 1 },
-            &mut out,
             null_mut(),
-        );
-        match ricemath_blackhole::kerr::orbital_frequency_hz_with_ratio(
-            &Settings::DEFAULT,
-            (10_i64, 1_i64),
-            (0_i64, 1_i64),
-            (6_i64, 1_i64),
-        ) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
-        }
-        assert_eq!(
-            rm_blackhole_kerr_orbital_frequency_hz_with_ratio(
-                settings,
-                RmRatio { num: 10, den: 1 },
-                RmRatio { num: 0, den: 1 },
-                RmRatio { num: 6, den: 1 },
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
-    }
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn kerr_orbital_frequency_hz_with_i64_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f64;
-        let before = out;
-        let status = rm_blackhole_kerr_orbital_frequency_hz_with_i64(
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f64;
+    let before = out;
+    let status = c_call!(rm_blackhole_kerr_orbital_frequency_hz_with_i64(
+        settings,
+        10_i64,
+        0_i64,
+        6_i64,
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::kerr::orbital_frequency_hz_with_ratio(
+        &Settings::DEFAULT,
+        10_i64,
+        0_i64,
+        6_i64,
+    ) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
+        }
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
+    }
+    assert_eq!(
+        c_call!(rm_blackhole_kerr_orbital_frequency_hz_with_i64(
             settings,
             10_i64,
             0_i64,
             6_i64,
-            &mut out,
             null_mut(),
-        );
-        match ricemath_blackhole::kerr::orbital_frequency_hz_with_ratio(
-            &Settings::DEFAULT,
-            10_i64,
-            0_i64,
-            6_i64,
-        ) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
-        }
-        assert_eq!(
-            rm_blackhole_kerr_orbital_frequency_hz_with_i64(
-                settings,
-                10_i64,
-                0_i64,
-                6_i64,
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
-    }
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn kerr_radial_epicyclic_frequency_hz_f32_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f32;
-        let before = out;
-        let status = rm_blackhole_kerr_radial_epicyclic_frequency_hz_f32(
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f32;
+    let before = out;
+    let status = c_call!(rm_blackhole_kerr_radial_epicyclic_frequency_hz_f32(
+        10.0_f32,
+        0.0_f32,
+        12.0_f32,
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::kerr::radial_epicyclic_frequency_hz_f32(10.0_f32, 0.0_f32, 12.0_f32) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
+        }
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
+    }
+    assert_eq!(
+        c_call!(rm_blackhole_kerr_radial_epicyclic_frequency_hz_f32(
             10.0_f32,
             0.0_f32,
             12.0_f32,
-            &mut out,
             null_mut(),
-        );
-        match ricemath_blackhole::kerr::radial_epicyclic_frequency_hz_f32(
-            10.0_f32, 0.0_f32, 12.0_f32,
-        ) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
-        }
-        assert_eq!(
-            rm_blackhole_kerr_radial_epicyclic_frequency_hz_f32(
-                10.0_f32,
-                0.0_f32,
-                12.0_f32,
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
-    }
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn kerr_radial_epicyclic_frequency_hz_ratio_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f64;
-        let before = out;
-        let status = rm_blackhole_kerr_radial_epicyclic_frequency_hz_ratio(
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f64;
+    let before = out;
+    let status = c_call!(rm_blackhole_kerr_radial_epicyclic_frequency_hz_ratio(
+        RmRatio { num: 10, den: 1 },
+        RmRatio { num: 0, den: 1 },
+        RmRatio { num: 12, den: 1 },
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::kerr::radial_epicyclic_frequency_hz_ratio(
+        (10_i64, 1_i64),
+        (0_i64, 1_i64),
+        (12_i64, 1_i64),
+    ) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
+        }
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
+    }
+    assert_eq!(
+        c_call!(rm_blackhole_kerr_radial_epicyclic_frequency_hz_ratio(
             RmRatio { num: 10, den: 1 },
             RmRatio { num: 0, den: 1 },
             RmRatio { num: 12, den: 1 },
-            &mut out,
             null_mut(),
-        );
-        match ricemath_blackhole::kerr::radial_epicyclic_frequency_hz_ratio(
-            (10_i64, 1_i64),
-            (0_i64, 1_i64),
-            (12_i64, 1_i64),
-        ) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
-        }
-        assert_eq!(
-            rm_blackhole_kerr_radial_epicyclic_frequency_hz_ratio(
-                RmRatio { num: 10, den: 1 },
-                RmRatio { num: 0, den: 1 },
-                RmRatio { num: 12, den: 1 },
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
-    }
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn kerr_radial_epicyclic_frequency_hz_i64_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f64;
-        let before = out;
-        let status = rm_blackhole_kerr_radial_epicyclic_frequency_hz_i64(
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f64;
+    let before = out;
+    let status = c_call!(rm_blackhole_kerr_radial_epicyclic_frequency_hz_i64(
+        10_i64,
+        0_i64,
+        12_i64,
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::kerr::radial_epicyclic_frequency_hz_ratio(10_i64, 0_i64, 12_i64) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
+        }
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
+    }
+    assert_eq!(
+        c_call!(rm_blackhole_kerr_radial_epicyclic_frequency_hz_i64(
             10_i64,
             0_i64,
             12_i64,
-            &mut out,
             null_mut(),
-        );
-        match ricemath_blackhole::kerr::radial_epicyclic_frequency_hz_ratio(10_i64, 0_i64, 12_i64) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
-        }
-        assert_eq!(
-            rm_blackhole_kerr_radial_epicyclic_frequency_hz_i64(
-                10_i64,
-                0_i64,
-                12_i64,
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
-    }
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn kerr_radial_epicyclic_frequency_hz_with_f32_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f32;
-        let before = out;
-        let status = rm_blackhole_kerr_radial_epicyclic_frequency_hz_with_f32(
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f32;
+    let before = out;
+    let status = c_call!(rm_blackhole_kerr_radial_epicyclic_frequency_hz_with_f32(
+        settings,
+        10.0_f32,
+        0.0_f32,
+        12.0_f32,
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::kerr::radial_epicyclic_frequency_hz_with_f32(
+        &Settings::DEFAULT,
+        10.0_f32,
+        0.0_f32,
+        12.0_f32,
+    ) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
+        }
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
+    }
+    assert_eq!(
+        c_call!(rm_blackhole_kerr_radial_epicyclic_frequency_hz_with_f32(
             settings,
             10.0_f32,
             0.0_f32,
             12.0_f32,
-            &mut out,
             null_mut(),
-        );
-        match ricemath_blackhole::kerr::radial_epicyclic_frequency_hz_with_f32(
-            &Settings::DEFAULT,
-            10.0_f32,
-            0.0_f32,
-            12.0_f32,
-        ) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
-        }
-        assert_eq!(
-            rm_blackhole_kerr_radial_epicyclic_frequency_hz_with_f32(
-                settings,
-                10.0_f32,
-                0.0_f32,
-                12.0_f32,
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
-    }
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn kerr_radial_epicyclic_frequency_hz_with_ratio_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f64;
-        let before = out;
-        let status = rm_blackhole_kerr_radial_epicyclic_frequency_hz_with_ratio(
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f64;
+    let before = out;
+    let status = c_call!(rm_blackhole_kerr_radial_epicyclic_frequency_hz_with_ratio(
+        settings,
+        RmRatio { num: 10, den: 1 },
+        RmRatio { num: 0, den: 1 },
+        RmRatio { num: 12, den: 1 },
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::kerr::radial_epicyclic_frequency_hz_with_ratio(
+        &Settings::DEFAULT,
+        (10_i64, 1_i64),
+        (0_i64, 1_i64),
+        (12_i64, 1_i64),
+    ) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
+        }
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
+    }
+    assert_eq!(
+        c_call!(rm_blackhole_kerr_radial_epicyclic_frequency_hz_with_ratio(
             settings,
             RmRatio { num: 10, den: 1 },
             RmRatio { num: 0, den: 1 },
             RmRatio { num: 12, den: 1 },
-            &mut out,
             null_mut(),
-        );
-        match ricemath_blackhole::kerr::radial_epicyclic_frequency_hz_with_ratio(
-            &Settings::DEFAULT,
-            (10_i64, 1_i64),
-            (0_i64, 1_i64),
-            (12_i64, 1_i64),
-        ) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
-        }
-        assert_eq!(
-            rm_blackhole_kerr_radial_epicyclic_frequency_hz_with_ratio(
-                settings,
-                RmRatio { num: 10, den: 1 },
-                RmRatio { num: 0, den: 1 },
-                RmRatio { num: 12, den: 1 },
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
-    }
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn kerr_radial_epicyclic_frequency_hz_with_i64_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f64;
-        let before = out;
-        let status = rm_blackhole_kerr_radial_epicyclic_frequency_hz_with_i64(
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f64;
+    let before = out;
+    let status = c_call!(rm_blackhole_kerr_radial_epicyclic_frequency_hz_with_i64(
+        settings,
+        10_i64,
+        0_i64,
+        12_i64,
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::kerr::radial_epicyclic_frequency_hz_with_ratio(
+        &Settings::DEFAULT,
+        10_i64,
+        0_i64,
+        12_i64,
+    ) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
+        }
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
+    }
+    assert_eq!(
+        c_call!(rm_blackhole_kerr_radial_epicyclic_frequency_hz_with_i64(
             settings,
             10_i64,
             0_i64,
             12_i64,
-            &mut out,
             null_mut(),
-        );
-        match ricemath_blackhole::kerr::radial_epicyclic_frequency_hz_with_ratio(
-            &Settings::DEFAULT,
-            10_i64,
-            0_i64,
-            12_i64,
-        ) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
-        }
-        assert_eq!(
-            rm_blackhole_kerr_radial_epicyclic_frequency_hz_with_i64(
-                settings,
-                10_i64,
-                0_i64,
-                12_i64,
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
-    }
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn kerr_vertical_epicyclic_frequency_hz_f32_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f32;
-        let before = out;
-        let status = rm_blackhole_kerr_vertical_epicyclic_frequency_hz_f32(
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f32;
+    let before = out;
+    let status = c_call!(rm_blackhole_kerr_vertical_epicyclic_frequency_hz_f32(
+        10.0_f32,
+        0.0_f32,
+        6.0_f32,
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::kerr::vertical_epicyclic_frequency_hz_f32(10.0_f32, 0.0_f32, 6.0_f32)
+    {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
+        }
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
+    }
+    assert_eq!(
+        c_call!(rm_blackhole_kerr_vertical_epicyclic_frequency_hz_f32(
             10.0_f32,
             0.0_f32,
             6.0_f32,
-            &mut out,
             null_mut(),
-        );
-        match ricemath_blackhole::kerr::vertical_epicyclic_frequency_hz_f32(
-            10.0_f32, 0.0_f32, 6.0_f32,
-        ) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
-        }
-        assert_eq!(
-            rm_blackhole_kerr_vertical_epicyclic_frequency_hz_f32(
-                10.0_f32,
-                0.0_f32,
-                6.0_f32,
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
-    }
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn kerr_vertical_epicyclic_frequency_hz_ratio_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f64;
-        let before = out;
-        let status = rm_blackhole_kerr_vertical_epicyclic_frequency_hz_ratio(
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f64;
+    let before = out;
+    let status = c_call!(rm_blackhole_kerr_vertical_epicyclic_frequency_hz_ratio(
+        RmRatio { num: 10, den: 1 },
+        RmRatio { num: 0, den: 1 },
+        RmRatio { num: 6, den: 1 },
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::kerr::vertical_epicyclic_frequency_hz_ratio(
+        (10_i64, 1_i64),
+        (0_i64, 1_i64),
+        (6_i64, 1_i64),
+    ) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
+        }
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
+    }
+    assert_eq!(
+        c_call!(rm_blackhole_kerr_vertical_epicyclic_frequency_hz_ratio(
             RmRatio { num: 10, den: 1 },
             RmRatio { num: 0, den: 1 },
             RmRatio { num: 6, den: 1 },
-            &mut out,
             null_mut(),
-        );
-        match ricemath_blackhole::kerr::vertical_epicyclic_frequency_hz_ratio(
-            (10_i64, 1_i64),
-            (0_i64, 1_i64),
-            (6_i64, 1_i64),
-        ) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
-        }
-        assert_eq!(
-            rm_blackhole_kerr_vertical_epicyclic_frequency_hz_ratio(
-                RmRatio { num: 10, den: 1 },
-                RmRatio { num: 0, den: 1 },
-                RmRatio { num: 6, den: 1 },
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
-    }
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn kerr_vertical_epicyclic_frequency_hz_i64_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f64;
-        let before = out;
-        let status = rm_blackhole_kerr_vertical_epicyclic_frequency_hz_i64(
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f64;
+    let before = out;
+    let status = c_call!(rm_blackhole_kerr_vertical_epicyclic_frequency_hz_i64(
+        10_i64,
+        0_i64,
+        6_i64,
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::kerr::vertical_epicyclic_frequency_hz_ratio(10_i64, 0_i64, 6_i64) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
+        }
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
+    }
+    assert_eq!(
+        c_call!(rm_blackhole_kerr_vertical_epicyclic_frequency_hz_i64(
             10_i64,
             0_i64,
             6_i64,
-            &mut out,
             null_mut(),
-        );
-        match ricemath_blackhole::kerr::vertical_epicyclic_frequency_hz_ratio(10_i64, 0_i64, 6_i64)
-        {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
-        }
-        assert_eq!(
-            rm_blackhole_kerr_vertical_epicyclic_frequency_hz_i64(
-                10_i64,
-                0_i64,
-                6_i64,
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
-    }
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn kerr_vertical_epicyclic_frequency_hz_with_f32_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f32;
-        let before = out;
-        let status = rm_blackhole_kerr_vertical_epicyclic_frequency_hz_with_f32(
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f32;
+    let before = out;
+    let status = c_call!(rm_blackhole_kerr_vertical_epicyclic_frequency_hz_with_f32(
+        settings,
+        10.0_f32,
+        0.0_f32,
+        6.0_f32,
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::kerr::vertical_epicyclic_frequency_hz_with_f32(
+        &Settings::DEFAULT,
+        10.0_f32,
+        0.0_f32,
+        6.0_f32,
+    ) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
+        }
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
+    }
+    assert_eq!(
+        c_call!(rm_blackhole_kerr_vertical_epicyclic_frequency_hz_with_f32(
             settings,
             10.0_f32,
             0.0_f32,
             6.0_f32,
-            &mut out,
             null_mut(),
-        );
-        match ricemath_blackhole::kerr::vertical_epicyclic_frequency_hz_with_f32(
-            &Settings::DEFAULT,
-            10.0_f32,
-            0.0_f32,
-            6.0_f32,
-        ) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
-        }
-        assert_eq!(
-            rm_blackhole_kerr_vertical_epicyclic_frequency_hz_with_f32(
-                settings,
-                10.0_f32,
-                0.0_f32,
-                6.0_f32,
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
-    }
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn kerr_vertical_epicyclic_frequency_hz_with_ratio_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f64;
-        let before = out;
-        let status = rm_blackhole_kerr_vertical_epicyclic_frequency_hz_with_ratio(
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f64;
+    let before = out;
+    let status = c_call!(
+        rm_blackhole_kerr_vertical_epicyclic_frequency_hz_with_ratio(
             settings,
             RmRatio { num: 10, den: 1 },
             RmRatio { num: 0, den: 1 },
             RmRatio { num: 6, den: 1 },
-            &mut out,
-            null_mut(),
-        );
-        match ricemath_blackhole::kerr::vertical_epicyclic_frequency_hz_with_ratio(
-            &Settings::DEFAULT,
-            (10_i64, 1_i64),
-            (0_i64, 1_i64),
-            (6_i64, 1_i64),
-        ) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
+            &raw mut out,
+            null_mut()
+        )
+    );
+    match ricemath_blackhole::kerr::vertical_epicyclic_frequency_hz_with_ratio(
+        &Settings::DEFAULT,
+        (10_i64, 1_i64),
+        (0_i64, 1_i64),
+        (6_i64, 1_i64),
+    ) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
         }
-        assert_eq!(
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
+    }
+    assert_eq!(
+        c_call!(
             rm_blackhole_kerr_vertical_epicyclic_frequency_hz_with_ratio(
                 settings,
                 RmRatio { num: 10, den: 1 },
@@ -3701,1798 +3992,1946 @@ fn kerr_vertical_epicyclic_frequency_hz_with_ratio_example() {
                 RmRatio { num: 6, den: 1 },
                 null_mut(),
                 null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
-    }
+            )
+        ),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn kerr_vertical_epicyclic_frequency_hz_with_i64_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f64;
-        let before = out;
-        let status = rm_blackhole_kerr_vertical_epicyclic_frequency_hz_with_i64(
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f64;
+    let before = out;
+    let status = c_call!(rm_blackhole_kerr_vertical_epicyclic_frequency_hz_with_i64(
+        settings,
+        10_i64,
+        0_i64,
+        6_i64,
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::kerr::vertical_epicyclic_frequency_hz_with_ratio(
+        &Settings::DEFAULT,
+        10_i64,
+        0_i64,
+        6_i64,
+    ) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
+        }
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
+    }
+    assert_eq!(
+        c_call!(rm_blackhole_kerr_vertical_epicyclic_frequency_hz_with_i64(
             settings,
             10_i64,
             0_i64,
             6_i64,
-            &mut out,
             null_mut(),
-        );
-        match ricemath_blackhole::kerr::vertical_epicyclic_frequency_hz_with_ratio(
-            &Settings::DEFAULT,
-            10_i64,
-            0_i64,
-            6_i64,
-        ) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
-        }
-        assert_eq!(
-            rm_blackhole_kerr_vertical_epicyclic_frequency_hz_with_i64(
-                settings,
-                10_i64,
-                0_i64,
-                6_i64,
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
-    }
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn kerr_spin_from_isco_efficiency_f32_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f32;
-        let before = out;
-        let status = rm_blackhole_kerr_spin_from_isco_efficiency_f32(0.1_f32, &mut out, null_mut());
-        match ricemath_blackhole::kerr::spin_from_isco_efficiency_f32(0.1_f32) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f32;
+    let before = out;
+    let status = c_call!(rm_blackhole_kerr_spin_from_isco_efficiency_f32(
+        0.1_f32,
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::kerr::spin_from_isco_efficiency_f32(0.1_f32) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
         }
-        assert_eq!(
-            rm_blackhole_kerr_spin_from_isco_efficiency_f32(0.1_f32, null_mut(), null_mut()),
-            RM_BLACKHOLE_NULL_POINTER
-        );
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
     }
+    assert_eq!(
+        c_call!(rm_blackhole_kerr_spin_from_isco_efficiency_f32(
+            0.1_f32,
+            null_mut(),
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn kerr_spin_from_isco_efficiency_ratio_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f64;
-        let before = out;
-        let status = rm_blackhole_kerr_spin_from_isco_efficiency_ratio(
-            RmRatio { num: 1, den: 10 },
-            &mut out,
-            null_mut(),
-        );
-        match ricemath_blackhole::kerr::spin_from_isco_efficiency_ratio((1_i64, 10_i64)) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f64;
+    let before = out;
+    let status = c_call!(rm_blackhole_kerr_spin_from_isco_efficiency_ratio(
+        RmRatio { num: 1, den: 10 },
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::kerr::spin_from_isco_efficiency_ratio((1_i64, 10_i64)) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
         }
-        assert_eq!(
-            rm_blackhole_kerr_spin_from_isco_efficiency_ratio(
-                RmRatio { num: 1, den: 10 },
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
     }
+    assert_eq!(
+        c_call!(rm_blackhole_kerr_spin_from_isco_efficiency_ratio(
+            RmRatio { num: 1, den: 10 },
+            null_mut(),
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn kerr_spin_from_isco_efficiency_i64_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f64;
-        let before = out;
-        let status = rm_blackhole_kerr_spin_from_isco_efficiency_i64(0_i64, &mut out, null_mut());
-        match ricemath_blackhole::kerr::spin_from_isco_efficiency_ratio(0_i64) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f64;
+    let before = out;
+    let status = c_call!(rm_blackhole_kerr_spin_from_isco_efficiency_i64(
+        0_i64,
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::kerr::spin_from_isco_efficiency_ratio(0_i64) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
         }
-        assert_eq!(
-            rm_blackhole_kerr_spin_from_isco_efficiency_i64(0_i64, null_mut(), null_mut()),
-            RM_BLACKHOLE_NULL_POINTER
-        );
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
     }
+    assert_eq!(
+        c_call!(rm_blackhole_kerr_spin_from_isco_efficiency_i64(
+            0_i64,
+            null_mut(),
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn orbit_orbital_period_yr_f32_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f32;
-        let before = out;
-        let status =
-            rm_blackhole_orbit_orbital_period_yr_f32(1.0_f32, 1.0_f32, &mut out, null_mut());
-        match ricemath_blackhole::orbit::orbital_period_yr_f32(1.0_f32, 1.0_f32) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f32;
+    let before = out;
+    let status = c_call!(rm_blackhole_orbit_orbital_period_yr_f32(
+        1.0_f32,
+        1.0_f32,
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::orbit::orbital_period_yr_f32(1.0_f32, 1.0_f32) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
         }
-        assert_eq!(
-            rm_blackhole_orbit_orbital_period_yr_f32(1.0_f32, 1.0_f32, null_mut(), null_mut()),
-            RM_BLACKHOLE_NULL_POINTER
-        );
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
     }
+    assert_eq!(
+        c_call!(rm_blackhole_orbit_orbital_period_yr_f32(
+            1.0_f32,
+            1.0_f32,
+            null_mut(),
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn orbit_orbital_period_yr_ratio_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f64;
-        let before = out;
-        let status = rm_blackhole_orbit_orbital_period_yr_ratio(
-            RmRatio { num: 1, den: 1 },
-            RmRatio { num: 1, den: 1 },
-            &mut out,
-            null_mut(),
-        );
-        match ricemath_blackhole::orbit::orbital_period_yr_ratio((1_i64, 1_i64), (1_i64, 1_i64)) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f64;
+    let before = out;
+    let status = c_call!(rm_blackhole_orbit_orbital_period_yr_ratio(
+        RmRatio { num: 1, den: 1 },
+        RmRatio { num: 1, den: 1 },
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::orbit::orbital_period_yr_ratio((1_i64, 1_i64), (1_i64, 1_i64)) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
         }
-        assert_eq!(
-            rm_blackhole_orbit_orbital_period_yr_ratio(
-                RmRatio { num: 1, den: 1 },
-                RmRatio { num: 1, den: 1 },
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
     }
+    assert_eq!(
+        c_call!(rm_blackhole_orbit_orbital_period_yr_ratio(
+            RmRatio { num: 1, den: 1 },
+            RmRatio { num: 1, den: 1 },
+            null_mut(),
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn orbit_orbital_period_yr_i64_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f64;
-        let before = out;
-        let status = rm_blackhole_orbit_orbital_period_yr_i64(1_i64, 1_i64, &mut out, null_mut());
-        match ricemath_blackhole::orbit::orbital_period_yr_ratio(1_i64, 1_i64) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f64;
+    let before = out;
+    let status = c_call!(rm_blackhole_orbit_orbital_period_yr_i64(
+        1_i64,
+        1_i64,
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::orbit::orbital_period_yr_ratio(1_i64, 1_i64) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
         }
-        assert_eq!(
-            rm_blackhole_orbit_orbital_period_yr_i64(1_i64, 1_i64, null_mut(), null_mut()),
-            RM_BLACKHOLE_NULL_POINTER
-        );
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
     }
+    assert_eq!(
+        c_call!(rm_blackhole_orbit_orbital_period_yr_i64(
+            1_i64,
+            1_i64,
+            null_mut(),
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn orbit_eccentric_anomaly_rad_f32_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f32;
-        let before = out;
-        let status =
-            rm_blackhole_orbit_eccentric_anomaly_rad_f32(1.0_f32, 0.0_f32, &mut out, null_mut());
-        match ricemath_blackhole::orbit::eccentric_anomaly_rad_f32(1.0_f32, 0.0_f32) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f32;
+    let before = out;
+    let status = c_call!(rm_blackhole_orbit_eccentric_anomaly_rad_f32(
+        1.0_f32,
+        0.0_f32,
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::orbit::eccentric_anomaly_rad_f32(1.0_f32, 0.0_f32) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
         }
-        assert_eq!(
-            rm_blackhole_orbit_eccentric_anomaly_rad_f32(1.0_f32, 0.0_f32, null_mut(), null_mut()),
-            RM_BLACKHOLE_NULL_POINTER
-        );
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
     }
+    assert_eq!(
+        c_call!(rm_blackhole_orbit_eccentric_anomaly_rad_f32(
+            1.0_f32,
+            0.0_f32,
+            null_mut(),
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn orbit_eccentric_anomaly_rad_ratio_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f64;
-        let before = out;
-        let status = rm_blackhole_orbit_eccentric_anomaly_rad_ratio(
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f64;
+    let before = out;
+    let status = c_call!(rm_blackhole_orbit_eccentric_anomaly_rad_ratio(
+        RmRatio { num: 1, den: 1 },
+        RmRatio { num: 0, den: 1 },
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::orbit::eccentric_anomaly_rad_ratio((1_i64, 1_i64), (0_i64, 1_i64)) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
+        }
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
+    }
+    assert_eq!(
+        c_call!(rm_blackhole_orbit_eccentric_anomaly_rad_ratio(
             RmRatio { num: 1, den: 1 },
             RmRatio { num: 0, den: 1 },
-            &mut out,
             null_mut(),
-        );
-        match ricemath_blackhole::orbit::eccentric_anomaly_rad_ratio((1_i64, 1_i64), (0_i64, 1_i64))
-        {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
-        }
-        assert_eq!(
-            rm_blackhole_orbit_eccentric_anomaly_rad_ratio(
-                RmRatio { num: 1, den: 1 },
-                RmRatio { num: 0, den: 1 },
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
-    }
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn orbit_eccentric_anomaly_rad_i64_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f64;
-        let before = out;
-        let status =
-            rm_blackhole_orbit_eccentric_anomaly_rad_i64(1_i64, 0_i64, &mut out, null_mut());
-        match ricemath_blackhole::orbit::eccentric_anomaly_rad_ratio(1_i64, 0_i64) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f64;
+    let before = out;
+    let status = c_call!(rm_blackhole_orbit_eccentric_anomaly_rad_i64(
+        1_i64,
+        0_i64,
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::orbit::eccentric_anomaly_rad_ratio(1_i64, 0_i64) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
         }
-        assert_eq!(
-            rm_blackhole_orbit_eccentric_anomaly_rad_i64(1_i64, 0_i64, null_mut(), null_mut()),
-            RM_BLACKHOLE_NULL_POINTER
-        );
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
     }
+    assert_eq!(
+        c_call!(rm_blackhole_orbit_eccentric_anomaly_rad_i64(
+            1_i64,
+            0_i64,
+            null_mut(),
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn orbit_true_anomaly_rad_f32_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f32;
-        let before = out;
-        let status =
-            rm_blackhole_orbit_true_anomaly_rad_f32(0.7_f32, 0.0_f32, &mut out, null_mut());
-        match ricemath_blackhole::orbit::true_anomaly_rad_f32(0.7_f32, 0.0_f32) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f32;
+    let before = out;
+    let status = c_call!(rm_blackhole_orbit_true_anomaly_rad_f32(
+        0.7_f32,
+        0.0_f32,
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::orbit::true_anomaly_rad_f32(0.7_f32, 0.0_f32) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
         }
-        assert_eq!(
-            rm_blackhole_orbit_true_anomaly_rad_f32(0.7_f32, 0.0_f32, null_mut(), null_mut()),
-            RM_BLACKHOLE_NULL_POINTER
-        );
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
     }
+    assert_eq!(
+        c_call!(rm_blackhole_orbit_true_anomaly_rad_f32(
+            0.7_f32,
+            0.0_f32,
+            null_mut(),
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn orbit_true_anomaly_rad_ratio_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f64;
-        let before = out;
-        let status = rm_blackhole_orbit_true_anomaly_rad_ratio(
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f64;
+    let before = out;
+    let status = c_call!(rm_blackhole_orbit_true_anomaly_rad_ratio(
+        RmRatio { num: 7, den: 10 },
+        RmRatio { num: 0, den: 1 },
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::orbit::true_anomaly_rad_ratio((7_i64, 10_i64), (0_i64, 1_i64)) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
+        }
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
+    }
+    assert_eq!(
+        c_call!(rm_blackhole_orbit_true_anomaly_rad_ratio(
             RmRatio { num: 7, den: 10 },
             RmRatio { num: 0, den: 1 },
-            &mut out,
             null_mut(),
-        );
-        match ricemath_blackhole::orbit::true_anomaly_rad_ratio((7_i64, 10_i64), (0_i64, 1_i64)) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
-        }
-        assert_eq!(
-            rm_blackhole_orbit_true_anomaly_rad_ratio(
-                RmRatio { num: 7, den: 10 },
-                RmRatio { num: 0, den: 1 },
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
-    }
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn orbit_true_anomaly_rad_i64_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f64;
-        let before = out;
-        let status = rm_blackhole_orbit_true_anomaly_rad_i64(0_i64, 0_i64, &mut out, null_mut());
-        match ricemath_blackhole::orbit::true_anomaly_rad_ratio(0_i64, 0_i64) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f64;
+    let before = out;
+    let status = c_call!(rm_blackhole_orbit_true_anomaly_rad_i64(
+        0_i64,
+        0_i64,
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::orbit::true_anomaly_rad_ratio(0_i64, 0_i64) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
         }
-        assert_eq!(
-            rm_blackhole_orbit_true_anomaly_rad_i64(0_i64, 0_i64, null_mut(), null_mut()),
-            RM_BLACKHOLE_NULL_POINTER
-        );
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
     }
+    assert_eq!(
+        c_call!(rm_blackhole_orbit_true_anomaly_rad_i64(
+            0_i64,
+            0_i64,
+            null_mut(),
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn orbit_sky_offset_north_arcsec_f32_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f32;
-        let before = out;
-        let status = rm_blackhole_orbit_sky_offset_north_arcsec_f32(
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f32;
+    let before = out;
+    let status = c_call!(rm_blackhole_orbit_sky_offset_north_arcsec_f32(
+        0.1_f32,
+        0.0_f32,
+        0.0_f32,
+        0.0_f32,
+        0.0_f32,
+        0.0_f32,
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::orbit::sky_offset_north_arcsec_f32(
+        0.1_f32, 0.0_f32, 0.0_f32, 0.0_f32, 0.0_f32, 0.0_f32,
+    ) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
+        }
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
+    }
+    assert_eq!(
+        c_call!(rm_blackhole_orbit_sky_offset_north_arcsec_f32(
             0.1_f32,
             0.0_f32,
             0.0_f32,
             0.0_f32,
             0.0_f32,
             0.0_f32,
-            &mut out,
             null_mut(),
-        );
-        match ricemath_blackhole::orbit::sky_offset_north_arcsec_f32(
-            0.1_f32, 0.0_f32, 0.0_f32, 0.0_f32, 0.0_f32, 0.0_f32,
-        ) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
-        }
-        assert_eq!(
-            rm_blackhole_orbit_sky_offset_north_arcsec_f32(
-                0.1_f32,
-                0.0_f32,
-                0.0_f32,
-                0.0_f32,
-                0.0_f32,
-                0.0_f32,
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
-    }
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn orbit_sky_offset_north_arcsec_ratio_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f64;
-        let before = out;
-        let status = rm_blackhole_orbit_sky_offset_north_arcsec_ratio(
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f64;
+    let before = out;
+    let status = c_call!(rm_blackhole_orbit_sky_offset_north_arcsec_ratio(
+        RmRatio { num: 1, den: 10 },
+        RmRatio { num: 0, den: 1 },
+        RmRatio { num: 0, den: 1 },
+        RmRatio { num: 0, den: 1 },
+        RmRatio { num: 0, den: 1 },
+        RmRatio { num: 0, den: 1 },
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::orbit::sky_offset_north_arcsec_ratio(
+        (1_i64, 10_i64),
+        (0_i64, 1_i64),
+        (0_i64, 1_i64),
+        (0_i64, 1_i64),
+        (0_i64, 1_i64),
+        (0_i64, 1_i64),
+    ) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
+        }
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
+    }
+    assert_eq!(
+        c_call!(rm_blackhole_orbit_sky_offset_north_arcsec_ratio(
             RmRatio { num: 1, den: 10 },
             RmRatio { num: 0, den: 1 },
             RmRatio { num: 0, den: 1 },
             RmRatio { num: 0, den: 1 },
             RmRatio { num: 0, den: 1 },
             RmRatio { num: 0, den: 1 },
-            &mut out,
             null_mut(),
-        );
-        match ricemath_blackhole::orbit::sky_offset_north_arcsec_ratio(
-            (1_i64, 10_i64),
-            (0_i64, 1_i64),
-            (0_i64, 1_i64),
-            (0_i64, 1_i64),
-            (0_i64, 1_i64),
-            (0_i64, 1_i64),
-        ) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
-        }
-        assert_eq!(
-            rm_blackhole_orbit_sky_offset_north_arcsec_ratio(
-                RmRatio { num: 1, den: 10 },
-                RmRatio { num: 0, den: 1 },
-                RmRatio { num: 0, den: 1 },
-                RmRatio { num: 0, den: 1 },
-                RmRatio { num: 0, den: 1 },
-                RmRatio { num: 0, den: 1 },
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
-    }
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn orbit_sky_offset_north_arcsec_i64_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f64;
-        let before = out;
-        let status = rm_blackhole_orbit_sky_offset_north_arcsec_i64(
-            0_i64,
-            0_i64,
-            0_i64,
-            0_i64,
-            0_i64,
-            0_i64,
-            &mut out,
-            null_mut(),
-        );
-        match ricemath_blackhole::orbit::sky_offset_north_arcsec_ratio(
-            0_i64, 0_i64, 0_i64, 0_i64, 0_i64, 0_i64,
-        ) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f64;
+    let before = out;
+    let status = c_call!(rm_blackhole_orbit_sky_offset_north_arcsec_i64(
+        0_i64,
+        0_i64,
+        0_i64,
+        0_i64,
+        0_i64,
+        0_i64,
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::orbit::sky_offset_north_arcsec_ratio(
+        0_i64, 0_i64, 0_i64, 0_i64, 0_i64, 0_i64,
+    ) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
         }
-        assert_eq!(
-            rm_blackhole_orbit_sky_offset_north_arcsec_i64(
-                0_i64,
-                0_i64,
-                0_i64,
-                0_i64,
-                0_i64,
-                0_i64,
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
     }
+    assert_eq!(
+        c_call!(rm_blackhole_orbit_sky_offset_north_arcsec_i64(
+            0_i64,
+            0_i64,
+            0_i64,
+            0_i64,
+            0_i64,
+            0_i64,
+            null_mut(),
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn orbit_sky_offset_east_arcsec_f32_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f32;
-        let before = out;
-        let status = rm_blackhole_orbit_sky_offset_east_arcsec_f32(
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f32;
+    let before = out;
+    let status = c_call!(rm_blackhole_orbit_sky_offset_east_arcsec_f32(
+        0.1_f32,
+        0.0_f32,
+        0.0_f32,
+        0.0_f32,
+        0.0_f32,
+        0.0_f32,
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::orbit::sky_offset_east_arcsec_f32(
+        0.1_f32, 0.0_f32, 0.0_f32, 0.0_f32, 0.0_f32, 0.0_f32,
+    ) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
+        }
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
+    }
+    assert_eq!(
+        c_call!(rm_blackhole_orbit_sky_offset_east_arcsec_f32(
             0.1_f32,
             0.0_f32,
             0.0_f32,
             0.0_f32,
             0.0_f32,
             0.0_f32,
-            &mut out,
             null_mut(),
-        );
-        match ricemath_blackhole::orbit::sky_offset_east_arcsec_f32(
-            0.1_f32, 0.0_f32, 0.0_f32, 0.0_f32, 0.0_f32, 0.0_f32,
-        ) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
-        }
-        assert_eq!(
-            rm_blackhole_orbit_sky_offset_east_arcsec_f32(
-                0.1_f32,
-                0.0_f32,
-                0.0_f32,
-                0.0_f32,
-                0.0_f32,
-                0.0_f32,
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
-    }
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn orbit_sky_offset_east_arcsec_ratio_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f64;
-        let before = out;
-        let status = rm_blackhole_orbit_sky_offset_east_arcsec_ratio(
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f64;
+    let before = out;
+    let status = c_call!(rm_blackhole_orbit_sky_offset_east_arcsec_ratio(
+        RmRatio { num: 1, den: 10 },
+        RmRatio { num: 0, den: 1 },
+        RmRatio { num: 0, den: 1 },
+        RmRatio { num: 0, den: 1 },
+        RmRatio { num: 0, den: 1 },
+        RmRatio { num: 0, den: 1 },
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::orbit::sky_offset_east_arcsec_ratio(
+        (1_i64, 10_i64),
+        (0_i64, 1_i64),
+        (0_i64, 1_i64),
+        (0_i64, 1_i64),
+        (0_i64, 1_i64),
+        (0_i64, 1_i64),
+    ) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
+        }
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
+    }
+    assert_eq!(
+        c_call!(rm_blackhole_orbit_sky_offset_east_arcsec_ratio(
             RmRatio { num: 1, den: 10 },
             RmRatio { num: 0, den: 1 },
             RmRatio { num: 0, den: 1 },
             RmRatio { num: 0, den: 1 },
             RmRatio { num: 0, den: 1 },
             RmRatio { num: 0, den: 1 },
-            &mut out,
             null_mut(),
-        );
-        match ricemath_blackhole::orbit::sky_offset_east_arcsec_ratio(
-            (1_i64, 10_i64),
-            (0_i64, 1_i64),
-            (0_i64, 1_i64),
-            (0_i64, 1_i64),
-            (0_i64, 1_i64),
-            (0_i64, 1_i64),
-        ) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
-        }
-        assert_eq!(
-            rm_blackhole_orbit_sky_offset_east_arcsec_ratio(
-                RmRatio { num: 1, den: 10 },
-                RmRatio { num: 0, den: 1 },
-                RmRatio { num: 0, den: 1 },
-                RmRatio { num: 0, den: 1 },
-                RmRatio { num: 0, den: 1 },
-                RmRatio { num: 0, den: 1 },
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
-    }
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn orbit_sky_offset_east_arcsec_i64_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f64;
-        let before = out;
-        let status = rm_blackhole_orbit_sky_offset_east_arcsec_i64(
-            0_i64,
-            0_i64,
-            0_i64,
-            0_i64,
-            0_i64,
-            0_i64,
-            &mut out,
-            null_mut(),
-        );
-        match ricemath_blackhole::orbit::sky_offset_east_arcsec_ratio(
-            0_i64, 0_i64, 0_i64, 0_i64, 0_i64, 0_i64,
-        ) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f64;
+    let before = out;
+    let status = c_call!(rm_blackhole_orbit_sky_offset_east_arcsec_i64(
+        0_i64,
+        0_i64,
+        0_i64,
+        0_i64,
+        0_i64,
+        0_i64,
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::orbit::sky_offset_east_arcsec_ratio(
+        0_i64, 0_i64, 0_i64, 0_i64, 0_i64, 0_i64,
+    ) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
         }
-        assert_eq!(
-            rm_blackhole_orbit_sky_offset_east_arcsec_i64(
-                0_i64,
-                0_i64,
-                0_i64,
-                0_i64,
-                0_i64,
-                0_i64,
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
     }
+    assert_eq!(
+        c_call!(rm_blackhole_orbit_sky_offset_east_arcsec_i64(
+            0_i64,
+            0_i64,
+            0_i64,
+            0_i64,
+            0_i64,
+            0_i64,
+            null_mut(),
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn orbit_radial_velocity_km_s_f32_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f32;
-        let before = out;
-        let status = rm_blackhole_orbit_radial_velocity_km_s_f32(
-            1.0_f32,
-            1.0_f32,
-            0.0_f32,
-            1.0_f32,
-            0.0_f32,
-            0.0_f32,
-            &mut out,
-            null_mut(),
-        );
-        match ricemath_blackhole::orbit::radial_velocity_km_s_f32(
-            1.0_f32, 1.0_f32, 0.0_f32, 1.0_f32, 0.0_f32, 0.0_f32,
-        ) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f32;
+    let before = out;
+    let status = c_call!(rm_blackhole_orbit_radial_velocity_km_s_f32(
+        1.0_f32,
+        1.0_f32,
+        0.0_f32,
+        1.0_f32,
+        0.0_f32,
+        0.0_f32,
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::orbit::radial_velocity_km_s_f32(
+        1.0_f32, 1.0_f32, 0.0_f32, 1.0_f32, 0.0_f32, 0.0_f32,
+    ) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
         }
-        assert_eq!(
-            rm_blackhole_orbit_radial_velocity_km_s_f32(
-                1.0_f32,
-                1.0_f32,
-                0.0_f32,
-                1.0_f32,
-                0.0_f32,
-                0.0_f32,
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
     }
+    assert_eq!(
+        c_call!(rm_blackhole_orbit_radial_velocity_km_s_f32(
+            1.0_f32,
+            1.0_f32,
+            0.0_f32,
+            1.0_f32,
+            0.0_f32,
+            0.0_f32,
+            null_mut(),
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn orbit_radial_velocity_km_s_ratio_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f64;
-        let before = out;
-        let status = rm_blackhole_orbit_radial_velocity_km_s_ratio(
-            RmRatio { num: 1, den: 1 },
-            RmRatio { num: 1, den: 1 },
-            RmRatio { num: 0, den: 1 },
-            RmRatio { num: 1, den: 1 },
-            RmRatio { num: 0, den: 1 },
-            RmRatio { num: 0, den: 1 },
-            &mut out,
-            null_mut(),
-        );
-        match ricemath_blackhole::orbit::radial_velocity_km_s_ratio(
-            (1_i64, 1_i64),
-            (1_i64, 1_i64),
-            (0_i64, 1_i64),
-            (1_i64, 1_i64),
-            (0_i64, 1_i64),
-            (0_i64, 1_i64),
-        ) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f64;
+    let before = out;
+    let status = c_call!(rm_blackhole_orbit_radial_velocity_km_s_ratio(
+        RmRatio { num: 1, den: 1 },
+        RmRatio { num: 1, den: 1 },
+        RmRatio { num: 0, den: 1 },
+        RmRatio { num: 1, den: 1 },
+        RmRatio { num: 0, den: 1 },
+        RmRatio { num: 0, den: 1 },
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::orbit::radial_velocity_km_s_ratio(
+        (1_i64, 1_i64),
+        (1_i64, 1_i64),
+        (0_i64, 1_i64),
+        (1_i64, 1_i64),
+        (0_i64, 1_i64),
+        (0_i64, 1_i64),
+    ) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
         }
-        assert_eq!(
-            rm_blackhole_orbit_radial_velocity_km_s_ratio(
-                RmRatio { num: 1, den: 1 },
-                RmRatio { num: 1, den: 1 },
-                RmRatio { num: 0, den: 1 },
-                RmRatio { num: 1, den: 1 },
-                RmRatio { num: 0, den: 1 },
-                RmRatio { num: 0, den: 1 },
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
     }
+    assert_eq!(
+        c_call!(rm_blackhole_orbit_radial_velocity_km_s_ratio(
+            RmRatio { num: 1, den: 1 },
+            RmRatio { num: 1, den: 1 },
+            RmRatio { num: 0, den: 1 },
+            RmRatio { num: 1, den: 1 },
+            RmRatio { num: 0, den: 1 },
+            RmRatio { num: 0, den: 1 },
+            null_mut(),
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn orbit_radial_velocity_km_s_i64_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f64;
-        let before = out;
-        let status = rm_blackhole_orbit_radial_velocity_km_s_i64(
-            1_i64,
-            1_i64,
-            0_i64,
-            1_i64,
-            0_i64,
-            0_i64,
-            &mut out,
-            null_mut(),
-        );
-        match ricemath_blackhole::orbit::radial_velocity_km_s_ratio(
-            1_i64, 1_i64, 0_i64, 1_i64, 0_i64, 0_i64,
-        ) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f64;
+    let before = out;
+    let status = c_call!(rm_blackhole_orbit_radial_velocity_km_s_i64(
+        1_i64,
+        1_i64,
+        0_i64,
+        1_i64,
+        0_i64,
+        0_i64,
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::orbit::radial_velocity_km_s_ratio(
+        1_i64, 1_i64, 0_i64, 1_i64, 0_i64, 0_i64,
+    ) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
         }
-        assert_eq!(
-            rm_blackhole_orbit_radial_velocity_km_s_i64(
-                1_i64,
-                1_i64,
-                0_i64,
-                1_i64,
-                0_i64,
-                0_i64,
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
     }
+    assert_eq!(
+        c_call!(rm_blackhole_orbit_radial_velocity_km_s_i64(
+            1_i64,
+            1_i64,
+            0_i64,
+            1_i64,
+            0_i64,
+            0_i64,
+            null_mut(),
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn orbit_schwarzschild_precession_rad_f32_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f32;
-        let before = out;
-        let status = rm_blackhole_orbit_schwarzschild_precession_rad_f32(
-            4_000_000.0_f32,
-            1_000.0_f32,
-            0.0_f32,
-            &mut out,
-            null_mut(),
-        );
-        match ricemath_blackhole::orbit::schwarzschild_precession_rad_f32(
-            4_000_000.0_f32,
-            1_000.0_f32,
-            0.0_f32,
-        ) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f32;
+    let before = out;
+    let status = c_call!(rm_blackhole_orbit_schwarzschild_precession_rad_f32(
+        4_000_000.0_f32,
+        1_000.0_f32,
+        0.0_f32,
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::orbit::schwarzschild_precession_rad_f32(
+        4_000_000.0_f32,
+        1_000.0_f32,
+        0.0_f32,
+    ) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
         }
-        assert_eq!(
-            rm_blackhole_orbit_schwarzschild_precession_rad_f32(
-                4_000_000.0_f32,
-                1_000.0_f32,
-                0.0_f32,
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
     }
+    assert_eq!(
+        c_call!(rm_blackhole_orbit_schwarzschild_precession_rad_f32(
+            4_000_000.0_f32,
+            1_000.0_f32,
+            0.0_f32,
+            null_mut(),
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn orbit_schwarzschild_precession_rad_ratio_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f64;
-        let before = out;
-        let status = rm_blackhole_orbit_schwarzschild_precession_rad_ratio(
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f64;
+    let before = out;
+    let status = c_call!(rm_blackhole_orbit_schwarzschild_precession_rad_ratio(
+        RmRatio {
+            num: 4_000_000,
+            den: 1
+        },
+        RmRatio { num: 1_000, den: 1 },
+        RmRatio { num: 0, den: 1 },
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::orbit::schwarzschild_precession_rad_ratio(
+        (4_000_000_i64, 1_i64),
+        (1_000_i64, 1_i64),
+        (0_i64, 1_i64),
+    ) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
+        }
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
+    }
+    assert_eq!(
+        c_call!(rm_blackhole_orbit_schwarzschild_precession_rad_ratio(
             RmRatio {
                 num: 4_000_000,
-                den: 1,
+                den: 1
             },
             RmRatio { num: 1_000, den: 1 },
             RmRatio { num: 0, den: 1 },
-            &mut out,
             null_mut(),
-        );
-        match ricemath_blackhole::orbit::schwarzschild_precession_rad_ratio(
-            (4_000_000_i64, 1_i64),
-            (1_000_i64, 1_i64),
-            (0_i64, 1_i64),
-        ) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
-        }
-        assert_eq!(
-            rm_blackhole_orbit_schwarzschild_precession_rad_ratio(
-                RmRatio {
-                    num: 4_000_000,
-                    den: 1
-                },
-                RmRatio { num: 1_000, den: 1 },
-                RmRatio { num: 0, den: 1 },
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
-    }
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn orbit_schwarzschild_precession_rad_i64_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f64;
-        let before = out;
-        let status = rm_blackhole_orbit_schwarzschild_precession_rad_i64(
-            4_000_000_i64,
-            1_000_i64,
-            0_i64,
-            &mut out,
-            null_mut(),
-        );
-        match ricemath_blackhole::orbit::schwarzschild_precession_rad_ratio(
-            4_000_000_i64,
-            1_000_i64,
-            0_i64,
-        ) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f64;
+    let before = out;
+    let status = c_call!(rm_blackhole_orbit_schwarzschild_precession_rad_i64(
+        4_000_000_i64,
+        1_000_i64,
+        0_i64,
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::orbit::schwarzschild_precession_rad_ratio(
+        4_000_000_i64,
+        1_000_i64,
+        0_i64,
+    ) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
         }
-        assert_eq!(
-            rm_blackhole_orbit_schwarzschild_precession_rad_i64(
-                4_000_000_i64,
-                1_000_i64,
-                0_i64,
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
     }
+    assert_eq!(
+        c_call!(rm_blackhole_orbit_schwarzschild_precession_rad_i64(
+            4_000_000_i64,
+            1_000_i64,
+            0_i64,
+            null_mut(),
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn orbit_relativistic_redshift_f32_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f32;
-        let before = out;
-        let status = rm_blackhole_orbit_relativistic_redshift_f32(
-            4_000_000.0_f32,
-            1_000.0_f32,
-            0.5_f32,
-            0.0_f32,
-            &mut out,
-            null_mut(),
-        );
-        match ricemath_blackhole::orbit::relativistic_redshift_f32(
-            4_000_000.0_f32,
-            1_000.0_f32,
-            0.5_f32,
-            0.0_f32,
-        ) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f32;
+    let before = out;
+    let status = c_call!(rm_blackhole_orbit_relativistic_redshift_f32(
+        4_000_000.0_f32,
+        1_000.0_f32,
+        0.5_f32,
+        0.0_f32,
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::orbit::relativistic_redshift_f32(
+        4_000_000.0_f32,
+        1_000.0_f32,
+        0.5_f32,
+        0.0_f32,
+    ) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
         }
-        assert_eq!(
-            rm_blackhole_orbit_relativistic_redshift_f32(
-                4_000_000.0_f32,
-                1_000.0_f32,
-                0.5_f32,
-                0.0_f32,
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
     }
+    assert_eq!(
+        c_call!(rm_blackhole_orbit_relativistic_redshift_f32(
+            4_000_000.0_f32,
+            1_000.0_f32,
+            0.5_f32,
+            0.0_f32,
+            null_mut(),
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn orbit_relativistic_redshift_ratio_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f64;
-        let before = out;
-        let status = rm_blackhole_orbit_relativistic_redshift_ratio(
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f64;
+    let before = out;
+    let status = c_call!(rm_blackhole_orbit_relativistic_redshift_ratio(
+        RmRatio {
+            num: 4_000_000,
+            den: 1
+        },
+        RmRatio { num: 1_000, den: 1 },
+        RmRatio { num: 1, den: 2 },
+        RmRatio { num: 0, den: 1 },
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::orbit::relativistic_redshift_ratio(
+        (4_000_000_i64, 1_i64),
+        (1_000_i64, 1_i64),
+        (1_i64, 2_i64),
+        (0_i64, 1_i64),
+    ) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
+        }
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
+    }
+    assert_eq!(
+        c_call!(rm_blackhole_orbit_relativistic_redshift_ratio(
             RmRatio {
                 num: 4_000_000,
-                den: 1,
+                den: 1
             },
             RmRatio { num: 1_000, den: 1 },
             RmRatio { num: 1, den: 2 },
             RmRatio { num: 0, den: 1 },
-            &mut out,
             null_mut(),
-        );
-        match ricemath_blackhole::orbit::relativistic_redshift_ratio(
-            (4_000_000_i64, 1_i64),
-            (1_000_i64, 1_i64),
-            (1_i64, 2_i64),
-            (0_i64, 1_i64),
-        ) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
-        }
-        assert_eq!(
-            rm_blackhole_orbit_relativistic_redshift_ratio(
-                RmRatio {
-                    num: 4_000_000,
-                    den: 1
-                },
-                RmRatio { num: 1_000, den: 1 },
-                RmRatio { num: 1, den: 2 },
-                RmRatio { num: 0, den: 1 },
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
-    }
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn orbit_relativistic_redshift_i64_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f64;
-        let before = out;
-        let status = rm_blackhole_orbit_relativistic_redshift_i64(
-            4_000_000_i64,
-            1_000_i64,
-            0_i64,
-            0_i64,
-            &mut out,
-            null_mut(),
-        );
-        match ricemath_blackhole::orbit::relativistic_redshift_ratio(
-            4_000_000_i64,
-            1_000_i64,
-            0_i64,
-            0_i64,
-        ) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f64;
+    let before = out;
+    let status = c_call!(rm_blackhole_orbit_relativistic_redshift_i64(
+        4_000_000_i64,
+        1_000_i64,
+        0_i64,
+        0_i64,
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::orbit::relativistic_redshift_ratio(
+        4_000_000_i64,
+        1_000_i64,
+        0_i64,
+        0_i64,
+    ) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
         }
-        assert_eq!(
-            rm_blackhole_orbit_relativistic_redshift_i64(
-                4_000_000_i64,
-                1_000_i64,
-                0_i64,
-                0_i64,
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
     }
+    assert_eq!(
+        c_call!(rm_blackhole_orbit_relativistic_redshift_i64(
+            4_000_000_i64,
+            1_000_i64,
+            0_i64,
+            0_i64,
+            null_mut(),
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn orbit_roemer_delay_s_f32_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f32;
-        let before = out;
-        let status = rm_blackhole_orbit_roemer_delay_s_f32(
-            1.0_f32,
-            0.0_f32,
-            1.0_f32,
-            1.0_f32,
-            0.0_f32,
-            &mut out,
-            null_mut(),
-        );
-        match ricemath_blackhole::orbit::roemer_delay_s_f32(
-            1.0_f32, 0.0_f32, 1.0_f32, 1.0_f32, 0.0_f32,
-        ) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f32;
+    let before = out;
+    let status = c_call!(rm_blackhole_orbit_roemer_delay_s_f32(
+        1.0_f32,
+        0.0_f32,
+        1.0_f32,
+        1.0_f32,
+        0.0_f32,
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::orbit::roemer_delay_s_f32(1.0_f32, 0.0_f32, 1.0_f32, 1.0_f32, 0.0_f32)
+    {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
         }
-        assert_eq!(
-            rm_blackhole_orbit_roemer_delay_s_f32(
-                1.0_f32,
-                0.0_f32,
-                1.0_f32,
-                1.0_f32,
-                0.0_f32,
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
     }
+    assert_eq!(
+        c_call!(rm_blackhole_orbit_roemer_delay_s_f32(
+            1.0_f32,
+            0.0_f32,
+            1.0_f32,
+            1.0_f32,
+            0.0_f32,
+            null_mut(),
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn orbit_roemer_delay_s_ratio_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f64;
-        let before = out;
-        let status = rm_blackhole_orbit_roemer_delay_s_ratio(
-            RmRatio { num: 1, den: 1 },
-            RmRatio { num: 0, den: 1 },
-            RmRatio { num: 1, den: 1 },
-            RmRatio { num: 1, den: 1 },
-            RmRatio { num: 0, den: 1 },
-            &mut out,
-            null_mut(),
-        );
-        match ricemath_blackhole::orbit::roemer_delay_s_ratio(
-            (1_i64, 1_i64),
-            (0_i64, 1_i64),
-            (1_i64, 1_i64),
-            (1_i64, 1_i64),
-            (0_i64, 1_i64),
-        ) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f64;
+    let before = out;
+    let status = c_call!(rm_blackhole_orbit_roemer_delay_s_ratio(
+        RmRatio { num: 1, den: 1 },
+        RmRatio { num: 0, den: 1 },
+        RmRatio { num: 1, den: 1 },
+        RmRatio { num: 1, den: 1 },
+        RmRatio { num: 0, den: 1 },
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::orbit::roemer_delay_s_ratio(
+        (1_i64, 1_i64),
+        (0_i64, 1_i64),
+        (1_i64, 1_i64),
+        (1_i64, 1_i64),
+        (0_i64, 1_i64),
+    ) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
         }
-        assert_eq!(
-            rm_blackhole_orbit_roemer_delay_s_ratio(
-                RmRatio { num: 1, den: 1 },
-                RmRatio { num: 0, den: 1 },
-                RmRatio { num: 1, den: 1 },
-                RmRatio { num: 1, den: 1 },
-                RmRatio { num: 0, den: 1 },
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
     }
+    assert_eq!(
+        c_call!(rm_blackhole_orbit_roemer_delay_s_ratio(
+            RmRatio { num: 1, den: 1 },
+            RmRatio { num: 0, den: 1 },
+            RmRatio { num: 1, den: 1 },
+            RmRatio { num: 1, den: 1 },
+            RmRatio { num: 0, den: 1 },
+            null_mut(),
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn orbit_roemer_delay_s_i64_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f64;
-        let before = out;
-        let status = rm_blackhole_orbit_roemer_delay_s_i64(
-            1_i64,
-            0_i64,
-            1_i64,
-            1_i64,
-            0_i64,
-            &mut out,
-            null_mut(),
-        );
-        match ricemath_blackhole::orbit::roemer_delay_s_ratio(1_i64, 0_i64, 1_i64, 1_i64, 0_i64) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f64;
+    let before = out;
+    let status = c_call!(rm_blackhole_orbit_roemer_delay_s_i64(
+        1_i64,
+        0_i64,
+        1_i64,
+        1_i64,
+        0_i64,
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::orbit::roemer_delay_s_ratio(1_i64, 0_i64, 1_i64, 1_i64, 0_i64) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
         }
-        assert_eq!(
-            rm_blackhole_orbit_roemer_delay_s_i64(
-                1_i64,
-                0_i64,
-                1_i64,
-                1_i64,
-                0_i64,
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
     }
+    assert_eq!(
+        c_call!(rm_blackhole_orbit_roemer_delay_s_i64(
+            1_i64,
+            0_i64,
+            1_i64,
+            1_i64,
+            0_i64,
+            null_mut(),
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn orbit_shapiro_delay_s_f32_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f32;
-        let before = out;
-        let status = rm_blackhole_orbit_shapiro_delay_s_f32(
-            4_000_000.0_f32,
-            0.0_f32,
-            0.0_f32,
-            0.0_f32,
-            1.0_f32,
-            &mut out,
-            null_mut(),
-        );
-        match ricemath_blackhole::orbit::shapiro_delay_s_f32(
-            4_000_000.0_f32,
-            0.0_f32,
-            0.0_f32,
-            0.0_f32,
-            1.0_f32,
-        ) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f32;
+    let before = out;
+    let status = c_call!(rm_blackhole_orbit_shapiro_delay_s_f32(
+        4_000_000.0_f32,
+        0.0_f32,
+        0.0_f32,
+        0.0_f32,
+        1.0_f32,
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::orbit::shapiro_delay_s_f32(
+        4_000_000.0_f32,
+        0.0_f32,
+        0.0_f32,
+        0.0_f32,
+        1.0_f32,
+    ) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
         }
-        assert_eq!(
-            rm_blackhole_orbit_shapiro_delay_s_f32(
-                4_000_000.0_f32,
-                0.0_f32,
-                0.0_f32,
-                0.0_f32,
-                1.0_f32,
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
     }
+    assert_eq!(
+        c_call!(rm_blackhole_orbit_shapiro_delay_s_f32(
+            4_000_000.0_f32,
+            0.0_f32,
+            0.0_f32,
+            0.0_f32,
+            1.0_f32,
+            null_mut(),
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn orbit_shapiro_delay_s_ratio_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f64;
-        let before = out;
-        let status = rm_blackhole_orbit_shapiro_delay_s_ratio(
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f64;
+    let before = out;
+    let status = c_call!(rm_blackhole_orbit_shapiro_delay_s_ratio(
+        RmRatio {
+            num: 4_000_000,
+            den: 1
+        },
+        RmRatio { num: 0, den: 1 },
+        RmRatio { num: 0, den: 1 },
+        RmRatio { num: 0, den: 1 },
+        RmRatio { num: 1, den: 1 },
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::orbit::shapiro_delay_s_ratio(
+        (4_000_000_i64, 1_i64),
+        (0_i64, 1_i64),
+        (0_i64, 1_i64),
+        (0_i64, 1_i64),
+        (1_i64, 1_i64),
+    ) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
+        }
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
+    }
+    assert_eq!(
+        c_call!(rm_blackhole_orbit_shapiro_delay_s_ratio(
             RmRatio {
                 num: 4_000_000,
-                den: 1,
+                den: 1
             },
             RmRatio { num: 0, den: 1 },
             RmRatio { num: 0, den: 1 },
             RmRatio { num: 0, den: 1 },
             RmRatio { num: 1, den: 1 },
-            &mut out,
             null_mut(),
-        );
-        match ricemath_blackhole::orbit::shapiro_delay_s_ratio(
-            (4_000_000_i64, 1_i64),
-            (0_i64, 1_i64),
-            (0_i64, 1_i64),
-            (0_i64, 1_i64),
-            (1_i64, 1_i64),
-        ) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
-        }
-        assert_eq!(
-            rm_blackhole_orbit_shapiro_delay_s_ratio(
-                RmRatio {
-                    num: 4_000_000,
-                    den: 1
-                },
-                RmRatio { num: 0, den: 1 },
-                RmRatio { num: 0, den: 1 },
-                RmRatio { num: 0, den: 1 },
-                RmRatio { num: 1, den: 1 },
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
-    }
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn orbit_shapiro_delay_s_i64_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f64;
-        let before = out;
-        let status = rm_blackhole_orbit_shapiro_delay_s_i64(
-            4_000_000_i64,
-            0_i64,
-            0_i64,
-            0_i64,
-            1_i64,
-            &mut out,
-            null_mut(),
-        );
-        match ricemath_blackhole::orbit::shapiro_delay_s_ratio(
-            4_000_000_i64,
-            0_i64,
-            0_i64,
-            0_i64,
-            1_i64,
-        ) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f64;
+    let before = out;
+    let status = c_call!(rm_blackhole_orbit_shapiro_delay_s_i64(
+        4_000_000_i64,
+        0_i64,
+        0_i64,
+        0_i64,
+        1_i64,
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::orbit::shapiro_delay_s_ratio(
+        4_000_000_i64,
+        0_i64,
+        0_i64,
+        0_i64,
+        1_i64,
+    ) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
         }
-        assert_eq!(
-            rm_blackhole_orbit_shapiro_delay_s_i64(
-                4_000_000_i64,
-                0_i64,
-                0_i64,
-                0_i64,
-                1_i64,
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
     }
+    assert_eq!(
+        c_call!(rm_blackhole_orbit_shapiro_delay_s_i64(
+            4_000_000_i64,
+            0_i64,
+            0_i64,
+            0_i64,
+            1_i64,
+            null_mut(),
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn remnant_final_spin_aligned_f32_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f32;
-        let before = out;
-        let status = rm_blackhole_remnant_final_spin_aligned_f32(
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f32;
+    let before = out;
+    let status = c_call!(rm_blackhole_remnant_final_spin_aligned_f32(
+        1.0_f32,
+        0.0_f32,
+        0.0_f32,
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::remnant::final_spin_aligned_f32(1.0_f32, 0.0_f32, 0.0_f32) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
+        }
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
+    }
+    assert_eq!(
+        c_call!(rm_blackhole_remnant_final_spin_aligned_f32(
             1.0_f32,
             0.0_f32,
             0.0_f32,
-            &mut out,
             null_mut(),
-        );
-        match ricemath_blackhole::remnant::final_spin_aligned_f32(1.0_f32, 0.0_f32, 0.0_f32) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
-        }
-        assert_eq!(
-            rm_blackhole_remnant_final_spin_aligned_f32(
-                1.0_f32,
-                0.0_f32,
-                0.0_f32,
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
-    }
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn remnant_final_spin_aligned_ratio_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f64;
-        let before = out;
-        let status = rm_blackhole_remnant_final_spin_aligned_ratio(
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f64;
+    let before = out;
+    let status = c_call!(rm_blackhole_remnant_final_spin_aligned_ratio(
+        RmRatio { num: 1, den: 1 },
+        RmRatio { num: 0, den: 1 },
+        RmRatio { num: 0, den: 1 },
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::remnant::final_spin_aligned_ratio(
+        (1_i64, 1_i64),
+        (0_i64, 1_i64),
+        (0_i64, 1_i64),
+    ) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
+        }
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
+    }
+    assert_eq!(
+        c_call!(rm_blackhole_remnant_final_spin_aligned_ratio(
             RmRatio { num: 1, den: 1 },
             RmRatio { num: 0, den: 1 },
             RmRatio { num: 0, den: 1 },
-            &mut out,
             null_mut(),
-        );
-        match ricemath_blackhole::remnant::final_spin_aligned_ratio(
-            (1_i64, 1_i64),
-            (0_i64, 1_i64),
-            (0_i64, 1_i64),
-        ) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
-        }
-        assert_eq!(
-            rm_blackhole_remnant_final_spin_aligned_ratio(
-                RmRatio { num: 1, den: 1 },
-                RmRatio { num: 0, den: 1 },
-                RmRatio { num: 0, den: 1 },
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
-    }
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn remnant_final_spin_aligned_i64_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f64;
-        let before = out;
-        let status =
-            rm_blackhole_remnant_final_spin_aligned_i64(1_i64, 0_i64, 0_i64, &mut out, null_mut());
-        match ricemath_blackhole::remnant::final_spin_aligned_ratio(1_i64, 0_i64, 0_i64) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f64;
+    let before = out;
+    let status = c_call!(rm_blackhole_remnant_final_spin_aligned_i64(
+        1_i64,
+        0_i64,
+        0_i64,
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::remnant::final_spin_aligned_ratio(1_i64, 0_i64, 0_i64) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
         }
-        assert_eq!(
-            rm_blackhole_remnant_final_spin_aligned_i64(
-                1_i64,
-                0_i64,
-                0_i64,
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
     }
+    assert_eq!(
+        c_call!(rm_blackhole_remnant_final_spin_aligned_i64(
+            1_i64,
+            0_i64,
+            0_i64,
+            null_mut(),
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn remnant_final_spin_aligned_with_f32_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f32;
-        let before = out;
-        let status = rm_blackhole_remnant_final_spin_aligned_with_f32(
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f32;
+    let before = out;
+    let status = c_call!(rm_blackhole_remnant_final_spin_aligned_with_f32(
+        settings,
+        1.0_f32,
+        0.0_f32,
+        0.0_f32,
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::remnant::final_spin_aligned_with_f32(
+        &Settings::DEFAULT,
+        1.0_f32,
+        0.0_f32,
+        0.0_f32,
+    ) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
+        }
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
+    }
+    assert_eq!(
+        c_call!(rm_blackhole_remnant_final_spin_aligned_with_f32(
             settings,
             1.0_f32,
             0.0_f32,
             0.0_f32,
-            &mut out,
             null_mut(),
-        );
-        match ricemath_blackhole::remnant::final_spin_aligned_with_f32(
-            &Settings::DEFAULT,
-            1.0_f32,
-            0.0_f32,
-            0.0_f32,
-        ) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
-        }
-        assert_eq!(
-            rm_blackhole_remnant_final_spin_aligned_with_f32(
-                settings,
-                1.0_f32,
-                0.0_f32,
-                0.0_f32,
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
-    }
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn remnant_final_spin_aligned_with_ratio_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f64;
-        let before = out;
-        let status = rm_blackhole_remnant_final_spin_aligned_with_ratio(
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f64;
+    let before = out;
+    let status = c_call!(rm_blackhole_remnant_final_spin_aligned_with_ratio(
+        settings,
+        RmRatio { num: 1, den: 1 },
+        RmRatio { num: 0, den: 1 },
+        RmRatio { num: 0, den: 1 },
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::remnant::final_spin_aligned_with_ratio(
+        &Settings::DEFAULT,
+        (1_i64, 1_i64),
+        (0_i64, 1_i64),
+        (0_i64, 1_i64),
+    ) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
+        }
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
+    }
+    assert_eq!(
+        c_call!(rm_blackhole_remnant_final_spin_aligned_with_ratio(
             settings,
             RmRatio { num: 1, den: 1 },
             RmRatio { num: 0, den: 1 },
             RmRatio { num: 0, den: 1 },
-            &mut out,
             null_mut(),
-        );
-        match ricemath_blackhole::remnant::final_spin_aligned_with_ratio(
-            &Settings::DEFAULT,
-            (1_i64, 1_i64),
-            (0_i64, 1_i64),
-            (0_i64, 1_i64),
-        ) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
-        }
-        assert_eq!(
-            rm_blackhole_remnant_final_spin_aligned_with_ratio(
-                settings,
-                RmRatio { num: 1, den: 1 },
-                RmRatio { num: 0, den: 1 },
-                RmRatio { num: 0, den: 1 },
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
-    }
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn remnant_final_spin_aligned_with_i64_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f64;
-        let before = out;
-        let status = rm_blackhole_remnant_final_spin_aligned_with_i64(
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f64;
+    let before = out;
+    let status = c_call!(rm_blackhole_remnant_final_spin_aligned_with_i64(
+        settings,
+        1_i64,
+        0_i64,
+        0_i64,
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::remnant::final_spin_aligned_with_ratio(
+        &Settings::DEFAULT,
+        1_i64,
+        0_i64,
+        0_i64,
+    ) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
+        }
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
+    }
+    assert_eq!(
+        c_call!(rm_blackhole_remnant_final_spin_aligned_with_i64(
             settings,
             1_i64,
             0_i64,
             0_i64,
-            &mut out,
             null_mut(),
-        );
-        match ricemath_blackhole::remnant::final_spin_aligned_with_ratio(
-            &Settings::DEFAULT,
-            1_i64,
-            0_i64,
-            0_i64,
-        ) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
-        }
-        assert_eq!(
-            rm_blackhole_remnant_final_spin_aligned_with_i64(
-                settings,
-                1_i64,
-                0_i64,
-                0_i64,
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
-    }
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn remnant_final_spin_f32_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f32;
-        let before = out;
-        let status = rm_blackhole_remnant_final_spin_f32(
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f32;
+    let before = out;
+    let status = c_call!(rm_blackhole_remnant_final_spin_f32(
+        1.0_f32,
+        0.0_f32,
+        0.0_f32,
+        0.0_f32,
+        0.0_f32,
+        0.0_f32,
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::remnant::final_spin_f32(
+        1.0_f32, 0.0_f32, 0.0_f32, 0.0_f32, 0.0_f32, 0.0_f32,
+    ) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
+        }
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
+    }
+    assert_eq!(
+        c_call!(rm_blackhole_remnant_final_spin_f32(
             1.0_f32,
             0.0_f32,
             0.0_f32,
             0.0_f32,
             0.0_f32,
             0.0_f32,
-            &mut out,
             null_mut(),
-        );
-        match ricemath_blackhole::remnant::final_spin_f32(
-            1.0_f32, 0.0_f32, 0.0_f32, 0.0_f32, 0.0_f32, 0.0_f32,
-        ) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
-        }
-        assert_eq!(
-            rm_blackhole_remnant_final_spin_f32(
-                1.0_f32,
-                0.0_f32,
-                0.0_f32,
-                0.0_f32,
-                0.0_f32,
-                0.0_f32,
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
-    }
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn remnant_final_spin_ratio_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f64;
-        let before = out;
-        let status = rm_blackhole_remnant_final_spin_ratio(
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f64;
+    let before = out;
+    let status = c_call!(rm_blackhole_remnant_final_spin_ratio(
+        RmRatio { num: 1, den: 1 },
+        RmRatio { num: 0, den: 1 },
+        RmRatio { num: 0, den: 1 },
+        RmRatio { num: 0, den: 1 },
+        RmRatio { num: 0, den: 1 },
+        RmRatio { num: 0, den: 1 },
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::remnant::final_spin_ratio(
+        (1_i64, 1_i64),
+        (0_i64, 1_i64),
+        (0_i64, 1_i64),
+        (0_i64, 1_i64),
+        (0_i64, 1_i64),
+        (0_i64, 1_i64),
+    ) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
+        }
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
+    }
+    assert_eq!(
+        c_call!(rm_blackhole_remnant_final_spin_ratio(
             RmRatio { num: 1, den: 1 },
             RmRatio { num: 0, den: 1 },
             RmRatio { num: 0, den: 1 },
             RmRatio { num: 0, den: 1 },
             RmRatio { num: 0, den: 1 },
             RmRatio { num: 0, den: 1 },
-            &mut out,
             null_mut(),
-        );
-        match ricemath_blackhole::remnant::final_spin_ratio(
-            (1_i64, 1_i64),
-            (0_i64, 1_i64),
-            (0_i64, 1_i64),
-            (0_i64, 1_i64),
-            (0_i64, 1_i64),
-            (0_i64, 1_i64),
-        ) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
-        }
-        assert_eq!(
-            rm_blackhole_remnant_final_spin_ratio(
-                RmRatio { num: 1, den: 1 },
-                RmRatio { num: 0, den: 1 },
-                RmRatio { num: 0, den: 1 },
-                RmRatio { num: 0, den: 1 },
-                RmRatio { num: 0, den: 1 },
-                RmRatio { num: 0, den: 1 },
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
-    }
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn remnant_final_spin_i64_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f64;
-        let before = out;
-        let status = rm_blackhole_remnant_final_spin_i64(
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f64;
+    let before = out;
+    let status = c_call!(rm_blackhole_remnant_final_spin_i64(
+        1_i64,
+        0_i64,
+        0_i64,
+        0_i64,
+        0_i64,
+        0_i64,
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::remnant::final_spin_ratio(1_i64, 0_i64, 0_i64, 0_i64, 0_i64, 0_i64) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
+        }
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
+    }
+    assert_eq!(
+        c_call!(rm_blackhole_remnant_final_spin_i64(
             1_i64,
             0_i64,
             0_i64,
             0_i64,
             0_i64,
             0_i64,
-            &mut out,
             null_mut(),
-        );
-        match ricemath_blackhole::remnant::final_spin_ratio(
-            1_i64, 0_i64, 0_i64, 0_i64, 0_i64, 0_i64,
-        ) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
-        }
-        assert_eq!(
-            rm_blackhole_remnant_final_spin_i64(
-                1_i64,
-                0_i64,
-                0_i64,
-                0_i64,
-                0_i64,
-                0_i64,
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
-    }
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn remnant_final_spin_with_f32_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f32;
-        let before = out;
-        let status = rm_blackhole_remnant_final_spin_with_f32(
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f32;
+    let before = out;
+    let status = c_call!(rm_blackhole_remnant_final_spin_with_f32(
+        settings,
+        1.0_f32,
+        0.0_f32,
+        0.0_f32,
+        0.0_f32,
+        0.0_f32,
+        0.0_f32,
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::remnant::final_spin_with_f32(
+        &Settings::DEFAULT,
+        1.0_f32,
+        0.0_f32,
+        0.0_f32,
+        0.0_f32,
+        0.0_f32,
+        0.0_f32,
+    ) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
+        }
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
+    }
+    assert_eq!(
+        c_call!(rm_blackhole_remnant_final_spin_with_f32(
             settings,
             1.0_f32,
             0.0_f32,
@@ -5500,53 +5939,54 @@ fn remnant_final_spin_with_f32_example() {
             0.0_f32,
             0.0_f32,
             0.0_f32,
-            &mut out,
             null_mut(),
-        );
-        match ricemath_blackhole::remnant::final_spin_with_f32(
-            &Settings::DEFAULT,
-            1.0_f32,
-            0.0_f32,
-            0.0_f32,
-            0.0_f32,
-            0.0_f32,
-            0.0_f32,
-        ) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
-        }
-        assert_eq!(
-            rm_blackhole_remnant_final_spin_with_f32(
-                settings,
-                1.0_f32,
-                0.0_f32,
-                0.0_f32,
-                0.0_f32,
-                0.0_f32,
-                0.0_f32,
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
-    }
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn remnant_final_spin_with_ratio_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f64;
-        let before = out;
-        let status = rm_blackhole_remnant_final_spin_with_ratio(
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f64;
+    let before = out;
+    let status = c_call!(rm_blackhole_remnant_final_spin_with_ratio(
+        settings,
+        RmRatio { num: 1, den: 1 },
+        RmRatio { num: 0, den: 1 },
+        RmRatio { num: 0, den: 1 },
+        RmRatio { num: 0, den: 1 },
+        RmRatio { num: 0, den: 1 },
+        RmRatio { num: 0, den: 1 },
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::remnant::final_spin_with_ratio(
+        &Settings::DEFAULT,
+        (1_i64, 1_i64),
+        (0_i64, 1_i64),
+        (0_i64, 1_i64),
+        (0_i64, 1_i64),
+        (0_i64, 1_i64),
+        (0_i64, 1_i64),
+    ) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
+        }
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
+    }
+    assert_eq!(
+        c_call!(rm_blackhole_remnant_final_spin_with_ratio(
             settings,
             RmRatio { num: 1, den: 1 },
             RmRatio { num: 0, den: 1 },
@@ -5554,53 +5994,54 @@ fn remnant_final_spin_with_ratio_example() {
             RmRatio { num: 0, den: 1 },
             RmRatio { num: 0, den: 1 },
             RmRatio { num: 0, den: 1 },
-            &mut out,
             null_mut(),
-        );
-        match ricemath_blackhole::remnant::final_spin_with_ratio(
-            &Settings::DEFAULT,
-            (1_i64, 1_i64),
-            (0_i64, 1_i64),
-            (0_i64, 1_i64),
-            (0_i64, 1_i64),
-            (0_i64, 1_i64),
-            (0_i64, 1_i64),
-        ) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
-        }
-        assert_eq!(
-            rm_blackhole_remnant_final_spin_with_ratio(
-                settings,
-                RmRatio { num: 1, den: 1 },
-                RmRatio { num: 0, den: 1 },
-                RmRatio { num: 0, den: 1 },
-                RmRatio { num: 0, den: 1 },
-                RmRatio { num: 0, den: 1 },
-                RmRatio { num: 0, den: 1 },
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
-    }
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn remnant_final_spin_with_i64_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f64;
-        let before = out;
-        let status = rm_blackhole_remnant_final_spin_with_i64(
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f64;
+    let before = out;
+    let status = c_call!(rm_blackhole_remnant_final_spin_with_i64(
+        settings,
+        1_i64,
+        0_i64,
+        0_i64,
+        0_i64,
+        0_i64,
+        0_i64,
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::remnant::final_spin_with_ratio(
+        &Settings::DEFAULT,
+        1_i64,
+        0_i64,
+        0_i64,
+        0_i64,
+        0_i64,
+        0_i64,
+    ) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
+        }
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
+    }
+    assert_eq!(
+        c_call!(rm_blackhole_remnant_final_spin_with_i64(
             settings,
             1_i64,
             0_i64,
@@ -5608,301 +6049,307 @@ fn remnant_final_spin_with_i64_example() {
             0_i64,
             0_i64,
             0_i64,
-            &mut out,
             null_mut(),
-        );
-        match ricemath_blackhole::remnant::final_spin_with_ratio(
-            &Settings::DEFAULT,
-            1_i64,
-            0_i64,
-            0_i64,
-            0_i64,
-            0_i64,
-            0_i64,
-        ) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
-        }
-        assert_eq!(
-            rm_blackhole_remnant_final_spin_with_i64(
-                settings,
-                1_i64,
-                0_i64,
-                0_i64,
-                0_i64,
-                0_i64,
-                0_i64,
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
-    }
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn remnant_final_mass_fraction_f32_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f32;
-        let before = out;
-        let status = rm_blackhole_remnant_final_mass_fraction_f32(
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f32;
+    let before = out;
+    let status = c_call!(rm_blackhole_remnant_final_mass_fraction_f32(
+        1.0_f32,
+        0.0_f32,
+        0.0_f32,
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::remnant::final_mass_fraction_f32(1.0_f32, 0.0_f32, 0.0_f32) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
+        }
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
+    }
+    assert_eq!(
+        c_call!(rm_blackhole_remnant_final_mass_fraction_f32(
             1.0_f32,
             0.0_f32,
             0.0_f32,
-            &mut out,
             null_mut(),
-        );
-        match ricemath_blackhole::remnant::final_mass_fraction_f32(1.0_f32, 0.0_f32, 0.0_f32) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
-        }
-        assert_eq!(
-            rm_blackhole_remnant_final_mass_fraction_f32(
-                1.0_f32,
-                0.0_f32,
-                0.0_f32,
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
-    }
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn remnant_final_mass_fraction_ratio_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f64;
-        let before = out;
-        let status = rm_blackhole_remnant_final_mass_fraction_ratio(
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f64;
+    let before = out;
+    let status = c_call!(rm_blackhole_remnant_final_mass_fraction_ratio(
+        RmRatio { num: 1, den: 1 },
+        RmRatio { num: 0, den: 1 },
+        RmRatio { num: 0, den: 1 },
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::remnant::final_mass_fraction_ratio(
+        (1_i64, 1_i64),
+        (0_i64, 1_i64),
+        (0_i64, 1_i64),
+    ) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
+        }
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
+    }
+    assert_eq!(
+        c_call!(rm_blackhole_remnant_final_mass_fraction_ratio(
             RmRatio { num: 1, den: 1 },
             RmRatio { num: 0, den: 1 },
             RmRatio { num: 0, den: 1 },
-            &mut out,
             null_mut(),
-        );
-        match ricemath_blackhole::remnant::final_mass_fraction_ratio(
-            (1_i64, 1_i64),
-            (0_i64, 1_i64),
-            (0_i64, 1_i64),
-        ) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
-        }
-        assert_eq!(
-            rm_blackhole_remnant_final_mass_fraction_ratio(
-                RmRatio { num: 1, den: 1 },
-                RmRatio { num: 0, den: 1 },
-                RmRatio { num: 0, den: 1 },
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
-    }
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn remnant_final_mass_fraction_i64_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f64;
-        let before = out;
-        let status =
-            rm_blackhole_remnant_final_mass_fraction_i64(1_i64, 0_i64, 0_i64, &mut out, null_mut());
-        match ricemath_blackhole::remnant::final_mass_fraction_ratio(1_i64, 0_i64, 0_i64) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f64;
+    let before = out;
+    let status = c_call!(rm_blackhole_remnant_final_mass_fraction_i64(
+        1_i64,
+        0_i64,
+        0_i64,
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::remnant::final_mass_fraction_ratio(1_i64, 0_i64, 0_i64) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
         }
-        assert_eq!(
-            rm_blackhole_remnant_final_mass_fraction_i64(
-                1_i64,
-                0_i64,
-                0_i64,
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
     }
+    assert_eq!(
+        c_call!(rm_blackhole_remnant_final_mass_fraction_i64(
+            1_i64,
+            0_i64,
+            0_i64,
+            null_mut(),
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn remnant_final_mass_fraction_with_f32_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f32;
-        let before = out;
-        let status = rm_blackhole_remnant_final_mass_fraction_with_f32(
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f32;
+    let before = out;
+    let status = c_call!(rm_blackhole_remnant_final_mass_fraction_with_f32(
+        settings,
+        1.0_f32,
+        0.0_f32,
+        0.0_f32,
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::remnant::final_mass_fraction_with_f32(
+        &Settings::DEFAULT,
+        1.0_f32,
+        0.0_f32,
+        0.0_f32,
+    ) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
+        }
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
+    }
+    assert_eq!(
+        c_call!(rm_blackhole_remnant_final_mass_fraction_with_f32(
             settings,
             1.0_f32,
             0.0_f32,
             0.0_f32,
-            &mut out,
             null_mut(),
-        );
-        match ricemath_blackhole::remnant::final_mass_fraction_with_f32(
-            &Settings::DEFAULT,
-            1.0_f32,
-            0.0_f32,
-            0.0_f32,
-        ) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
-        }
-        assert_eq!(
-            rm_blackhole_remnant_final_mass_fraction_with_f32(
-                settings,
-                1.0_f32,
-                0.0_f32,
-                0.0_f32,
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
-    }
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn remnant_final_mass_fraction_with_ratio_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f64;
-        let before = out;
-        let status = rm_blackhole_remnant_final_mass_fraction_with_ratio(
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f64;
+    let before = out;
+    let status = c_call!(rm_blackhole_remnant_final_mass_fraction_with_ratio(
+        settings,
+        RmRatio { num: 1, den: 1 },
+        RmRatio { num: 0, den: 1 },
+        RmRatio { num: 0, den: 1 },
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::remnant::final_mass_fraction_with_ratio(
+        &Settings::DEFAULT,
+        (1_i64, 1_i64),
+        (0_i64, 1_i64),
+        (0_i64, 1_i64),
+    ) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
+        }
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
+    }
+    assert_eq!(
+        c_call!(rm_blackhole_remnant_final_mass_fraction_with_ratio(
             settings,
             RmRatio { num: 1, den: 1 },
             RmRatio { num: 0, den: 1 },
             RmRatio { num: 0, den: 1 },
-            &mut out,
             null_mut(),
-        );
-        match ricemath_blackhole::remnant::final_mass_fraction_with_ratio(
-            &Settings::DEFAULT,
-            (1_i64, 1_i64),
-            (0_i64, 1_i64),
-            (0_i64, 1_i64),
-        ) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
-        }
-        assert_eq!(
-            rm_blackhole_remnant_final_mass_fraction_with_ratio(
-                settings,
-                RmRatio { num: 1, den: 1 },
-                RmRatio { num: 0, den: 1 },
-                RmRatio { num: 0, den: 1 },
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
-    }
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn remnant_final_mass_fraction_with_i64_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f64;
-        let before = out;
-        let status = rm_blackhole_remnant_final_mass_fraction_with_i64(
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f64;
+    let before = out;
+    let status = c_call!(rm_blackhole_remnant_final_mass_fraction_with_i64(
+        settings,
+        1_i64,
+        0_i64,
+        0_i64,
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::remnant::final_mass_fraction_with_ratio(
+        &Settings::DEFAULT,
+        1_i64,
+        0_i64,
+        0_i64,
+    ) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
+        }
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
+    }
+    assert_eq!(
+        c_call!(rm_blackhole_remnant_final_mass_fraction_with_i64(
             settings,
             1_i64,
             0_i64,
             0_i64,
-            &mut out,
             null_mut(),
-        );
-        match ricemath_blackhole::remnant::final_mass_fraction_with_ratio(
-            &Settings::DEFAULT,
-            1_i64,
-            0_i64,
-            0_i64,
-        ) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
-        }
-        assert_eq!(
-            rm_blackhole_remnant_final_mass_fraction_with_i64(
-                settings,
-                1_i64,
-                0_i64,
-                0_i64,
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
-    }
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn remnant_recoil_speed_km_s_f32_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f32;
-        let before = out;
-        let status = rm_blackhole_remnant_recoil_speed_km_s_f32(
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f32;
+    let before = out;
+    let status = c_call!(rm_blackhole_remnant_recoil_speed_km_s_f32(
+        0.36_f32,
+        0.0_f32,
+        0.0_f32,
+        0.0_f32,
+        0.0_f32,
+        0.0_f32,
+        0.0_f32,
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::remnant::recoil_speed_km_s_f32(
+        0.36_f32, 0.0_f32, 0.0_f32, 0.0_f32, 0.0_f32, 0.0_f32, 0.0_f32,
+    ) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
+        }
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
+    }
+    assert_eq!(
+        c_call!(rm_blackhole_remnant_recoil_speed_km_s_f32(
             0.36_f32,
             0.0_f32,
             0.0_f32,
@@ -5910,47 +6357,54 @@ fn remnant_recoil_speed_km_s_f32_example() {
             0.0_f32,
             0.0_f32,
             0.0_f32,
-            &mut out,
             null_mut(),
-        );
-        match ricemath_blackhole::remnant::recoil_speed_km_s_f32(
-            0.36_f32, 0.0_f32, 0.0_f32, 0.0_f32, 0.0_f32, 0.0_f32, 0.0_f32,
-        ) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
-        }
-        assert_eq!(
-            rm_blackhole_remnant_recoil_speed_km_s_f32(
-                0.36_f32,
-                0.0_f32,
-                0.0_f32,
-                0.0_f32,
-                0.0_f32,
-                0.0_f32,
-                0.0_f32,
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
-    }
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn remnant_recoil_speed_km_s_ratio_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f64;
-        let before = out;
-        let status = rm_blackhole_remnant_recoil_speed_km_s_ratio(
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f64;
+    let before = out;
+    let status = c_call!(rm_blackhole_remnant_recoil_speed_km_s_ratio(
+        RmRatio { num: 9, den: 25 },
+        RmRatio { num: 0, den: 1 },
+        RmRatio { num: 0, den: 1 },
+        RmRatio { num: 0, den: 1 },
+        RmRatio { num: 0, den: 1 },
+        RmRatio { num: 0, den: 1 },
+        RmRatio { num: 0, den: 1 },
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::remnant::recoil_speed_km_s_ratio(
+        (9_i64, 25_i64),
+        (0_i64, 1_i64),
+        (0_i64, 1_i64),
+        (0_i64, 1_i64),
+        (0_i64, 1_i64),
+        (0_i64, 1_i64),
+        (0_i64, 1_i64),
+    ) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
+        }
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
+    }
+    assert_eq!(
+        c_call!(rm_blackhole_remnant_recoil_speed_km_s_ratio(
             RmRatio { num: 9, den: 25 },
             RmRatio { num: 0, den: 1 },
             RmRatio { num: 0, den: 1 },
@@ -5958,101 +6412,105 @@ fn remnant_recoil_speed_km_s_ratio_example() {
             RmRatio { num: 0, den: 1 },
             RmRatio { num: 0, den: 1 },
             RmRatio { num: 0, den: 1 },
-            &mut out,
             null_mut(),
-        );
-        match ricemath_blackhole::remnant::recoil_speed_km_s_ratio(
-            (9_i64, 25_i64),
-            (0_i64, 1_i64),
-            (0_i64, 1_i64),
-            (0_i64, 1_i64),
-            (0_i64, 1_i64),
-            (0_i64, 1_i64),
-            (0_i64, 1_i64),
-        ) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
-        }
-        assert_eq!(
-            rm_blackhole_remnant_recoil_speed_km_s_ratio(
-                RmRatio { num: 9, den: 25 },
-                RmRatio { num: 0, den: 1 },
-                RmRatio { num: 0, den: 1 },
-                RmRatio { num: 0, den: 1 },
-                RmRatio { num: 0, den: 1 },
-                RmRatio { num: 0, den: 1 },
-                RmRatio { num: 0, den: 1 },
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
-    }
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn remnant_recoil_speed_km_s_i64_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f64;
-        let before = out;
-        let status = rm_blackhole_remnant_recoil_speed_km_s_i64(
-            0_i64,
-            0_i64,
-            0_i64,
-            0_i64,
-            0_i64,
-            0_i64,
-            0_i64,
-            &mut out,
-            null_mut(),
-        );
-        match ricemath_blackhole::remnant::recoil_speed_km_s_ratio(
-            0_i64, 0_i64, 0_i64, 0_i64, 0_i64, 0_i64, 0_i64,
-        ) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f64;
+    let before = out;
+    let status = c_call!(rm_blackhole_remnant_recoil_speed_km_s_i64(
+        0_i64,
+        0_i64,
+        0_i64,
+        0_i64,
+        0_i64,
+        0_i64,
+        0_i64,
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::remnant::recoil_speed_km_s_ratio(
+        0_i64, 0_i64, 0_i64, 0_i64, 0_i64, 0_i64, 0_i64,
+    ) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
         }
-        assert_eq!(
-            rm_blackhole_remnant_recoil_speed_km_s_i64(
-                0_i64,
-                0_i64,
-                0_i64,
-                0_i64,
-                0_i64,
-                0_i64,
-                0_i64,
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
     }
+    assert_eq!(
+        c_call!(rm_blackhole_remnant_recoil_speed_km_s_i64(
+            0_i64,
+            0_i64,
+            0_i64,
+            0_i64,
+            0_i64,
+            0_i64,
+            0_i64,
+            null_mut(),
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn remnant_recoil_speed_km_s_with_f32_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f32;
-        let before = out;
-        let status = rm_blackhole_remnant_recoil_speed_km_s_with_f32(
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f32;
+    let before = out;
+    let status = c_call!(rm_blackhole_remnant_recoil_speed_km_s_with_f32(
+        settings,
+        0.36_f32,
+        0.0_f32,
+        0.0_f32,
+        0.0_f32,
+        0.0_f32,
+        0.0_f32,
+        0.0_f32,
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::remnant::recoil_speed_km_s_with_f32(
+        &Settings::DEFAULT,
+        0.36_f32,
+        0.0_f32,
+        0.0_f32,
+        0.0_f32,
+        0.0_f32,
+        0.0_f32,
+        0.0_f32,
+    ) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
+        }
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
+    }
+    assert_eq!(
+        c_call!(rm_blackhole_remnant_recoil_speed_km_s_with_f32(
             settings,
             0.36_f32,
             0.0_f32,
@@ -6061,55 +6519,56 @@ fn remnant_recoil_speed_km_s_with_f32_example() {
             0.0_f32,
             0.0_f32,
             0.0_f32,
-            &mut out,
             null_mut(),
-        );
-        match ricemath_blackhole::remnant::recoil_speed_km_s_with_f32(
-            &Settings::DEFAULT,
-            0.36_f32,
-            0.0_f32,
-            0.0_f32,
-            0.0_f32,
-            0.0_f32,
-            0.0_f32,
-            0.0_f32,
-        ) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
-        }
-        assert_eq!(
-            rm_blackhole_remnant_recoil_speed_km_s_with_f32(
-                settings,
-                0.36_f32,
-                0.0_f32,
-                0.0_f32,
-                0.0_f32,
-                0.0_f32,
-                0.0_f32,
-                0.0_f32,
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
-    }
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn remnant_recoil_speed_km_s_with_ratio_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f64;
-        let before = out;
-        let status = rm_blackhole_remnant_recoil_speed_km_s_with_ratio(
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f64;
+    let before = out;
+    let status = c_call!(rm_blackhole_remnant_recoil_speed_km_s_with_ratio(
+        settings,
+        RmRatio { num: 9, den: 25 },
+        RmRatio { num: 0, den: 1 },
+        RmRatio { num: 0, den: 1 },
+        RmRatio { num: 0, den: 1 },
+        RmRatio { num: 0, den: 1 },
+        RmRatio { num: 0, den: 1 },
+        RmRatio { num: 0, den: 1 },
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::remnant::recoil_speed_km_s_with_ratio(
+        &Settings::DEFAULT,
+        (9_i64, 25_i64),
+        (0_i64, 1_i64),
+        (0_i64, 1_i64),
+        (0_i64, 1_i64),
+        (0_i64, 1_i64),
+        (0_i64, 1_i64),
+        (0_i64, 1_i64),
+    ) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
+        }
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
+    }
+    assert_eq!(
+        c_call!(rm_blackhole_remnant_recoil_speed_km_s_with_ratio(
             settings,
             RmRatio { num: 9, den: 25 },
             RmRatio { num: 0, den: 1 },
@@ -6118,55 +6577,56 @@ fn remnant_recoil_speed_km_s_with_ratio_example() {
             RmRatio { num: 0, den: 1 },
             RmRatio { num: 0, den: 1 },
             RmRatio { num: 0, den: 1 },
-            &mut out,
             null_mut(),
-        );
-        match ricemath_blackhole::remnant::recoil_speed_km_s_with_ratio(
-            &Settings::DEFAULT,
-            (9_i64, 25_i64),
-            (0_i64, 1_i64),
-            (0_i64, 1_i64),
-            (0_i64, 1_i64),
-            (0_i64, 1_i64),
-            (0_i64, 1_i64),
-            (0_i64, 1_i64),
-        ) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
-        }
-        assert_eq!(
-            rm_blackhole_remnant_recoil_speed_km_s_with_ratio(
-                settings,
-                RmRatio { num: 9, den: 25 },
-                RmRatio { num: 0, den: 1 },
-                RmRatio { num: 0, den: 1 },
-                RmRatio { num: 0, den: 1 },
-                RmRatio { num: 0, den: 1 },
-                RmRatio { num: 0, den: 1 },
-                RmRatio { num: 0, den: 1 },
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
-    }
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn remnant_recoil_speed_km_s_with_i64_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f64;
-        let before = out;
-        let status = rm_blackhole_remnant_recoil_speed_km_s_with_i64(
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f64;
+    let before = out;
+    let status = c_call!(rm_blackhole_remnant_recoil_speed_km_s_with_i64(
+        settings,
+        0_i64,
+        0_i64,
+        0_i64,
+        0_i64,
+        0_i64,
+        0_i64,
+        0_i64,
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::remnant::recoil_speed_km_s_with_ratio(
+        &Settings::DEFAULT,
+        0_i64,
+        0_i64,
+        0_i64,
+        0_i64,
+        0_i64,
+        0_i64,
+        0_i64,
+    ) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
+        }
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
+    }
+    assert_eq!(
+        c_call!(rm_blackhole_remnant_recoil_speed_km_s_with_i64(
             settings,
             0_i64,
             0_i64,
@@ -6175,850 +6635,838 @@ fn remnant_recoil_speed_km_s_with_i64_example() {
             0_i64,
             0_i64,
             0_i64,
-            &mut out,
             null_mut(),
-        );
-        match ricemath_blackhole::remnant::recoil_speed_km_s_with_ratio(
-            &Settings::DEFAULT,
-            0_i64,
-            0_i64,
-            0_i64,
-            0_i64,
-            0_i64,
-            0_i64,
-            0_i64,
-        ) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
-        }
-        assert_eq!(
-            rm_blackhole_remnant_recoil_speed_km_s_with_i64(
-                settings,
-                0_i64,
-                0_i64,
-                0_i64,
-                0_i64,
-                0_i64,
-                0_i64,
-                0_i64,
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
-    }
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn remnant_qnm_frequency_hz_f32_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f32;
-        let before = out;
-        let status = rm_blackhole_remnant_qnm_frequency_hz_f32(
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f32;
+    let before = out;
+    let status = c_call!(rm_blackhole_remnant_qnm_frequency_hz_f32(
+        Settings::DEFAULT.quasinormal_mode.key.as_ptr(),
+        Settings::DEFAULT.quasinormal_mode.key.len(),
+        10.0_f32,
+        0.0_f32,
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::remnant::qnm_frequency_hz_f32(
+        &Settings::DEFAULT.quasinormal_mode,
+        10.0_f32,
+        0.0_f32,
+    ) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
+        }
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
+    }
+    assert_eq!(
+        c_call!(rm_blackhole_remnant_qnm_frequency_hz_f32(
             Settings::DEFAULT.quasinormal_mode.key.as_ptr(),
             Settings::DEFAULT.quasinormal_mode.key.len(),
             10.0_f32,
             0.0_f32,
-            &mut out,
             null_mut(),
-        );
-        match ricemath_blackhole::remnant::qnm_frequency_hz_f32(
-            &Settings::DEFAULT.quasinormal_mode,
-            10.0_f32,
-            0.0_f32,
-        ) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
-        }
-        assert_eq!(
-            rm_blackhole_remnant_qnm_frequency_hz_f32(
-                Settings::DEFAULT.quasinormal_mode.key.as_ptr(),
-                Settings::DEFAULT.quasinormal_mode.key.len(),
-                10.0_f32,
-                0.0_f32,
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
-    }
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn remnant_qnm_frequency_hz_ratio_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f64;
-        let before = out;
-        let status = rm_blackhole_remnant_qnm_frequency_hz_ratio(
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f64;
+    let before = out;
+    let status = c_call!(rm_blackhole_remnant_qnm_frequency_hz_ratio(
+        Settings::DEFAULT.quasinormal_mode.key.as_ptr(),
+        Settings::DEFAULT.quasinormal_mode.key.len(),
+        RmRatio { num: 10, den: 1 },
+        RmRatio { num: 0, den: 1 },
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::remnant::qnm_frequency_hz_ratio(
+        &Settings::DEFAULT.quasinormal_mode,
+        (10_i64, 1_i64),
+        (0_i64, 1_i64),
+    ) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
+        }
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
+    }
+    assert_eq!(
+        c_call!(rm_blackhole_remnant_qnm_frequency_hz_ratio(
             Settings::DEFAULT.quasinormal_mode.key.as_ptr(),
             Settings::DEFAULT.quasinormal_mode.key.len(),
             RmRatio { num: 10, den: 1 },
             RmRatio { num: 0, den: 1 },
-            &mut out,
             null_mut(),
-        );
-        match ricemath_blackhole::remnant::qnm_frequency_hz_ratio(
-            &Settings::DEFAULT.quasinormal_mode,
-            (10_i64, 1_i64),
-            (0_i64, 1_i64),
-        ) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
-        }
-        assert_eq!(
-            rm_blackhole_remnant_qnm_frequency_hz_ratio(
-                Settings::DEFAULT.quasinormal_mode.key.as_ptr(),
-                Settings::DEFAULT.quasinormal_mode.key.len(),
-                RmRatio { num: 10, den: 1 },
-                RmRatio { num: 0, den: 1 },
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
-    }
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn remnant_qnm_frequency_hz_i64_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f64;
-        let before = out;
-        let status = rm_blackhole_remnant_qnm_frequency_hz_i64(
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f64;
+    let before = out;
+    let status = c_call!(rm_blackhole_remnant_qnm_frequency_hz_i64(
+        Settings::DEFAULT.quasinormal_mode.key.as_ptr(),
+        Settings::DEFAULT.quasinormal_mode.key.len(),
+        10_i64,
+        0_i64,
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::remnant::qnm_frequency_hz_ratio(
+        &Settings::DEFAULT.quasinormal_mode,
+        10_i64,
+        0_i64,
+    ) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
+        }
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
+    }
+    assert_eq!(
+        c_call!(rm_blackhole_remnant_qnm_frequency_hz_i64(
             Settings::DEFAULT.quasinormal_mode.key.as_ptr(),
             Settings::DEFAULT.quasinormal_mode.key.len(),
             10_i64,
             0_i64,
-            &mut out,
             null_mut(),
-        );
-        match ricemath_blackhole::remnant::qnm_frequency_hz_ratio(
-            &Settings::DEFAULT.quasinormal_mode,
-            10_i64,
-            0_i64,
-        ) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
-        }
-        assert_eq!(
-            rm_blackhole_remnant_qnm_frequency_hz_i64(
-                Settings::DEFAULT.quasinormal_mode.key.as_ptr(),
-                Settings::DEFAULT.quasinormal_mode.key.len(),
-                10_i64,
-                0_i64,
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
-    }
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn remnant_qnm_frequency_hz_with_f32_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f32;
-        let before = out;
-        let status = rm_blackhole_remnant_qnm_frequency_hz_with_f32(
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f32;
+    let before = out;
+    let status = c_call!(rm_blackhole_remnant_qnm_frequency_hz_with_f32(
+        settings,
+        Settings::DEFAULT.quasinormal_mode.key.as_ptr(),
+        Settings::DEFAULT.quasinormal_mode.key.len(),
+        10.0_f32,
+        0.0_f32,
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::remnant::qnm_frequency_hz_with_f32(
+        &Settings::DEFAULT,
+        &Settings::DEFAULT.quasinormal_mode,
+        10.0_f32,
+        0.0_f32,
+    ) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
+        }
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
+    }
+    assert_eq!(
+        c_call!(rm_blackhole_remnant_qnm_frequency_hz_with_f32(
             settings,
             Settings::DEFAULT.quasinormal_mode.key.as_ptr(),
             Settings::DEFAULT.quasinormal_mode.key.len(),
             10.0_f32,
             0.0_f32,
-            &mut out,
             null_mut(),
-        );
-        match ricemath_blackhole::remnant::qnm_frequency_hz_with_f32(
-            &Settings::DEFAULT,
-            &Settings::DEFAULT.quasinormal_mode,
-            10.0_f32,
-            0.0_f32,
-        ) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
-        }
-        assert_eq!(
-            rm_blackhole_remnant_qnm_frequency_hz_with_f32(
-                settings,
-                Settings::DEFAULT.quasinormal_mode.key.as_ptr(),
-                Settings::DEFAULT.quasinormal_mode.key.len(),
-                10.0_f32,
-                0.0_f32,
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
-    }
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn remnant_qnm_frequency_hz_with_ratio_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f64;
-        let before = out;
-        let status = rm_blackhole_remnant_qnm_frequency_hz_with_ratio(
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f64;
+    let before = out;
+    let status = c_call!(rm_blackhole_remnant_qnm_frequency_hz_with_ratio(
+        settings,
+        Settings::DEFAULT.quasinormal_mode.key.as_ptr(),
+        Settings::DEFAULT.quasinormal_mode.key.len(),
+        RmRatio { num: 10, den: 1 },
+        RmRatio { num: 0, den: 1 },
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::remnant::qnm_frequency_hz_with_ratio(
+        &Settings::DEFAULT,
+        &Settings::DEFAULT.quasinormal_mode,
+        (10_i64, 1_i64),
+        (0_i64, 1_i64),
+    ) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
+        }
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
+    }
+    assert_eq!(
+        c_call!(rm_blackhole_remnant_qnm_frequency_hz_with_ratio(
             settings,
             Settings::DEFAULT.quasinormal_mode.key.as_ptr(),
             Settings::DEFAULT.quasinormal_mode.key.len(),
             RmRatio { num: 10, den: 1 },
             RmRatio { num: 0, den: 1 },
-            &mut out,
             null_mut(),
-        );
-        match ricemath_blackhole::remnant::qnm_frequency_hz_with_ratio(
-            &Settings::DEFAULT,
-            &Settings::DEFAULT.quasinormal_mode,
-            (10_i64, 1_i64),
-            (0_i64, 1_i64),
-        ) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
-        }
-        assert_eq!(
-            rm_blackhole_remnant_qnm_frequency_hz_with_ratio(
-                settings,
-                Settings::DEFAULT.quasinormal_mode.key.as_ptr(),
-                Settings::DEFAULT.quasinormal_mode.key.len(),
-                RmRatio { num: 10, den: 1 },
-                RmRatio { num: 0, den: 1 },
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
-    }
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn remnant_qnm_frequency_hz_with_i64_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f64;
-        let before = out;
-        let status = rm_blackhole_remnant_qnm_frequency_hz_with_i64(
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f64;
+    let before = out;
+    let status = c_call!(rm_blackhole_remnant_qnm_frequency_hz_with_i64(
+        settings,
+        Settings::DEFAULT.quasinormal_mode.key.as_ptr(),
+        Settings::DEFAULT.quasinormal_mode.key.len(),
+        10_i64,
+        0_i64,
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::remnant::qnm_frequency_hz_with_ratio(
+        &Settings::DEFAULT,
+        &Settings::DEFAULT.quasinormal_mode,
+        10_i64,
+        0_i64,
+    ) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
+        }
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
+    }
+    assert_eq!(
+        c_call!(rm_blackhole_remnant_qnm_frequency_hz_with_i64(
             settings,
             Settings::DEFAULT.quasinormal_mode.key.as_ptr(),
             Settings::DEFAULT.quasinormal_mode.key.len(),
             10_i64,
             0_i64,
-            &mut out,
             null_mut(),
-        );
-        match ricemath_blackhole::remnant::qnm_frequency_hz_with_ratio(
-            &Settings::DEFAULT,
-            &Settings::DEFAULT.quasinormal_mode,
-            10_i64,
-            0_i64,
-        ) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
-        }
-        assert_eq!(
-            rm_blackhole_remnant_qnm_frequency_hz_with_i64(
-                settings,
-                Settings::DEFAULT.quasinormal_mode.key.as_ptr(),
-                Settings::DEFAULT.quasinormal_mode.key.len(),
-                10_i64,
-                0_i64,
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
-    }
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn remnant_qnm_quality_factor_f32_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f32;
-        let before = out;
-        let status = rm_blackhole_remnant_qnm_quality_factor_f32(
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f32;
+    let before = out;
+    let status = c_call!(rm_blackhole_remnant_qnm_quality_factor_f32(
+        Settings::DEFAULT.quasinormal_mode.key.as_ptr(),
+        Settings::DEFAULT.quasinormal_mode.key.len(),
+        0.0_f32,
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::remnant::qnm_quality_factor_f32(
+        &Settings::DEFAULT.quasinormal_mode,
+        0.0_f32,
+    ) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
+        }
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
+    }
+    assert_eq!(
+        c_call!(rm_blackhole_remnant_qnm_quality_factor_f32(
             Settings::DEFAULT.quasinormal_mode.key.as_ptr(),
             Settings::DEFAULT.quasinormal_mode.key.len(),
             0.0_f32,
-            &mut out,
             null_mut(),
-        );
-        match ricemath_blackhole::remnant::qnm_quality_factor_f32(
-            &Settings::DEFAULT.quasinormal_mode,
-            0.0_f32,
-        ) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
-        }
-        assert_eq!(
-            rm_blackhole_remnant_qnm_quality_factor_f32(
-                Settings::DEFAULT.quasinormal_mode.key.as_ptr(),
-                Settings::DEFAULT.quasinormal_mode.key.len(),
-                0.0_f32,
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
-    }
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn remnant_qnm_quality_factor_ratio_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f64;
-        let before = out;
-        let status = rm_blackhole_remnant_qnm_quality_factor_ratio(
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f64;
+    let before = out;
+    let status = c_call!(rm_blackhole_remnant_qnm_quality_factor_ratio(
+        Settings::DEFAULT.quasinormal_mode.key.as_ptr(),
+        Settings::DEFAULT.quasinormal_mode.key.len(),
+        RmRatio { num: 0, den: 1 },
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::remnant::qnm_quality_factor_ratio(
+        &Settings::DEFAULT.quasinormal_mode,
+        (0_i64, 1_i64),
+    ) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
+        }
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
+    }
+    assert_eq!(
+        c_call!(rm_blackhole_remnant_qnm_quality_factor_ratio(
             Settings::DEFAULT.quasinormal_mode.key.as_ptr(),
             Settings::DEFAULT.quasinormal_mode.key.len(),
             RmRatio { num: 0, den: 1 },
-            &mut out,
             null_mut(),
-        );
-        match ricemath_blackhole::remnant::qnm_quality_factor_ratio(
-            &Settings::DEFAULT.quasinormal_mode,
-            (0_i64, 1_i64),
-        ) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
-        }
-        assert_eq!(
-            rm_blackhole_remnant_qnm_quality_factor_ratio(
-                Settings::DEFAULT.quasinormal_mode.key.as_ptr(),
-                Settings::DEFAULT.quasinormal_mode.key.len(),
-                RmRatio { num: 0, den: 1 },
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
-    }
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn remnant_qnm_quality_factor_i64_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f64;
-        let before = out;
-        let status = rm_blackhole_remnant_qnm_quality_factor_i64(
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f64;
+    let before = out;
+    let status = c_call!(rm_blackhole_remnant_qnm_quality_factor_i64(
+        Settings::DEFAULT.quasinormal_mode.key.as_ptr(),
+        Settings::DEFAULT.quasinormal_mode.key.len(),
+        0_i64,
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::remnant::qnm_quality_factor_ratio(
+        &Settings::DEFAULT.quasinormal_mode,
+        0_i64,
+    ) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
+        }
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
+    }
+    assert_eq!(
+        c_call!(rm_blackhole_remnant_qnm_quality_factor_i64(
             Settings::DEFAULT.quasinormal_mode.key.as_ptr(),
             Settings::DEFAULT.quasinormal_mode.key.len(),
             0_i64,
-            &mut out,
             null_mut(),
-        );
-        match ricemath_blackhole::remnant::qnm_quality_factor_ratio(
-            &Settings::DEFAULT.quasinormal_mode,
-            0_i64,
-        ) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
-        }
-        assert_eq!(
-            rm_blackhole_remnant_qnm_quality_factor_i64(
-                Settings::DEFAULT.quasinormal_mode.key.as_ptr(),
-                Settings::DEFAULT.quasinormal_mode.key.len(),
-                0_i64,
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
-    }
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn subgrid_capped_bondi_rate_msun_yr_f32_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f32;
-        let before = out;
-        let status = rm_blackhole_subgrid_capped_bondi_rate_msun_yr_f32(
-            1_000_000.0_f32,
-            1.0e-18_f32,
-            100_000.0_f32,
-            0.0_f32,
-            1.0_f32,
-            &mut out,
-            null_mut(),
-        );
-        match ricemath_blackhole::subgrid::capped_bondi_rate_msun_yr_f32(
-            1_000_000.0_f32,
-            1.0e-18_f32,
-            100_000.0_f32,
-            0.0_f32,
-            1.0_f32,
-        ) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f32;
+    let before = out;
+    let status = c_call!(rm_blackhole_subgrid_capped_bondi_rate_msun_yr_f32(
+        1_000_000.0_f32,
+        1.0e-18_f32,
+        100_000.0_f32,
+        0.0_f32,
+        1.0_f32,
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::subgrid::capped_bondi_rate_msun_yr_f32(
+        1_000_000.0_f32,
+        1.0e-18_f32,
+        100_000.0_f32,
+        0.0_f32,
+        1.0_f32,
+    ) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
         }
-        assert_eq!(
-            rm_blackhole_subgrid_capped_bondi_rate_msun_yr_f32(
-                1_000_000.0_f32,
-                1.0e-18_f32,
-                100_000.0_f32,
-                0.0_f32,
-                1.0_f32,
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
     }
+    assert_eq!(
+        c_call!(rm_blackhole_subgrid_capped_bondi_rate_msun_yr_f32(
+            1_000_000.0_f32,
+            1.0e-18_f32,
+            100_000.0_f32,
+            0.0_f32,
+            1.0_f32,
+            null_mut(),
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn subgrid_capped_bondi_rate_msun_yr_ratio_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f64;
-        let before = out;
-        let status = rm_blackhole_subgrid_capped_bondi_rate_msun_yr_ratio(
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f64;
+    let before = out;
+    let status = c_call!(rm_blackhole_subgrid_capped_bondi_rate_msun_yr_ratio(
+        RmRatio {
+            num: 1_000_000,
+            den: 1
+        },
+        RmRatio {
+            num: 1,
+            den: 1_000_000_000_000_000_000
+        },
+        RmRatio {
+            num: 100_000,
+            den: 1
+        },
+        RmRatio { num: 0, den: 1 },
+        RmRatio { num: 1, den: 1 },
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::subgrid::capped_bondi_rate_msun_yr_ratio(
+        (1_000_000_i64, 1_i64),
+        (1_i64, 1_000_000_000_000_000_000_i64),
+        (100_000_i64, 1_i64),
+        (0_i64, 1_i64),
+        (1_i64, 1_i64),
+    ) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
+        }
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
+    }
+    assert_eq!(
+        c_call!(rm_blackhole_subgrid_capped_bondi_rate_msun_yr_ratio(
             RmRatio {
                 num: 1_000_000,
-                den: 1,
+                den: 1
             },
             RmRatio {
                 num: 1,
-                den: 1_000_000_000_000_000_000,
+                den: 1_000_000_000_000_000_000
             },
             RmRatio {
                 num: 100_000,
-                den: 1,
+                den: 1
             },
             RmRatio { num: 0, den: 1 },
             RmRatio { num: 1, den: 1 },
-            &mut out,
             null_mut(),
-        );
-        match ricemath_blackhole::subgrid::capped_bondi_rate_msun_yr_ratio(
-            (1_000_000_i64, 1_i64),
-            (1_i64, 1_000_000_000_000_000_000_i64),
-            (100_000_i64, 1_i64),
-            (0_i64, 1_i64),
-            (1_i64, 1_i64),
-        ) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
-        }
-        assert_eq!(
-            rm_blackhole_subgrid_capped_bondi_rate_msun_yr_ratio(
-                RmRatio {
-                    num: 1_000_000,
-                    den: 1
-                },
-                RmRatio {
-                    num: 1,
-                    den: 1_000_000_000_000_000_000
-                },
-                RmRatio {
-                    num: 100_000,
-                    den: 1
-                },
-                RmRatio { num: 0, den: 1 },
-                RmRatio { num: 1, den: 1 },
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
-    }
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn subgrid_capped_bondi_rate_msun_yr_i64_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f64;
-        let before = out;
-        let status = rm_blackhole_subgrid_capped_bondi_rate_msun_yr_i64(
-            1_000_000_i64,
-            0_i64,
-            100_000_i64,
-            0_i64,
-            1_i64,
-            &mut out,
-            null_mut(),
-        );
-        match ricemath_blackhole::subgrid::capped_bondi_rate_msun_yr_ratio(
-            1_000_000_i64,
-            0_i64,
-            100_000_i64,
-            0_i64,
-            1_i64,
-        ) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f64;
+    let before = out;
+    let status = c_call!(rm_blackhole_subgrid_capped_bondi_rate_msun_yr_i64(
+        1_000_000_i64,
+        0_i64,
+        100_000_i64,
+        0_i64,
+        1_i64,
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::subgrid::capped_bondi_rate_msun_yr_ratio(
+        1_000_000_i64,
+        0_i64,
+        100_000_i64,
+        0_i64,
+        1_i64,
+    ) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
         }
-        assert_eq!(
-            rm_blackhole_subgrid_capped_bondi_rate_msun_yr_i64(
-                1_000_000_i64,
-                0_i64,
-                100_000_i64,
-                0_i64,
-                1_i64,
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
     }
+    assert_eq!(
+        c_call!(rm_blackhole_subgrid_capped_bondi_rate_msun_yr_i64(
+            1_000_000_i64,
+            0_i64,
+            100_000_i64,
+            0_i64,
+            1_i64,
+            null_mut(),
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn subgrid_capped_bondi_rate_msun_yr_with_f32_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f32;
-        let before = out;
-        let status = rm_blackhole_subgrid_capped_bondi_rate_msun_yr_with_f32(
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f32;
+    let before = out;
+    let status = c_call!(rm_blackhole_subgrid_capped_bondi_rate_msun_yr_with_f32(
+        settings,
+        1_000_000.0_f32,
+        1.0e-18_f32,
+        100_000.0_f32,
+        0.0_f32,
+        1.0_f32,
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::subgrid::capped_bondi_rate_msun_yr_with_f32(
+        &Settings::DEFAULT,
+        1_000_000.0_f32,
+        1.0e-18_f32,
+        100_000.0_f32,
+        0.0_f32,
+        1.0_f32,
+    ) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
+        }
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
+    }
+    assert_eq!(
+        c_call!(rm_blackhole_subgrid_capped_bondi_rate_msun_yr_with_f32(
             settings,
             1_000_000.0_f32,
             1.0e-18_f32,
             100_000.0_f32,
             0.0_f32,
             1.0_f32,
-            &mut out,
             null_mut(),
-        );
-        match ricemath_blackhole::subgrid::capped_bondi_rate_msun_yr_with_f32(
-            &Settings::DEFAULT,
-            1_000_000.0_f32,
-            1.0e-18_f32,
-            100_000.0_f32,
-            0.0_f32,
-            1.0_f32,
-        ) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
-        }
-        assert_eq!(
-            rm_blackhole_subgrid_capped_bondi_rate_msun_yr_with_f32(
-                settings,
-                1_000_000.0_f32,
-                1.0e-18_f32,
-                100_000.0_f32,
-                0.0_f32,
-                1.0_f32,
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
-    }
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn subgrid_capped_bondi_rate_msun_yr_with_ratio_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f64;
-        let before = out;
-        let status = rm_blackhole_subgrid_capped_bondi_rate_msun_yr_with_ratio(
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f64;
+    let before = out;
+    let status = c_call!(rm_blackhole_subgrid_capped_bondi_rate_msun_yr_with_ratio(
+        settings,
+        RmRatio {
+            num: 1_000_000,
+            den: 1
+        },
+        RmRatio {
+            num: 1,
+            den: 1_000_000_000_000_000_000
+        },
+        RmRatio {
+            num: 100_000,
+            den: 1
+        },
+        RmRatio { num: 0, den: 1 },
+        RmRatio { num: 1, den: 1 },
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::subgrid::capped_bondi_rate_msun_yr_with_ratio(
+        &Settings::DEFAULT,
+        (1_000_000_i64, 1_i64),
+        (1_i64, 1_000_000_000_000_000_000_i64),
+        (100_000_i64, 1_i64),
+        (0_i64, 1_i64),
+        (1_i64, 1_i64),
+    ) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
+        }
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
+    }
+    assert_eq!(
+        c_call!(rm_blackhole_subgrid_capped_bondi_rate_msun_yr_with_ratio(
             settings,
             RmRatio {
                 num: 1_000_000,
-                den: 1,
+                den: 1
             },
             RmRatio {
                 num: 1,
-                den: 1_000_000_000_000_000_000,
+                den: 1_000_000_000_000_000_000
             },
             RmRatio {
                 num: 100_000,
-                den: 1,
+                den: 1
             },
             RmRatio { num: 0, den: 1 },
             RmRatio { num: 1, den: 1 },
-            &mut out,
             null_mut(),
-        );
-        match ricemath_blackhole::subgrid::capped_bondi_rate_msun_yr_with_ratio(
-            &Settings::DEFAULT,
-            (1_000_000_i64, 1_i64),
-            (1_i64, 1_000_000_000_000_000_000_i64),
-            (100_000_i64, 1_i64),
-            (0_i64, 1_i64),
-            (1_i64, 1_i64),
-        ) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
-        }
-        assert_eq!(
-            rm_blackhole_subgrid_capped_bondi_rate_msun_yr_with_ratio(
-                settings,
-                RmRatio {
-                    num: 1_000_000,
-                    den: 1
-                },
-                RmRatio {
-                    num: 1,
-                    den: 1_000_000_000_000_000_000
-                },
-                RmRatio {
-                    num: 100_000,
-                    den: 1
-                },
-                RmRatio { num: 0, den: 1 },
-                RmRatio { num: 1, den: 1 },
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
-    }
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn subgrid_capped_bondi_rate_msun_yr_with_i64_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f64;
-        let before = out;
-        let status = rm_blackhole_subgrid_capped_bondi_rate_msun_yr_with_i64(
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f64;
+    let before = out;
+    let status = c_call!(rm_blackhole_subgrid_capped_bondi_rate_msun_yr_with_i64(
+        settings,
+        1_000_000_i64,
+        0_i64,
+        100_000_i64,
+        0_i64,
+        1_i64,
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::subgrid::capped_bondi_rate_msun_yr_with_ratio(
+        &Settings::DEFAULT,
+        1_000_000_i64,
+        0_i64,
+        100_000_i64,
+        0_i64,
+        1_i64,
+    ) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
+        }
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
+    }
+    assert_eq!(
+        c_call!(rm_blackhole_subgrid_capped_bondi_rate_msun_yr_with_i64(
             settings,
             1_000_000_i64,
             0_i64,
             100_000_i64,
             0_i64,
             1_i64,
-            &mut out,
             null_mut(),
-        );
-        match ricemath_blackhole::subgrid::capped_bondi_rate_msun_yr_with_ratio(
-            &Settings::DEFAULT,
-            1_000_000_i64,
-            0_i64,
-            100_000_i64,
-            0_i64,
-            1_i64,
-        ) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
-        }
-        assert_eq!(
-            rm_blackhole_subgrid_capped_bondi_rate_msun_yr_with_i64(
-                settings,
-                1_000_000_i64,
-                0_i64,
-                100_000_i64,
-                0_i64,
-                1_i64,
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
-    }
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn subgrid_rotation_limited_accretion_factor_f32_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f32;
-        let before = out;
-        let status = rm_blackhole_subgrid_rotation_limited_accretion_factor_f32(
-            1_000_000.0_f32,
-            1_000.0_f32,
-            1.0_f32,
-            &mut out,
-            null_mut(),
-        );
-        match ricemath_blackhole::subgrid::rotation_limited_accretion_factor_f32(
-            1_000_000.0_f32,
-            1_000.0_f32,
-            1.0_f32,
-        ) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f32;
+    let before = out;
+    let status = c_call!(rm_blackhole_subgrid_rotation_limited_accretion_factor_f32(
+        1_000_000.0_f32,
+        1_000.0_f32,
+        1.0_f32,
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::subgrid::rotation_limited_accretion_factor_f32(
+        1_000_000.0_f32,
+        1_000.0_f32,
+        1.0_f32,
+    ) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
         }
-        assert_eq!(
-            rm_blackhole_subgrid_rotation_limited_accretion_factor_f32(
-                1_000_000.0_f32,
-                1_000.0_f32,
-                1.0_f32,
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
     }
+    assert_eq!(
+        c_call!(rm_blackhole_subgrid_rotation_limited_accretion_factor_f32(
+            1_000_000.0_f32,
+            1_000.0_f32,
+            1.0_f32,
+            null_mut(),
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn subgrid_rotation_limited_accretion_factor_ratio_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f64;
-        let before = out;
-        let status = rm_blackhole_subgrid_rotation_limited_accretion_factor_ratio(
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f64;
+    let before = out;
+    let status = c_call!(
+        rm_blackhole_subgrid_rotation_limited_accretion_factor_ratio(
             RmRatio {
                 num: 1_000_000,
-                den: 1,
+                den: 1
             },
             RmRatio { num: 1_000, den: 1 },
             RmRatio { num: 1, den: 1 },
-            &mut out,
-            null_mut(),
-        );
-        match ricemath_blackhole::subgrid::rotation_limited_accretion_factor_ratio(
-            (1_000_000_i64, 1_i64),
-            (1_000_i64, 1_i64),
-            (1_i64, 1_i64),
-        ) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
+            &raw mut out,
+            null_mut()
+        )
+    );
+    match ricemath_blackhole::subgrid::rotation_limited_accretion_factor_ratio(
+        (1_000_000_i64, 1_i64),
+        (1_000_i64, 1_i64),
+        (1_i64, 1_i64),
+    ) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
         }
-        assert_eq!(
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
+    }
+    assert_eq!(
+        c_call!(
             rm_blackhole_subgrid_rotation_limited_accretion_factor_ratio(
                 RmRatio {
                     num: 1_000_000,
@@ -7028,2200 +7476,2299 @@ fn subgrid_rotation_limited_accretion_factor_ratio_example() {
                 RmRatio { num: 1, den: 1 },
                 null_mut(),
                 null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
-    }
+            )
+        ),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn subgrid_rotation_limited_accretion_factor_i64_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f64;
-        let before = out;
-        let status = rm_blackhole_subgrid_rotation_limited_accretion_factor_i64(
-            1_000_000_i64,
-            1_000_i64,
-            1_i64,
-            &mut out,
-            null_mut(),
-        );
-        match ricemath_blackhole::subgrid::rotation_limited_accretion_factor_ratio(
-            1_000_000_i64,
-            1_000_i64,
-            1_i64,
-        ) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f64;
+    let before = out;
+    let status = c_call!(rm_blackhole_subgrid_rotation_limited_accretion_factor_i64(
+        1_000_000_i64,
+        1_000_i64,
+        1_i64,
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::subgrid::rotation_limited_accretion_factor_ratio(
+        1_000_000_i64,
+        1_000_i64,
+        1_i64,
+    ) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
         }
-        assert_eq!(
-            rm_blackhole_subgrid_rotation_limited_accretion_factor_i64(
-                1_000_000_i64,
-                1_000_i64,
-                1_i64,
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
     }
+    assert_eq!(
+        c_call!(rm_blackhole_subgrid_rotation_limited_accretion_factor_i64(
+            1_000_000_i64,
+            1_000_i64,
+            1_i64,
+            null_mut(),
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn subgrid_density_boost_factor_f32_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f32;
-        let before = out;
-        let status = rm_blackhole_subgrid_density_boost_factor_f32(1.0_f32, &mut out, null_mut());
-        match ricemath_blackhole::subgrid::density_boost_factor_f32(1.0_f32) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f32;
+    let before = out;
+    let status = c_call!(rm_blackhole_subgrid_density_boost_factor_f32(
+        1.0_f32,
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::subgrid::density_boost_factor_f32(1.0_f32) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
         }
-        assert_eq!(
-            rm_blackhole_subgrid_density_boost_factor_f32(1.0_f32, null_mut(), null_mut()),
-            RM_BLACKHOLE_NULL_POINTER
-        );
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
     }
+    assert_eq!(
+        c_call!(rm_blackhole_subgrid_density_boost_factor_f32(
+            1.0_f32,
+            null_mut(),
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn subgrid_density_boost_factor_ratio_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f64;
-        let before = out;
-        let status = rm_blackhole_subgrid_density_boost_factor_ratio(
-            RmRatio { num: 1, den: 1 },
-            &mut out,
-            null_mut(),
-        );
-        match ricemath_blackhole::subgrid::density_boost_factor_ratio((1_i64, 1_i64)) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f64;
+    let before = out;
+    let status = c_call!(rm_blackhole_subgrid_density_boost_factor_ratio(
+        RmRatio { num: 1, den: 1 },
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::subgrid::density_boost_factor_ratio((1_i64, 1_i64)) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
         }
-        assert_eq!(
-            rm_blackhole_subgrid_density_boost_factor_ratio(
-                RmRatio { num: 1, den: 1 },
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
     }
+    assert_eq!(
+        c_call!(rm_blackhole_subgrid_density_boost_factor_ratio(
+            RmRatio { num: 1, den: 1 },
+            null_mut(),
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn subgrid_density_boost_factor_i64_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f64;
-        let before = out;
-        let status = rm_blackhole_subgrid_density_boost_factor_i64(1_i64, &mut out, null_mut());
-        match ricemath_blackhole::subgrid::density_boost_factor_ratio(1_i64) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f64;
+    let before = out;
+    let status = c_call!(rm_blackhole_subgrid_density_boost_factor_i64(
+        1_i64,
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::subgrid::density_boost_factor_ratio(1_i64) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
         }
-        assert_eq!(
-            rm_blackhole_subgrid_density_boost_factor_i64(1_i64, null_mut(), null_mut()),
-            RM_BLACKHOLE_NULL_POINTER
-        );
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
     }
+    assert_eq!(
+        c_call!(rm_blackhole_subgrid_density_boost_factor_i64(
+            1_i64,
+            null_mut(),
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn subgrid_density_boost_factor_with_f32_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f32;
-        let before = out;
-        let status = rm_blackhole_subgrid_density_boost_factor_with_f32(
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f32;
+    let before = out;
+    let status = c_call!(rm_blackhole_subgrid_density_boost_factor_with_f32(
+        settings,
+        1.0_f32,
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::subgrid::density_boost_factor_with_f32(&Settings::DEFAULT, 1.0_f32) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
+        }
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
+    }
+    assert_eq!(
+        c_call!(rm_blackhole_subgrid_density_boost_factor_with_f32(
             settings,
             1.0_f32,
-            &mut out,
             null_mut(),
-        );
-        match ricemath_blackhole::subgrid::density_boost_factor_with_f32(
-            &Settings::DEFAULT,
-            1.0_f32,
-        ) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
-        }
-        assert_eq!(
-            rm_blackhole_subgrid_density_boost_factor_with_f32(
-                settings,
-                1.0_f32,
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
-    }
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn subgrid_density_boost_factor_with_ratio_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f64;
-        let before = out;
-        let status = rm_blackhole_subgrid_density_boost_factor_with_ratio(
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f64;
+    let before = out;
+    let status = c_call!(rm_blackhole_subgrid_density_boost_factor_with_ratio(
+        settings,
+        RmRatio { num: 1, den: 1 },
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::subgrid::density_boost_factor_with_ratio(
+        &Settings::DEFAULT,
+        (1_i64, 1_i64),
+    ) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
+        }
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
+    }
+    assert_eq!(
+        c_call!(rm_blackhole_subgrid_density_boost_factor_with_ratio(
             settings,
             RmRatio { num: 1, den: 1 },
-            &mut out,
             null_mut(),
-        );
-        match ricemath_blackhole::subgrid::density_boost_factor_with_ratio(
-            &Settings::DEFAULT,
-            (1_i64, 1_i64),
-        ) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
-        }
-        assert_eq!(
-            rm_blackhole_subgrid_density_boost_factor_with_ratio(
-                settings,
-                RmRatio { num: 1, den: 1 },
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
-    }
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn subgrid_density_boost_factor_with_i64_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f64;
-        let before = out;
-        let status = rm_blackhole_subgrid_density_boost_factor_with_i64(
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f64;
+    let before = out;
+    let status = c_call!(rm_blackhole_subgrid_density_boost_factor_with_i64(
+        settings,
+        1_i64,
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::subgrid::density_boost_factor_with_ratio(&Settings::DEFAULT, 1_i64) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
+        }
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
+    }
+    assert_eq!(
+        c_call!(rm_blackhole_subgrid_density_boost_factor_with_i64(
             settings,
             1_i64,
-            &mut out,
             null_mut(),
-        );
-        match ricemath_blackhole::subgrid::density_boost_factor_with_ratio(
-            &Settings::DEFAULT,
-            1_i64,
-        ) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
-        }
-        assert_eq!(
-            rm_blackhole_subgrid_density_boost_factor_with_i64(
-                settings,
-                1_i64,
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
-    }
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn subgrid_thermal_feedback_power_erg_s_f32_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f32;
-        let before = out;
-        let status =
-            rm_blackhole_subgrid_thermal_feedback_power_erg_s_f32(1.0e-8_f32, &mut out, null_mut());
-        match ricemath_blackhole::subgrid::thermal_feedback_power_erg_s_f32(1.0e-8_f32) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f32;
+    let before = out;
+    let status = c_call!(rm_blackhole_subgrid_thermal_feedback_power_erg_s_f32(
+        1.0e-8_f32,
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::subgrid::thermal_feedback_power_erg_s_f32(1.0e-8_f32) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
         }
-        assert_eq!(
-            rm_blackhole_subgrid_thermal_feedback_power_erg_s_f32(
-                1.0e-8_f32,
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
     }
+    assert_eq!(
+        c_call!(rm_blackhole_subgrid_thermal_feedback_power_erg_s_f32(
+            1.0e-8_f32,
+            null_mut(),
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn subgrid_thermal_feedback_power_erg_s_ratio_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f64;
-        let before = out;
-        let status = rm_blackhole_subgrid_thermal_feedback_power_erg_s_ratio(
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f64;
+    let before = out;
+    let status = c_call!(rm_blackhole_subgrid_thermal_feedback_power_erg_s_ratio(
+        RmRatio {
+            num: 1,
+            den: 100_000_000
+        },
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::subgrid::thermal_feedback_power_erg_s_ratio((1_i64, 100_000_000_i64))
+    {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
+        }
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
+    }
+    assert_eq!(
+        c_call!(rm_blackhole_subgrid_thermal_feedback_power_erg_s_ratio(
             RmRatio {
                 num: 1,
-                den: 100_000_000,
+                den: 100_000_000
             },
-            &mut out,
             null_mut(),
-        );
-        match ricemath_blackhole::subgrid::thermal_feedback_power_erg_s_ratio((
-            1_i64,
-            100_000_000_i64,
-        )) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
-        }
-        assert_eq!(
-            rm_blackhole_subgrid_thermal_feedback_power_erg_s_ratio(
-                RmRatio {
-                    num: 1,
-                    den: 100_000_000
-                },
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
-    }
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn subgrid_thermal_feedback_power_erg_s_i64_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f64;
-        let before = out;
-        let status =
-            rm_blackhole_subgrid_thermal_feedback_power_erg_s_i64(0_i64, &mut out, null_mut());
-        match ricemath_blackhole::subgrid::thermal_feedback_power_erg_s_ratio(0_i64) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f64;
+    let before = out;
+    let status = c_call!(rm_blackhole_subgrid_thermal_feedback_power_erg_s_i64(
+        0_i64,
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::subgrid::thermal_feedback_power_erg_s_ratio(0_i64) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
         }
-        assert_eq!(
-            rm_blackhole_subgrid_thermal_feedback_power_erg_s_i64(0_i64, null_mut(), null_mut()),
-            RM_BLACKHOLE_NULL_POINTER
-        );
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
     }
+    assert_eq!(
+        c_call!(rm_blackhole_subgrid_thermal_feedback_power_erg_s_i64(
+            0_i64,
+            null_mut(),
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn subgrid_black_hole_growth_rate_msun_yr_f32_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f32;
-        let before = out;
-        let status =
-            rm_blackhole_subgrid_black_hole_growth_rate_msun_yr_f32(2.0_f32, &mut out, null_mut());
-        match ricemath_blackhole::subgrid::black_hole_growth_rate_msun_yr_f32(2.0_f32) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f32;
+    let before = out;
+    let status = c_call!(rm_blackhole_subgrid_black_hole_growth_rate_msun_yr_f32(
+        2.0_f32,
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::subgrid::black_hole_growth_rate_msun_yr_f32(2.0_f32) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
         }
-        assert_eq!(
-            rm_blackhole_subgrid_black_hole_growth_rate_msun_yr_f32(
-                2.0_f32,
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
     }
+    assert_eq!(
+        c_call!(rm_blackhole_subgrid_black_hole_growth_rate_msun_yr_f32(
+            2.0_f32,
+            null_mut(),
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn subgrid_black_hole_growth_rate_msun_yr_ratio_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f64;
-        let before = out;
-        let status = rm_blackhole_subgrid_black_hole_growth_rate_msun_yr_ratio(
-            RmRatio { num: 2, den: 1 },
-            &mut out,
-            null_mut(),
-        );
-        match ricemath_blackhole::subgrid::black_hole_growth_rate_msun_yr_ratio((2_i64, 1_i64)) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f64;
+    let before = out;
+    let status = c_call!(rm_blackhole_subgrid_black_hole_growth_rate_msun_yr_ratio(
+        RmRatio { num: 2, den: 1 },
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::subgrid::black_hole_growth_rate_msun_yr_ratio((2_i64, 1_i64)) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
         }
-        assert_eq!(
-            rm_blackhole_subgrid_black_hole_growth_rate_msun_yr_ratio(
-                RmRatio { num: 2, den: 1 },
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
     }
+    assert_eq!(
+        c_call!(rm_blackhole_subgrid_black_hole_growth_rate_msun_yr_ratio(
+            RmRatio { num: 2, den: 1 },
+            null_mut(),
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn subgrid_black_hole_growth_rate_msun_yr_i64_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f64;
-        let before = out;
-        let status =
-            rm_blackhole_subgrid_black_hole_growth_rate_msun_yr_i64(2_i64, &mut out, null_mut());
-        match ricemath_blackhole::subgrid::black_hole_growth_rate_msun_yr_ratio(2_i64) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f64;
+    let before = out;
+    let status = c_call!(rm_blackhole_subgrid_black_hole_growth_rate_msun_yr_i64(
+        2_i64,
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::subgrid::black_hole_growth_rate_msun_yr_ratio(2_i64) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
         }
-        assert_eq!(
-            rm_blackhole_subgrid_black_hole_growth_rate_msun_yr_i64(2_i64, null_mut(), null_mut()),
-            RM_BLACKHOLE_NULL_POINTER
-        );
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
     }
+    assert_eq!(
+        c_call!(rm_blackhole_subgrid_black_hole_growth_rate_msun_yr_i64(
+            2_i64,
+            null_mut(),
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn tde_tidal_radius_f32_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f32;
-        let before = out;
-        let status = rm_blackhole_tde_tidal_radius_f32(
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f32;
+    let before = out;
+    let status = c_call!(rm_blackhole_tde_tidal_radius_f32(
+        1_000_000.0_f32,
+        1.0_f32,
+        1.0_f32,
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::tde::tidal_radius_f32(1_000_000.0_f32, 1.0_f32, 1.0_f32) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
+        }
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
+    }
+    assert_eq!(
+        c_call!(rm_blackhole_tde_tidal_radius_f32(
             1_000_000.0_f32,
             1.0_f32,
             1.0_f32,
-            &mut out,
             null_mut(),
-        );
-        match ricemath_blackhole::tde::tidal_radius_f32(1_000_000.0_f32, 1.0_f32, 1.0_f32) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
-        }
-        assert_eq!(
-            rm_blackhole_tde_tidal_radius_f32(
-                1_000_000.0_f32,
-                1.0_f32,
-                1.0_f32,
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
-    }
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn tde_tidal_radius_ratio_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f64;
-        let before = out;
-        let status = rm_blackhole_tde_tidal_radius_ratio(
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f64;
+    let before = out;
+    let status = c_call!(rm_blackhole_tde_tidal_radius_ratio(
+        RmRatio {
+            num: 1_000_000,
+            den: 1
+        },
+        RmRatio { num: 1, den: 1 },
+        RmRatio { num: 1, den: 1 },
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::tde::tidal_radius_ratio(
+        (1_000_000_i64, 1_i64),
+        (1_i64, 1_i64),
+        (1_i64, 1_i64),
+    ) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
+        }
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
+    }
+    assert_eq!(
+        c_call!(rm_blackhole_tde_tidal_radius_ratio(
             RmRatio {
                 num: 1_000_000,
-                den: 1,
+                den: 1
             },
             RmRatio { num: 1, den: 1 },
             RmRatio { num: 1, den: 1 },
-            &mut out,
             null_mut(),
-        );
-        match ricemath_blackhole::tde::tidal_radius_ratio(
-            (1_000_000_i64, 1_i64),
-            (1_i64, 1_i64),
-            (1_i64, 1_i64),
-        ) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
-        }
-        assert_eq!(
-            rm_blackhole_tde_tidal_radius_ratio(
-                RmRatio {
-                    num: 1_000_000,
-                    den: 1
-                },
-                RmRatio { num: 1, den: 1 },
-                RmRatio { num: 1, den: 1 },
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
-    }
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn tde_tidal_radius_i64_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f64;
-        let before = out;
-        let status =
-            rm_blackhole_tde_tidal_radius_i64(1_000_000_i64, 1_i64, 1_i64, &mut out, null_mut());
-        match ricemath_blackhole::tde::tidal_radius_ratio(1_000_000_i64, 1_i64, 1_i64) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f64;
+    let before = out;
+    let status = c_call!(rm_blackhole_tde_tidal_radius_i64(
+        1_000_000_i64,
+        1_i64,
+        1_i64,
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::tde::tidal_radius_ratio(1_000_000_i64, 1_i64, 1_i64) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
         }
-        assert_eq!(
-            rm_blackhole_tde_tidal_radius_i64(1_000_000_i64, 1_i64, 1_i64, null_mut(), null_mut()),
-            RM_BLACKHOLE_NULL_POINTER
-        );
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
     }
+    assert_eq!(
+        c_call!(rm_blackhole_tde_tidal_radius_i64(
+            1_000_000_i64,
+            1_i64,
+            1_i64,
+            null_mut(),
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn tde_tidal_radius_rg_f32_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f32;
-        let before = out;
-        let status = rm_blackhole_tde_tidal_radius_rg_f32(
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f32;
+    let before = out;
+    let status = c_call!(rm_blackhole_tde_tidal_radius_rg_f32(
+        1_000_000.0_f32,
+        1.0_f32,
+        1.0_f32,
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::tde::tidal_radius_rg_f32(1_000_000.0_f32, 1.0_f32, 1.0_f32) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
+        }
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
+    }
+    assert_eq!(
+        c_call!(rm_blackhole_tde_tidal_radius_rg_f32(
             1_000_000.0_f32,
             1.0_f32,
             1.0_f32,
-            &mut out,
             null_mut(),
-        );
-        match ricemath_blackhole::tde::tidal_radius_rg_f32(1_000_000.0_f32, 1.0_f32, 1.0_f32) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
-        }
-        assert_eq!(
-            rm_blackhole_tde_tidal_radius_rg_f32(
-                1_000_000.0_f32,
-                1.0_f32,
-                1.0_f32,
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
-    }
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn tde_tidal_radius_rg_ratio_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f64;
-        let before = out;
-        let status = rm_blackhole_tde_tidal_radius_rg_ratio(
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f64;
+    let before = out;
+    let status = c_call!(rm_blackhole_tde_tidal_radius_rg_ratio(
+        RmRatio {
+            num: 1_000_000,
+            den: 1
+        },
+        RmRatio { num: 1, den: 1 },
+        RmRatio { num: 1, den: 1 },
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::tde::tidal_radius_rg_ratio(
+        (1_000_000_i64, 1_i64),
+        (1_i64, 1_i64),
+        (1_i64, 1_i64),
+    ) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
+        }
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
+    }
+    assert_eq!(
+        c_call!(rm_blackhole_tde_tidal_radius_rg_ratio(
             RmRatio {
                 num: 1_000_000,
-                den: 1,
+                den: 1
             },
             RmRatio { num: 1, den: 1 },
             RmRatio { num: 1, den: 1 },
-            &mut out,
             null_mut(),
-        );
-        match ricemath_blackhole::tde::tidal_radius_rg_ratio(
-            (1_000_000_i64, 1_i64),
-            (1_i64, 1_i64),
-            (1_i64, 1_i64),
-        ) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
-        }
-        assert_eq!(
-            rm_blackhole_tde_tidal_radius_rg_ratio(
-                RmRatio {
-                    num: 1_000_000,
-                    den: 1
-                },
-                RmRatio { num: 1, den: 1 },
-                RmRatio { num: 1, den: 1 },
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
-    }
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn tde_tidal_radius_rg_i64_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f64;
-        let before = out;
-        let status =
-            rm_blackhole_tde_tidal_radius_rg_i64(1_000_000_i64, 1_i64, 1_i64, &mut out, null_mut());
-        match ricemath_blackhole::tde::tidal_radius_rg_ratio(1_000_000_i64, 1_i64, 1_i64) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f64;
+    let before = out;
+    let status = c_call!(rm_blackhole_tde_tidal_radius_rg_i64(
+        1_000_000_i64,
+        1_i64,
+        1_i64,
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::tde::tidal_radius_rg_ratio(1_000_000_i64, 1_i64, 1_i64) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
         }
-        assert_eq!(
-            rm_blackhole_tde_tidal_radius_rg_i64(
-                1_000_000_i64,
-                1_i64,
-                1_i64,
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
     }
+    assert_eq!(
+        c_call!(rm_blackhole_tde_tidal_radius_rg_i64(
+            1_000_000_i64,
+            1_i64,
+            1_i64,
+            null_mut(),
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn tde_penetration_factor_f32_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f32;
-        let before = out;
-        let status = rm_blackhole_tde_penetration_factor_f32(
-            1_000_000.0_f32,
-            1.0_f32,
-            1.0_f32,
-            1.0_f32,
-            &mut out,
-            null_mut(),
-        );
-        match ricemath_blackhole::tde::penetration_factor_f32(
-            1_000_000.0_f32,
-            1.0_f32,
-            1.0_f32,
-            1.0_f32,
-        ) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f32;
+    let before = out;
+    let status = c_call!(rm_blackhole_tde_penetration_factor_f32(
+        1_000_000.0_f32,
+        1.0_f32,
+        1.0_f32,
+        1.0_f32,
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::tde::penetration_factor_f32(
+        1_000_000.0_f32,
+        1.0_f32,
+        1.0_f32,
+        1.0_f32,
+    ) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
         }
-        assert_eq!(
-            rm_blackhole_tde_penetration_factor_f32(
-                1_000_000.0_f32,
-                1.0_f32,
-                1.0_f32,
-                1.0_f32,
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
     }
+    assert_eq!(
+        c_call!(rm_blackhole_tde_penetration_factor_f32(
+            1_000_000.0_f32,
+            1.0_f32,
+            1.0_f32,
+            1.0_f32,
+            null_mut(),
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn tde_penetration_factor_ratio_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f64;
-        let before = out;
-        let status = rm_blackhole_tde_penetration_factor_ratio(
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f64;
+    let before = out;
+    let status = c_call!(rm_blackhole_tde_penetration_factor_ratio(
+        RmRatio {
+            num: 1_000_000,
+            den: 1
+        },
+        RmRatio { num: 1, den: 1 },
+        RmRatio { num: 1, den: 1 },
+        RmRatio { num: 1, den: 1 },
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::tde::penetration_factor_ratio(
+        (1_000_000_i64, 1_i64),
+        (1_i64, 1_i64),
+        (1_i64, 1_i64),
+        (1_i64, 1_i64),
+    ) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
+        }
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
+    }
+    assert_eq!(
+        c_call!(rm_blackhole_tde_penetration_factor_ratio(
             RmRatio {
                 num: 1_000_000,
-                den: 1,
+                den: 1
             },
             RmRatio { num: 1, den: 1 },
             RmRatio { num: 1, den: 1 },
             RmRatio { num: 1, den: 1 },
-            &mut out,
             null_mut(),
-        );
-        match ricemath_blackhole::tde::penetration_factor_ratio(
-            (1_000_000_i64, 1_i64),
-            (1_i64, 1_i64),
-            (1_i64, 1_i64),
-            (1_i64, 1_i64),
-        ) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
-        }
-        assert_eq!(
-            rm_blackhole_tde_penetration_factor_ratio(
-                RmRatio {
-                    num: 1_000_000,
-                    den: 1
-                },
-                RmRatio { num: 1, den: 1 },
-                RmRatio { num: 1, den: 1 },
-                RmRatio { num: 1, den: 1 },
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
-    }
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn tde_penetration_factor_i64_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f64;
-        let before = out;
-        let status = rm_blackhole_tde_penetration_factor_i64(
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f64;
+    let before = out;
+    let status = c_call!(rm_blackhole_tde_penetration_factor_i64(
+        1_000_000_i64,
+        1_i64,
+        1_i64,
+        1_i64,
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::tde::penetration_factor_ratio(1_000_000_i64, 1_i64, 1_i64, 1_i64) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
+        }
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
+    }
+    assert_eq!(
+        c_call!(rm_blackhole_tde_penetration_factor_i64(
             1_000_000_i64,
             1_i64,
             1_i64,
             1_i64,
-            &mut out,
             null_mut(),
-        );
-        match ricemath_blackhole::tde::penetration_factor_ratio(1_000_000_i64, 1_i64, 1_i64, 1_i64)
-        {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
-        }
-        assert_eq!(
-            rm_blackhole_tde_penetration_factor_i64(
-                1_000_000_i64,
-                1_i64,
-                1_i64,
-                1_i64,
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
-    }
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn tde_hills_mass_msun_f32_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f32;
-        let before = out;
-        let status = rm_blackhole_tde_hills_mass_msun_f32(1.0_f32, 1.0_f32, &mut out, null_mut());
-        match ricemath_blackhole::tde::hills_mass_msun_f32(1.0_f32, 1.0_f32) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f32;
+    let before = out;
+    let status = c_call!(rm_blackhole_tde_hills_mass_msun_f32(
+        1.0_f32,
+        1.0_f32,
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::tde::hills_mass_msun_f32(1.0_f32, 1.0_f32) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
         }
-        assert_eq!(
-            rm_blackhole_tde_hills_mass_msun_f32(1.0_f32, 1.0_f32, null_mut(), null_mut()),
-            RM_BLACKHOLE_NULL_POINTER
-        );
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
     }
+    assert_eq!(
+        c_call!(rm_blackhole_tde_hills_mass_msun_f32(
+            1.0_f32,
+            1.0_f32,
+            null_mut(),
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn tde_hills_mass_msun_ratio_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f64;
-        let before = out;
-        let status = rm_blackhole_tde_hills_mass_msun_ratio(
-            RmRatio { num: 1, den: 1 },
-            RmRatio { num: 1, den: 1 },
-            &mut out,
-            null_mut(),
-        );
-        match ricemath_blackhole::tde::hills_mass_msun_ratio((1_i64, 1_i64), (1_i64, 1_i64)) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f64;
+    let before = out;
+    let status = c_call!(rm_blackhole_tde_hills_mass_msun_ratio(
+        RmRatio { num: 1, den: 1 },
+        RmRatio { num: 1, den: 1 },
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::tde::hills_mass_msun_ratio((1_i64, 1_i64), (1_i64, 1_i64)) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
         }
-        assert_eq!(
-            rm_blackhole_tde_hills_mass_msun_ratio(
-                RmRatio { num: 1, den: 1 },
-                RmRatio { num: 1, den: 1 },
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
     }
+    assert_eq!(
+        c_call!(rm_blackhole_tde_hills_mass_msun_ratio(
+            RmRatio { num: 1, den: 1 },
+            RmRatio { num: 1, den: 1 },
+            null_mut(),
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn tde_hills_mass_msun_i64_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f64;
-        let before = out;
-        let status = rm_blackhole_tde_hills_mass_msun_i64(1_i64, 1_i64, &mut out, null_mut());
-        match ricemath_blackhole::tde::hills_mass_msun_ratio(1_i64, 1_i64) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f64;
+    let before = out;
+    let status = c_call!(rm_blackhole_tde_hills_mass_msun_i64(
+        1_i64,
+        1_i64,
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::tde::hills_mass_msun_ratio(1_i64, 1_i64) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
         }
-        assert_eq!(
-            rm_blackhole_tde_hills_mass_msun_i64(1_i64, 1_i64, null_mut(), null_mut()),
-            RM_BLACKHOLE_NULL_POINTER
-        );
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
     }
+    assert_eq!(
+        c_call!(rm_blackhole_tde_hills_mass_msun_i64(
+            1_i64,
+            1_i64,
+            null_mut(),
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn tde_debris_energy_spread_f32_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f32;
-        let before = out;
-        let status = rm_blackhole_tde_debris_energy_spread_f32(
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f32;
+    let before = out;
+    let status = c_call!(rm_blackhole_tde_debris_energy_spread_f32(
+        1_000_000.0_f32,
+        1.0_f32,
+        1.0_f32,
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::tde::debris_energy_spread_f32(1_000_000.0_f32, 1.0_f32, 1.0_f32) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
+        }
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
+    }
+    assert_eq!(
+        c_call!(rm_blackhole_tde_debris_energy_spread_f32(
             1_000_000.0_f32,
             1.0_f32,
             1.0_f32,
-            &mut out,
             null_mut(),
-        );
-        match ricemath_blackhole::tde::debris_energy_spread_f32(1_000_000.0_f32, 1.0_f32, 1.0_f32) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
-        }
-        assert_eq!(
-            rm_blackhole_tde_debris_energy_spread_f32(
-                1_000_000.0_f32,
-                1.0_f32,
-                1.0_f32,
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
-    }
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn tde_debris_energy_spread_ratio_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f64;
-        let before = out;
-        let status = rm_blackhole_tde_debris_energy_spread_ratio(
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f64;
+    let before = out;
+    let status = c_call!(rm_blackhole_tde_debris_energy_spread_ratio(
+        RmRatio {
+            num: 1_000_000,
+            den: 1
+        },
+        RmRatio { num: 1, den: 1 },
+        RmRatio { num: 1, den: 1 },
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::tde::debris_energy_spread_ratio(
+        (1_000_000_i64, 1_i64),
+        (1_i64, 1_i64),
+        (1_i64, 1_i64),
+    ) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
+        }
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
+    }
+    assert_eq!(
+        c_call!(rm_blackhole_tde_debris_energy_spread_ratio(
             RmRatio {
                 num: 1_000_000,
-                den: 1,
+                den: 1
             },
             RmRatio { num: 1, den: 1 },
             RmRatio { num: 1, den: 1 },
-            &mut out,
             null_mut(),
-        );
-        match ricemath_blackhole::tde::debris_energy_spread_ratio(
-            (1_000_000_i64, 1_i64),
-            (1_i64, 1_i64),
-            (1_i64, 1_i64),
-        ) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
-        }
-        assert_eq!(
-            rm_blackhole_tde_debris_energy_spread_ratio(
-                RmRatio {
-                    num: 1_000_000,
-                    den: 1
-                },
-                RmRatio { num: 1, den: 1 },
-                RmRatio { num: 1, den: 1 },
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
-    }
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn tde_debris_energy_spread_i64_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f64;
-        let before = out;
-        let status = rm_blackhole_tde_debris_energy_spread_i64(
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f64;
+    let before = out;
+    let status = c_call!(rm_blackhole_tde_debris_energy_spread_i64(
+        1_000_000_i64,
+        1_i64,
+        1_i64,
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::tde::debris_energy_spread_ratio(1_000_000_i64, 1_i64, 1_i64) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
+        }
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
+    }
+    assert_eq!(
+        c_call!(rm_blackhole_tde_debris_energy_spread_i64(
             1_000_000_i64,
             1_i64,
             1_i64,
-            &mut out,
             null_mut(),
-        );
-        match ricemath_blackhole::tde::debris_energy_spread_ratio(1_000_000_i64, 1_i64, 1_i64) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
-        }
-        assert_eq!(
-            rm_blackhole_tde_debris_energy_spread_i64(
-                1_000_000_i64,
-                1_i64,
-                1_i64,
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
-    }
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn tde_fallback_time_yr_f32_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f32;
-        let before = out;
-        let status = rm_blackhole_tde_fallback_time_yr_f32(
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f32;
+    let before = out;
+    let status = c_call!(rm_blackhole_tde_fallback_time_yr_f32(
+        1_000_000.0_f32,
+        1.0_f32,
+        1.0_f32,
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::tde::fallback_time_yr_f32(1_000_000.0_f32, 1.0_f32, 1.0_f32) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
+        }
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
+    }
+    assert_eq!(
+        c_call!(rm_blackhole_tde_fallback_time_yr_f32(
             1_000_000.0_f32,
             1.0_f32,
             1.0_f32,
-            &mut out,
             null_mut(),
-        );
-        match ricemath_blackhole::tde::fallback_time_yr_f32(1_000_000.0_f32, 1.0_f32, 1.0_f32) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
-        }
-        assert_eq!(
-            rm_blackhole_tde_fallback_time_yr_f32(
-                1_000_000.0_f32,
-                1.0_f32,
-                1.0_f32,
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
-    }
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn tde_fallback_time_yr_ratio_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f64;
-        let before = out;
-        let status = rm_blackhole_tde_fallback_time_yr_ratio(
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f64;
+    let before = out;
+    let status = c_call!(rm_blackhole_tde_fallback_time_yr_ratio(
+        RmRatio {
+            num: 1_000_000,
+            den: 1
+        },
+        RmRatio { num: 1, den: 1 },
+        RmRatio { num: 1, den: 1 },
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::tde::fallback_time_yr_ratio(
+        (1_000_000_i64, 1_i64),
+        (1_i64, 1_i64),
+        (1_i64, 1_i64),
+    ) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
+        }
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
+    }
+    assert_eq!(
+        c_call!(rm_blackhole_tde_fallback_time_yr_ratio(
             RmRatio {
                 num: 1_000_000,
-                den: 1,
+                den: 1
             },
             RmRatio { num: 1, den: 1 },
             RmRatio { num: 1, den: 1 },
-            &mut out,
             null_mut(),
-        );
-        match ricemath_blackhole::tde::fallback_time_yr_ratio(
-            (1_000_000_i64, 1_i64),
-            (1_i64, 1_i64),
-            (1_i64, 1_i64),
-        ) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
-        }
-        assert_eq!(
-            rm_blackhole_tde_fallback_time_yr_ratio(
-                RmRatio {
-                    num: 1_000_000,
-                    den: 1
-                },
-                RmRatio { num: 1, den: 1 },
-                RmRatio { num: 1, den: 1 },
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
-    }
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn tde_fallback_time_yr_i64_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f64;
-        let before = out;
-        let status = rm_blackhole_tde_fallback_time_yr_i64(
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f64;
+    let before = out;
+    let status = c_call!(rm_blackhole_tde_fallback_time_yr_i64(
+        1_000_000_i64,
+        1_i64,
+        1_i64,
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::tde::fallback_time_yr_ratio(1_000_000_i64, 1_i64, 1_i64) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
+        }
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
+    }
+    assert_eq!(
+        c_call!(rm_blackhole_tde_fallback_time_yr_i64(
             1_000_000_i64,
             1_i64,
             1_i64,
-            &mut out,
             null_mut(),
-        );
-        match ricemath_blackhole::tde::fallback_time_yr_ratio(1_000_000_i64, 1_i64, 1_i64) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
-        }
-        assert_eq!(
-            rm_blackhole_tde_fallback_time_yr_i64(
-                1_000_000_i64,
-                1_i64,
-                1_i64,
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
-    }
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn tde_peak_fallback_rate_msun_yr_f32_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f32;
-        let before = out;
-        let status = rm_blackhole_tde_peak_fallback_rate_msun_yr_f32(
-            1_000_000.0_f32,
-            1.0_f32,
-            1.0_f32,
-            &mut out,
-            null_mut(),
-        );
-        match ricemath_blackhole::tde::peak_fallback_rate_msun_yr_f32(
-            1_000_000.0_f32,
-            1.0_f32,
-            1.0_f32,
-        ) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f32;
+    let before = out;
+    let status = c_call!(rm_blackhole_tde_peak_fallback_rate_msun_yr_f32(
+        1_000_000.0_f32,
+        1.0_f32,
+        1.0_f32,
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::tde::peak_fallback_rate_msun_yr_f32(1_000_000.0_f32, 1.0_f32, 1.0_f32)
+    {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
         }
-        assert_eq!(
-            rm_blackhole_tde_peak_fallback_rate_msun_yr_f32(
-                1_000_000.0_f32,
-                1.0_f32,
-                1.0_f32,
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
     }
+    assert_eq!(
+        c_call!(rm_blackhole_tde_peak_fallback_rate_msun_yr_f32(
+            1_000_000.0_f32,
+            1.0_f32,
+            1.0_f32,
+            null_mut(),
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn tde_peak_fallback_rate_msun_yr_ratio_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f64;
-        let before = out;
-        let status = rm_blackhole_tde_peak_fallback_rate_msun_yr_ratio(
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f64;
+    let before = out;
+    let status = c_call!(rm_blackhole_tde_peak_fallback_rate_msun_yr_ratio(
+        RmRatio {
+            num: 1_000_000,
+            den: 1
+        },
+        RmRatio { num: 1, den: 1 },
+        RmRatio { num: 1, den: 1 },
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::tde::peak_fallback_rate_msun_yr_ratio(
+        (1_000_000_i64, 1_i64),
+        (1_i64, 1_i64),
+        (1_i64, 1_i64),
+    ) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
+        }
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
+    }
+    assert_eq!(
+        c_call!(rm_blackhole_tde_peak_fallback_rate_msun_yr_ratio(
             RmRatio {
                 num: 1_000_000,
-                den: 1,
+                den: 1
             },
             RmRatio { num: 1, den: 1 },
             RmRatio { num: 1, den: 1 },
-            &mut out,
             null_mut(),
-        );
-        match ricemath_blackhole::tde::peak_fallback_rate_msun_yr_ratio(
-            (1_000_000_i64, 1_i64),
-            (1_i64, 1_i64),
-            (1_i64, 1_i64),
-        ) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
-        }
-        assert_eq!(
-            rm_blackhole_tde_peak_fallback_rate_msun_yr_ratio(
-                RmRatio {
-                    num: 1_000_000,
-                    den: 1
-                },
-                RmRatio { num: 1, den: 1 },
-                RmRatio { num: 1, den: 1 },
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
-    }
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn tde_peak_fallback_rate_msun_yr_i64_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f64;
-        let before = out;
-        let status = rm_blackhole_tde_peak_fallback_rate_msun_yr_i64(
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f64;
+    let before = out;
+    let status = c_call!(rm_blackhole_tde_peak_fallback_rate_msun_yr_i64(
+        1_000_000_i64,
+        1_i64,
+        1_i64,
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::tde::peak_fallback_rate_msun_yr_ratio(1_000_000_i64, 1_i64, 1_i64) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
+        }
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
+    }
+    assert_eq!(
+        c_call!(rm_blackhole_tde_peak_fallback_rate_msun_yr_i64(
             1_000_000_i64,
             1_i64,
             1_i64,
-            &mut out,
             null_mut(),
-        );
-        match ricemath_blackhole::tde::peak_fallback_rate_msun_yr_ratio(1_000_000_i64, 1_i64, 1_i64)
-        {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
-        }
-        assert_eq!(
-            rm_blackhole_tde_peak_fallback_rate_msun_yr_i64(
-                1_000_000_i64,
-                1_i64,
-                1_i64,
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
-    }
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn tde_fallback_rate_msun_yr_f32_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f32;
-        let before = out;
-        let status = rm_blackhole_tde_fallback_rate_msun_yr_f32(
-            1.0_f32,
-            1_000_000.0_f32,
-            1.0_f32,
-            1.0_f32,
-            &mut out,
-            null_mut(),
-        );
-        match ricemath_blackhole::tde::fallback_rate_msun_yr_f32(
-            1.0_f32,
-            1_000_000.0_f32,
-            1.0_f32,
-            1.0_f32,
-        ) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f32;
+    let before = out;
+    let status = c_call!(rm_blackhole_tde_fallback_rate_msun_yr_f32(
+        1.0_f32,
+        1_000_000.0_f32,
+        1.0_f32,
+        1.0_f32,
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::tde::fallback_rate_msun_yr_f32(
+        1.0_f32,
+        1_000_000.0_f32,
+        1.0_f32,
+        1.0_f32,
+    ) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
         }
-        assert_eq!(
-            rm_blackhole_tde_fallback_rate_msun_yr_f32(
-                1.0_f32,
-                1_000_000.0_f32,
-                1.0_f32,
-                1.0_f32,
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
     }
+    assert_eq!(
+        c_call!(rm_blackhole_tde_fallback_rate_msun_yr_f32(
+            1.0_f32,
+            1_000_000.0_f32,
+            1.0_f32,
+            1.0_f32,
+            null_mut(),
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn tde_fallback_rate_msun_yr_ratio_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f64;
-        let before = out;
-        let status = rm_blackhole_tde_fallback_rate_msun_yr_ratio(
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f64;
+    let before = out;
+    let status = c_call!(rm_blackhole_tde_fallback_rate_msun_yr_ratio(
+        RmRatio { num: 1, den: 1 },
+        RmRatio {
+            num: 1_000_000,
+            den: 1
+        },
+        RmRatio { num: 1, den: 1 },
+        RmRatio { num: 1, den: 1 },
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::tde::fallback_rate_msun_yr_ratio(
+        (1_i64, 1_i64),
+        (1_000_000_i64, 1_i64),
+        (1_i64, 1_i64),
+        (1_i64, 1_i64),
+    ) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
+        }
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
+    }
+    assert_eq!(
+        c_call!(rm_blackhole_tde_fallback_rate_msun_yr_ratio(
             RmRatio { num: 1, den: 1 },
             RmRatio {
                 num: 1_000_000,
-                den: 1,
+                den: 1
             },
             RmRatio { num: 1, den: 1 },
             RmRatio { num: 1, den: 1 },
-            &mut out,
             null_mut(),
-        );
-        match ricemath_blackhole::tde::fallback_rate_msun_yr_ratio(
-            (1_i64, 1_i64),
-            (1_000_000_i64, 1_i64),
-            (1_i64, 1_i64),
-            (1_i64, 1_i64),
-        ) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
-        }
-        assert_eq!(
-            rm_blackhole_tde_fallback_rate_msun_yr_ratio(
-                RmRatio { num: 1, den: 1 },
-                RmRatio {
-                    num: 1_000_000,
-                    den: 1
-                },
-                RmRatio { num: 1, den: 1 },
-                RmRatio { num: 1, den: 1 },
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
-    }
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn tde_fallback_rate_msun_yr_i64_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f64;
-        let before = out;
-        let status = rm_blackhole_tde_fallback_rate_msun_yr_i64(
-            1_i64,
-            1_000_000_i64,
-            1_i64,
-            1_i64,
-            &mut out,
-            null_mut(),
-        );
-        match ricemath_blackhole::tde::fallback_rate_msun_yr_ratio(
-            1_i64,
-            1_000_000_i64,
-            1_i64,
-            1_i64,
-        ) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f64;
+    let before = out;
+    let status = c_call!(rm_blackhole_tde_fallback_rate_msun_yr_i64(
+        1_i64,
+        1_000_000_i64,
+        1_i64,
+        1_i64,
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::tde::fallback_rate_msun_yr_ratio(1_i64, 1_000_000_i64, 1_i64, 1_i64) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
         }
-        assert_eq!(
-            rm_blackhole_tde_fallback_rate_msun_yr_i64(
-                1_i64,
-                1_000_000_i64,
-                1_i64,
-                1_i64,
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
     }
+    assert_eq!(
+        c_call!(rm_blackhole_tde_fallback_rate_msun_yr_i64(
+            1_i64,
+            1_000_000_i64,
+            1_i64,
+            1_i64,
+            null_mut(),
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn tde_fallback_rate_msun_yr_with_f32_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f32;
-        let before = out;
-        let status = rm_blackhole_tde_fallback_rate_msun_yr_with_f32(
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f32;
+    let before = out;
+    let status = c_call!(rm_blackhole_tde_fallback_rate_msun_yr_with_f32(
+        settings,
+        1.0_f32,
+        1_000_000.0_f32,
+        1.0_f32,
+        1.0_f32,
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::tde::fallback_rate_msun_yr_with_f32(
+        &Settings::DEFAULT,
+        1.0_f32,
+        1_000_000.0_f32,
+        1.0_f32,
+        1.0_f32,
+    ) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
+        }
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
+    }
+    assert_eq!(
+        c_call!(rm_blackhole_tde_fallback_rate_msun_yr_with_f32(
             settings,
             1.0_f32,
             1_000_000.0_f32,
             1.0_f32,
             1.0_f32,
-            &mut out,
             null_mut(),
-        );
-        match ricemath_blackhole::tde::fallback_rate_msun_yr_with_f32(
-            &Settings::DEFAULT,
-            1.0_f32,
-            1_000_000.0_f32,
-            1.0_f32,
-            1.0_f32,
-        ) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
-        }
-        assert_eq!(
-            rm_blackhole_tde_fallback_rate_msun_yr_with_f32(
-                settings,
-                1.0_f32,
-                1_000_000.0_f32,
-                1.0_f32,
-                1.0_f32,
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
-    }
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn tde_fallback_rate_msun_yr_with_ratio_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f64;
-        let before = out;
-        let status = rm_blackhole_tde_fallback_rate_msun_yr_with_ratio(
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f64;
+    let before = out;
+    let status = c_call!(rm_blackhole_tde_fallback_rate_msun_yr_with_ratio(
+        settings,
+        RmRatio { num: 1, den: 1 },
+        RmRatio {
+            num: 1_000_000,
+            den: 1
+        },
+        RmRatio { num: 1, den: 1 },
+        RmRatio { num: 1, den: 1 },
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::tde::fallback_rate_msun_yr_with_ratio(
+        &Settings::DEFAULT,
+        (1_i64, 1_i64),
+        (1_000_000_i64, 1_i64),
+        (1_i64, 1_i64),
+        (1_i64, 1_i64),
+    ) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
+        }
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
+    }
+    assert_eq!(
+        c_call!(rm_blackhole_tde_fallback_rate_msun_yr_with_ratio(
             settings,
             RmRatio { num: 1, den: 1 },
             RmRatio {
                 num: 1_000_000,
-                den: 1,
+                den: 1
             },
             RmRatio { num: 1, den: 1 },
             RmRatio { num: 1, den: 1 },
-            &mut out,
             null_mut(),
-        );
-        match ricemath_blackhole::tde::fallback_rate_msun_yr_with_ratio(
-            &Settings::DEFAULT,
-            (1_i64, 1_i64),
-            (1_000_000_i64, 1_i64),
-            (1_i64, 1_i64),
-            (1_i64, 1_i64),
-        ) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
-        }
-        assert_eq!(
-            rm_blackhole_tde_fallback_rate_msun_yr_with_ratio(
-                settings,
-                RmRatio { num: 1, den: 1 },
-                RmRatio {
-                    num: 1_000_000,
-                    den: 1
-                },
-                RmRatio { num: 1, den: 1 },
-                RmRatio { num: 1, den: 1 },
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
-    }
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn tde_fallback_rate_msun_yr_with_i64_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f64;
-        let before = out;
-        let status = rm_blackhole_tde_fallback_rate_msun_yr_with_i64(
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f64;
+    let before = out;
+    let status = c_call!(rm_blackhole_tde_fallback_rate_msun_yr_with_i64(
+        settings,
+        1_i64,
+        1_000_000_i64,
+        1_i64,
+        1_i64,
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::tde::fallback_rate_msun_yr_with_ratio(
+        &Settings::DEFAULT,
+        1_i64,
+        1_000_000_i64,
+        1_i64,
+        1_i64,
+    ) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
+        }
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
+    }
+    assert_eq!(
+        c_call!(rm_blackhole_tde_fallback_rate_msun_yr_with_i64(
             settings,
             1_i64,
             1_000_000_i64,
             1_i64,
             1_i64,
-            &mut out,
             null_mut(),
-        );
-        match ricemath_blackhole::tde::fallback_rate_msun_yr_with_ratio(
-            &Settings::DEFAULT,
-            1_i64,
-            1_000_000_i64,
-            1_i64,
-            1_i64,
-        ) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
-        }
-        assert_eq!(
-            rm_blackhole_tde_fallback_rate_msun_yr_with_i64(
-                settings,
-                1_i64,
-                1_000_000_i64,
-                1_i64,
-                1_i64,
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
-    }
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn tde_peak_fallback_eddington_ratio_f32_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f32;
-        let before = out;
-        let status = rm_blackhole_tde_peak_fallback_eddington_ratio_f32(
-            1_000_000.0_f32,
-            1.0_f32,
-            1.0_f32,
-            &mut out,
-            null_mut(),
-        );
-        match ricemath_blackhole::tde::peak_fallback_eddington_ratio_f32(
-            1_000_000.0_f32,
-            1.0_f32,
-            1.0_f32,
-        ) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f32;
+    let before = out;
+    let status = c_call!(rm_blackhole_tde_peak_fallback_eddington_ratio_f32(
+        1_000_000.0_f32,
+        1.0_f32,
+        1.0_f32,
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::tde::peak_fallback_eddington_ratio_f32(
+        1_000_000.0_f32,
+        1.0_f32,
+        1.0_f32,
+    ) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
         }
-        assert_eq!(
-            rm_blackhole_tde_peak_fallback_eddington_ratio_f32(
-                1_000_000.0_f32,
-                1.0_f32,
-                1.0_f32,
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
     }
+    assert_eq!(
+        c_call!(rm_blackhole_tde_peak_fallback_eddington_ratio_f32(
+            1_000_000.0_f32,
+            1.0_f32,
+            1.0_f32,
+            null_mut(),
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn tde_peak_fallback_eddington_ratio_ratio_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f64;
-        let before = out;
-        let status = rm_blackhole_tde_peak_fallback_eddington_ratio_ratio(
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f64;
+    let before = out;
+    let status = c_call!(rm_blackhole_tde_peak_fallback_eddington_ratio_ratio(
+        RmRatio {
+            num: 1_000_000,
+            den: 1
+        },
+        RmRatio { num: 1, den: 1 },
+        RmRatio { num: 1, den: 1 },
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::tde::peak_fallback_eddington_ratio_ratio(
+        (1_000_000_i64, 1_i64),
+        (1_i64, 1_i64),
+        (1_i64, 1_i64),
+    ) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
+        }
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
+    }
+    assert_eq!(
+        c_call!(rm_blackhole_tde_peak_fallback_eddington_ratio_ratio(
             RmRatio {
                 num: 1_000_000,
-                den: 1,
+                den: 1
             },
             RmRatio { num: 1, den: 1 },
             RmRatio { num: 1, den: 1 },
-            &mut out,
             null_mut(),
-        );
-        match ricemath_blackhole::tde::peak_fallback_eddington_ratio_ratio(
-            (1_000_000_i64, 1_i64),
-            (1_i64, 1_i64),
-            (1_i64, 1_i64),
-        ) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
-        }
-        assert_eq!(
-            rm_blackhole_tde_peak_fallback_eddington_ratio_ratio(
-                RmRatio {
-                    num: 1_000_000,
-                    den: 1
-                },
-                RmRatio { num: 1, den: 1 },
-                RmRatio { num: 1, den: 1 },
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
-    }
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn tde_peak_fallback_eddington_ratio_i64_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f64;
-        let before = out;
-        let status = rm_blackhole_tde_peak_fallback_eddington_ratio_i64(
-            1_000_000_i64,
-            1_i64,
-            1_i64,
-            &mut out,
-            null_mut(),
-        );
-        match ricemath_blackhole::tde::peak_fallback_eddington_ratio_ratio(
-            1_000_000_i64,
-            1_i64,
-            1_i64,
-        ) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f64;
+    let before = out;
+    let status = c_call!(rm_blackhole_tde_peak_fallback_eddington_ratio_i64(
+        1_000_000_i64,
+        1_i64,
+        1_i64,
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::tde::peak_fallback_eddington_ratio_ratio(1_000_000_i64, 1_i64, 1_i64)
+    {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
         }
-        assert_eq!(
-            rm_blackhole_tde_peak_fallback_eddington_ratio_i64(
-                1_000_000_i64,
-                1_i64,
-                1_i64,
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
     }
+    assert_eq!(
+        c_call!(rm_blackhole_tde_peak_fallback_eddington_ratio_i64(
+            1_000_000_i64,
+            1_i64,
+            1_i64,
+            null_mut(),
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn tde_super_eddington_end_time_yr_f32_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f32;
-        let before = out;
-        let status = rm_blackhole_tde_super_eddington_end_time_yr_f32(
-            1_000_000.0_f32,
-            1.0_f32,
-            1.0_f32,
-            &mut out,
-            null_mut(),
-        );
-        match ricemath_blackhole::tde::super_eddington_end_time_yr_f32(
-            1_000_000.0_f32,
-            1.0_f32,
-            1.0_f32,
-        ) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f32;
+    let before = out;
+    let status = c_call!(rm_blackhole_tde_super_eddington_end_time_yr_f32(
+        1_000_000.0_f32,
+        1.0_f32,
+        1.0_f32,
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::tde::super_eddington_end_time_yr_f32(
+        1_000_000.0_f32,
+        1.0_f32,
+        1.0_f32,
+    ) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
         }
-        assert_eq!(
-            rm_blackhole_tde_super_eddington_end_time_yr_f32(
-                1_000_000.0_f32,
-                1.0_f32,
-                1.0_f32,
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
     }
+    assert_eq!(
+        c_call!(rm_blackhole_tde_super_eddington_end_time_yr_f32(
+            1_000_000.0_f32,
+            1.0_f32,
+            1.0_f32,
+            null_mut(),
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn tde_super_eddington_end_time_yr_ratio_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f64;
-        let before = out;
-        let status = rm_blackhole_tde_super_eddington_end_time_yr_ratio(
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f64;
+    let before = out;
+    let status = c_call!(rm_blackhole_tde_super_eddington_end_time_yr_ratio(
+        RmRatio {
+            num: 1_000_000,
+            den: 1
+        },
+        RmRatio { num: 1, den: 1 },
+        RmRatio { num: 1, den: 1 },
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::tde::super_eddington_end_time_yr_ratio(
+        (1_000_000_i64, 1_i64),
+        (1_i64, 1_i64),
+        (1_i64, 1_i64),
+    ) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
+        }
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
+    }
+    assert_eq!(
+        c_call!(rm_blackhole_tde_super_eddington_end_time_yr_ratio(
             RmRatio {
                 num: 1_000_000,
-                den: 1,
+                den: 1
             },
             RmRatio { num: 1, den: 1 },
             RmRatio { num: 1, den: 1 },
-            &mut out,
             null_mut(),
-        );
-        match ricemath_blackhole::tde::super_eddington_end_time_yr_ratio(
-            (1_000_000_i64, 1_i64),
-            (1_i64, 1_i64),
-            (1_i64, 1_i64),
-        ) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
-        }
-        assert_eq!(
-            rm_blackhole_tde_super_eddington_end_time_yr_ratio(
-                RmRatio {
-                    num: 1_000_000,
-                    den: 1
-                },
-                RmRatio { num: 1, den: 1 },
-                RmRatio { num: 1, den: 1 },
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
-    }
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn tde_super_eddington_end_time_yr_i64_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f64;
-        let before = out;
-        let status = rm_blackhole_tde_super_eddington_end_time_yr_i64(
-            1_000_000_i64,
-            1_i64,
-            1_i64,
-            &mut out,
-            null_mut(),
-        );
-        match ricemath_blackhole::tde::super_eddington_end_time_yr_ratio(
-            1_000_000_i64,
-            1_i64,
-            1_i64,
-        ) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f64;
+    let before = out;
+    let status = c_call!(rm_blackhole_tde_super_eddington_end_time_yr_i64(
+        1_000_000_i64,
+        1_i64,
+        1_i64,
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::tde::super_eddington_end_time_yr_ratio(1_000_000_i64, 1_i64, 1_i64) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
         }
-        assert_eq!(
-            rm_blackhole_tde_super_eddington_end_time_yr_i64(
-                1_000_000_i64,
-                1_i64,
-                1_i64,
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
     }
+    assert_eq!(
+        c_call!(rm_blackhole_tde_super_eddington_end_time_yr_i64(
+            1_000_000_i64,
+            1_i64,
+            1_i64,
+            null_mut(),
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn winds_momentum_driven_critical_mass_msun_f32_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f32;
-        let before = out;
-        let status = rm_blackhole_winds_momentum_driven_critical_mass_msun_f32(
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f32;
+    let before = out;
+    let status = c_call!(rm_blackhole_winds_momentum_driven_critical_mass_msun_f32(
+        200.0_f32,
+        0.16_f32,
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::winds::momentum_driven_critical_mass_msun_f32(200.0_f32, 0.16_f32) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
+        }
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
+    }
+    assert_eq!(
+        c_call!(rm_blackhole_winds_momentum_driven_critical_mass_msun_f32(
             200.0_f32,
             0.16_f32,
-            &mut out,
             null_mut(),
-        );
-        match ricemath_blackhole::winds::momentum_driven_critical_mass_msun_f32(200.0_f32, 0.16_f32)
-        {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
-        }
-        assert_eq!(
-            rm_blackhole_winds_momentum_driven_critical_mass_msun_f32(
-                200.0_f32,
-                0.16_f32,
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
-    }
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn winds_momentum_driven_critical_mass_msun_ratio_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f64;
-        let before = out;
-        let status = rm_blackhole_winds_momentum_driven_critical_mass_msun_ratio(
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f64;
+    let before = out;
+    let status = c_call!(rm_blackhole_winds_momentum_driven_critical_mass_msun_ratio(
+        RmRatio { num: 200, den: 1 },
+        RmRatio { num: 4, den: 25 },
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::winds::momentum_driven_critical_mass_msun_ratio(
+        (200_i64, 1_i64),
+        (4_i64, 25_i64),
+    ) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
+        }
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
+    }
+    assert_eq!(
+        c_call!(rm_blackhole_winds_momentum_driven_critical_mass_msun_ratio(
             RmRatio { num: 200, den: 1 },
             RmRatio { num: 4, den: 25 },
-            &mut out,
             null_mut(),
-        );
-        match ricemath_blackhole::winds::momentum_driven_critical_mass_msun_ratio(
-            (200_i64, 1_i64),
-            (4_i64, 25_i64),
-        ) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
-        }
-        assert_eq!(
-            rm_blackhole_winds_momentum_driven_critical_mass_msun_ratio(
-                RmRatio { num: 200, den: 1 },
-                RmRatio { num: 4, den: 25 },
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
-    }
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn winds_momentum_driven_critical_mass_msun_i64_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f64;
-        let before = out;
-        let status = rm_blackhole_winds_momentum_driven_critical_mass_msun_i64(
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f64;
+    let before = out;
+    let status = c_call!(rm_blackhole_winds_momentum_driven_critical_mass_msun_i64(
+        200_i64,
+        0_i64,
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::winds::momentum_driven_critical_mass_msun_ratio(200_i64, 0_i64) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
+        }
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
+    }
+    assert_eq!(
+        c_call!(rm_blackhole_winds_momentum_driven_critical_mass_msun_i64(
             200_i64,
             0_i64,
-            &mut out,
             null_mut(),
-        );
-        match ricemath_blackhole::winds::momentum_driven_critical_mass_msun_ratio(200_i64, 0_i64) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
-        }
-        assert_eq!(
-            rm_blackhole_winds_momentum_driven_critical_mass_msun_i64(
-                200_i64,
-                0_i64,
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
-    }
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn winds_energy_driven_shell_speed_km_s_f32_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f32;
-        let before = out;
-        let status = rm_blackhole_winds_energy_driven_shell_speed_km_s_f32(
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f32;
+    let before = out;
+    let status = c_call!(rm_blackhole_winds_energy_driven_shell_speed_km_s_f32(
+        200.0_f32,
+        1.0_f32,
+        1.0_f32,
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::winds::energy_driven_shell_speed_km_s_f32(200.0_f32, 1.0_f32, 1.0_f32)
+    {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
+        }
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
+    }
+    assert_eq!(
+        c_call!(rm_blackhole_winds_energy_driven_shell_speed_km_s_f32(
             200.0_f32,
             1.0_f32,
             1.0_f32,
-            &mut out,
             null_mut(),
-        );
-        match ricemath_blackhole::winds::energy_driven_shell_speed_km_s_f32(
-            200.0_f32, 1.0_f32, 1.0_f32,
-        ) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
-        }
-        assert_eq!(
-            rm_blackhole_winds_energy_driven_shell_speed_km_s_f32(
-                200.0_f32,
-                1.0_f32,
-                1.0_f32,
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
-    }
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn winds_energy_driven_shell_speed_km_s_ratio_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f64;
-        let before = out;
-        let status = rm_blackhole_winds_energy_driven_shell_speed_km_s_ratio(
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f64;
+    let before = out;
+    let status = c_call!(rm_blackhole_winds_energy_driven_shell_speed_km_s_ratio(
+        RmRatio { num: 200, den: 1 },
+        RmRatio { num: 1, den: 1 },
+        RmRatio { num: 1, den: 1 },
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::winds::energy_driven_shell_speed_km_s_ratio(
+        (200_i64, 1_i64),
+        (1_i64, 1_i64),
+        (1_i64, 1_i64),
+    ) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
+        }
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
+    }
+    assert_eq!(
+        c_call!(rm_blackhole_winds_energy_driven_shell_speed_km_s_ratio(
             RmRatio { num: 200, den: 1 },
             RmRatio { num: 1, den: 1 },
             RmRatio { num: 1, den: 1 },
-            &mut out,
             null_mut(),
-        );
-        match ricemath_blackhole::winds::energy_driven_shell_speed_km_s_ratio(
-            (200_i64, 1_i64),
-            (1_i64, 1_i64),
-            (1_i64, 1_i64),
-        ) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
-        }
-        assert_eq!(
-            rm_blackhole_winds_energy_driven_shell_speed_km_s_ratio(
-                RmRatio { num: 200, den: 1 },
-                RmRatio { num: 1, den: 1 },
-                RmRatio { num: 1, den: 1 },
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
-    }
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn winds_energy_driven_shell_speed_km_s_i64_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f64;
-        let before = out;
-        let status = rm_blackhole_winds_energy_driven_shell_speed_km_s_i64(
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f64;
+    let before = out;
+    let status = c_call!(rm_blackhole_winds_energy_driven_shell_speed_km_s_i64(
+        200_i64,
+        1_i64,
+        1_i64,
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::winds::energy_driven_shell_speed_km_s_ratio(200_i64, 1_i64, 1_i64) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
+        }
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
+    }
+    assert_eq!(
+        c_call!(rm_blackhole_winds_energy_driven_shell_speed_km_s_i64(
             200_i64,
             1_i64,
             1_i64,
-            &mut out,
             null_mut(),
-        );
-        match ricemath_blackhole::winds::energy_driven_shell_speed_km_s_ratio(200_i64, 1_i64, 1_i64)
-        {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
-        }
-        assert_eq!(
-            rm_blackhole_winds_energy_driven_shell_speed_km_s_i64(
-                200_i64,
-                1_i64,
-                1_i64,
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
-    }
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn winds_energy_driven_outflow_speed_km_s_f32_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f32;
-        let before = out;
-        let status = rm_blackhole_winds_energy_driven_outflow_speed_km_s_f32(
-            200.0_f32,
-            1.0_f32,
-            1.0_f32,
-            1.666_666_666_666_666_7_f32,
-            &mut out,
-            null_mut(),
-        );
-        match ricemath_blackhole::winds::energy_driven_outflow_speed_km_s_f32(
-            200.0_f32,
-            1.0_f32,
-            1.0_f32,
-            1.666_666_666_666_666_7_f32,
-        ) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f32;
+    let before = out;
+    let status = c_call!(rm_blackhole_winds_energy_driven_outflow_speed_km_s_f32(
+        200.0_f32,
+        1.0_f32,
+        1.0_f32,
+        1.666_666_666_666_666_7_f32,
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::winds::energy_driven_outflow_speed_km_s_f32(
+        200.0_f32,
+        1.0_f32,
+        1.0_f32,
+        1.666_666_666_666_666_7_f32,
+    ) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
         }
-        assert_eq!(
-            rm_blackhole_winds_energy_driven_outflow_speed_km_s_f32(
-                200.0_f32,
-                1.0_f32,
-                1.0_f32,
-                1.666_666_666_666_666_7_f32,
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
     }
+    assert_eq!(
+        c_call!(rm_blackhole_winds_energy_driven_outflow_speed_km_s_f32(
+            200.0_f32,
+            1.0_f32,
+            1.0_f32,
+            1.666_666_666_666_666_7_f32,
+            null_mut(),
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn winds_energy_driven_outflow_speed_km_s_ratio_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f64;
-        let before = out;
-        let status = rm_blackhole_winds_energy_driven_outflow_speed_km_s_ratio(
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f64;
+    let before = out;
+    let status = c_call!(rm_blackhole_winds_energy_driven_outflow_speed_km_s_ratio(
+        RmRatio { num: 200, den: 1 },
+        RmRatio { num: 1, den: 1 },
+        RmRatio { num: 1, den: 1 },
+        RmRatio { num: 5, den: 3 },
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::winds::energy_driven_outflow_speed_km_s_ratio(
+        (200_i64, 1_i64),
+        (1_i64, 1_i64),
+        (1_i64, 1_i64),
+        (5_i64, 3_i64),
+    ) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
+        }
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
+    }
+    assert_eq!(
+        c_call!(rm_blackhole_winds_energy_driven_outflow_speed_km_s_ratio(
             RmRatio { num: 200, den: 1 },
             RmRatio { num: 1, den: 1 },
             RmRatio { num: 1, den: 1 },
             RmRatio { num: 5, den: 3 },
-            &mut out,
             null_mut(),
-        );
-        match ricemath_blackhole::winds::energy_driven_outflow_speed_km_s_ratio(
-            (200_i64, 1_i64),
-            (1_i64, 1_i64),
-            (1_i64, 1_i64),
-            (5_i64, 3_i64),
-        ) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
-        }
-        assert_eq!(
-            rm_blackhole_winds_energy_driven_outflow_speed_km_s_ratio(
-                RmRatio { num: 200, den: 1 },
-                RmRatio { num: 1, den: 1 },
-                RmRatio { num: 1, den: 1 },
-                RmRatio { num: 5, den: 3 },
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
-    }
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
 #[test]
 fn winds_energy_driven_outflow_speed_km_s_i64_example() {
     let mut storage = core::mem::MaybeUninit::<Settings>::uninit();
     let settings = storage.as_mut_ptr().cast::<RmBlackholeSettings>();
     // SAFETY: aligned Settings storage and writable outputs live for the call.
-    unsafe {
-        assert_eq!(rm_blackhole_settings_default(settings, null_mut()), 0);
-        let mut out = 0.0_f64;
-        let before = out;
-        let status = rm_blackhole_winds_energy_driven_outflow_speed_km_s_i64(
+    assert_eq!(
+        c_call!(rm_blackhole_settings_default(settings, null_mut())),
+        0
+    );
+    let mut out = 0.0_f64;
+    let before = out;
+    let status = c_call!(rm_blackhole_winds_energy_driven_outflow_speed_km_s_i64(
+        200_i64,
+        1_i64,
+        1_i64,
+        1_i64,
+        &raw mut out,
+        null_mut()
+    ));
+    match ricemath_blackhole::winds::energy_driven_outflow_speed_km_s_ratio(
+        200_i64, 1_i64, 1_i64, 1_i64,
+    ) {
+        Ok(value) => {
+            assert_eq!(status, 0);
+            assert_eq!(out, value);
+        }
+        Err(_) => {
+            assert_ne!(status, 0);
+            assert_eq!(out, before);
+        }
+    }
+    assert_eq!(
+        c_call!(rm_blackhole_winds_energy_driven_outflow_speed_km_s_i64(
             200_i64,
             1_i64,
             1_i64,
             1_i64,
-            &mut out,
             null_mut(),
-        );
-        match ricemath_blackhole::winds::energy_driven_outflow_speed_km_s_ratio(
-            200_i64, 1_i64, 1_i64, 1_i64,
-        ) {
-            Ok(value) => {
-                assert_eq!(status, 0);
-                assert_eq!(out, value);
-            }
-            Err(_) => {
-                assert_ne!(status, 0);
-                assert_eq!(out, before);
-            }
-        }
-        assert_eq!(
-            rm_blackhole_winds_energy_driven_outflow_speed_km_s_i64(
-                200_i64,
-                1_i64,
-                1_i64,
-                1_i64,
-                null_mut(),
-                null_mut()
-            ),
-            RM_BLACKHOLE_NULL_POINTER
-        );
-    }
+            null_mut()
+        )),
+        RM_BLACKHOLE_NULL_POINTER
+    );
 }
