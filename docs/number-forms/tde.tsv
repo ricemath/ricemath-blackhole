@@ -7,6 +7,6 @@ debris_energy_spread	yes	rounded	yes	rounded	yes		1.0e6, 1.0, 1.0	all forms avai
 fallback_time_yr	yes	rounded	yes	rounded	yes		1.0e6, 1.0, 1.0	all forms available
 peak_fallback_rate_msun_yr	yes	rounded	yes	rounded	yes		1.0e6, 1.0, 1.0	all forms available
 fallback_rate_msun_yr	yes	rounded	yes	rounded	yes		1.0, 1.0e6, 1.0, 1.0	all forms available
-fallback_rate_msun_yr_with	yes	rounded	-	rounded	yes		&Settings::DEFAULT, 1.0, 1.0e6, 1.0, 1.0	uncertain: to do
+fallback_rate_msun_yr_with	yes	rounded	-	rounded	yes		&Settings::DEFAULT, 1.0, 1.0e6, 1.0, 1.0	uncertain: the form `fallback_rate_msun_yr_u` takes the same settings
 peak_fallback_eddington_ratio	yes	rounded	yes	rounded	yes		1.0e6, 1.0, 1.0	all forms available
 super_eddington_end_time_yr	yes	rounded	yes	rounded	yes		1.0e6, 1.0, 1.0	all forms available
