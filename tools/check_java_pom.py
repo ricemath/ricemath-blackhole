@@ -3,7 +3,7 @@
 import sys
 import tomllib
 from pathlib import Path
-from xml.etree.ElementTree import XMLParser
+from xml.etree.ElementTree import XMLPullParser
 
 
 def metadata(path: Path) -> dict[str, str]:
@@ -11,13 +11,15 @@ def metadata(path: Path) -> dict[str, str]:
     source = path.read_text(encoding="utf-8")
     if "<!DOCTYPE" in source:
         sys.exit("POM must not contain a document type declaration")
-    parser = XMLParser()
+    parser = XMLPullParser(events=("start",))
     parser.feed(source)
-    project = parser.close()
-    namespace = "{http://maven.apache.org/POM/4.0.0}"
-    if project.find(f"{namespace}dependencies/{namespace}dependency") is not None:
+    parser.close()
+    _, project = next(parser.read_events())
+    for element in project.iter():
+        element.tag = element.tag.rsplit("}", 1)[-1]
+    if project.find("dependencies/dependency") is not None:
         sys.exit("Java package must have no dependency")
-    return {field.tag.removeprefix(namespace): (field.text or "").strip() for field in project}
+    return {field.tag: (field.text or "").strip() for field in project}
 
 
 def check(root: Path) -> str:
