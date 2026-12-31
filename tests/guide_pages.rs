@@ -151,3 +151,44 @@ fn changed_result_is_rejected() {
 fn complete_example_runs() {
     guide::main().expect("valid example inputs");
 }
+
+/// Given a changed guide result, when the Python checker runs, then it rejects it.
+#[test]
+fn python_checker_rejects_a_changed_result() {
+    let Some(dir) = guide_dir() else { return };
+    let root = PathBuf::from(env!("CARGO_MANIFEST_DIR"));
+    let script = r#"
+import pathlib
+import runpy
+import sys
+
+checker = runpy.run_path(sys.argv[1])
+for filename in sys.argv[2:]:
+    page = pathlib.Path(filename).read_text(encoding="utf-8")
+    expected = checker['block'](page, 'text')
+    # Use the generated result so this regression test needs no native Python library.
+    python = checker['block'](page, 'python')
+    page = page.replace(python, f'print({expected!r}, end="")\n')
+    checker['check'](page, filename)
+    wrong = ''.join('0' if c.isdigit() else c for c in expected)
+    changed = page.replace('```text\n' + expected, '```text\n' + wrong, 1)
+    try:
+        checker['check'](changed, filename)
+    except ValueError:
+        continue
+    raise AssertionError(filename + ': a wrong result passed')
+"#;
+    let mut command = std::process::Command::new("python3");
+    command
+        .args(["-I", "-c", script])
+        .arg(root.join("tools/document_examples.py"));
+    for (slug, _, _) in PAGES {
+        command.arg(dir.join(format!("{slug}.md")));
+    }
+    let output = command.output().expect("Python checker runs");
+    assert!(
+        output.status.success(),
+        "{}",
+        String::from_utf8_lossy(&output.stderr)
+    );
+}
