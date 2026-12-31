@@ -512,7 +512,7 @@ impl Lcg {
 }
 
 fn std_dev_of(values: &[f64]) -> f64 {
-    let n = values.len() as f64;
+    let n = len_f64(values.len());
     let mean = values.iter().sum::<f64>() / n;
     (values.iter().map(|v| (v - mean).powi(2)).sum::<f64>() / (n - 1.0)).sqrt()
 }
@@ -566,4 +566,9 @@ fn monte_carlo_agrees_with_the_propagated_deviation() {
         p.output.std_dev
     );
     let _ = bondi;
+}
+
+/// A length as an exact `f64`.
+fn len_f64(n: usize) -> f64 {
+    f64::from(u32::try_from(n).unwrap_or(u32::MAX))
 }
