@@ -397,6 +397,12 @@ final class Blackhole
     }
 
     /** peak / (L_Edd / (q c^2)), L_Edd = 4 pi G M m_p c mu_e / sigma_T. Units: as tidal_radius; result has no unit. */
+    public static function tde_peak_fallback_eddington_ratio(float $mass_msun, float $star_mass_msun, float $star_radius_rsun): float
+    {
+        return Native::plain('tde_peak_fallback_eddington_ratio', null, null, [$mass_msun, $star_mass_msun, $star_radius_rsun]);
+    }
+
+    /** peak / (L_Edd / (q c^2)), L_Edd = 4 pi G M m_p c mu_e / sigma_T. Units: as tidal_radius; result has no unit. */
     public static function tde_peak_fallback_eddington_ratio_with(Settings $settings, float $mass_msun, float $star_mass_msun, float $star_radius_rsun): float
     {
         return Native::plain('tde_peak_fallback_eddington_ratio_with', $settings, null, [$mass_msun, $star_mass_msun, $star_radius_rsun]);

@@ -1,5 +1,5 @@
 //! Conversion at the C boundary for the generated number forms.
-use super::*;
+use super::{Error, RmBlackholeDetail, status_of_error};
 use ricemath_blackhole::{ExactNumber, Fraction};
 
 /// An exact fraction of two signed integers. A zero denominator is refused.

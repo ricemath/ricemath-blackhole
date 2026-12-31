@@ -174,7 +174,7 @@ call takes one array for each input and gives an array of results. The formulas,
 | `Blackhole::tde_fallback_time_yr` | plain, settings, _u, _propagate | mass_msun, star_mass_msun, star_radius_rsun | as tidal_radius; result in Julian years | float; `Uncertain` for `_u` |
 | `Blackhole::tde_peak_fallback_rate_msun_yr` | plain, settings, _u, _propagate | mass_msun, star_mass_msun, star_radius_rsun | as tidal_radius; result in solar masses for each year | float; `Uncertain` for `_u` |
 | `Blackhole::tde_fallback_rate_msun_yr` | plain, settings, _u, _propagate | time_yr, mass_msun, star_mass_msun, star_radius_rsun | time in years, star arguments as tidal_radius; result in solar masses for each year | float; `Uncertain` for `_u` |
-| `Blackhole::tde_peak_fallback_eddington_ratio` | settings, _u, _propagate | mass_msun, star_mass_msun, star_radius_rsun | as tidal_radius; result has no unit | float; `Uncertain` for `_u` |
+| `Blackhole::tde_peak_fallback_eddington_ratio` | plain, settings, _u, _propagate | mass_msun, star_mass_msun, star_radius_rsun | as tidal_radius; result has no unit | float; `Uncertain` for `_u` |
 | `Blackhole::tde_super_eddington_end_time_yr` | plain, settings, _u, _propagate | mass_msun, star_mass_msun, star_radius_rsun | as tidal_radius; result in years | float; `Uncertain` for `_u` |
 | `Blackhole::binary_chirp_mass_msun` | plain, _u, _propagate | mass1_msun, mass2_msun | masses and result in solar masses | float; `Uncertain` for `_u` |
 | `Blackhole::binary_eccentricity_enhancement` | plain, _u, _propagate | eccentricity | no unit | float; `Uncertain` for `_u` |

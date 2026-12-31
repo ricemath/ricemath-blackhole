@@ -23,7 +23,7 @@ def parse_header():
     text = HEADER.read_text()
     found = {}
     for name, params in re.findall(r"^int32_t rm_blackhole_(\w+)\((.*?)\);", text, re.MULTILINE):
-        if name.startswith(("settings_", "batch_")) or name.endswith(("_f32", "_ratio", "_i64")):
+        if name.startswith(("settings_", "batch_")) or (name.endswith(("_f32", "_ratio", "_i64")) and any(t in params for t in ("float", "rm_ratio", "int64_t"))):
             continue
         form = "plain"
         for suffix, key in (("_propagate", "propagate"), ("_u", "u"), ("_with", "with")):
@@ -39,8 +39,10 @@ def parse_header():
 
 def number_exclusions(prefix):
     """Return the page section naming C-only number forms for another language."""
-    names = re.findall(r"^int32_t rm_blackhole_(\w+(?:_f32|_ratio|_i64))\(",
-                       HEADER.read_text(), re.MULTILINE)
+    names = [name for name, params in re.findall(
+        r"^int32_t rm_blackhole_(\w+)\((.*?)\);", HEADER.read_text(), re.MULTILINE)
+        if name.endswith(("_f32", "_ratio", "_i64"))
+        and any(t in params for t in ("float", "rm_ratio", "int64_t"))]
     reason = "the forms of this language come with its own task"
     return "\n## C number forms\n\n" + "\n".join(
         f"{prefix}{name}`: {reason}" for name in names) + "\n"
