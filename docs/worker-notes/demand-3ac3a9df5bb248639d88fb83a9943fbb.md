@@ -11,3 +11,5 @@ Reviewed each numeric result against the rounded function page and expanded argu
 Strict ruff check passes for the two new Python tools. The remaining gate run covers the unchanged numerical library and all existing bindings.
 The assistant gate part passes in both modes, all 49 search questions pass, and the Rust packaging test passes. Full gate has cleared generated-file checks, package replay, strict lint and formatting.
 Catalog review confirms all ten groups are represented, no placeholder input meanings remain, and installed/documentation copies are identical. Full gate continues through workspace tests.
+Workspace tests and documentation examples passed in the full gate; SIMD and cross-target checks are next. No changes outside the task files were needed.
+The final installed-wheel resource check passed again after the test formatting change. All task work is written; only the full gate completion remains.
