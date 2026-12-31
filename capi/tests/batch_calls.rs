@@ -95,7 +95,7 @@ fn spin_batches_equal_plain_calls() {
 }
 
 #[test]
-fn settings_batches_equal_plain_calls() {
+fn settings_orbital_batch_equals_plain_calls() {
     let b = Block::new("blackhole:\n  constants.julian_year: 3.15576e7\n");
     let n = 70;
     let m: Vec<f64> = (0..u32::try_from(n).unwrap())
@@ -106,99 +106,116 @@ fn settings_batches_equal_plain_calls() {
         .map(|i| 7.0 + 0.5 * f64::from(i))
         .collect();
     let mut out = vec![0.0; n];
-    // SAFETY: valid buffers of the stated lengths.
-    {
+    assert_eq!(
+        c_call!(rm_blackhole_batch_orbital_frequency_hz_with(
+            b.ptr(),
+            m.as_ptr(),
+            a.as_ptr(),
+            r.as_ptr(),
+            n,
+            out.as_mut_ptr(),
+            n,
+            null_mut()
+        )),
+        0
+    );
+    for i in 0..n {
+        let mut one = 0.0;
         assert_eq!(
-            c_call!(rm_blackhole_batch_orbital_frequency_hz_with(
+            c_call!(rm_blackhole_kerr_orbital_frequency_hz_with(
                 b.ptr(),
-                m.as_ptr(),
-                a.as_ptr(),
-                r.as_ptr(),
-                n,
-                out.as_mut_ptr(),
-                n,
+                m[i],
+                a[i],
+                r[i],
+                &raw mut one,
                 null_mut()
             )),
             0
         );
-        for i in 0..n {
-            let mut one = 0.0;
-            assert_eq!(
-                c_call!(rm_blackhole_kerr_orbital_frequency_hz_with(
-                    b.ptr(),
-                    m[i],
-                    a[i],
-                    r[i],
-                    &raw mut one,
-                    null_mut()
-                )),
-                0
-            );
-            assert_eq!(one.to_bits(), out[i].to_bits());
-        }
-        let z: Vec<f64> = (0..u32::try_from(n).unwrap())
-            .map(|i| 0.01 * f64::from(i))
-            .collect();
+        assert_eq!(one.to_bits(), out[i].to_bits());
+    }
+}
+
+#[test]
+fn settings_gw_frequency_batch_equals_plain_calls() {
+    let b = Block::new("blackhole:\n  constants.julian_year: 3.15576e7\n");
+    let n = 70;
+    let m: Vec<f64> = (0..u32::try_from(n).unwrap())
+        .map(|i| 5.0 + f64::from(i))
+        .collect();
+    let mut out = vec![0.0; n];
+    let z: Vec<f64> = (0..u32::try_from(n).unwrap())
+        .map(|i| 0.01 * f64::from(i))
+        .collect();
+    assert_eq!(
+        c_call!(rm_blackhole_batch_gw_frequency_hz_with(
+            b.ptr(),
+            m.as_ptr(),
+            z.as_ptr(),
+            n,
+            out.as_mut_ptr(),
+            n,
+            null_mut()
+        )),
+        0
+    );
+    for i in 0..n {
+        let mut one = 0.0;
         assert_eq!(
-            c_call!(rm_blackhole_batch_gw_frequency_hz_with(
+            c_call!(rm_blackhole_gw_gw_frequency_hz_with(
                 b.ptr(),
-                m.as_ptr(),
-                z.as_ptr(),
-                n,
-                out.as_mut_ptr(),
-                n,
+                m[i],
+                z[i],
+                &raw mut one,
                 null_mut()
             )),
             0
         );
-        for i in 0..n {
-            let mut one = 0.0;
-            assert_eq!(
-                c_call!(rm_blackhole_gw_gw_frequency_hz_with(
-                    b.ptr(),
-                    m[i],
-                    z[i],
-                    &raw mut one,
-                    null_mut()
-                )),
-                0
-            );
-            assert_eq!(one.to_bits(), out[i].to_bits());
-        }
-        let f: Vec<f64> = (0..u32::try_from(n).unwrap())
-            .map(|i| 1e-8 * (1.0 + f64::from(i)))
-            .collect();
-        let d: Vec<f64> = (0..u32::try_from(n).unwrap())
-            .map(|i| 100.0 + f64::from(i))
-            .collect();
+        assert_eq!(one.to_bits(), out[i].to_bits());
+    }
+}
+
+#[test]
+fn settings_strain_batch_equals_plain_calls() {
+    let b = Block::new("blackhole:\n  constants.julian_year: 3.15576e7\n");
+    let n = 70;
+    let m: Vec<f64> = (0..u32::try_from(n).unwrap())
+        .map(|i| 5.0 + f64::from(i))
+        .collect();
+    let mut out = vec![0.0; n];
+    let f: Vec<f64> = (0..u32::try_from(n).unwrap())
+        .map(|i| 1e-8 * (1.0 + f64::from(i)))
+        .collect();
+    let d: Vec<f64> = (0..u32::try_from(n).unwrap())
+        .map(|i| 100.0 + f64::from(i))
+        .collect();
+    assert_eq!(
+        c_call!(rm_blackhole_batch_strain_amplitude_face_on_with(
+            b.ptr(),
+            m.as_ptr(),
+            f.as_ptr(),
+            d.as_ptr(),
+            n,
+            out.as_mut_ptr(),
+            n,
+            null_mut()
+        )),
+        0
+    );
+    for i in 0..n {
+        let mut one = 0.0;
         assert_eq!(
-            c_call!(rm_blackhole_batch_strain_amplitude_face_on_with(
+            c_call!(rm_blackhole_gw_strain_amplitude_face_on_with(
                 b.ptr(),
-                m.as_ptr(),
-                f.as_ptr(),
-                d.as_ptr(),
-                n,
-                out.as_mut_ptr(),
-                n,
+                m[i],
+                f[i],
+                d[i],
+                &raw mut one,
                 null_mut()
             )),
             0
         );
-        for i in 0..n {
-            let mut one = 0.0;
-            assert_eq!(
-                c_call!(rm_blackhole_gw_strain_amplitude_face_on_with(
-                    b.ptr(),
-                    m[i],
-                    f[i],
-                    d[i],
-                    &raw mut one,
-                    null_mut()
-                )),
-                0
-            );
-            assert_eq!(one.to_bits(), out[i].to_bits());
-        }
+        assert_eq!(one.to_bits(), out[i].to_bits());
     }
 }
 
