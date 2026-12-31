@@ -23,7 +23,7 @@ fn manual_runs_cannot_publish_and_tags_require_a_checked_build()
     assert!(!build.contains("id-token: write"));
     assert!(publish.contains("needs: build"));
     assert!(
-        publish.contains("if: github.ref_type == 'tag' && startsWith(github.ref_name, 'npm-v')")
+        publish.contains("if: github.event_name == 'push' && github.ref_type == 'tag' && startsWith(github.ref_name, 'npm-v')")
     );
     assert!(publish.contains("environment: npm"));
     assert!(publish.contains("id-token: write"));
