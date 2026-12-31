@@ -147,6 +147,44 @@ fn gap_files_shrink_independently_and_never_add_lines() {
 }
 
 #[test]
+fn shrinking_nonempty_list_preserves_other_files() {
+    // Given several gaps, When one is implemented, Then only its list is shortened and remains sorted.
+    if !checkout_has_checker() {
+        return;
+    }
+    let tree = Tree::new();
+    tree.write(
+        "capi/include/ricemath_blackhole.h",
+        "int rm_blackhole_shared(void);\nint rm_blackhole_pending(void);\n",
+    );
+    success(&tree.run(&["--write"]));
+    let expected = format!("{HEAD}pending\nshared\n");
+    assert_eq!(
+        tree.read("tools/language_gaps/python.txt"),
+        expected.as_bytes()
+    );
+    let go_before = tree.read("tools/language_gaps/go.txt");
+    tree.write("python/functions.py", "def shared(): pass\n");
+    success(&tree.run(&["--write"]));
+    let expected = format!("{HEAD}pending\n");
+    assert_eq!(
+        tree.read("tools/language_gaps/python.txt"),
+        expected.as_bytes()
+    );
+    assert_eq!(tree.read("tools/language_gaps/go.txt"), go_before);
+    // Given a newly absent function, When written, Then an existing list cannot grow either.
+    tree.write("python/functions.py", "");
+    let out = tree.run(&["--write"]);
+    assert!(!out.status.success());
+    assert!(String::from_utf8_lossy(&out.stderr).contains("python: shared is absent"));
+    assert_eq!(
+        tree.read("tools/language_gaps/python.txt"),
+        expected.as_bytes()
+    );
+    assert_eq!(tree.read("tools/language_gaps/go.txt"), go_before);
+}
+
+#[test]
 fn invalid_gap_files_and_legacy_list_are_errors() {
     // Given an invalid filename or the legacy list, When checking or writing, Then fail with guidance.
     if !checkout_has_checker() {
