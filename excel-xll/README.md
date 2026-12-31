@@ -11,7 +11,7 @@ The host test replays each function row of `tests/data/` and fails on any row wi
 
 ## What it does
 
-- Each function of the library is a worksheet function. The name is `BLACKHOLE_` and the library name in capitals,
+- Each scalar function of the library is a worksheet function. The name is `BLACKHOLE_` and the library name in capitals,
   for example `BLACKHOLE_KERR_ISCO_RADIUS_RG`.
 - A name with `_U` gives the result with its standard deviation. A name with `_PROPAGATE` also takes a correlation
   and gives the gradient.
@@ -94,7 +94,16 @@ variables `RICEMATH_BLACKHOLE_*`. These are read when the first function runs. N
 | `BLACKHOLE_SET_DEFAULT(settings)` | Makes the text the settings of the session, and gives the YAML text. |
 | `BLACKHOLE_SETTINGS_GET(key, settings)` | The value of one key, for example `constants.speed_of_light`. |
 | `BLACKHOLE_SETTINGS_DESCRIBE(settings)` | A table with the key, value, standard deviation, unit, citation, locator and description of each key. |
+| `BLACKHOLE_SETTINGS_SET(key, value, std_dev, settings)` | A copy of the settings with one numeric key changed; an empty standard deviation means zero. |
+| `BLACKHOLE_SETTINGS_SET_FRACTION(key, num, den, settings)` | A copy with one exact fraction changed. Give signed 64-bit integers as text; numeric cells accept only integers with absolute value at most 9007199254740991. |
+| `BLACKHOLE_SETTINGS_SET_NAMED(key, set_key, settings)` | A copy with a named constants or calibration set selected. |
+| `BLACKHOLE_SETTINGS_VALIDATE(settings)` | The number 1 for valid settings; a cell error for invalid settings. |
+| `BLACKHOLE_SETTINGS_FINGERPRINT(settings)` | The exact unsigned 64-bit fingerprint as decimal text. |
 | `BLACKHOLE_LAST_ERROR()` | The kind, reason and argument name of the last failure. |
+
+The setters return YAML text and leave the session settings unchanged.
+C functions ending in `_with` use the worksheet name without that suffix and take the optional final `settings`.
+Their exact worksheet names are recorded in `docs/language-coverage.md`.
 
 A cell holds at most 32767 characters. A settings text that is longer gives `#VALUE!`.
 
@@ -621,6 +630,25 @@ calibration set, as text. The formulas and ranges are in `docs/pages/functions.m
 - Formula: f = E + 2 atan(b sin E / (1 - b cos E)), b = e / (1 + sqrt(1 - e^2))
 - Units: radians.
 - Result: one number. Forms with uncertainty: `BLACKHOLE_ORBIT_TRUE_ANOMALY_RAD_U` and `BLACKHOLE_ORBIT_TRUE_ANOMALY_RAD_PROPAGATE`.
+
+### Batch calls
+
+Inputs are equal-shaped numeric ranges or single cells. The result has the same shape.
+Each element uses the corresponding scalar function; a bad element gives one error for the whole call.
+
+- `=BLACKHOLE_BATCH_HORIZON_RADIUS_RG(spin)`
+
+- `=BLACKHOLE_BATCH_ISCO_RADIUS_RG(spin)`
+
+- `=BLACKHOLE_BATCH_PHOTON_ORBIT_RADIUS_RG(spin)`
+
+- `=BLACKHOLE_BATCH_ISCO_EFFICIENCY(spin)`
+
+- `=BLACKHOLE_BATCH_ORBITAL_FREQUENCY_HZ_WITH(mass_msun, spin, radius_rg, settings)`
+
+- `=BLACKHOLE_BATCH_GW_FREQUENCY_HZ_WITH(orbital_period_yr, redshift, settings)`
+
+- `=BLACKHOLE_BATCH_STRAIN_AMPLITUDE_FACE_ON_WITH(chirp_mass_msun, gw_frequency_hz, distance_mpc, settings)`
 
 <!-- functions:end -->
 

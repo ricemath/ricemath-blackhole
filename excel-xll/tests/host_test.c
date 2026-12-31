@@ -2,6 +2,7 @@
  * generated table), without Excel. Usage: host_test <repository root>   (all checks)
  *                                          host_test example            (prints the output of README.md) */
 #include <dirent.h>
+#include <inttypes.h>
 #include <math.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -246,6 +247,27 @@ static void replay(const char *root)
                 CHECK(close_to(num(r), want, 1e-6), "%s %s: got %.17g want %.17g", modules[m], line, num(r), want);
             }
             rmx_xl_free(r);
+            /* Replay the same oracle row through the range layer, with explicit default settings. */
+            if (!f->mode) {
+                LPXLOPER12 ranges[8];
+                for (int j = 0; j < f->n; j++) {
+                    double pair[2] = {x[j], x[j]};
+                    ranges[j] = range(pair, 2);
+                }
+                LPXLOPER12 defaults = rmx_xl_settings(NULL);
+                r = rmx_xl_batch(idx, ranges, defaults);
+                CHECK(r && (r->xltype & 0xFFFu) == xltypeMulti, "%s range replay shape", f->name);
+                if (r && (r->xltype & 0xFFFu) == xltypeMulti) {
+                    for (int j = 0; j < 2; j++) {
+                        CHECK(close_to(num(&r->val.array.lparray[j]), want, 1e-6), "%s range replay value", f->name);
+                    }
+                }
+                rmx_xl_free(r);
+                rmx_xl_free(defaults);
+                for (int j = 0; j < f->n; j++) {
+                    rmx_xl_free(ranges[j]);
+                }
+            }
             free(copy);
         }
         free(text);
@@ -450,7 +472,7 @@ static void config_cases(const char *root)
 static void registration(void)
 {
     CHECK(RMX_COUNT > 40, "function count %d", RMX_COUNT);
-    CHECK(rmx_reg_count() == 3 * RMX_COUNT + 7, "registration count");
+    CHECK(rmx_reg_count() == 3 * RMX_COUNT + 19, "registration count");
     for (int i = 0; i < rmx_reg_count(); i++) {
         rmx_reg r, q;
         CHECK(rmx_reg_get(i, &r) == 0 && (int)strlen(r.type_text) == r.nargs + 1 && r.nargs <= 255 &&
@@ -460,6 +482,98 @@ static void registration(void)
             CHECK(strcmp(q.excel_name, r.excel_name) != 0 && strcmp(q.symbol, r.symbol) != 0, "duplicate name %s", r.excel_name);
         }
     }
+}
+
+/* Given worksheet settings edits, When applied, Then only the returned YAML changes. */
+static void settings_updates(void)
+{
+    LPXLOPER12 key = rmx_make_str("radiative_efficiency"), value = rmx_xl_settings_get(key, NULL);
+    LPXLOPER12 zero = rmx_make_num(0), one = rmx_make_num(1);
+    LPXLOPER12 edited = rmx_xl_settings_update(0, key, value, zero, NULL);
+    CHECK(edited && (edited->xltype & 0xFFFu) == xltypeStr, "numeric setter returns YAML");
+    LPXLOPER12 checked = rmx_xl_settings_check(edited, 0);
+    CHECK(num(checked) == 1, "validate edited settings");
+    rmx_xl_free(checked);
+    LPXLOPER12 got = rmx_xl_settings_get(key, edited);
+    CHECK(num(got) == num(value), "numeric setter readback");
+    rmx_xl_free(got);
+    LPXLOPER12 hash = rmx_xl_settings_check(edited, 1);
+    char hash_text[32], expected[32];
+    rmx_str_utf8(hash, hash_text, sizeof hash_text);
+    rmx_error e;
+    rmx_block b;
+    uint64_t fingerprint = 0;
+    rm_blackhole_detail d = {0};
+    char yaml[32768];
+    rmx_str_utf8(edited, yaml, sizeof yaml);
+    CHECK(rmx_settings_with_text(&b, yaml, &e) == 0, "fingerprint settings block");
+    CHECK(rm_blackhole_settings_fingerprint(b.p, &fingerprint, &d) == 0, "C fingerprint");
+    snprintf(expected, sizeof expected, "%" PRIu64, fingerprint);
+    CHECK(strcmp(expected, hash_text) == 0, "fingerprint is exact decimal text");
+    rmx_block_free(&b);
+    rmx_xl_free(hash);
+    rmx_xl_free(edited);
+    /* Use equal large integers: the oracle is the exact identity n/n = 1. */
+    LPXLOPER12 integer = rmx_make_str("9223372036854775807");
+    edited = rmx_xl_settings_update(1, key, integer, integer, NULL);
+    got = rmx_xl_settings_get(key, edited);
+    CHECK(num(got) == 1, "64-bit fraction text retains exact integers");
+    rmx_xl_free(got);
+    rmx_xl_free(edited);
+    LPXLOPER12 bad = rmx_make_str("9223372036854775808");
+    edited = rmx_xl_settings_update(1, key, bad, integer, NULL);
+    CHECK(is_err(edited, xlerrValue), "overflow fraction integer");
+    rmx_xl_free(edited);
+    rmx_xl_free(bad);
+    edited = rmx_xl_settings_update(1, key, one, zero, NULL);
+    CHECK(is_err(edited, -1), "zero fraction denominator");
+    rmx_xl_free(edited);
+    rmx_xl_free(integer);
+    LPXLOPER12 named_key = rmx_make_str("constants"), named = rmx_make_str("codata2022_iau2015");
+    edited = rmx_xl_settings_update(2, named_key, named, NULL, NULL);
+    CHECK(edited && (edited->xltype & 0xFFFu) == xltypeStr, "named setter returns YAML");
+    rmx_xl_free(edited);
+    rmx_xl_free(named);
+    named = rmx_make_str("unknown_set");
+    edited = rmx_xl_settings_update(2, named_key, named, NULL, NULL);
+    CHECK(is_err(edited, xlerrValue), "unknown named set");
+    rmx_xl_free(edited);
+    rmx_xl_free(named);
+    rmx_xl_free(named_key);
+    got = rmx_xl_settings_get(key, NULL);
+    CHECK(num(got) == num(value), "setters leave session settings unchanged");
+    rmx_xl_free(got);
+    rmx_xl_free(key);
+    rmx_xl_free(value);
+    rmx_xl_free(zero);
+    rmx_xl_free(one);
+}
+
+/* Given bad ranges, When batch evaluated, Then dimensions and cell errors are checked. */
+static void batch_edges(void)
+{
+    int idx = find("kerr_orbital_frequency_hz");
+    double values[2] = {1, 1};
+    LPXLOPER12 a[3] = {range(values, 2), range(values, 2), rmx_make_num(1)};
+    LPXLOPER12 r = rmx_xl_batch(idx, a, NULL);
+    CHECK(is_err(r, xlerrValue), "batch shape mismatch");
+    rmx_xl_free(r);
+    for (int i = 0; i < 3; i++) {
+        rmx_xl_free(a[i]);
+    }
+    idx = find("kerr_horizon_radius_rg");
+    a[0] = range(values, 2);
+    a[0]->val.array.rows = 2;
+    a[0]->val.array.columns = 1;
+    r = rmx_xl_batch(idx, a, NULL);
+    CHECK(r && r->val.array.rows == 2 && r->val.array.columns == 1, "batch preserves column shape");
+    rmx_xl_free(r);
+    a[0]->val.array.lparray[1].xltype = xltypeErr;
+    a[0]->val.array.lparray[1].val.err = xlerrNA;
+    r = rmx_xl_batch(idx, a, NULL);
+    CHECK(is_err(r, xlerrNA), "batch passes through cell error");
+    rmx_xl_free(r);
+    rmx_xl_free(a[0]);
 }
 
 static void example(void)
@@ -496,6 +610,8 @@ int main(int argc, char **argv)
     uncertain();
     settings_checks(root);
     config_cases(root);
+    settings_updates();
+    batch_edges();
     printf(failures ? "excel-xll host test: %d failures\n" : "excel-xll host test: passed\n", failures);
     return failures ? 1 : 0;
 }

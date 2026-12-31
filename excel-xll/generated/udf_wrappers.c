@@ -1117,3 +1117,45 @@ RMX_EXPORT LPXLOPER12 RMX_CALL rmx_orbit_true_anomaly_rad_p(LPXLOPER12 values, L
     return rmx_xl_propagate(RMX_IDX_orbit_true_anomaly_rad, NULL, values, std_devs, correlation, NULL);
 }
 
+RMX_EXPORT LPXLOPER12 RMX_CALL rmx_batch_horizon_radius_rg(LPXLOPER12 spin)
+{
+    LPXLOPER12 a[] = {spin};
+    return rmx_xl_batch(RMX_IDX_kerr_horizon_radius_rg, a, NULL);
+}
+
+RMX_EXPORT LPXLOPER12 RMX_CALL rmx_batch_isco_radius_rg(LPXLOPER12 spin)
+{
+    LPXLOPER12 a[] = {spin};
+    return rmx_xl_batch(RMX_IDX_kerr_isco_radius_rg, a, NULL);
+}
+
+RMX_EXPORT LPXLOPER12 RMX_CALL rmx_batch_photon_orbit_radius_rg(LPXLOPER12 spin)
+{
+    LPXLOPER12 a[] = {spin};
+    return rmx_xl_batch(RMX_IDX_kerr_photon_orbit_radius_rg, a, NULL);
+}
+
+RMX_EXPORT LPXLOPER12 RMX_CALL rmx_batch_isco_efficiency(LPXLOPER12 spin)
+{
+    LPXLOPER12 a[] = {spin};
+    return rmx_xl_batch(RMX_IDX_kerr_isco_efficiency, a, NULL);
+}
+
+RMX_EXPORT LPXLOPER12 RMX_CALL rmx_batch_orbital_frequency_hz_with(LPXLOPER12 mass_msun, LPXLOPER12 spin, LPXLOPER12 radius_rg, LPXLOPER12 settings)
+{
+    LPXLOPER12 a[] = {mass_msun, spin, radius_rg};
+    return rmx_xl_batch(RMX_IDX_kerr_orbital_frequency_hz, a, settings);
+}
+
+RMX_EXPORT LPXLOPER12 RMX_CALL rmx_batch_gw_frequency_hz_with(LPXLOPER12 orbital_period_yr, LPXLOPER12 redshift, LPXLOPER12 settings)
+{
+    LPXLOPER12 a[] = {orbital_period_yr, redshift};
+    return rmx_xl_batch(RMX_IDX_gw_gw_frequency_hz, a, settings);
+}
+
+RMX_EXPORT LPXLOPER12 RMX_CALL rmx_batch_strain_amplitude_face_on_with(LPXLOPER12 chirp_mass_msun, LPXLOPER12 gw_frequency_hz, LPXLOPER12 distance_mpc, LPXLOPER12 settings)
+{
+    LPXLOPER12 a[] = {chirp_mass_msun, gw_frequency_hz, distance_mpc};
+    return rmx_xl_batch(RMX_IDX_gw_strain_amplitude_face_on, a, settings);
+}
+
