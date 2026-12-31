@@ -37,13 +37,13 @@
 // The tests call the exports as a C caller does.
 #![expect(unsafe_code, reason = "test and example code: the lint is normal here")]
 
+use core::ptr::{null, null_mut};
 use ricemath_blackhole::{
     Error, Measured, Settings, Uncertain, UncertainError, WarningKind, accretion, binary, gw, kerr,
     orbit, remnant, subgrid, tde, winds,
 };
 use ricemath_blackhole_capi::*;
 use std::collections::BTreeSet;
-use core::ptr::{null, null_mut};
 
 const SENTINEL: f64 = -12345.678;
 

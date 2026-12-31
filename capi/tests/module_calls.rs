@@ -38,11 +38,11 @@
 // The tests call the exports as a C caller does.
 #![expect(unsafe_code, reason = "test and example code: the lint is normal here")]
 
+use core::ptr::null_mut;
 use ricemath_blackhole::{
     Error, Measured, Settings, accretion, binary, gw, kerr, orbit, remnant, subgrid, tde, winds,
 };
 use ricemath_blackhole_capi::*;
-use core::ptr::null_mut;
 
 type RustPlain = fn(&[f64]) -> Result<f64, Error>;
 type RustWith = fn(&Settings, &[f64]) -> Result<f64, Error>;

@@ -1,12 +1,12 @@
 # Lint exceptions: path and count. A new exception adds its line.
-benches/batch.rs 5
+benches/batch.rs 4
 capi/src/batch.rs 1
 capi/src/lib.rs 2
 capi/src/uncertain.rs 1
-capi/tests/batch_calls.rs 8
-capi/tests/c_calls.rs 8
-capi/tests/module_calls.rs 10
-capi/tests/uncertain_calls.rs 10
+capi/tests/batch_calls.rs 7
+capi/tests/c_calls.rs 7
+capi/tests/module_calls.rs 9
+capi/tests/uncertain_calls.rs 9
 examples/guide_numbers.rs 3
 examples/guide_ratio.rs 3
 src/accretion.rs 6
@@ -33,7 +33,7 @@ tests/remnant.rs 2
 tests/tde.rs 2
 tests/tool_present/mod.rs 1
 tests/winds.rs 2
-wasm/examples/dump_bits.rs 4
+wasm/examples/dump_bits.rs 3
 wasm/src/generated.rs 2
-wasm/src/lib.rs 2
-wasm/tests/host.rs 3
+wasm/src/lib.rs 1
+wasm/tests/host.rs 2

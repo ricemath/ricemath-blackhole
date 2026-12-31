@@ -15,9 +15,9 @@
     reason = "test and example code: the lint is normal here"
 )]
 
+use core::fmt::Write as _;
 use ricemath_blackhole::{QuasinormalMode, Settings, remnant};
 use ricemath_blackhole_wasm::{NATIVE_PLAIN, NATIVE_U};
-use std::fmt::Write as _;
 
 fn num(t: &str) -> f64 {
     match t {

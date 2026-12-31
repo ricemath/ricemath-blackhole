@@ -22,12 +22,13 @@
     reason = "the exports check each pointer and length before they index a block"
 )]
 
+use core::alloc::Layout;
 use core::ptr;
 use ricemath_blackhole::{
     ConfigError, ConfigErrorKind, Error, Measured, Settings, UncertainError, WarningKind,
     batch::{self, BatchError},
 };
-use std::alloc::{Layout, alloc_zeroed, dealloc};
+use std::alloc::{alloc_zeroed, dealloc};
 use std::sync::{Mutex, MutexGuard, PoisonError};
 
 /// Success.

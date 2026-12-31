@@ -27,9 +27,9 @@
 // The tests call the exports as a C caller does.
 #![expect(unsafe_code, reason = "test and example code: the lint is normal here")]
 
+use core::ptr::{null, null_mut};
 use ricemath_blackhole::Settings;
 use ricemath_blackhole_capi::*;
-use core::ptr::{null, null_mut};
 
 /// A block of the caller (16 byte alignment, big enough; the size is checked).
 struct Block(Vec<u128>);

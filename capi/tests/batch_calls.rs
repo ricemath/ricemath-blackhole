@@ -26,8 +26,8 @@
     reason = "test and example code: the lint is normal here"
 )]
 
-use ricemath_blackhole_capi::*;
 use core::ptr::{null, null_mut};
+use ricemath_blackhole_capi::*;
 
 struct Block(Vec<u128>);
 

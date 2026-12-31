@@ -22,7 +22,7 @@ fn put(vals: &[f64]) -> usize {
     for (i, v) in vals.iter().enumerate() {
         // SAFETY: the block has room for `vals.len()` doubles and is 16-byte aligned.
         unsafe {
-            std::ptr::with_exposed_provenance_mut::<f64>(p)
+            core::ptr::with_exposed_provenance_mut::<f64>(p)
                 .add(i)
                 .write(*v)
         };
@@ -32,7 +32,7 @@ fn put(vals: &[f64]) -> usize {
 
 fn get(p: usize, i: usize) -> f64 {
     // SAFETY: the tests read only inside a live block of doubles.
-    unsafe { std::ptr::with_exposed_provenance::<f64>(p).add(i).read() }
+    unsafe { core::ptr::with_exposed_provenance::<f64>(p).add(i).read() }
 }
 
 #[test]
@@ -123,9 +123,9 @@ fn settings_handles_and_config_text() {
     let t = rmw_alloc(text.len());
     // SAFETY: the block has `text.len()` bytes.
     unsafe {
-        std::ptr::copy_nonoverlapping(
+        core::ptr::copy_nonoverlapping(
             text.as_ptr(),
-            std::ptr::with_exposed_provenance_mut::<u8>(t),
+            core::ptr::with_exposed_provenance_mut::<u8>(t),
             text.len(),
         )
     };
@@ -147,9 +147,9 @@ fn settings_handles_and_config_text() {
     let k = rmw_alloc(key.len());
     // SAFETY: the block has `key.len()` bytes.
     unsafe {
-        std::ptr::copy_nonoverlapping(
+        core::ptr::copy_nonoverlapping(
             key.as_ptr(),
-            std::ptr::with_exposed_provenance_mut::<u8>(k),
+            core::ptr::with_exposed_provenance_mut::<u8>(k),
             key.len(),
         )
     };
