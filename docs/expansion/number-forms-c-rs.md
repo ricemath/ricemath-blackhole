@@ -12,3 +12,5 @@ numerical approximation beyond the Rust forms and the documented f32 rounding.
 
 Batch and measured-structure calls have no extra forms in the shared list. Other
 languages retain their existing interfaces and document the new C-only exports.
+The Ada generator maintains these exclusions on its user page; its Rust page
+checks and AUnit header coverage both verify the reasons against the C header.

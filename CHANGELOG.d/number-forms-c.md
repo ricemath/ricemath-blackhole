@@ -1,2 +1,3 @@
 - Add generated C float, signed integer and ratio forms, with index coverage and unchanged outputs on error.
 - Keep Go plain wrappers unchanged when C number forms are added, and generate the Go page reasons for omitted C forms.
+- Generate Ada page reasons for C-only number forms so both Rust and Ada header coverage checks retain complete coverage.
