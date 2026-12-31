@@ -155,31 +155,31 @@ fn batch_calls_give_an_error_or_a_number() {
     sweeps! {
         horizon_radius_rg_batch(a = 0.5) => {
             let mut out = [0.0; 1];
-            batch::horizon_radius_rg_batch(&[a], &mut out).map(|_| out)
+            batch::horizon_radius_rg_batch(&[a], &mut out).map(|()| out)
         };
         isco_radius_rg_batch(a = 0.5) => {
             let mut out = [0.0; 1];
-            batch::isco_radius_rg_batch(&[a], &mut out).map(|_| out)
+            batch::isco_radius_rg_batch(&[a], &mut out).map(|()| out)
         };
         photon_orbit_radius_rg_batch(a = 0.5) => {
             let mut out = [0.0; 1];
-            batch::photon_orbit_radius_rg_batch(&[a], &mut out).map(|_| out)
+            batch::photon_orbit_radius_rg_batch(&[a], &mut out).map(|()| out)
         };
         isco_efficiency_batch(a = 0.5) => {
             let mut out = [0.0; 1];
-            batch::isco_efficiency_batch(&[a], &mut out).map(|_| out)
+            batch::isco_efficiency_batch(&[a], &mut out).map(|()| out)
         };
         orbital_frequency_hz_batch(m = 4.3e6, s = 0.5, r = 9.0) => {
             let mut out = [0.0; 1];
-            batch::orbital_frequency_hz_batch(&settings, &[m], &[s], &[r], &mut out).map(|_| out)
+            batch::orbital_frequency_hz_batch(&settings, &[m], &[s], &[r], &mut out).map(|()| out)
         };
         gw_frequency_hz_batch(p = 1.7, z = 0.3) => {
             let mut out = [0.0; 1];
-            batch::gw_frequency_hz_batch(&settings, &[p], &[z], &mut out).map(|_| out)
+            batch::gw_frequency_hz_batch(&settings, &[p], &[z], &mut out).map(|()| out)
         };
         strain_amplitude_face_on_batch(m = 2.3e8, f = 3.7e-8, d = 213.0) => {
             let mut out = [0.0; 1];
-            batch::strain_amplitude_face_on_batch(&settings, &[m], &[f], &[d], &mut out).map(|_| out)
+            batch::strain_amplitude_face_on_batch(&settings, &[m], &[f], &[d], &mut out).map(|()| out)
         };
     }
 }

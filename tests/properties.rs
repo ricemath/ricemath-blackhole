@@ -10,11 +10,15 @@ struct Random(u64);
 impl Random {
     /// A number in `low..high`.
     fn number(&mut self, low: f64, high: f64) -> f64 {
+        low + (high - low) * f64::from(self.top()) / 4_294_967_296.0
+    }
+
+    /// The upper 32 bits of the next state.
+    fn top(&mut self) -> u32 {
         self.0 ^= self.0 << 13;
         self.0 ^= self.0 >> 7;
         self.0 ^= self.0 << 17;
-        let top = u32::try_from(self.0 >> 32).unwrap();
-        low + (high - low) * f64::from(top) / 4_294_967_296.0
+        u32::try_from(self.0 >> 32).unwrap()
     }
 }
 
@@ -204,15 +208,12 @@ fn winds_critical_mass_scales_with_fourth_power_of_dispersion() {
 
 /// Seed 21. An exact fraction of a whole number and one is the number, and the fraction times the denominator is the numerator.
 #[test]
-fn exact_fraction_identity_and_sign() {
-    law(21, [(1.0, 1.0e9), (1.0, 1.0e6)], |[n, d]| {
-        let (n, d) = (n as i64, d as i64);
-        assert_eq!(exact::fraction(n, 1), Some(n as f64));
-        close(
-            "product",
-            exact::fraction(n, d).unwrap() * d as f64,
-            n as f64,
-            4.0 * f64::EPSILON,
-        );
-    });
+fn exact_fraction_identity_and_product() {
+    let mut random = Random(21);
+    for _ in 0..CASES {
+        let (n, d) = (random.top() >> 4, 1 + (random.top() >> 12));
+        assert_eq!(exact::fraction(i64::from(n), 1), Some(f64::from(n)));
+        let product = exact::fraction(i64::from(n), i64::from(d)).unwrap() * f64::from(d);
+        close("product", product, f64::from(n), 4.0 * f64::EPSILON);
+    }
 }
