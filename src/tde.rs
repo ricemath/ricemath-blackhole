@@ -808,7 +808,7 @@ pub fn fallback_rate_msun_yr_propagate(
     std_devs: &[f64; 4],
     correlation: Option<&[[f64; 4]; 4]>,
 ) -> Result<Propagated<f64, 4>, UncertainError> {
-    let e = eval_rate(settings, *values)?;
+    let e = eval_rate(settings, values)?;
     finite(e.value)?;
     let mut out = combine(
         e.value,
@@ -828,7 +828,7 @@ pub fn fallback_rate_msun_yr_propagate(
     }
     let half = 2.0 * sqrt(var);
     if (values[0] - tf.value).abs() < half {
-        let raw = eval_rate_in(settings, *values, false)?;
+        let raw = eval_rate_in(settings, values, false)?;
         let alt = combine(
             raw.value,
             raw.grad,

@@ -363,7 +363,7 @@ pub fn merger_time_yr_propagate(
     std_devs: &[f64; 4],
     correlation: Option<&[[f64; 4]; 4]>,
 ) -> Result<Propagated<f64, 4>, UncertainError> {
-    let e = eval_merger(settings, *values)?;
+    let e = eval_merger(settings, values)?;
     finite(e.value)?;
     let mut p = combine(
         e.value,

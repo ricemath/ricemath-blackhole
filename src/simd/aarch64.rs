@@ -3,14 +3,6 @@
 //! safe code; a group with an invalid input or a result that is not finite is left to the scalar kernel,
 //! which reports the error. NEON is always present on ARM64, so no run-time check is needed.
 
-#![expect(
-    clippy::multiple_unsafe_ops_per_block,
-    reason = "one SAFETY comment covers the intrinsics of a vector step"
-)]
-#![expect(
-    clippy::indexing_slicing,
-    reason = "the lane arrays have a fixed length"
-)]
 
 use core::arch::aarch64::{
     vaddq_f64, vdivq_f64, vdupq_n_f64, vld1q_f64, vmulq_f64, vsqrtq_f64, vst1q_f64, vsubq_f64,
@@ -19,35 +11,55 @@ use core::arch::aarch64::{
 /// `1 + sqrt((1 - a) * (1 + a))` for 2 spins.
 fn horizon2(a: &[f64; 2]) -> [f64; 2] {
     let mut out = [0.0; 2];
-    // SAFETY: the pointers come from arrays of 2 `f64`, which the load and store accept; NEON is part of
-    // every ARM64 target.
-    unsafe {
-        let one = vdupq_n_f64(1.0);
-        let x = vld1q_f64(a.as_ptr());
-        let product = vmulq_f64(vsubq_f64(one, x), vaddq_f64(one, x));
-        vst1q_f64(out.as_mut_ptr(), vaddq_f64(one, vsqrtq_f64(product)));
-    }
+    // SAFETY: NEON is available on every ARM64 target.
+    let one = unsafe { vdupq_n_f64(1.0) };
+    // SAFETY: a points to two f64 values and NEON is available.
+    let x = unsafe { vld1q_f64(a.as_ptr()) };
+    // SAFETY: NEON is available on every ARM64 target.
+    let difference = unsafe { vsubq_f64(one, x) };
+    // SAFETY: NEON is available on every ARM64 target.
+    let sum = unsafe { vaddq_f64(one, x) };
+    // SAFETY: NEON is available on every ARM64 target.
+    let product = unsafe { vmulq_f64(difference, sum) };
+    // SAFETY: NEON is available on every ARM64 target.
+    let root = unsafe { vsqrtq_f64(product) };
+    // SAFETY: NEON is available on every ARM64 target.
+    let result = unsafe { vaddq_f64(one, root) };
+    // SAFETY: out has space for two f64 values and NEON is available.
+    unsafe { vst1q_f64(out.as_mut_ptr(), result) };
     out
 }
 
 /// `2 / (p * year * (1 + z))` for 2 periods and redshifts.
 fn gw2(year: f64, p: &[f64; 2], z: &[f64; 2]) -> [f64; 2] {
     let mut out = [0.0; 2];
-    // SAFETY: the pointers come from arrays of 2 `f64`, which the load and store accept; NEON is part of
-    // every ARM64 target.
-    unsafe {
-        let one = vdupq_n_f64(1.0);
-        let denominator = vmulq_f64(
-            vmulq_f64(vld1q_f64(p.as_ptr()), vdupq_n_f64(year)),
-            vaddq_f64(one, vld1q_f64(z.as_ptr())),
-        );
-        vst1q_f64(out.as_mut_ptr(), vdivq_f64(vdupq_n_f64(2.0), denominator));
-    }
+    // SAFETY: NEON is available on every ARM64 target.
+    let one = unsafe { vdupq_n_f64(1.0) };
+    // SAFETY: p points to two f64 values and NEON is available.
+    let periods = unsafe { vld1q_f64(p.as_ptr()) };
+    // SAFETY: z points to two f64 values and NEON is available.
+    let redshifts = unsafe { vld1q_f64(z.as_ptr()) };
+    // SAFETY: NEON is available on every ARM64 target.
+    let years = unsafe { vdupq_n_f64(year) };
+    // SAFETY: NEON is available on every ARM64 target.
+    let duration = unsafe { vmulq_f64(periods, years) };
+    // SAFETY: NEON is available on every ARM64 target.
+    let shifted = unsafe { vaddq_f64(one, redshifts) };
+    // SAFETY: NEON is available on every ARM64 target.
+    let denominator = unsafe { vmulq_f64(duration, shifted) };
+    // SAFETY: NEON is available on every ARM64 target.
+    let two = unsafe { vdupq_n_f64(2.0) };
+    // SAFETY: NEON is available on every ARM64 target.
+    let result = unsafe { vdivq_f64(two, denominator) };
+    // SAFETY: out has space for two f64 values and NEON is available.
+    unsafe { vst1q_f64(out.as_mut_ptr(), result) };
     out
 }
 
 fn group(s: &[f64]) -> [f64; 2] {
-    [s[0], s[1]]
+    let mut out = [0.0; 2];
+    for (target, source) in out.iter_mut().zip(s) { *target = *source; }
+    out
 }
 
 /// Fill the start of `out` for the valid groups of 2 spins. Returns the number of elements written; the
