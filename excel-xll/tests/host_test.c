@@ -518,7 +518,7 @@ static void settings_updates(void)
     LPXLOPER12 fraction_key = rmx_make_str("constants.speed_of_light");
     edited = rmx_xl_settings_update(1, fraction_key, integer, integer, NULL);
     got = rmx_xl_settings_get(fraction_key, edited);
-    CHECK(num(got) == 1, "64-bit fraction text retains exact integers");
+    CHECK(num(got) == 1, "64-bit fraction text retains exact integers: got %.17g, %s: %s", num(got), rmx_error_last()->kind, rmx_error_last()->reason);
     rmx_xl_free(got);
     rmx_xl_free(edited);
     LPXLOPER12 bad = rmx_make_str("9223372036854775808");
