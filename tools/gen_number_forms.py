@@ -571,10 +571,12 @@ def ratio_test(f: Function, args: list[str], formula: str) -> list[str]:
 
 
 def tests_of(f: Function, row: dict[str, str]) -> str:
-    """Return test of the forms of one function."""
+    """Return the test of the forms of one function."""
     args = example_of(f, row["example"])
     if args is None:
-        message = f"gen_number_forms: {f.name}: the example does not fit the parameters: {row['example']}"
+        message = (
+            f"gen_number_forms: {f.name}: the example does not fit the parameters: {row['example']}"
+        )
         raise SystemExit(message)
     lines = []
     for p, arg in zip(f.params, args, strict=True):
@@ -592,7 +594,7 @@ def tests_of(f: Function, row: dict[str, str]) -> str:
 def render(
     module: str, functions: list[Function], rows: list[dict[str, str]], notes: list[str]
 ) -> str:
-    """Return generated module text, or empty text when module has no form."""
+    """Return the text of src/generated/MODULE.rs, or an empty text when the module has no form."""
     forms, tests = [], []
     for f, row in zip(functions, rows, strict=True):
         if row["f32"] == "rounded":
@@ -627,14 +629,12 @@ def render(
         )
     head += f"use super::{{{', '.join(sorted(here))}}};\n" if here else ""
     head += f"use crate::{{{', '.join(sorted(names, key=lambda n: (n == 'number', n)))}}};\n\n"
-    test = (
-        "\n#[cfg(test)]\nmod tests {\n    use super::*;\n\n" + "\n".join(tests) + "}\n"
-    )
+    test = "\n#[cfg(test)]\nmod tests {\n    use super::*;\n\n" + "\n".join(tests) + "}\n"
     return head + text + test
 
 
 def read_list(module: str) -> tuple[list[str], dict[str, dict[str, str]]]:
-    """Return expect lines and rows from docs/number-forms/MODULE.tsv."""
+    """Return the `# expect:` lines and the lines by function of docs/number-forms/MODULE.tsv."""
     path = LISTS / f"{module}.tsv"
     lines = path.read_text(encoding="utf-8").splitlines()[1:] if path.is_file() else []
     cells = [line.split("\t") for line in lines if not line.startswith("#")]
@@ -643,7 +643,7 @@ def read_list(module: str) -> tuple[list[str], dict[str, dict[str, str]]]:
 
 
 def files_of(module: str) -> dict[Path, str]:
-    """Return text for each file of a module as it must be."""
+    """Return the text of each file of a module as it must be."""
     functions = read_module(module)
     notes, old = read_list(module)
     rows = [row_of(f, old.get(f.name, {})) for f in functions]
@@ -661,7 +661,7 @@ def files_of(module: str) -> dict[Path, str]:
 
 
 def modules() -> list[str]:
-    """Return modules that have a public function."""
+    """Return the modules that have a public function."""
     found = [
         p.relative_to(ROOT / "src").with_suffix("").as_posix()
         for p in sorted((ROOT / "src").rglob("*.rs"))
@@ -673,7 +673,7 @@ def modules() -> list[str]:
 
 
 def joined(listed: list[str]) -> str:
-    """Return docs/number-forms.tsv text."""
+    """Return the text of docs/number-forms.tsv."""
     out = "module\t" + HEAD
     for m in listed:
         lines = (LISTS / f"{m}.tsv").read_text(encoding="utf-8").splitlines()[1:]
@@ -682,7 +682,7 @@ def joined(listed: list[str]) -> str:
 
 
 def check(*, complete: bool) -> None:
-    """Compare files with code and stop at a fault."""
+    """Compare the files with the code and stop at a fault."""
     listed = sorted(
         p.relative_to(LISTS).with_suffix("").as_posix() for p in LISTS.rglob("*.tsv")
     )
@@ -721,7 +721,7 @@ def check(*, complete: bool) -> None:
 
 
 def main() -> None:
-    """Run command."""
+    """Run the command."""
     args = sys.argv[1:]
     if args[:1] == ["--write"] and args[1:]:
         for m in args[1:]:
