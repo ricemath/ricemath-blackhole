@@ -483,7 +483,7 @@ fn the_reference_rows_replay_with_the_bits_of_the_rust_calls() {
     let s = Settings::DEFAULT;
     let forms = forms();
     let mut replayed = std::collections::BTreeMap::<&str, usize>::new();
-    for (name, x) in all_rows() {
+    for (name, x) in all_rows().expect("the generated fixtures parse") {
         let Some(f) = forms.iter().find(|f| f.name == name && f.n == x.len()) else {
             continue;
         };

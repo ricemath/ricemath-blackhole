@@ -726,8 +726,6 @@ fn the_quasinormal_mode_calls_have_invalid_inputs_and_a_wrong_key_gives_the_unkn
 
 #[test]
 fn the_quasinormal_mode_calls_reject_invalid_inputs_and_null_pointers() {
-    let mut block = Block::new();
-    let p = block.ptr();
     let good = b"berti06_l2_m2_n0";
     {
         // A NaN input, a null key and a null output.
@@ -847,7 +845,7 @@ fn the_reference_files_replay_with_the_bits_of_the_rust_calls() {
     let t = TABLE;
     let mut block = Block::new();
     let mut count = 0;
-    for (name, x) in all_rows() {
+    for (name, x) in all_rows().expect("the generated fixtures parse") {
         let Some(e) = t.iter().find(|e| e.name == name) else {
             // Functions of the other forms (`_u`, `_propagate`) and other modules have no row here.
             panic!("the reference file has the function {name}, which has no export");
