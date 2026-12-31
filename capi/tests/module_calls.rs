@@ -5,38 +5,41 @@
 //! public plain and `_with` function (the left-out forms are named with the reason).
 #![expect(
     clippy::assert_is_empty,
-    reason = "test and example code: the lint is normal here"
+    reason = "the assertion reports the number of missing exported forms"
 )]
 #![expect(
     clippy::borrow_as_ptr,
-    reason = "test and example code: the lint is normal here"
+    reason = "C exports receive pointers to live local inputs and output values"
 )]
 #![expect(
     clippy::doc_markdown,
-    reason = "test and example code: the lint is normal here"
+    reason = "the test descriptions name C and Rust types in plain prose"
 )]
 #![expect(
     clippy::indexing_slicing,
-    reason = "test and example code: the lint is normal here"
+    reason = "fixture columns and caller-owned buffers have lengths checked by the test"
 )]
 #![expect(
     clippy::multiple_unsafe_ops_per_block,
-    reason = "test and example code: the lint is normal here"
+    reason = "each grouped C call uses the same live settings block and output buffers"
 )]
 #![expect(
     clippy::too_many_lines,
-    reason = "test and example code: the lint is normal here"
+    reason = "the replay groups each exported form with its input and status assertions"
 )]
 #![expect(
     clippy::undocumented_unsafe_blocks,
-    reason = "test and example code: the lint is normal here"
+    reason = "the grouped assertions use live caller-owned buffers described by the enclosing test"
 )]
 #![expect(
     clippy::unwrap_used,
-    reason = "test and example code: the lint is normal here"
+    reason = "invalid fixture data or an unsuccessful reference call must fail the replay"
 )]
 // The tests call the exports as a C caller does.
-#![expect(unsafe_code, reason = "test and example code: the lint is normal here")]
+#![expect(
+    unsafe_code,
+    reason = "the tests must call unsafe C exports with caller-owned buffers"
+)]
 
 use core::ptr::null_mut;
 use ricemath_blackhole::{

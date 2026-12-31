@@ -2,30 +2,33 @@
 //! Also: each null pointer gives its status; after an error the outputs are unchanged.
 #![expect(
     clippy::borrow_as_ptr,
-    reason = "test and example code: the lint is normal here"
+    reason = "C exports receive pointers to live local inputs and output values"
 )]
 #![expect(
     clippy::doc_markdown,
-    reason = "test and example code: the lint is normal here"
+    reason = "the test descriptions name C and Rust types in plain prose"
 )]
 #![expect(
     clippy::multiple_unsafe_ops_per_block,
-    reason = "test and example code: the lint is normal here"
+    reason = "each grouped C call uses the same live settings block and output buffers"
 )]
 #![expect(
     clippy::panic,
-    reason = "test and example code: the lint is normal here"
+    reason = "an unexpected status aborts the test with its case name"
 )]
 #![expect(
     clippy::too_many_lines,
-    reason = "test and example code: the lint is normal here"
+    reason = "the replay groups each exported form with its input and status assertions"
 )]
 #![expect(
     clippy::undocumented_unsafe_blocks,
-    reason = "test and example code: the lint is normal here"
+    reason = "the grouped assertions use live caller-owned buffers described by the enclosing test"
 )]
 // The tests call the exports as a C caller does.
-#![expect(unsafe_code, reason = "test and example code: the lint is normal here")]
+#![expect(
+    unsafe_code,
+    reason = "the tests must call unsafe C exports with caller-owned buffers"
+)]
 
 use core::ptr::{null, null_mut};
 use ricemath_blackhole::Settings;

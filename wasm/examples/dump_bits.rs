@@ -4,11 +4,11 @@
 
 #![expect(
     clippy::expect_used,
-    reason = "test and example code: the lint is normal here"
+    reason = "missing fixture files or malformed rows must stop bit-pattern generation"
 )]
 #![expect(
     clippy::indexing_slicing,
-    reason = "test and example code: the lint is normal here"
+    reason = "fixture columns and caller-owned buffers have lengths checked by the test"
 )]
 
 use core::fmt::Write as _;

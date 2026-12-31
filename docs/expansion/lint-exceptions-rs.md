@@ -49,3 +49,11 @@ Remaining exceptions (deferred to the continuation task):
 - `wasm/examples/dump_bits.rs`: 2
 - `wasm/src/generated.rs`: 2
 - `wasm/src/lib.rs`: 1
+
+Validation: the focused Rust oracle suites, C fixture replay and WebAssembly host
+replay passed. `tests/plain_api.rs::the_plain_calls_and_their_bits_are_unchanged`
+and the SIMD scalar comparison passed, as did the exact-constant bit checks.
+These checks found no changed result bits. The benchmark completed all 21 rows.
+Formatting, workspace Clippy, SIMD Clippy, the baseline checker and the no_std
+build passed. The whole project gate is reserved for merge tests by the session
+rules and was not run here.
