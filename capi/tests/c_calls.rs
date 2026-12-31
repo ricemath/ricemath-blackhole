@@ -17,10 +17,6 @@
     reason = "test and example code: the lint is normal here"
 )]
 #![expect(
-    clippy::std_instead_of_core,
-    reason = "test and example code: the lint is normal here"
-)]
-#![expect(
     clippy::too_many_lines,
     reason = "test and example code: the lint is normal here"
 )]
@@ -33,7 +29,7 @@
 
 use ricemath_blackhole::Settings;
 use ricemath_blackhole_capi::*;
-use std::ptr::{null, null_mut};
+use core::ptr::{null, null_mut};
 
 /// A block of the caller (16 byte alignment, big enough; the size is checked).
 struct Block(Vec<u128>);
@@ -178,7 +174,7 @@ fn rust_and_c_agree_on_the_error_range() {
     assert_eq!(st, status_of_config_kind(e.kind));
     assert_eq!((d.line, d.start, d.end), (e.line, e.start, e.end));
     // SAFETY: the reason is a static text of the given length.
-    let reason = unsafe { std::slice::from_raw_parts(d.reason, d.reason_len) };
+    let reason = unsafe { core::slice::from_raw_parts(d.reason, d.reason_len) };
     assert_eq!(reason, e.kind.text().as_bytes());
 }
 
@@ -323,7 +319,7 @@ fn info_gives_each_setting() {
     assert_eq!(unsafe { rm_blackhole_settings_info_count(&mut n) }, 0);
     assert_eq!(n, Settings::info().len());
     for (i, want) in Settings::info().iter().enumerate() {
-        let mut info = std::mem::MaybeUninit::<RmBlackholeInfo>::uninit();
+        let mut info = core::mem::MaybeUninit::<RmBlackholeInfo>::uninit();
         // SAFETY: valid pointers; the struct is written on success.
         let info = unsafe {
             assert_eq!(
@@ -333,15 +329,15 @@ fn info_gives_each_setting() {
             info.assume_init()
         };
         // SAFETY: static texts with the given lengths.
-        let key = unsafe { std::slice::from_raw_parts(info.key, info.key_len) };
+        let key = unsafe { core::slice::from_raw_parts(info.key, info.key_len) };
         assert_eq!(key, want.key.as_bytes());
         // SAFETY: as above.
-        let text = unsafe { std::slice::from_raw_parts(info.text, info.text_len) };
+        let text = unsafe { core::slice::from_raw_parts(info.text, info.text_len) };
         assert_eq!(text, want.text.as_bytes());
         assert_eq!(info.exact == 1, want.exact);
     }
     let mut d = empty_detail();
-    let mut info = std::mem::MaybeUninit::<RmBlackholeInfo>::uninit();
+    let mut info = core::mem::MaybeUninit::<RmBlackholeInfo>::uninit();
     // SAFETY: valid pointers.
     let st = unsafe { rm_blackhole_settings_info(n, info.as_mut_ptr(), &mut d) };
     assert_eq!(st, RM_BLACKHOLE_BAD_ARGUMENT);

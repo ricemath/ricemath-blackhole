@@ -24,10 +24,6 @@
     reason = "test and example code: the lint is normal here"
 )]
 #![expect(
-    clippy::std_instead_of_core,
-    reason = "test and example code: the lint is normal here"
-)]
-#![expect(
     clippy::too_many_lines,
     reason = "test and example code: the lint is normal here"
 )]
@@ -46,7 +42,7 @@ use ricemath_blackhole::{
     Error, Measured, Settings, accretion, binary, gw, kerr, orbit, remnant, subgrid, tde, winds,
 };
 use ricemath_blackhole_capi::*;
-use std::ptr::null_mut;
+use core::ptr::null_mut;
 
 type RustPlain = fn(&[f64]) -> Result<f64, Error>;
 type RustWith = fn(&Settings, &[f64]) -> Result<f64, Error>;
@@ -753,7 +749,7 @@ fn the_quasinormal_mode_calls_have_invalid_inputs_and_a_wrong_key_gives_the_unkn
         });
         assert_ne!(c.0, 0);
         let c = run_c(|o| {
-            rm_blackhole_remnant_qnm_quality_factor(std::ptr::null(), 0, 0.5, o, null_mut())
+            rm_blackhole_remnant_qnm_quality_factor(core::ptr::null(), 0, 0.5, o, null_mut())
         });
         assert_eq!(c.0, RM_BLACKHOLE_NULL_POINTER);
         let st = rm_blackhole_remnant_qnm_frequency_hz(
@@ -767,7 +763,7 @@ fn the_quasinormal_mode_calls_have_invalid_inputs_and_a_wrong_key_gives_the_unkn
         assert_eq!(st, RM_BLACKHOLE_NULL_POINTER);
         let c = run_c(|o| {
             rm_blackhole_remnant_qnm_frequency_hz_with(
-                std::ptr::null(),
+                core::ptr::null(),
                 good.as_ptr(),
                 good.len(),
                 10.0,
@@ -876,9 +872,9 @@ fn each_function_has_one_invalid_input_and_keeps_its_output() {
         assert!(rust.is_err(), "{}: NaN must be an error", e.name);
         let mut d = RmBlackholeDetail {
             kind: 0,
-            argument: std::ptr::null(),
+            argument: core::ptr::null(),
             argument_len: 0,
-            reason: std::ptr::null(),
+            reason: core::ptr::null(),
             reason_len: 0,
             line: 0,
             start: 0,
@@ -896,7 +892,7 @@ fn each_function_has_one_invalid_input_and_keeps_its_output() {
                 run_c(|o| cw(p, &x, o, null_mut())),
             );
             // A null settings block, a null output and a null settings output pointer.
-            let c = run_c(|o| cw(std::ptr::null(), &x, o, null_mut()));
+            let c = run_c(|o| cw(core::ptr::null(), &x, o, null_mut()));
             assert_eq!(c.0, RM_BLACKHOLE_NULL_POINTER, "{}", e.name);
             assert_eq!(c.1, SENTINEL.to_bits());
             let st = cw(p, &x, null_mut(), null_mut());

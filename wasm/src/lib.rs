@@ -21,10 +21,6 @@
     clippy::indexing_slicing,
     reason = "the exports check each pointer and length before they index a block"
 )]
-#![expect(
-    clippy::std_instead_of_core,
-    reason = "the allocator and the mutex of the module are in std"
-)]
 
 use core::ptr;
 use ricemath_blackhole::{

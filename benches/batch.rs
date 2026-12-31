@@ -13,10 +13,6 @@
     reason = "test and example code: the lint is normal here"
 )]
 #![expect(
-    clippy::std_instead_of_core,
-    reason = "test and example code: the lint is normal here"
-)]
-#![expect(
     clippy::too_many_lines,
     reason = "test and example code: the lint is normal here"
 )]
@@ -25,7 +21,7 @@
     reason = "test and example code: the lint is normal here"
 )]
 
-use std::hint::black_box;
+use core::hint::black_box;
 use std::time::Instant;
 
 use ricemath_blackhole::{Settings, batch, gw, kerr};

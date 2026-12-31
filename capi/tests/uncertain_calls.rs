@@ -19,10 +19,6 @@
     reason = "test and example code: the lint is normal here"
 )]
 #![expect(
-    clippy::std_instead_of_core,
-    reason = "test and example code: the lint is normal here"
-)]
-#![expect(
     clippy::too_many_lines,
     reason = "test and example code: the lint is normal here"
 )]
@@ -47,7 +43,7 @@ use ricemath_blackhole::{
 };
 use ricemath_blackhole_capi::*;
 use std::collections::BTreeSet;
-use std::ptr::{null, null_mut};
+use core::ptr::{null, null_mut};
 
 const SENTINEL: f64 = -12345.678;
 

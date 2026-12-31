@@ -14,10 +14,6 @@
     clippy::print_stdout,
     reason = "test and example code: the lint is normal here"
 )]
-#![expect(
-    clippy::std_instead_of_core,
-    reason = "test and example code: the lint is normal here"
-)]
 
 use ricemath_blackhole::{QuasinormalMode, Settings, remnant};
 use ricemath_blackhole_wasm::{NATIVE_PLAIN, NATIVE_U};
