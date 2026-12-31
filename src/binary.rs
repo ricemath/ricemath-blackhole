@@ -49,7 +49,7 @@ macro_rules! forms_plain {
             std_devs: &[f64; $n],
             correlation: Option<&[[f64; $n]; $n]>,
         ) -> Result<Propagated<f64, $n>, UncertainError> {
-            let e = $eval(&Settings::DEFAULT, From::from(values))?;
+            let e = $eval(&Settings::DEFAULT, *values)?;
             finite(e.value)?;
             combine(e.value, e.grad, values, std_devs, correlation, e.svar, e.limits)
         }
@@ -71,7 +71,7 @@ fn eccentricity(e: f64) -> Result<(), Error> {
 // ---------------------------------------------------------------------------------------------------
 // a. chirp mass
 
-fn eval_chirp(_s: &Settings, x: &[f64; 2]) -> Result<Eval<2>, Error> {
+fn eval_chirp(_s: &Settings, x: [f64; 2]) -> Result<Eval<2>, Error> {
     positive(x[0], "mass1_msun")?;
     positive(x[1], "mass2_msun")?;
     let (m1, m2) = (x[0], x[1]);
@@ -106,7 +106,7 @@ fn eval_chirp(_s: &Settings, x: &[f64; 2]) -> Result<Eval<2>, Error> {
 /// # Errors
 /// Returns an error when an input or a setting is outside its supported range.
 pub fn chirp_mass_msun(mass1_msun: f64, mass2_msun: f64) -> Result<f64, Error> {
-    finite(eval_chirp(&Settings::DEFAULT, &[mass1_msun, mass2_msun])?.value)
+    finite(eval_chirp(&Settings::DEFAULT, [mass1_msun, mass2_msun])?.value)
 }
 
 forms_plain! {
@@ -164,7 +164,7 @@ forms_plain! {
 // ---------------------------------------------------------------------------------------------------
 // c. merger time
 
-fn eval_merger(s: &Settings, x: &[f64; 4]) -> Result<Eval<4>, Error> {
+fn eval_merger(s: &Settings, x: [f64; 4]) -> Result<Eval<4>, Error> {
     let (m1, m2, a, e) = (x[0], x[1], x[2], x[3]);
     positive(m1, "mass1_msun")?;
     positive(m2, "mass2_msun")?;
@@ -362,7 +362,7 @@ pub fn merger_time_yr_propagate(
     std_devs: &[f64; 4],
     correlation: Option<&[[f64; 4]; 4]>,
 ) -> Result<Propagated<f64, 4>, UncertainError> {
-    let e = eval_merger(settings, values)?;
+    let e = eval_merger(settings, *values)?;
     finite(e.value)?;
     let mut p = combine(
         e.value,
@@ -388,7 +388,7 @@ pub fn merger_time_yr_propagate(
 // ---------------------------------------------------------------------------------------------------
 // d. stellar hardening time
 
-fn eval_hardening(s: &Settings, x: &[f64; 4]) -> Result<Eval<4>, Error> {
+fn eval_hardening(s: &Settings, x: [f64; 4]) -> Result<Eval<4>, Error> {
     let (a, rho, sigma, h) = (x[0], x[1], x[2], x[3]);
     positive(a, "semi_major_axis_pc")?;
     positive(rho, "stellar_density_msun_pc3")?;

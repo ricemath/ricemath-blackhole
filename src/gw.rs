@@ -22,7 +22,7 @@ const INF: f64 = f64::INFINITY;
 // ---------------------------------------------------------------------------------------------------
 // e. observed frequency
 
-fn eval_freq(s: &Settings, x: &[f64; 2]) -> Result<Eval<2>, Error> {
+fn eval_freq(s: &Settings, x: [f64; 2]) -> Result<Eval<2>, Error> {
     positive(x[0], "orbital_period_yr")?;
     if !(x[1].is_finite() && x[1] >= 0.0) {
         return Err(Error::OutOfRange {
@@ -69,7 +69,7 @@ measured_forms! {
 // ---------------------------------------------------------------------------------------------------
 // f. strain amplitude
 
-fn eval_strain(s: &Settings, x: &[f64; 3]) -> Result<Eval<3>, Error> {
+fn eval_strain(s: &Settings, x: [f64; 3]) -> Result<Eval<3>, Error> {
     positive(x[0], "chirp_mass_msun")?;
     positive(x[1], "gw_frequency_hz")?;
     positive(x[2], "distance_mpc")?;
@@ -152,7 +152,7 @@ measured_forms! {
 // ---------------------------------------------------------------------------------------------------
 // g. characteristic strain of a background
 
-fn eval_hc(_s: &Settings, x: &[f64; 4]) -> Result<Eval<4>, Error> {
+fn eval_hc(_s: &Settings, x: [f64; 4]) -> Result<Eval<4>, Error> {
     positive(x[0], "frequency_hz")?;
     positive(x[1], "amplitude")?;
     positive(x[2], "reference_frequency_hz")?;

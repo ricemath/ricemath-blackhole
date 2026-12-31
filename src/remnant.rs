@@ -368,7 +368,7 @@ fn vectors<const N: usize>(
 // ---------------------------------------------------------------------------------------------------
 // a. final_spin_aligned
 
-fn eval_spin_aligned(s: &Settings, x: &[f64; 3]) -> Result<Ev<3>, Error> {
+fn eval_spin_aligned(s: &Settings, x: [f64; 3]) -> Result<Ev<3>, Error> {
     mass_ratio(x[0])?;
     within(x[1], -1.0, 1.0, "spin1_parallel")?;
     within(x[2], -1.0, 1.0, "spin2_parallel")?;
@@ -462,7 +462,7 @@ pub fn final_spin_aligned_with(
     spin1_parallel: f64,
     spin2_parallel: f64,
 ) -> Result<f64, Error> {
-    finite(eval_spin_aligned(settings, &[mass_ratio, spin1_parallel, spin2_parallel])?.value)
+    finite(eval_spin_aligned(settings, [mass_ratio, spin1_parallel, spin2_parallel])?.value)
 }
 
 /// `final_spin_aligned` with one `Measured` for each input: the result and its standard deviation (inputs and
@@ -512,7 +512,7 @@ pub fn final_spin_aligned_propagate(
     std_devs: &[f64; 3],
     correlation: Option<&[[f64; 3]; 3]>,
 ) -> Result<Propagated<f64, 3>, UncertainError> {
-    let e = eval_spin_aligned(settings, values)?;
+    let e = eval_spin_aligned(settings, *values)?;
     finite(e.value)?;
     finish(&e, values, std_devs, correlation, true, "spin1_parallel")
 }
@@ -520,7 +520,7 @@ pub fn final_spin_aligned_propagate(
 // ---------------------------------------------------------------------------------------------------
 // b. final_spin
 
-fn eval_final_spin(s: &Settings, x: &[f64; 6]) -> Result<Ev<6>, Error> {
+fn eval_final_spin(s: &Settings, x: [f64; 6]) -> Result<Ev<6>, Error> {
     mass_ratio(x[0])?;
     within(x[1], 0.0, 1.0, "spin1")?;
     within(x[2], 0.0, 1.0, "spin2")?;
@@ -710,7 +710,7 @@ pub fn final_spin_propagate(
     std_devs: &[f64; 6],
     correlation: Option<&[[f64; 6]; 6]>,
 ) -> Result<Propagated<f64, 6>, UncertainError> {
-    let e = eval_final_spin(settings, values)?;
+    let e = eval_final_spin(settings, *values)?;
     finite(e.value)?;
     finish(&e, values, std_devs, correlation, true, "mass_ratio")
 }
@@ -718,7 +718,7 @@ pub fn final_spin_propagate(
 // ---------------------------------------------------------------------------------------------------
 // c. final_mass_fraction
 
-fn eval_mass_fraction(s: &Settings, x: &[f64; 3]) -> Result<Ev<3>, Error> {
+fn eval_mass_fraction(s: &Settings, x: [f64; 3]) -> Result<Ev<3>, Error> {
     mass_ratio(x[0])?;
     within(x[1], -1.0, 1.0, "spin1_parallel")?;
     within(x[2], -1.0, 1.0, "spin2_parallel")?;
@@ -801,7 +801,7 @@ pub fn final_mass_fraction_with(
     spin1_parallel: f64,
     spin2_parallel: f64,
 ) -> Result<f64, Error> {
-    finite(eval_mass_fraction(settings, &[mass_ratio, spin1_parallel, spin2_parallel])?.value)
+    finite(eval_mass_fraction(settings, [mass_ratio, spin1_parallel, spin2_parallel])?.value)
 }
 
 /// `final_mass_fraction` with one `Measured` for each input: the result and its standard deviation.
@@ -843,7 +843,7 @@ pub fn final_mass_fraction_propagate(
     std_devs: &[f64; 3],
     correlation: Option<&[[f64; 3]; 3]>,
 ) -> Result<Propagated<f64, 3>, UncertainError> {
-    let e = eval_mass_fraction(settings, values)?;
+    let e = eval_mass_fraction(settings, *values)?;
     finite(e.value)?;
     finish(&e, values, std_devs, correlation, false, "mass_ratio")
 }
@@ -851,7 +851,7 @@ pub fn final_mass_fraction_propagate(
 // ---------------------------------------------------------------------------------------------------
 // d. recoil_speed_km_s
 
-fn eval_recoil(s: &Settings, x: &[f64; 7]) -> Result<Ev<7>, Error> {
+fn eval_recoil(s: &Settings, x: [f64; 7]) -> Result<Ev<7>, Error> {
     mass_ratio(x[0])?;
     within(x[1], 0.0, 1.0, "spin1")?;
     within(x[2], 0.0, 1.0, "spin2")?;
@@ -1062,7 +1062,7 @@ pub fn recoil_speed_km_s_propagate(
     std_devs: &[f64; 7],
     correlation: Option<&[[f64; 7]; 7]>,
 ) -> Result<Propagated<f64, 7>, UncertainError> {
-    let e = eval_recoil(settings, values)?;
+    let e = eval_recoil(settings, *values)?;
     finite(e.value)?;
     finish(&e, values, std_devs, correlation, false, "mass_ratio")
 }
@@ -1080,7 +1080,7 @@ fn spin_final(j: f64) -> Result<(), Error> {
     }
 }
 
-fn eval_qnm_frequency(s: &Settings, mode: &QuasinormalMode, x: &[f64; 2]) -> Result<Ev<2>, Error> {
+fn eval_qnm_frequency(s: &Settings, mode: &QuasinormalMode, x: [f64; 2]) -> Result<Ev<2>, Error> {
     positive(x[0], "mass_final_msun")?;
     spin_final(x[1])?;
     let cf = [mode.f1, mode.f2, mode.f3];
@@ -1158,7 +1158,7 @@ pub fn qnm_frequency_hz_with(
     mass_final_msun: f64,
     spin_final: f64,
 ) -> Result<f64, Error> {
-    finite(eval_qnm_frequency(settings, mode, &[mass_final_msun, spin_final])?.value)
+    finite(eval_qnm_frequency(settings, mode, [mass_final_msun, spin_final])?.value)
 }
 
 /// `qnm_frequency_hz` with one `Measured` for each input: the result and its standard deviation (inputs,
@@ -1203,7 +1203,7 @@ pub fn qnm_frequency_hz_propagate(
     std_devs: &[f64; 2],
     correlation: Option<&[[f64; 2]; 2]>,
 ) -> Result<Propagated<f64, 2>, UncertainError> {
-    let e = eval_qnm_frequency(settings, mode, values)?;
+    let e = eval_qnm_frequency(settings, mode, *values)?;
     finite(e.value)?;
     let mut p = finish(&e, values, std_devs, correlation, false, "spin_final")?;
     mark_outside(mode, values[1], &mut p.output);

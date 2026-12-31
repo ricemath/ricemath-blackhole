@@ -101,10 +101,10 @@ fn unc<const N: usize>(p: Propagated<f64, N>) -> Uncertain<f64> {
 // ---------------------------------------------------------------------------------------------------
 // e. capped Bondi rate
 
-fn eval_capped(s: &Settings, x: &[f64; 5]) -> Result<(Eval<5>, Eval<5>), Error> {
+fn eval_capped(s: &Settings, x: [f64; 5]) -> Result<(Eval<5>, Eval<5>), Error> {
     let boost = x[4];
     positive(boost, "boost_factor")?;
-    let h = eval_bhl(s, &[x[0], x[1], x[2], x[3]])?;
+    let h = eval_bhl(s, [x[0], x[1], x[2], x[3]])?;
     let e = eval_mdot_edd(s, [x[0]])?;
     let limits = [
         h.limits[0],
@@ -249,14 +249,14 @@ pub fn capped_bondi_rate_msun_yr_propagate(
     std_devs: &[f64; 5],
     correlation: Option<&[[f64; 5]; 5]>,
 ) -> Result<Propagated<f64, 5>, UncertainError> {
-    let (a, b) = eval_capped(settings, values)?;
+    let (a, b) = eval_capped(settings, *values)?;
     min_seam(&a, &b, values, std_devs, correlation, "cap")
 }
 
 // ---------------------------------------------------------------------------------------------------
 // f. rotation-limited factor
 
-fn eval_rotation(x: &[f64; 3]) -> Result<(Eval<3>, Eval<3>), Error> {
+fn eval_rotation(x: [f64; 3]) -> Result<(Eval<3>, Eval<3>), Error> {
     let (cs, v, c) = (x[0], x[1], x[2]);
     positive(cs, "sound_speed")?;
     positive(v, "rotation_speed")?;
