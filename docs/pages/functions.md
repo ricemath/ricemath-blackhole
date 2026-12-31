@@ -22,7 +22,7 @@ It gives short formulas for matter falling in, stars moving nearby and pairs mer
 - Theoretical astrophysicists compare the stable orbits of holes with different spins.
 - Simulation researchers estimate gas inflow and the energy it returns to surrounding gas.
 - Observational astronomers compare predicted star positions and speeds with measurements.
-- Gravitational-wave researchers estimate merger times and the signals of merging pairs.
+- [Gravitational-wave](https://en.wikipedia.org/wiki/Gravitational_wave) researchers estimate merger times and the signals of merging pairs.
 
 **Main topics:**
 
@@ -118,13 +118,33 @@ Wikipedia links are reading aids, not sources for the formulas.
 - [Batch call](https://en.wikipedia.org/wiki/Batch_processing): one call that applies a function to each entry of the supplied arrays.
 - [Exact fraction](https://en.wikipedia.org/wiki/Rational_number): a number represented by an integer numerator and denominator before conversion to a floating-point value.
 
+- [Angular momentum](https://en.wikipedia.org/wiki/Angular_momentum): a measure of a body's turning motion that includes its mass and how that mass moves about an axis.
+- [Angular frequency](https://en.wikipedia.org/wiki/Angular_frequency): the rate at which phase changes in radians per unit time, rather than cycles per unit time.
+- [Dimensionless quantity](https://en.wikipedia.org/wiki/Dimensionless_quantity): a quantity expressed without a physical unit.
+- [Rest-mass energy](https://en.wikipedia.org/wiki/Mass%E2%80%93energy_equivalence): the energy associated with the mass of a body at rest.
+- [Newtonian gravity](https://en.wikipedia.org/wiki/Newton%27s_law_of_universal_gravitation): the gravitational model used before corrections from relativity.
+- [Black body](https://en.wikipedia.org/wiki/Black_body): an ideal emitter whose radiation spectrum depends only on its temperature.
+- [Root mean square](https://en.wikipedia.org/wiki/Root_mean_square): the square root of the average of squared values.
+- [International System of Units](https://en.wikipedia.org/wiki/International_System_of_Units) (SI): the unit system used unless an argument name states another unit.
+- [Solar mass](https://en.wikipedia.org/wiki/Solar_mass): the unit for masses named `_msun`.
+- [Solar radius](https://en.wikipedia.org/wiki/Solar_radius): the unit for a star radius named `_rsun`.
+- [Astronomical unit](https://en.wikipedia.org/wiki/Astronomical_unit) (au): the length unit for orbit sizes named `_au`.
+- [Parsec](https://en.wikipedia.org/wiki/Parsec): the astronomical distance unit behind `_pc` and megaparsec `_mpc` inputs.
+- [Julian year](https://en.wikipedia.org/wiki/Julian_year_(astronomy)): the fixed-duration year used by `_yr` inputs and outputs.
+- [Hertz](https://en.wikipedia.org/wiki/Hertz): cycles per second, used for outputs named `_hz`.
+- [Radian](https://en.wikipedia.org/wiki/Radian): the angle unit used for quantities named `_rad`.
+- [Arcsecond](https://en.wikipedia.org/wiki/Minute_and_second_of_arc): the small angle unit used for sky offsets named `_arcsec`.
+- [Logarithm](https://en.wikipedia.org/wiki/Logarithm): the power to which a base must be raised to give a number.
+- [Floating-point number](https://en.wikipedia.org/wiki/Floating-point_arithmetic): a finite-precision number representation, such as `f64`, that can round a calculation's result.
+- [NaN](https://en.wikipedia.org/wiki/NaN): a floating-point marker for a value that is not a number.
+
 ## How the parts fit together
 
 - **Sizes and disc heat:** start with [`isco_radius_rg`](#isco-radius-rg) for the inner radius, then call [`thin_disc_flux`](#thin-disc-flux) or [`thin_disc_temperature`](#thin-disc-temperature); use [`gravitational_radius`](#gravitational-radius) to convert a radius in `_rg` units to metres.
 - **Gas supply and feedback:** choose [`bondi_accretion_rate_msun_yr`](#bondi-accretion-rate-msun-yr) for steady spherical inflow or [`bondi_hoyle_lyttleton_rate_msun_yr`](#bondi-hoyle-lyttleton-rate-msun-yr) for moving gas; a simulation can instead use [`capped_bondi_rate_msun_yr`](#capped-bondi-rate-msun-yr), then [`thermal_feedback_power_erg_s`](#thermal-feedback-power-erg-s) and [`black_hole_growth_rate_msun_yr`](#black-hole-growth-rate-msun-yr).
 - **Disrupted stars:** check [`hills_mass_msun`](#hills-mass-msun) before interpreting fallback; use [`tidal_radius`](#tidal-radius), [`debris_energy_spread`](#debris-energy-spread), [`fallback_time_yr`](#fallback-time-yr) and [`fallback_rate_msun_yr`](#fallback-rate-msun-yr) to follow the model's stages with the same star inputs.
 - **Pairs and waves:** use [`chirp_mass_msun`](#chirp-mass-msun) and [`gw_frequency_hz`](#gw-frequency-hz) as inputs to [`strain_amplitude_face_on`](#strain-amplitude-face-on); compare [`merger_time_yr`](#merger-time-yr) with [`stellar_hardening_time_yr`](#stellar-hardening-time-yr) to compare the two mechanisms.
-- **Merger and ringing:** multiply the original total mass by [`final_mass_fraction`](#final-mass-fraction), choose [`final_spin_aligned`](#final-spin-aligned) or [`final_spin`](#final-spin), then pass the final mass and spin to [`qnm_frequency_hz`](#qnm-frequency-hz) and [`qnm_quality_factor`](#qnm-quality-factor).
+- **Merger and ringing:** multiply the original total mass by [`final_mass_fraction`](#final-mass-fraction), choose [`final_spin_aligned`](#final-spin-aligned) or [`final_spin`](#final-spin), then pass the final mass and spin length within the fit's range to [`qnm_frequency_hz`](#qnm-frequency-hz) and [`qnm_quality_factor`](#qnm-quality-factor).
 - **Star positions and signals:** solve with [`eccentric_anomaly_rad`](#eccentric-anomaly-rad), then use that angle in the sky offsets, velocity and delay calls; [`true_anomaly_rad`](#true-anomaly-rad) gives an alternative angle for interpreting the orbit.
 - **Repeated inputs and uncertainty:** start with the plain call; use its `_u` form for measured inputs, its `_propagate` form for linked input errors, or the listed [batch calls](#batch-calls) for arrays.
 
@@ -150,6 +170,11 @@ For a worked example of the types, see the guide [numbers with an uncertainty](.
 | `Settings`, `Constants` | see `settings.md` |
 
 Helpers: `linear_from_log10` (value, lower and upper bound at one standard deviation), `log10_from_linear`.
+
+**How it fits:**
+
+- <a id="linear-from-log10"></a>`linear_from_log10`: use it after a calculation in logarithms to express the result and its bounds on a linear scale; [log10_from_linear](#log10-from-linear) goes the other way.
+- <a id="log10-from-linear"></a>`log10_from_linear`: use it to express a measured linear input in logarithms; [linear_from_log10](#linear-from-log10) converts back to a value and bounds.
 
 ## Module `exact`
 
@@ -454,7 +479,7 @@ let f = remnant::qnm_frequency_hz(&Settings::DEFAULT.quasinormal_mode, 10.0, 0.0
 
 **How it fits:**
 
-- <a id="final-spin-aligned"></a>`final_spin_aligned`: Use it in place of [final_spin](#final-spin) for aligned spin components; retain its sign when interpreting orientation before using a ringing fit.
+- <a id="final-spin-aligned"></a>`final_spin_aligned`: Use it in place of [final_spin](#final-spin) for aligned spin components; retain its sign when interpreting orientation. The ringing fits need a spin length within their stated range.
 - <a id="final-spin"></a>`final_spin`: Use it for tilted spins; pass its spin length and the mass from [final_mass_fraction](#final-mass-fraction) to [qnm_frequency_hz](#qnm-frequency-hz).
 - <a id="final-mass-fraction"></a>`final_mass_fraction`: Multiply the original total mass by this fraction before [qnm_frequency_hz](#qnm-frequency-hz); pair it with [final_spin_aligned](#final-spin-aligned) or [final_spin](#final-spin).
 - <a id="recoil-speed-km-s"></a>`recoil_speed_km_s`: Use it alongside [final_spin](#final-spin) and [final_mass_fraction](#final-mass-fraction) when a merger model needs the kick as well as the remaining hole.
