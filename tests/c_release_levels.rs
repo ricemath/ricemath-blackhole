@@ -46,7 +46,12 @@ fn the_matrix_has_windows_arm_and_the_levels() {
         .iter()
         .find(|e| has(e, "target: aarch64-pc-windows-msvc"))
         .expect("Windows on ARM");
-    for l in ["os: windows-11-arm", "shared: dll", "static: lib", "level: baseline"] {
+    for l in [
+        "os: windows-11-arm",
+        "shared: dll",
+        "static: lib",
+        "level: baseline",
+    ] {
         assert!(has(arm, l), "ARM entry lacks {l}");
     }
     let baseline = all.iter().filter(|e| has(e, "level: baseline")).count();
