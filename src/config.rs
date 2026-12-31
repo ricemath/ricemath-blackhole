@@ -236,75 +236,46 @@ fn bytes_of<'a>(parent: &'a str, child: &'a str) -> impl Iterator<Item = u8> + '
         .chain(c.bytes())
 }
 
-#[expect(
-    clippy::too_many_lines,
-    reason = "one pass over the lines with a small state; splitting it would hide the order of the checks"
-)]
-/// Scans the section of the YAML text; `visit` gets each `key: value` in order.
-/// Stops with `Ok` before the line `limit` (0 for no limit).
-fn scan_yaml(
-    text: &str,
-    check_dups: bool,
-    limit: u32,
-    visit: Visit<'_>,
-) -> Result<usize, ConfigError> {
-    let mut count = 0usize;
-    let (mut in_section, mut seen, mut started) = (false, false, false);
-    let mut indent1: Option<usize> = None;
-    let mut indent2: Option<usize> = None;
-    let mut open: Option<&str> = None;
-    let mut pending: Option<ConfigError> = None;
-    for (n, raw) in text.split('\n').enumerate() {
-        let line_no = u(n + 1);
-        if limit != 0 && line_no >= limit {
-            break;
-        }
-        let line = raw.strip_suffix('\r').unwrap_or(raw);
-        let indent = line.bytes().take_while(|&b| b == b' ').count();
-        let rest = line.get(indent..).unwrap_or("");
-        let content = strip_comment(rest).trim_end();
-        if content.trim().is_empty() {
-            continue;
-        }
-        if let Some(p) = pending.take() {
-            if !(in_section && indent2.is_some_and(|i2| indent > i2)) {
-                return Err(p);
+/// State of the restricted YAML scanner; borrowed names always refer to the input text.
+#[derive(Default)]
+struct YamlScan<'a> {
+    in_section: bool,
+    seen: bool,
+    started: bool,
+    indent1: Option<usize>,
+    indent2: Option<usize>,
+    open: Option<&'a str>,
+    pending: Option<ConfigError>,
+}
+
+impl<'a> YamlScan<'a> {
+    fn section(&mut self, text: &str, content: &str, line_no: u32) -> Result<(), ConfigError> {
+            if content == "---" && !self.started {
+                self.started = true;
+                return Ok(());
             }
-        }
-        if in_section && rest.starts_with('\t') {
-            return Err(err(
-                ConfigErrorKind::BadSyntax,
-                line_no,
-                range(text, content),
-            ));
-        }
-        if indent == 0 {
-            if content == "---" && !started {
-                started = true;
-                continue;
-            }
-            started = true;
+            self.started = true;
             let Some(colon) = content.find(':') else {
-                in_section = false;
-                continue;
+                self.in_section = false;
+                return Ok(());
             };
             let name = content.get(..colon).unwrap_or("").trim_end();
             if name != SECTION {
-                in_section = false;
-                continue;
+                self.in_section = false;
+                return Ok(());
             }
-            if seen {
+            if self.seen {
                 return Err(err(
                     ConfigErrorKind::DuplicateSection,
                     line_no,
                     range(text, name),
                 ));
             }
-            seen = true;
-            in_section = true;
-            indent1 = None;
-            indent2 = None;
-            open = None;
+            self.seen = true;
+            self.in_section = true;
+            self.indent1 = None;
+            self.indent2 = None;
+            self.open = None;
             let v = content.get(colon + 1..).unwrap_or("").trim();
             if !v.is_empty() {
                 let kind = if v.starts_with(['{', '[']) {
@@ -314,26 +285,48 @@ fn scan_yaml(
                 };
                 return Err(err(kind, line_no, range(text, v)));
             }
-            continue;
+        Ok(())
+    }
+
+    fn line(&mut self, text: &'a str, raw: &'a str, line_no: u32) -> Result<Option<Item<'a>>, ConfigError> {
+        let line = raw.strip_suffix('\r').unwrap_or(raw);
+        let indent = line.bytes().take_while(|&b| b == b' ').count();
+        let rest = line.get(indent..).unwrap_or("");
+        let content = strip_comment(rest).trim_end();
+        if content.trim().is_empty() {
+            return Ok(None);
         }
-        if !in_section {
-            continue;
+        if let Some(p) = self.pending.take() {
+            if !(self.in_section && self.indent2.is_some_and(|i2| indent > i2)) {
+                return Err(p);
+            }
+        }
+        if self.in_section && rest.starts_with('\t') {
+            return Err(err(
+                ConfigErrorKind::BadSyntax,
+                line_no,
+                range(text, content),
+            ));
+        }
+        if indent == 0 { self.section(text, content, line_no)?; return Ok(None); }
+        if !self.in_section {
+            return Ok(None);
         }
         let whole = range(text, content);
         if rest.starts_with('\t') {
             return Err(err(ConfigErrorKind::BadSyntax, line_no, whole));
         }
-        let level2 = match indent1 {
+        let level2 = match self.indent1 {
             None => {
-                indent1 = Some(indent);
+                self.indent1 = Some(indent);
                 false
             }
             Some(i1) if indent == i1 => false,
             Some(i1) if indent < i1 => return Err(err(ConfigErrorKind::BadSyntax, line_no, whole)),
-            Some(_) => match indent2 {
-                _ if open.is_none() => return Err(err(ConfigErrorKind::BadSyntax, line_no, whole)),
+            Some(_) => match self.indent2 {
+                _ if self.open.is_none() => return Err(err(ConfigErrorKind::BadSyntax, line_no, whole)),
                 None => {
-                    indent2 = Some(indent);
+                    self.indent2 = Some(indent);
                     true
                 }
                 Some(i2) if indent == i2 => true,
@@ -343,6 +336,46 @@ fn scan_yaml(
                 Some(_) => return Err(err(ConfigErrorKind::BadSyntax, line_no, whole)),
             },
         };
+        let (key, vtext) = yaml_pair(text, content, line_no, whole)?;
+        if !level2 {
+            self.indent2 = None;
+            self.open = None;
+        }
+        if vtext.is_empty() {
+            if level2 {
+                self.pending = Some(err(ConfigErrorKind::BadSyntax, line_no, whole));
+            } else {
+                self.open = Some(key);
+            }
+            return Ok(None);
+        }
+        if vtext.starts_with(['[', '{', '&', '*', '!', '|', '>']) {
+            return Err(err(
+                ConfigErrorKind::NotSupported,
+                line_no,
+                range(text, vtext),
+            ));
+        }
+        let Some(value) = unquote(vtext) else {
+            return Err(err(ConfigErrorKind::BadSyntax, line_no, range(text, vtext)));
+        };
+        if vtext.len() == value.len() && !word_ok(value) && !value.contains('/') {
+            return Err(err(ConfigErrorKind::BadSyntax, line_no, range(text, vtext)));
+        }
+        let parent = if level2 { self.open.unwrap_or("") } else { "" };
+        Ok(Some(Item {
+            parent,
+            child: key,
+            value,
+            line: line_no,
+            key: range(text, key),
+            val: range(text, value),
+            fold: false,
+        }))
+    }
+}
+
+fn yaml_pair<'a>(text: &str, content: &'a str, line_no: u32, whole: (u32, u32)) -> Result<(&'a str, &'a str), ConfigError> {
         if content == "-"
             || content.starts_with("- ")
             || content.starts_with(['[', '{', '&', '*', '!', '|', '>'])
@@ -366,59 +399,29 @@ fn scan_yaml(
         if !key_ok(key) {
             return Err(err(ConfigErrorKind::BadSyntax, line_no, range(text, key)));
         }
-        if !level2 {
-            indent2 = None;
-            open = None;
-        }
-        if vtext.is_empty() {
-            if level2 {
-                pending = Some(err(ConfigErrorKind::BadSyntax, line_no, whole));
-            } else {
-                open = Some(key);
-            }
-            continue;
-        }
-        if vtext.starts_with(['[', '{', '&', '*', '!', '|', '>']) {
-            return Err(err(
-                ConfigErrorKind::NotSupported,
-                line_no,
-                range(text, vtext),
-            ));
-        }
-        let Some(value) = unquote(vtext) else {
-            return Err(err(ConfigErrorKind::BadSyntax, line_no, range(text, vtext)));
-        };
-        if vtext.len() == value.len() && !word_ok(value) && !value.contains('/') {
-            return Err(err(ConfigErrorKind::BadSyntax, line_no, range(text, vtext)));
-        }
-        let parent = if level2 { open.unwrap_or("") } else { "" };
-        let item = Item {
-            parent,
-            child: key,
-            value,
-            line: line_no,
-            key: range(text, key),
-            val: range(text, value),
-            fold: false,
-        };
+    Ok((key, vtext))
+}
+
+/// Scans the section in input order and stops before limit (0 means no limit).
+fn scan_yaml(text: &str, check_dups: bool, limit: u32, visit: Visit<'_>) -> Result<usize, ConfigError> {
+    let mut count = 0;
+    let mut state = YamlScan::default();
+    for (n, raw) in text.split('\n').enumerate() {
+        let line_no = u(n + 1);
+        if limit != 0 && line_no >= limit { break; }
+        let Some(item) = state.line(text, raw, line_no)? else { continue; };
         if check_dups {
             let mut found = false;
             scan_yaml(text, false, line_no, &mut |earlier: &Item<'_>| {
-                if bytes_of(earlier.parent, earlier.child).eq(bytes_of(parent, key)) {
-                    found = true;
-                }
+                if bytes_of(earlier.parent, earlier.child).eq(bytes_of(item.parent, item.child)) { found = true; }
                 Ok(())
             })?;
-            if found {
-                return Err(err(ConfigErrorKind::DuplicateKey, line_no, item.key));
-            }
+            if found { return Err(err(ConfigErrorKind::DuplicateKey, line_no, item.key)); }
         }
         visit(&item)?;
         count += 1;
     }
-    if let Some(p) = pending {
-        return Err(p);
-    }
+    if let Some(pending) = state.pending { return Err(pending); }
     Ok(count)
 }
 
