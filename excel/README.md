@@ -72,11 +72,28 @@ A function that uses a constant of a paper takes an optional last input `setting
 | Function | What it does |
 |---|---|
 | `SETTINGS()` | The default settings, as YAML text. |
+| `SETTINGS_DEFAULT()` | The built-in settings as YAML text, independent of `SETTINGS_SET_DEFAULT`. |
+| `SETTINGS_APPLY_YAML(text, settings)` | Applies YAML to a copy of the settings and returns the new YAML text. |
+| `SETTINGS_GET(key, settings)` | One row: value and standard deviation of the numeric setting. |
+| `SETTINGS_SET(key, value, std_dev, settings)` | Sets a numeric value in a copy and returns YAML text; omitted `std_dev` is zero. |
+| `SETTINGS_SET_FRACTION(key, numerator, denominator, settings)` | Sets an exact fraction in a copy and returns YAML text. Both integers must be exactly representable in a cell. |
+| `SETTINGS_SET_NAMED(key, set_key, settings)` | Selects a named calibration or constants set in a copy and returns YAML text. |
+| `SETTINGS_FINGERPRINT(settings)` | The unsigned 64-bit fingerprint as decimal text, preserving every digit. |
+| `SETTINGS_VALIDATE(settings)` | `TRUE` for valid settings; invalid settings give an error. |
 | `SETTINGS_FROM_YAML(text)` | Settings from the text of a settings file. Excel cannot read a file, so give its text. |
 | `SETTINGS_FROM_ENV(text)` | Settings from lines `NAME=value` of the variables `RICEMATH_BLACKHOLE_*`. Excel cannot read the environment, so give the lines. |
 | `SETTINGS_SET_DEFAULT(text)` | Sets the default settings for the next calls. An empty text sets the library defaults. |
 | `SETTINGS_YAML(settings)` | Writes settings as YAML text. |
 | `DESCRIBE_SETTINGS(settings)` | A table with the key, value and standard deviation of each setting. |
+
+The `settings` argument is optional. Edits return a new YAML value and leave the input and worksheet default intact.
+`SETTINGS_DEFAULT` always returns the built-in defaults. Formula exports ending in `_with` in C use the base
+worksheet name with the optional `settings` argument. The seven C batch exports use the corresponding
+worksheet function with range inputs; see the naming rows in [language coverage](../docs/language-coverage.md).
+
+`settings_info` and `settings_info_count` are unavailable through this package because the WebAssembly backend
+has no export for the C settings metadata records or their count. `DESCRIBE_SETTINGS` gives numeric values
+and standard deviations; it does not provide the citation records.
 
 The text is read by the parser of the C library. A text that is not valid gives `#VALUE!` with the kind of the error.
 

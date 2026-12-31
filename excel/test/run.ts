@@ -47,7 +47,7 @@ for (const file of fs.readdirSync(path.join(root, "tests", "data")).filter((f) =
       withReplayed.add(e.id);
     }
     if (batchIds.has(e.id) && !rangeReplayed.has(e.id)) {
-      const range = await call(e.id, ...inputs.map((v) => [[v, v]]), ...(e.with ? [defaults] : []));
+      const range = await call(e.id, ...inputs.map((v: number) => [[v, v]]), ...(e.with ? [defaults] : []));
       assert.deepEqual(range, [[got, got]], `${e.id}: range replay`);
       rangeReplayed.add(e.id);
     }
@@ -186,6 +186,10 @@ meta.functions = meta.functions.filter((f: { id: string }) => f.id !== "KERR_ISC
 fs.writeFileSync(jsonPath, JSON.stringify(meta));
 const gaps = coverageGaps(header, copy);
 assert.ok(gaps.some((g) => g.name === "kerr_isco_radius_rg"), "the coverage test names the missing function");
+const settingsEntry = meta.functions.find((f: { id: string }) => f.id === "KERR_GRAVITATIONAL_RADIUS");
+settingsEntry.parameters = settingsEntry.parameters.filter((p: { name: string }) => p.name !== "settings");
+fs.writeFileSync(jsonPath, JSON.stringify(meta));
+assert.ok(coverageGaps(header, copy).some((g) => g.need === "KERR_GRAVITATIONAL_RADIUS with the argument settings"), "coverage detects removal of the settings alias argument");
 console.log(`excel tests: coverage of ${headerFunctions(header).size} header functions`);
 
 // 8. the example of excel/README.md
