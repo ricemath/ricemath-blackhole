@@ -21,7 +21,7 @@ The website shows each text on the page of its function. The formulas, units and
 
 ### disc_viscous_time_yr
 
-**In plain words:** Gives a time scale for gas to drift through a disc as friction moves its motion around. Use it when comparing how quickly discs of different thicknesses can change.
+**In plain words:** Gives a time scale for gas to drift through a disc because of friction. Use it when comparing how quickly discs of different thicknesses can change.
 
 ### toomre_q_gas
 
@@ -129,7 +129,7 @@ The website shows each text on the page of its function. The formulas, units and
 
 ### horizon_radius_rg
 
-**In plain words:** Gives the size of the outer boundary beyond which light cannot escape a black hole. Use it to compare boundary sizes for holes spinning at different rates, measured relative to their mass scale.
+**In plain words:** Gives the size of the boundary trapping light inside a black hole. Use it to compare boundary sizes for holes spinning at different rates, measured relative to their mass scale.
 
 ### isco_radius_rg
 

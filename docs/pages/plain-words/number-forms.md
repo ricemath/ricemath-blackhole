@@ -116,11 +116,11 @@ The formulas, units and limits are in [functions.md](../functions.md).
 
 ### disc_viscous_time_yr_f32
 
-**In plain words:** Gives a time scale for gas to drift through a disc as friction moves its motion around. Use it when the numbers in your calculation need less storage space.
+**In plain words:** Gives a time scale for gas to drift through a disc because of friction. Use it when the numbers in your calculation need less storage space.
 
 ### disc_viscous_time_yr_ratio
 
-**In plain words:** Gives a time scale for gas to drift through a disc as friction moves its motion around. Use it when entering whole numbers or fractions directly into a calculation.
+**In plain words:** Gives a time scale for gas to drift through a disc because of friction. Use it when entering whole numbers or fractions directly into a calculation.
 
 ### eccentric_anomaly_rad_f32
 
@@ -320,11 +320,11 @@ The formulas, units and limits are in [functions.md](../functions.md).
 
 ### horizon_radius_rg_f32
 
-**In plain words:** Gives the size of the outer boundary beyond which light cannot escape a black hole. Use it when the numbers in your calculation need less storage space.
+**In plain words:** Gives the size of the boundary trapping light inside a black hole. Use it when the numbers in your calculation need less storage space.
 
 ### horizon_radius_rg_ratio
 
-**In plain words:** Gives the size of the outer boundary beyond which light cannot escape a black hole. Use it when entering whole numbers or fractions directly into a calculation.
+**In plain words:** Gives the size of the boundary trapping light inside a black hole. Use it when entering whole numbers or fractions directly into a calculation.
 
 ### isco_efficiency_f32
 
