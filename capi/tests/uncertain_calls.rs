@@ -413,34 +413,34 @@ fn the_table_equals_the_public_forms_of_the_crate() {
             .collect();
         for w in words.windows(2) {
             let named = matches!(
-                *w.get(0).expect("the fixture has each required input"),
+                w.get(0).expect("the fixture has each required input"),
                 "fn" | "u" | "propagate"
             );
             if named
-                && (*w
+                && (w
                     .get(1)
                     .expect("the fixture has each required input")
                     .ends_with("_u")
-                    || *w
+                    || w
                         .get(1)
                         .expect("the fixture has each required input")
                         .ends_with("_propagate"))
-                && *w.get(1).expect("the fixture has each required input") != "_u"
+                && w.get(1).expect("the fixture has each required input") != "_u"
             {
                 crate_forms.insert(format!(
                     "{module}::{}",
-                    *w.get(1).expect("the fixture has each required input")
+                    w.get(1).expect("the fixture has each required input")
                 ));
             }
-            if *w.get(0).expect("the fixture has each required input") == "fn"
-                && *w
+            if w.get(0).expect("the fixture has each required input") == "fn"
+                && w
                     .get(1)
                     .expect("the fixture has each required input")
                     .ends_with("_budget")
             {
                 budget.push(format!(
                     "{module}::{}",
-                    *w.get(1).expect("the fixture has each required input")
+                    w.get(1).expect("the fixture has each required input")
                 ));
             }
         }
@@ -588,7 +588,7 @@ fn a_warning_is_a_field_of_the_result() {
     // near_limit: the spin is within 2 standard deviations of 1.
     let (c, _) = run_c(0, |_, o, d| {
         // SAFETY: valid locals.
-        { c_call!(rm_blackhole_kerr_isco_radius_rg_u(m(0.999, 0.01), o, d)) }
+        c_call!(rm_blackhole_kerr_isco_radius_rg_u(m(0.999, 0.01), o, d))
     });
     assert_eq!(c.status, 0);
     assert_eq!(
@@ -630,7 +630,7 @@ fn a_warning_is_a_field_of_the_result() {
     // No warning inside the range.
     let (c, _) = run_c(0, |_, o, d| {
         // SAFETY: valid locals.
-        { c_call!(rm_blackhole_kerr_isco_radius_rg_u(m(0.5, 0.01), o, d)) }
+        c_call!(rm_blackhole_kerr_isco_radius_rg_u(m(0.5, 0.01), o, d))
     });
     assert_eq!((c.status, c.warning), (0, None));
 }
@@ -841,7 +841,7 @@ fn bad_standard_deviations_correlations_and_pointers_have_statuses() {
     }
     assert_eq!(out, sentinel());
     assert_eq!(
-        *g.get(0)
+        g.get(0)
             .expect("the fixture has each required input")
             .to_bits(),
         SENTINEL.to_bits()

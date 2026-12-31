@@ -883,7 +883,7 @@ fn each_function_has_one_invalid_input_and_keeps_its_output() {
     let mut block = Block::new();
     for e in t {
         let mut x = vec![1.0; e.n];
-        *x.get(0).expect("the fixture has each required input") = f64::NAN;
+        *x.first_mut().expect("a function has an input") = f64::NAN;
         let rust = (e.rust_plain)(&x);
         assert!(rust.is_err(), "{}: NaN must be an error", e.name);
         let mut d = RmBlackholeDetail {
