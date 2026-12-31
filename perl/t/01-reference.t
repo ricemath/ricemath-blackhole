@@ -4,8 +4,10 @@ use Test::More;
 use FindBin;
 use lib "$FindBin::Bin/lib";
 use File::Spec;
-use RmbTest qw( repo_root read_tsv parse_num );
+use RmbTest qw( repo_root require_repo read_tsv parse_num );
 use Math::RiceMath::Blackhole ':all';
+
+require_repo('tests/data');
 
 # Replays the reference files of tests/data (read in place) at the tolerance of the finished languages (1e-6).
 my %names = map { $_ => 1 } keys %Math::RiceMath::Blackhole::FN;

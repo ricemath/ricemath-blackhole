@@ -6,13 +6,21 @@ use File::Basename ();
 use File::Spec     ();
 use Exporter 'import';
 
-our @EXPORT_OK = qw( repo_root read_tsv parse_num header_functions );
+our @EXPORT_OK = qw( repo_root require_repo read_tsv parse_num header_functions );
 
 # The repository root is three folders above this file: perl/t/lib/RmbTest.pm.
 sub repo_root {
     return $ENV{RMB_REPO_ROOT} if defined $ENV{RMB_REPO_ROOT} && length $ENV{RMB_REPO_ROOT};
     my $here = File::Basename::dirname(File::Spec->rel2abs(__FILE__));
     return Cwd::abs_path(File::Spec->catdir($here, (File::Spec->updir) x 3));
+}
+
+# Archive tests skip only absent repository folders; missing files in present folders still fail.
+sub require_repo {
+    my ($folder) = @_;
+    return if -d File::Spec->catdir(repo_root(), $folder);
+    Test::More::plan(skip_all => "repository folder $folder is not in the CPAN archive");
+    return;
 }
 
 sub read_tsv {

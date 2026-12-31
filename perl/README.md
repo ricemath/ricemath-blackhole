@@ -9,20 +9,36 @@ through FFI::Platypus. A Perl result has the same bits as the Rust result.
 
 ## Install
 
-You need Perl 5.20 or later, the module FFI::Platypus (2.00 or later), and a Rust tool chain to build the C library.
-Build the C library, then install the module from the folder `perl/`:
+Install the Perl module with:
+
+```sh
+cpanm Math::RiceMath::Blackhole
+```
+
+You need Perl 5.20 or later and the C shared library. FFI::Platypus (2.00 or later) and FFI::CheckLib
+are installed with the module. Alien::RiceMath is optional; it is used when already installed.
+Get the C library from the [C release archives](https://github.com/ricemath/ricemath-blackhole/releases),
+or build it from a source checkout with a Rust tool chain:
 
 ```sh
 cargo build --release -p ricemath-blackhole-capi
+```
+
+Set `PERLRMATHBLACKHOLE_LIB` to the full path of `libricemath_blackhole_capi.so` (Linux),
+`libricemath_blackhole_capi.dylib` (macOS), or `ricemath_blackhole_capi.dll` (Windows).
+The loader checks that variable, optional Alien::RiceMath, system library folders through FFI::CheckLib,
+then `target/release` and `target/debug` in the source checkout, in that order.
+`CARGO_TARGET_DIR` can select another build folder.
+
+To install from the source checkout after building the C library:
+
+```sh
 cd perl
 perl Makefile.PL
 make
 make test
 make install
 ```
-
-The module looks for the C library in `target/release` and `target/debug` of the source folder. To use another
-file, set the variable `PERLRMATHBLACKHOLE_LIB` to the full path of the library.
 
 ## Use
 

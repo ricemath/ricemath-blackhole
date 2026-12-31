@@ -4,8 +4,10 @@ use Test::More;
 use FindBin;
 use lib "$FindBin::Bin/lib";
 use File::Spec;
-use RmbTest qw( repo_root header_functions );
+use RmbTest qw( repo_root require_repo header_functions );
 use Math::RiceMath::Blackhole ':all';
+
+require_repo('capi');
 
 # Reads the names from the C header. Each function and each form (plain, _u, _propagate) must be in perl/,
 # or perl/README.md names it with a reason.
