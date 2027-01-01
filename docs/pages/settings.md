@@ -172,7 +172,7 @@ set_default_settings($s);
 
 ## MATLAB and GNU Octave form
 
-The package `ricemath.blackhole` has the same keys and the same text forms: `settings_from_file`, `settings_from_env`, `set_default_settings`, `settings_yaml` and `describe_settings` (see `matlab/README.md`). The C library parses all text.
+The package `ricemath.blackhole` has the same keys and the same text forms: `settings_from_file`, `settings_from_env`, `set_default_settings`, `settings_validate`, `settings_yaml` and `describe_settings` (see `matlab/README.md`). The C library parses all text.
 
 ## Excel
 

@@ -267,6 +267,11 @@ static void do_settings(const char *cmd, mxArray *plhs[], const mxArray *prhs[],
         if (status == 0) {
             plhs[0] = block_out(b);
         }
+    } else if (strcmp(cmd, "validate") == 0) {
+        status = rm_blackhole_settings_validate(b, &d);
+        if (status == 0) {
+            plhs[0] = mxCreateLogicalScalar(1);
+        }
     } else if (strcmp(cmd, "yaml") == 0) {
         size_t needed = 0;
         status = rm_blackhole_settings_yaml(b, NULL, 0, &needed, &d);

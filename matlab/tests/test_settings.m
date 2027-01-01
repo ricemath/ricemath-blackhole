@@ -14,6 +14,7 @@ function test_settings()
     try
       [s, applied] = ricemath.blackhole.settings_from_text(text, c{2});
       assert(strcmp(want{1}, 'ok'), '%s: no error', c{1});
+      ricemath.blackhole.settings_validate(s);
       assert(applied == str2double(want{2}), '%s: applied %d', c{1}, applied);
     catch err
       assert(~strcmp(want{1}, 'ok'), '%s: error %s', c{1}, err.message);
@@ -34,6 +35,27 @@ function test_settings()
     end
   end
   assert(count > 30, 'config cases: %d', count);
+  % The validator accepts defaults and round-tripped settings without changing their bytes.
+  s = ricemath.blackhole.settings_from_text('', 'yaml');
+  before = s.block;
+  ricemath.blackhole.settings_validate(s);
+  assert(isequal(s.block, before));
+  [copy, ~] = ricemath.blackhole.settings_from_text(ricemath.blackhole.settings_yaml(s), 'yaml');
+  ricemath.blackhole.settings_validate(copy);
+  % Malformed settings objects give a MATLAB error, never a process failure.
+  invalid = {3, struct(), struct('block', uint8([])), struct('block', double(before)), ...
+             struct('block', zeros(size(before), 'uint8'))};
+  kinds = {'BadArgument', 'BadArgument', 'BadArgument', 'BadArgument', 'OutOfRange'};
+  for k = 1:numel(invalid)
+    caught = false;
+    try
+      ricemath.blackhole.settings_validate(invalid{k});
+    catch err
+      caught = true;
+      assert(strcmp(err.identifier, ['ricemath:blackhole:' kinds{k}]));
+    end
+    assert(caught, 'invalid settings passed validation');
+  end
   % Settings from a file.
   path = [tempname() '.yaml'];
   fid = fopen(path, 'w'); fprintf(fid, 'blackhole:\n  constants.speed_of_light: 3.0e8\n'); fclose(fid);
