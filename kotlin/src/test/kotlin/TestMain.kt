@@ -49,8 +49,9 @@ private fun call(m: Method, mode: String?, args: DoubleArray): Any? {
 
 private fun inputCount(m: Method) = m.parameterCount - (if (hasMode(m)) 1 else 0) - (if (hasSettings(m)) 1 else 0)
 
-private fun headerNames(): List<String> {
-    val text = File(root, "capi/include/ricemath_blackhole.h").readText()
+private fun headerNames(
+    text: String = File(root, "capi/include/ricemath_blackhole.h").readText()
+): List<String> {
     val names = Regex("^int32_t rm_blackhole_(\\w+)\\(", RegexOption.MULTILINE).findAll(text)
         .map { it.groupValues[1] }.distinct().toList()
     require(names.isNotEmpty()) { "no function found in the header" }
@@ -67,6 +68,16 @@ private fun missing(source: String, reasons: Set<String>): List<String> =
     }
 
 private fun coverage() {
+    // Both plain and settings forms are deferred only when their C companion exists.
+    val sample = listOf(
+        "example", "example_with", "example_f32", "example_ratio", "example_i64",
+        "example_with_f32", "example_with_ratio", "example_with_i64",
+        "settings_only_with", "settings_only_with_f32", "settings_only_with_ratio", "settings_only_with_i64",
+        "orphan_f32", "orphan_ratio", "orphan_i64"
+    ).joinToString("\n") { "int32_t rm_blackhole_$it();" }
+    require(headerNames(sample) == listOf("example", "settings_only", "orphan_f32", "orphan_ratio", "orphan_i64")) {
+        "C number forms must match raw companion names before normalizing settings variants"
+    }
     val source = File(root, "kotlin/src/main/kotlin/com/ricemath/blackhole/kotlin/Blackhole.kt").readText()
     val lines = File(root, "kotlin/not-in-this-package.tsv").readLines().filter { it.isNotBlank() }
     val reasons = lines.map {
