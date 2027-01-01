@@ -204,13 +204,13 @@ index; these calls return an array on success rather than the C batch status and
 
 | C header function | MATLAB array function |
 |---|---|
-| `batch_gw_frequency_hz_with` | `ricemath.blackhole.binary_gw_frequency_hz` |
+| `batch_gw_frequency_hz_with` | `ricemath.blackhole.gw_gw_frequency_hz` |
 | `batch_horizon_radius_rg` | `ricemath.blackhole.kerr_horizon_radius_rg` |
 | `batch_isco_efficiency` | `ricemath.blackhole.kerr_isco_efficiency` |
 | `batch_isco_radius_rg` | `ricemath.blackhole.kerr_isco_radius_rg` |
 | `batch_orbital_frequency_hz_with` | `ricemath.blackhole.kerr_orbital_frequency_hz` |
 | `batch_photon_orbit_radius_rg` | `ricemath.blackhole.kerr_photon_orbit_radius_rg` |
-| `batch_strain_amplitude_face_on_with` | `ricemath.blackhole.binary_strain_amplitude_face_on` |
+| `batch_strain_amplitude_face_on_with` | `ricemath.blackhole.gw_strain_amplitude_face_on` |
 
 ## Functions
 

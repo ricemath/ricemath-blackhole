@@ -16,7 +16,9 @@ function test_batch_equivalents()
   changed = ricemath.blackhole.settings_set(s, 'constants.speed_of_light', changed(1) / 2);
   for k = 1:size(mappings, 1)
     module = mappings{k, 1}; short = mappings{k, 2};
-    fn = str2func(['ricemath.blackhole.' module '_' short]);
+    function_module = module;
+    if strcmp(module, 'binary'), function_module = 'gw'; end
+    fn = str2func(['ricemath.blackhole.' function_module '_' short]);
     n = nargin(fn) - 1;
     rows = read_tsv_(fullfile(root, 'tests', 'data', [module '.tsv']));
     inputs = cell(1, n); want = [];

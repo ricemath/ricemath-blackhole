@@ -17,10 +17,10 @@ The command only takes lines away that the sources prove.
 
 | language | function | reason |
 | --- | --- | --- |
-| matlab | batch_gw_frequency_hz_with | the name is ricemath.blackhole.binary_gw_frequency_hz |
+| matlab | batch_gw_frequency_hz_with | the name is ricemath.blackhole.gw_gw_frequency_hz |
 | matlab | batch_horizon_radius_rg | the name is ricemath.blackhole.kerr_horizon_radius_rg |
 | matlab | batch_isco_efficiency | the name is ricemath.blackhole.kerr_isco_efficiency |
 | matlab | batch_isco_radius_rg | the name is ricemath.blackhole.kerr_isco_radius_rg |
 | matlab | batch_orbital_frequency_hz_with | the name is ricemath.blackhole.kerr_orbital_frequency_hz |
 | matlab | batch_photon_orbit_radius_rg | the name is ricemath.blackhole.kerr_photon_orbit_radius_rg |
-| matlab | batch_strain_amplitude_face_on_with | the name is ricemath.blackhole.binary_strain_amplitude_face_on |
+| matlab | batch_strain_amplitude_face_on_with | the name is ricemath.blackhole.gw_strain_amplitude_face_on |

@@ -10,6 +10,26 @@ fn matlab_task_exports_have_no_remaining_gaps() {
         eprintln!("skipped: MATLAB sources are absent from the package");
         return;
     }
+    let coverage = fs::read_to_string(root.join("docs/language-coverage.md"))
+        .expect("read language coverage mappings");
+    let mut mapped = 0;
+    for line in coverage.lines().filter(|line| line.starts_with("| matlab | batch_")) {
+        let reason = line.split('|').nth(3).expect("mapping reason").trim();
+        let target = reason
+            .strip_prefix("the name is ricemath.blackhole.")
+            .expect("MATLAB mapping names its public package function");
+        assert!(
+            root.join("matlab/+ricemath/+blackhole")
+                .join(format!("{target}.m"))
+                .is_file(),
+            "mapped MATLAB function is absent: {target}"
+        );
+        mapped += 1;
+    }
+    assert_eq!(mapped, 7, "all seven batch exports have explicit mappings");
+    assert!(root
+        .join("matlab/+ricemath/+blackhole/settings_validate.m")
+        .is_file());
     let gaps = root.join("tools/language_gaps/matlab.txt");
     let text = if gaps.is_file() {
         fs::read_to_string(gaps).expect("read MATLAB gap list")

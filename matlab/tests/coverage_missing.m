@@ -12,13 +12,13 @@ function missing = coverage_missing(header, matlab_dir)
   for i = 1:numel(names)
     n = names{i};
     mapped = n;
-    if strcmp(n, 'batch_gw_frequency_hz_with'), mapped = 'binary_gw_frequency_hz'; end
+    if strcmp(n, 'batch_gw_frequency_hz_with'), mapped = 'gw_gw_frequency_hz'; end
     if strcmp(n, 'batch_horizon_radius_rg'), mapped = 'kerr_horizon_radius_rg'; end
     if strcmp(n, 'batch_isco_efficiency'), mapped = 'kerr_isco_efficiency'; end
     if strcmp(n, 'batch_isco_radius_rg'), mapped = 'kerr_isco_radius_rg'; end
     if strcmp(n, 'batch_orbital_frequency_hz_with'), mapped = 'kerr_orbital_frequency_hz'; end
     if strcmp(n, 'batch_photon_orbit_radius_rg'), mapped = 'kerr_photon_orbit_radius_rg'; end
-    if strcmp(n, 'batch_strain_amplitude_face_on_with'), mapped = 'binary_strain_amplitude_face_on'; end
+    if strcmp(n, 'batch_strain_amplitude_face_on_with'), mapped = 'gw_strain_amplitude_face_on'; end
 
     if ~strcmp(mapped, n)
       file = [mapped '.m'];
