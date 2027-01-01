@@ -234,17 +234,20 @@ sub settings_set {
 sub settings_set_fraction {
     my ($s, $key, $num, $den) = @_;
     my $copy = $s->clone;
-    my $kb = $key;
-    my $d = "\0" x $DETAIL_SIZE;
-    _check(_fn('settings_set_fraction', qw( opaque opaque size_t sint64 sint64 opaque ))
-        ->call(_ptr($copy->{bytes}), _ptr($kb), length $kb, $num, $den, _ptr($d)), $d);
+    my $kb   = $key;
+    my $d    = "\0" x $DETAIL_SIZE;
+    _check(
+        _fn('settings_set_fraction', qw( opaque opaque size_t sint64 sint64 opaque ))
+            ->call(_ptr($copy->{bytes}), _ptr($kb), length $kb, $num, $den, _ptr($d)),
+        $d
+    );
     return $copy;
 }
 
 sub settings_validate {
     my ($settings) = @_;
-    my $s = _resolve($settings);
-    my $d = "\0" x $DETAIL_SIZE;
+    my $s          = _resolve($settings);
+    my $d          = "\0" x $DETAIL_SIZE;
     _check(_fn('settings_validate', qw( opaque opaque ))->call(_ptr($s->{bytes}), _ptr($d)), $d);
     return 1;
 }
@@ -328,11 +331,11 @@ sub _invoke_batch {
     if ($has_s) {
         $settings = _resolve($opts->{settings});
         push @types, 'opaque';
-        push @call, _ptr($settings->{bytes});
+        push @call,  _ptr($settings->{bytes});
     }
     push @types, ('opaque') x @buffers, 'size_t', 'opaque', 'size_t', 'opaque';
     my $out = "\0" x (8 * $len);
-    my $d = "\0" x $DETAIL_SIZE;
+    my $d   = "\0" x $DETAIL_SIZE;
     push @call, (map { _ptr($_) } @buffers), $len, _ptr($out), $len, _ptr($d);
     _check(_fn($name, @types)->call(@call), $d);
     return [unpack 'd*', $out];

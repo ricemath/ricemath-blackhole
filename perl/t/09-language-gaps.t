@@ -21,13 +21,16 @@ for my $name (sort keys %Math::RiceMath::Blackhole::BATCH) {
         push @rows, grep { $_->[0] eq $short } read_tsv($path);
     }
     cmp_ok(scalar @rows, '>', 0, "$name has oracle rows");
-    my $n = scalar @{$names};
-    my @arrays = map { my $col = $_; [map { parse_num($_->[$col + 1]) } @rows] } 0 .. $n - 1;
+    my $n      = scalar @{$names};
+    my @arrays = map {
+        my $col = $_;
+        [map { parse_num($_->[$col + 1]) } @rows]
+    } 0 .. $n - 1;
     my $fn = Math::RiceMath::Blackhole->can($name);
     ok($fn, "$name is exported");
     next unless $fn;
     my @saved = map { [@{$_}] } @arrays;
-    my $got = $fn->(@arrays);
+    my $got   = $fn->(@arrays);
     is(scalar @{$got}, scalar @rows, "$name output length");
     for my $i (0 .. $#rows) {
         my ($text) = grep { length } @{$rows[$i]}[$n + 1 .. $#{$rows[$i]}];
@@ -35,10 +38,16 @@ for my $name (sort keys %Math::RiceMath::Blackhole::BATCH) {
         # Relative comparison also checks the very small GW values.
         cmp_ok(abs($got->[$i] - $want), '<=', abs($want) * 1e-6, "$name row $i");
     }
-    is_deeply(\@arrays, \@saved, "$name leaves its inputs unchanged");
-    is_deeply($fn->(map { [] } @arrays), [], "$name accepts empty arrays");
+    is_deeply(\@arrays,                  \@saved, "$name leaves its inputs unchanged");
+    is_deeply($fn->(map { [] } @arrays), [],      "$name accepts empty arrays");
     ok(!eval { $fn->(); 1 }, "$name rejects absent inputs");
-    ok(!eval { $fn->(map { undef } @arrays); 1 }, "$name rejects non-arrays");
+    ok(
+        !eval {
+            $fn->(map { undef } @arrays);
+            1;
+        },
+        "$name rejects non-arrays"
+    );
     is($@->kind, 'BadArgument', "$name input error kind");
     if ($n > 1) {
         my @bad = @arrays;
@@ -48,9 +57,9 @@ for my $name (sort keys %Math::RiceMath::Blackhole::BATCH) {
     if ($has_settings) {
         my $s = settings();
         is_deeply($fn->(@arrays, {settings => $s}), $got, "$name explicit settings");
-        my ($c) = settings_get($s, 'constants.speed_of_light');
+        my ($c)     = settings_get($s, 'constants.speed_of_light');
         my $changed = settings_set($s, 'constants.speed_of_light' => $c / 2);
-        my $other = $fn->(@arrays, {settings => $changed});
+        my $other   = $fn->(@arrays, {settings => $changed});
         isnt($other->[0], $got->[0], "$name uses changed settings");
         is_deeply($fn->(@arrays, {settings => {'constants.speed_of_light' => $c / 2}}),
             $other, "$name accepts a settings hash");
@@ -67,16 +76,17 @@ for my $case (read_tsv(File::Spec->catfile(repo_root(), 'spec', 'config_cases.ts
     next unless $text =~ /\n/ || $text =~ /\\n/;
     next unless $text =~ /\\n  ([\w.]+): "?(-?\d+)\/(-?\d+)"?\\n\z/;
     my ($key, $num, $den) = ($1, $2, $3);
-    my $s = settings();
+    my $s      = settings();
     my $before = settings_fingerprint($s);
-    my $got = eval { settings_set_fraction($s, $key, $num, $den) };
+    my $got    = eval { settings_set_fraction($s, $key, $num, $den) };
+
     if ($expect =~ /\Aok /) {
         ok($got, "$id fraction accepted");
         my ($pair) = split /;/, $checks;
-        my ($check_key, $value) = split /=/, $pair;
-        my ($want, $want_sd) = split / /, $value;
-        my ($actual, $actual_sd) = settings_get($got, $check_key);
-        is($actual, $want + 0, "$id fraction value");
+        my ($check_key, $value)     = split /=/, $pair;
+        my ($want,      $want_sd)   = split / /, $value;
+        my ($actual,    $actual_sd) = settings_get($got, $check_key);
+        is($actual,    $want + 0,    "$id fraction value");
         is($actual_sd, $want_sd + 0, "$id fraction standard deviation");
         ok(settings_validate($got), "$id validates after fraction assignment");
     }
