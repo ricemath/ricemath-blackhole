@@ -5258,6 +5258,202 @@
       }
     },
     {
+      "id": "SETTINGS_DEFAULT",
+      "name": "SETTINGS_DEFAULT",
+      "description": "Built-in settings as YAML text, independent of the worksheet default.",
+      "parameters": [],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {
+        "requiresAddress": false
+      }
+    },
+    {
+      "id": "SETTINGS_APPLY_YAML",
+      "name": "SETTINGS_APPLY_YAML",
+      "description": "Applies YAML to a copy of settings; gives the resulting YAML text.",
+      "parameters": [
+        {
+          "name": "text",
+          "description": "YAML text to apply.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "settings",
+          "description": "Base settings as YAML text.",
+          "dimensionality": "scalar",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {
+        "requiresAddress": false
+      }
+    },
+    {
+      "id": "SETTINGS_GET",
+      "name": "SETTINGS_GET",
+      "description": "One setting as a row: value, std_dev.",
+      "parameters": [
+        {
+          "name": "key",
+          "description": "Setting key.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "settings",
+          "description": "Settings as YAML text.",
+          "dimensionality": "scalar",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {
+        "requiresAddress": false
+      }
+    },
+    {
+      "id": "SETTINGS_SET",
+      "name": "SETTINGS_SET",
+      "description": "Changes one numeric setting in a copy; gives YAML text.",
+      "parameters": [
+        {
+          "name": "key",
+          "description": "Setting key.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "value",
+          "description": "Finite numeric value.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "std_dev",
+          "description": "Standard deviation, zero when omitted.",
+          "dimensionality": "scalar",
+          "optional": true
+        },
+        {
+          "name": "settings",
+          "description": "Settings as YAML text.",
+          "dimensionality": "scalar",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {
+        "requiresAddress": false
+      }
+    },
+    {
+      "id": "SETTINGS_SET_FRACTION",
+      "name": "SETTINGS_SET_FRACTION",
+      "description": "Changes one setting to an exact fraction in a copy; gives YAML text.",
+      "parameters": [
+        {
+          "name": "key",
+          "description": "Setting key.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "numerator",
+          "description": "Exact integer numerator.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "denominator",
+          "description": "Positive exact integer denominator.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "settings",
+          "description": "Settings as YAML text.",
+          "dimensionality": "scalar",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {
+        "requiresAddress": false
+      }
+    },
+    {
+      "id": "SETTINGS_SET_NAMED",
+      "name": "SETTINGS_SET_NAMED",
+      "description": "Selects a named calibration or constants set in a copy; gives YAML text.",
+      "parameters": [
+        {
+          "name": "key",
+          "description": "Set field key.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "set_key",
+          "description": "Named set key.",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "settings",
+          "description": "Settings as YAML text.",
+          "dimensionality": "scalar",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {
+        "requiresAddress": false
+      }
+    },
+    {
+      "id": "SETTINGS_FINGERPRINT",
+      "name": "SETTINGS_FINGERPRINT",
+      "description": "The unsigned 64-bit settings fingerprint as decimal text, without rounding.",
+      "parameters": [
+        {
+          "name": "settings",
+          "description": "Settings as YAML text.",
+          "dimensionality": "scalar",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {
+        "requiresAddress": false
+      }
+    },
+    {
+      "id": "SETTINGS_VALIDATE",
+      "name": "SETTINGS_VALIDATE",
+      "description": "True when settings are valid; invalid settings give an error.",
+      "parameters": [
+        {
+          "name": "settings",
+          "description": "Settings as YAML text.",
+          "dimensionality": "scalar",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {
+        "requiresAddress": false
+      }
+    },
+    {
       "id": "SETTINGS",
       "name": "SETTINGS",
       "description": "The settings that the library uses with no settings argument, as YAML text.",

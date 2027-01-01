@@ -65,3 +65,6 @@ export const TABLE: Entry[] = [
   {"id": "ORBIT_SKY_OFFSET_NORTH_ARCSEC", "module": "orbit", "js": "skyOffsetNorthArcsec", "args": ["semi_major_axis_arcsec", "eccentricity", "inclination_rad", "node_rad", "pericentre_rad", "eccentric_anomaly_rad"], "text": false, "with": false, "u": "nosettings", "propagate": true},
   {"id": "ORBIT_TRUE_ANOMALY_RAD", "module": "orbit", "js": "trueAnomalyRad", "args": ["eccentric_anomaly_rad", "eccentricity"], "text": false, "with": false, "u": "nosettings", "propagate": true},
 ];
+
+// Numeric fields outside named sets must also survive worksheet YAML round trips.
+export const VALUE_SETTINGS: string[] = ["electron_mean_molecular_weight", "eddington_rate_efficiency", "bondi_radius_factor", "bondi_hoyle_factor", "radiative_efficiency", "tidal_radius_structure_factor", "hills_critical_radius_rg", "debris_energy_spread_factor", "bound_debris_fraction", "fallback_decay_index"];

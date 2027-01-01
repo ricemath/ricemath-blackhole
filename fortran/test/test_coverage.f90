@@ -27,6 +27,15 @@ program test_coverage
   call coverage(header, mutated, readme, missing, n)
   call check(index(missing, "rm_blackhole_kerr_isco_radius_rg ") > 0, "a missing function is named: " // trim(missing))
 
+  ! Given a missing batch wrapper, coverage names it even when the C interface remains.
+  mutated = src
+  at = index(mutated, "subroutine batch_horizon_radius_rg(")
+  call check(at > 0, "the batch wrapper is in the sources")
+  if (at > 0) mutated(at:at + 9) = "xxxxxxxxxx"
+  call coverage(header, mutated, readme, missing, n)
+  call check(index(missing, "rm_blackhole_batch_horizon_radius_rg ") > 0, &
+             "a missing batch wrapper is named: " // trim(missing))
+
   ! "not written yet" is no reason.
   mutated = src
   at = index(mutated, "function kerr_isco_radius_rg_m(")
@@ -58,7 +67,10 @@ contains
       if (cname(14:) == "") cycle
       if (index(cname, "rm_blackhole_settings_") == 1) then
         ok = index(sources, 'name="' // cname // '"') > 0
-      else if (index(cname, "rm_blackhole_batch_") /= 1) then
+      else if (index(cname, "rm_blackhole_batch_") == 1) then
+        ok = index(sources, "subroutine " // cname(14:) // "(") > 0 .and. &
+             index(sources, 'name="' // cname // '"') > 0
+      else
         base = cname(14:)
         form = "r"
         if (ends(base, "_propagate")) then
