@@ -258,7 +258,11 @@ fn scaled_std_dev<const N: usize>(
     for (i, (gi, si)) in gradient.iter().zip(std_devs).enumerate() {
         for (j, (gj, sj)) in gradient.iter().zip(std_devs).enumerate() {
             let r = match correlation {
-                Some(matrix) => matrix.get(i).and_then(|row| row.get(j)).copied().unwrap_or(0.0),
+                Some(matrix) => matrix
+                    .get(i)
+                    .and_then(|row| row.get(j))
+                    .copied()
+                    .unwrap_or(0.0),
                 None if i == j => 1.0,
                 None => 0.0,
             };
@@ -277,7 +281,7 @@ fn scaled_std_dev<const N: usize>(
 
 #[cfg(test)]
 mod variance_overflow_tests {
-    use super::{combine, UncertainError};
+    use super::{UncertainError, combine};
 
     fn run<const N: usize>(
         gradient: [f64; N],
