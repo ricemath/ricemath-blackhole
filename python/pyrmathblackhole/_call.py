@@ -3,11 +3,13 @@ from __future__ import annotations
 
 import ctypes
 import enum
+import sys
 from collections.abc import Mapping, Sequence
 from ctypes import POINTER, c_char_p, c_double, c_int32, c_size_t, c_void_p
 from dataclasses import dataclass
+from fractions import Fraction
 from itertools import chain, starmap
-from typing import Any, Self
+from typing import Any, Protocol, Self
 
 from ._calibrations import QnmMode
 from ._capi import LIB, Detail
@@ -68,20 +70,74 @@ class Uncertain(Measured):
         return f"Uncertain({float(self)!r}, {self.std_dev!r}, warning={self.warning!r})"
 
 
+class _Float32(Protocol):
+    """A floating scalar accepted without importing its optional provider."""
+
+    def __float__(self) -> float: ...
+
+
+class _Ratio(ctypes.Structure):
+    _fields_ = [("num", ctypes.c_int64), ("den", ctypes.c_int64)]
+
+
+def _is_float32(value: Any) -> bool:
+    numpy = sys.modules.get("numpy")
+    scalar = getattr(numpy, "float32", None)
+    return scalar is not None and isinstance(value, scalar)
+
+
+def _checked_float(value: Any) -> float:
+    result = float(value)
+    if isinstance(value, int) and result != value:
+        raise ValueError("integer cannot be represented exactly by a float")
+    return result
+
+
+def _ratio_arg(value: Any) -> _Ratio:
+    fraction = Fraction(value)
+    if not (-(2**63) <= fraction.numerator < 2**63 and 0 < fraction.denominator < 2**63):
+        raise OverflowError("ratio components must fit signed 64-bit integers")
+    return _Ratio(fraction.numerator, fraction.denominator)
+
+
+def _number_args(fn: Fn, args: list[Any]) -> tuple[str, list[Any]]:
+    if any(isinstance(a, bool) for a in args):
+        raise TypeError("bool is not a real argument")
+    if all(_is_float32(a) for a in args) and fn.number_names[0] is not None:
+        return "f32", [float(a) for a in args]
+    if all(isinstance(a, (int, Fraction)) for a in args):
+        if fn.number_names[1] is not None:
+            return "ratio", [_ratio_arg(a) for a in args]
+    return "plain", [_checked_float(a) for a in args]
+
+
 class Fn:
     """One function: the C names and the shape of each form (built from the header by tools/gen_pywrap.py)."""
 
-    def __init__(self, name: str, n: int, mode: bool, plain_s: bool, u_s: bool, p_s: bool) -> None:
+    def __init__(self, name: str, n: int, mode: bool, plain_s: bool, u_s: bool, p_s: bool,
+                 number_names: tuple[str | None, str | None, str | None], exact: bool) -> None:
         self.name, self.n, self.mode = name, n, mode
         self.plain_s, self.u_s, self.p_s = plain_s, u_s, p_s
+        self.number_names, self.exact = number_names, exact
         self._cache: dict[str, Any] = {}
 
     def c(self, form: str) -> Any:
+        if form not in self._cache and form in ("f32", "ratio", "i64"):
+            name = self.number_names[("f32", "ratio", "i64").index(form)]
+            fn = getattr(LIB, f"rm_blackhole_{name}")
+            scalar = {"f32": ctypes.c_float, "ratio": _Ratio, "i64": ctypes.c_int64}[form]
+            output = _Ratio if self.exact and form != "f32" else ctypes.c_float if form == "f32" else c_double
+            args: list[Any] = [c_void_p] if self.plain_s else []
+            if self.mode:
+                args += [c_char_p, c_size_t]
+            fn.argtypes = args + [scalar] * self.n + [POINTER(output), POINTER(Detail)]
+            fn.restype = c_int32
+            self._cache[form] = fn
         if form not in self._cache:
             suffix = {"plain": "_with" if self.plain_s else "", "u": "_u", "propagate": "_propagate"}[form]
             fn = getattr(LIB, f"rm_blackhole_{self.name}{suffix}")
             has_s = {"plain": self.plain_s, "u": self.u_s, "propagate": self.p_s}[form]
-            args: list[Any] = [c_void_p] if has_s else []
+            args = [c_void_p] if has_s else []
             if self.mode:
                 args += [c_char_p, c_size_t]
             if form == "plain":
@@ -118,16 +174,24 @@ def _matrix(correlation: Sequence[Sequence[float]], n: int) -> Any:
 
 
 def invoke(fn: Fn, settings: Settings | Mapping[str, Any] | None, args: list[Any], mode_key: Any,
-           correlation: Sequence[Sequence[float]] | None) -> float | Uncertain:
+           correlation: Sequence[Sequence[float]] | None) -> float | Fraction | _Float32 | Uncertain:
     """Plain call when no argument is a `Measured` and no `correlation` is given, else the uncertain call."""
+    if any(isinstance(a, bool) for a in args):
+        raise TypeError("bool is not a real argument")
     d = Detail()
     if correlation is None and not any(isinstance(a, Measured) for a in args):
-        out = c_double()
-        status = fn.c("plain")(*_prefix(fn, "plain", settings, mode_key), *[float(a) for a in args],
+        form, values = _number_args(fn, args)
+        output = _Ratio if fn.exact and form == "ratio" else ctypes.c_float if form == "f32" else c_double
+        out = output()
+        status = fn.c(form)(*_prefix(fn, "plain", settings, mode_key), *values,
                                ctypes.byref(out), ctypes.byref(d))
         _check(status, d)
+        if isinstance(out, _Ratio):
+            return Fraction(out.num, out.den)
+        if form == "f32":
+            return type(args[0])(out.value)
         return out.value
-    pairs = [(float(a), float(getattr(a, "std_dev", 0.0))) for a in args]
+    pairs = [(_checked_float(a), float(getattr(a, "std_dev", 0.0))) for a in args]
     res = CUncertain()
     gradient = None
     if correlation is None:
