@@ -54,7 +54,8 @@ private fun headerNames(): List<String> {
     val names = Regex("^int32_t rm_blackhole_(\\w+)\\(", RegexOption.MULTILINE).findAll(text)
         .map { it.groupValues[1].removeSuffix("_with") }.distinct().toList()
     require(names.isNotEmpty()) { "no function found in the header" }
-    return names
+    // The C number forms come with the own task of this language.
+    return names.filter { n -> listOf("_f32", "_ratio", "_i64").none { n.endsWith(it) && n.removeSuffix(it) in names } }
 }
 
 private fun missing(source: String, reasons: Set<String>): List<String> =

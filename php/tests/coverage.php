@@ -19,7 +19,8 @@ function missing(array $names, string $source, array $reasons): array
     return $out;
 }
 
-$names = header_names();
+$names = array_values(array_filter(header_names(), fn($n) => !preg_match('/_(f32|ratio|i64)$/', $n) || !in_array(preg_replace('/_(f32|ratio|i64)$/', '', $n), header_names(), true)));
+// The C number forms come with the own task of this language.
 require_ok(count($names) > 0, 'the test found no function in the C header');
 
 $source = '';

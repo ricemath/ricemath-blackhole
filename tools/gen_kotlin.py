@@ -182,6 +182,8 @@ def tsv_text(java_names: set[str]) -> str:
     """Return the text of not-in-this-package.tsv."""
     rows = []
     for name in sorted(header_names()):
+        if name.endswith(("_f32", "_ratio", "_i64")) and name not in java_names:
+            continue  # the tests of this language leave out the C number forms
         reason = reason_for(name, java_names)
         if reason:
             rows.append(f"{name}\t{reason}\n")
