@@ -1,0 +1,1 @@
+- Fortran exposes all seven C batch calls with caller-provided output arrays, length checks, settings, and replay tests.
