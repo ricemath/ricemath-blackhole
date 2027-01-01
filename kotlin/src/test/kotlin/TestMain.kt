@@ -55,7 +55,7 @@ private fun headerNames(): List<String> {
         .map { it.groupValues[1].removeSuffix("_with") }.distinct().toList()
     require(names.isNotEmpty()) { "no function found in the header" }
     // The C number forms come with the own task of this language.
-    return names.filter { n -> listOf("_f32", "_ratio", "_i64").none { n.endsWith(it) && n.removeSuffix(it) in names } }
+    return names.filter { n -> listOf("_f32", "_ratio", "_i64").none { n.endsWith(it) && n.removeSuffix(it).removeSuffix("_with") in names } }
 }
 
 private fun missing(source: String, reasons: Set<String>): List<String> =

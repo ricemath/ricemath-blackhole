@@ -564,7 +564,51 @@ The list below has all functions of the module.
 - Result: `f`, in the same turn as `E`.
 - Valid inputs: `E` finite, `0 <= e < 1`.
 
-<<<<<<< HEAD
+### `batch_horizon_radius_rg`
+
+- Inputs: spin (array references of equal length).
+- Result: an array reference of values in input order.
+- Errors: an invalid element raises the same exception as the scalar call.
+
+### `batch_isco_radius_rg`
+
+- Inputs: spin (array references of equal length).
+- Result: an array reference of values in input order.
+- Errors: an invalid element raises the same exception as the scalar call.
+
+### `batch_photon_orbit_radius_rg`
+
+- Inputs: spin (array references of equal length).
+- Result: an array reference of values in input order.
+- Errors: an invalid element raises the same exception as the scalar call.
+
+### `batch_isco_efficiency`
+
+- Inputs: spin (array references of equal length).
+- Result: an array reference of values in input order.
+- Errors: an invalid element raises the same exception as the scalar call.
+
+### `batch_orbital_frequency_hz_with`
+
+- Inputs: mass_msun, spin, radius_rg (array references of equal length).
+- Result: an array reference of values in input order.
+- Options: `settings`, as for the scalar call.
+- Errors: an invalid element raises the same exception as the scalar call.
+
+### `batch_gw_frequency_hz_with`
+
+- Inputs: orbital_period_yr, redshift (array references of equal length).
+- Result: an array reference of values in input order.
+- Options: `settings`, as for the scalar call.
+- Errors: an invalid element raises the same exception as the scalar call.
+
+### `batch_strain_amplitude_face_on_with`
+
+- Inputs: chirp_mass_msun, gw_frequency_hz, distance_mpc (array references of equal length).
+- Result: an array reference of values in input order.
+- Options: `settings`, as for the scalar call.
+- Errors: an invalid element raises the same exception as the scalar call.
+
 ## C number forms
 
 These C forms have no Perl wrapper:
@@ -794,52 +838,6 @@ These C forms have no Perl wrapper:
 - `winds_momentum_driven_critical_mass_msun_f32` (plain): the forms of this language come with its own task
 - `winds_momentum_driven_critical_mass_msun_i64` (plain): the forms of this language come with its own task
 - `winds_momentum_driven_critical_mass_msun_ratio` (plain): the forms of this language come with its own task
-=======
-### `batch_horizon_radius_rg`
-
-- Inputs: spin (array references of equal length).
-- Result: an array reference of values in input order.
-- Errors: an invalid element raises the same exception as the scalar call.
-
-### `batch_isco_radius_rg`
-
-- Inputs: spin (array references of equal length).
-- Result: an array reference of values in input order.
-- Errors: an invalid element raises the same exception as the scalar call.
-
-### `batch_photon_orbit_radius_rg`
-
-- Inputs: spin (array references of equal length).
-- Result: an array reference of values in input order.
-- Errors: an invalid element raises the same exception as the scalar call.
-
-### `batch_isco_efficiency`
-
-- Inputs: spin (array references of equal length).
-- Result: an array reference of values in input order.
-- Errors: an invalid element raises the same exception as the scalar call.
-
-### `batch_orbital_frequency_hz_with`
-
-- Inputs: mass_msun, spin, radius_rg (array references of equal length).
-- Result: an array reference of values in input order.
-- Options: `settings`, as for the scalar call.
-- Errors: an invalid element raises the same exception as the scalar call.
-
-### `batch_gw_frequency_hz_with`
-
-- Inputs: orbital_period_yr, redshift (array references of equal length).
-- Result: an array reference of values in input order.
-- Options: `settings`, as for the scalar call.
-- Errors: an invalid element raises the same exception as the scalar call.
-
-### `batch_strain_amplitude_face_on_with`
-
-- Inputs: chirp_mass_msun, gw_frequency_hz, distance_mpc (array references of equal length).
-- Result: an array reference of values in input order.
-- Options: `settings`, as for the scalar call.
-- Errors: an invalid element raises the same exception as the scalar call.
->>>>>>> 9f908e60c87ebc87a93a07609358a18be96aba66
 
 <!-- functions:end -->
 
