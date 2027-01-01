@@ -76,3 +76,20 @@ test_that("settings_validate replays the configuration cases without mutation", 
   expect_s3_class(err, "ricemath_blackhole_error")
   expect_identical(err$argument, "settings")
 })
+
+# Given a nonfinite numeric field, When validated, Then the C validator reports its error without mutation.
+test_that("settings_validate rejects a nonfinite field", {
+  s <- settings()
+  raw <- unclass(s)
+  bytes <- writeBin(unname(settings_get(s, "constants.speed_of_light")[[1L]]), raw())
+  starts <- seq_len(length(raw) - length(bytes) + 1L)
+  positions <- Filter(function(i) identical(raw[i + seq_along(bytes) - 1L], bytes), starts)
+  expect_length(positions, 1L)
+  raw[positions[[1L]] + seq_along(bytes) - 1L] <- writeBin(NaN, raw())
+  bad <- structure(raw, class = class(s))
+  before <- bad
+  err <- tryCatch(settings_validate(bad), ricemath_blackhole_error = function(e) e)
+  expect_s3_class(err, "ricemath_blackhole_error")
+  expect_identical(err$kind, "OutOfRange")
+  expect_identical(bad, before)
+})

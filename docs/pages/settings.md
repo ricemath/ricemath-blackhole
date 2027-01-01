@@ -142,6 +142,10 @@ s.describe(as_dict=True)                   # the same as a dictionary
 `describe()` gives for each key where the value came from: `default`, `file` (with the line), `environment`
 (with the variable name) or `program`. A call takes `settings=` (a `Settings` or a dict of keys).
 
+In R, `settings_validate(settings = NULL)` checks every value through the C validator.
+It returns invisible `TRUE` on success and signals `ricemath_blackhole_error` for invalid settings.
+See `r/README.md`.
+
 The COBOL package (`cobol/README.md`) has the same settings calls as the R package: defaults, text of a file given to `rm_blackhole_settings_apply_yaml`, the variables `RICEMATH_BLACKHOLE_*` (`RMBENV`), YAML output and the description of each key.
 
 ## Excel (Office.js)
