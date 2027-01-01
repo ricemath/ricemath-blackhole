@@ -15,7 +15,7 @@ import gen_pywrap as pw
 
 BANNER = "Written by tools/gen_rwrap.py from capi/include/ricemath_blackhole.h. Do not edit."
 SETTINGS_EXPORTS = ["describe_settings", "set_default_settings", "settings", "settings_from_env",
-                    "settings_from_file", "settings_get", "settings_set", "settings_yaml"]
+                    "settings_from_file", "settings_get", "settings_set", "settings_validate", "settings_yaml"]
 
 
 def entries():

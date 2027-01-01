@@ -5,6 +5,7 @@
 \alias{set_default_settings}
 \alias{settings_set}
 \alias{settings_get}
+\alias{settings_validate}
 \alias{settings_yaml}
 \alias{describe_settings}
 \title{Settings of the package}
@@ -21,6 +22,7 @@ settings_from_env(environ = NULL)
 set_default_settings(settings)
 settings_set(settings, ...)
 settings_get(settings, key)
+settings_validate(settings = NULL)
 settings_yaml(settings = NULL)
 describe_settings(settings = NULL)
 }
@@ -32,4 +34,5 @@ describe_settings(settings = NULL)
 \item{key}{Name of a key, for example \code{constants.speed_of_light}.}
 }
 \value{A settings object; \code{settings_get} gives \code{c(value, std_dev)}; \code{settings_yaml} gives text;
-\code{describe_settings} gives a data frame.}
+\code{describe_settings} gives a data frame; \code{settings_validate} returns invisible TRUE on success
+and signals a \code{ricemath_blackhole_error} on invalid settings.}

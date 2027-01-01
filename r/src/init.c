@@ -7,6 +7,7 @@
 static const R_CallMethodDef calls[] = {
     ENTRY(rmb_call, 5),
     ENTRY(rmb_settings_default, 0),
+    ENTRY(rmb_settings_validate, 1),
     ENTRY(rmb_settings_apply, 3),
     ENTRY(rmb_settings_apply_env_var, 3),
     ENTRY(rmb_settings_yaml, 1),
