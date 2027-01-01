@@ -57,13 +57,19 @@ for my $name (sort keys %Math::RiceMath::Blackhole::BATCH) {
     if ($has_settings) {
         my $s = settings();
         is_deeply($fn->(@arrays, {settings => $s}), $got, "$name explicit settings");
-        my ($c)     = settings_get($s, 'constants.speed_of_light');
-        my $changed = settings_set($s, 'constants.speed_of_light' => $c / 2);
+        my $key     = $name eq 'batch_gw_frequency_hz_with' ? 'constants.julian_year' : 'constants.speed_of_light';
+        my ($c)     = settings_get($s, $key);
+        my $changed = settings_set($s, $key => $c / 2);
         my $other   = $fn->(@arrays, {settings => $changed});
         isnt($other->[0], $got->[0], "$name uses changed settings");
-        is_deeply($fn->(@arrays, {settings => {'constants.speed_of_light' => $c / 2}}),
-            $other, "$name accepts a settings hash");
+        is_deeply($fn->(@arrays, {settings => {$key => $c / 2}}), $other, "$name accepts a settings hash");
     }
+    my @bad = map { [@{$_}] } @arrays;
+    $bad[0][0] = parse_num('nan');
+    my @before = map { pack 'd*', @{$_} } @bad;
+    ok(!eval { $fn->(@bad); 1 }, "$name rejects a nonfinite element");
+    is($@->kind, 'NotFinite', "$name keeps the C error kind");
+    is_deeply([map { pack 'd*', @{$_} } @bad], \@before, "$name leaves bad inputs unchanged");
     $tested++;
 }
 is($tested, 7, 'all seven batch functions replayed');
@@ -73,7 +79,6 @@ my $fractions = 0;
 for my $case (read_tsv(File::Spec->catfile(repo_root(), 'spec', 'config_cases.tsv'))) {
     my ($id, $form, $text, $expect, $checks) = @{$case};
     next unless defined $text && $form eq 'yaml';
-    next unless $text =~ /\n/ || $text =~ /\\n/;
     next unless $text =~ /\\n  ([\w.]+): "?(-?\d+)\/(-?\d+)"?\\n\z/;
     my ($key, $num, $den) = ($1, $2, $3);
     my $s      = settings();

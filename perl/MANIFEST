@@ -21,5 +21,4 @@ LICENSE
 lib/Math/RiceMath/Blackhole/Loader.pm
 t/07-loader.t
 t/08-distribution.t
-
 t/09-language-gaps.t
