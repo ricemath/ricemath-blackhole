@@ -77,9 +77,7 @@ SETUP = re.compile(
     r"\s*(#.*|(export\s+)?[A-Za-z_]\w*="
     r"(?:[^\s\"']|\"[^\"]*\"|'[^']*')*|export( \w+)+)?$"
 )
-END = re.compile(
-    r"^(# A step of a task|for \w+ in tools/gate\.d/|printf '\\nGATE GREEN)"
-)
+END = re.compile(r"^(# A step of a task|for \w+ in tools/gate\.d/|printf '\\nGATE GREEN)")
 
 
 def owner(name: str) -> str | None:
@@ -134,9 +132,7 @@ def language(title: str) -> str | None:
         if title.startswith(prefix):
             return lang
     found = [
-        k
-        for k, (words, _, _) in LANGUAGES.items()
-        if re.match(rf"(?:{words})(?![\w+#])", title)
+        k for k, (words, _, _) in LANGUAGES.items() if re.match(rf"(?:{words})(?![\w+#])", title)
     ]
     listed = re.match(r"[^:(]*(,| and )[^:(]*:", title) and not title.startswith(
         "MATLAB and Octave"
@@ -178,10 +174,14 @@ def split_setup(title: str, body: str) -> list[tuple[str, str]]:
 
 def names(body: str) -> set[str]:
     """Return the variables and functions that the lines set."""
-    variables = re.findall(r"^\s*(?:export\s+)?([A-Za-z_]\w*)\+?=", body, re.MULTILINE)
-    functions = re.findall(
-        r"^\s*(?:function\s+)?([A-Za-z_]\w*)\s*\(\)", body, re.MULTILINE
+    # Embedded Python keyword arguments are not shell assignments.
+    body = re.sub(
+        r"(?ms)<<-?\s*(['\"]?)([A-Za-z_]\w*)\1[^\n]*\n.*?^\2[ \t]*$",
+        "",
+        body,
     )
+    variables = re.findall(r"^\s*(?:export\s+)?([A-Za-z_]\w*)\+?=", body, re.MULTILINE)
+    functions = re.findall(r"^\s*(?:function\s+)?([A-Za-z_]\w*)\s*\(\)", body, re.MULTILINE)
     return {*variables, *functions}
 
 
@@ -230,18 +230,13 @@ def shorten(text: str, langs: set[str]) -> tuple[str, list[str]]:
         i
         for i, (title, _) in enumerate(parts)
         if title
-        and (
-            language(title) not in {None, *langs}
-            or ("rust" not in langs and CORE.match(title))
-        )
+        and (language(title) not in {None, *langs} or ("rust" not in langs and CORE.match(title)))
     }
     # The setup lines before a step belong to it.
     out |= {i for i, (title, _) in enumerate(parts) if i and not title and i + 1 in out}
     # A step that sets a name or fills a build folder for a later step stays in the gate.
     for i in reversed(range(len(parts))):
-        later = "".join(
-            body for k, (_, body) in enumerate(parts) if k > i and k not in out
-        )
+        later = "".join(body for k, (_, body) in enumerate(parts) if k > i and k not in out)
         body = parts[i][1]
         shared = folders(body) & folders(later)
         if i in out and (shared or any(uses(later, name) for name in names(body))):
@@ -321,11 +316,7 @@ def self_test() -> int:
         if kept(files) != want
     ]
     for lang in (*LANGUAGES, "rust", ""):
-        selected = (
-            kept([LANGUAGES[lang][1][0] + "example"])
-            if lang in LANGUAGES
-            else {lang} - {""}
-        )
+        selected = kept([LANGUAGES[lang][1][0] + "example"]) if lang in LANGUAGES else {lang} - {""}
         short, left_out = shorten(text, selected or set())
         if not valid(short):
             errors.append(f"{lang}: the shell cannot read the shorter gate")
@@ -333,18 +324,17 @@ def self_test() -> int:
             errors.append(f"{lang}: its own step is left out")
         if "GATE GREEN (SCOPED)" not in short:
             errors.append(f"{lang}: it does not print GATE GREEN (SCOPED)")
-        titles = {title for title, _ in sections(short) if title}
+        titles = {match[1] for line in short.splitlines() if (match := STEP.match(line))}
         # The expanded gate parts must also leave unrelated language steps out.
         if any(language(title) not in {None, *selected} for title in titles):
             errors.append(f"{lang}: an unrelated language step remains")
         if lang == "rust" and "cargo clippy and cargo test" not in titles:
             errors.append("rust: its core tests are left out")
-        if (
-            not {"Made files: pages", "Basics: files, versions, links, workflows"}
-            <= titles
-        ):
+        if not {"Made files: pages", "Basics: files, versions, links, workflows"} <= titles:
             errors.append(f"{lang}: repository checks are left out")
     # An environment assignment followed by a command is part of its step, not setup.
+    if names("python3 - <<'PY'\nrun(\n    env=value,\n)\nPY\n"):
+        errors.append("embedded source was mistaken for shell setup")
     sample = 'step "Perl: package"\necho build\nREADY=1 node test.mjs\n'
     short, _ = shorten(sample, {"php"})
     if "node test.mjs" in short:
@@ -364,11 +354,7 @@ def main() -> int:
     if not left_out or not valid(short):
         return WHOLE
     Path(sys.argv[1]).write_text(short)
-    print(
-        "\n".join(
-            f"STEP {re.sub(r'[^A-Za-z0-9]+', '-', t)[:70]} skipped 0" for t in left_out
-        )
-    )
+    print("\n".join(f"STEP {re.sub(r'[^A-Za-z0-9]+', '-', t)[:70]} skipped 0" for t in left_out))
     return 0
 
 
