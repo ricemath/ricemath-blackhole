@@ -42,7 +42,7 @@ fn rust_block_is_the_example_file() {
 
 #[test]
 fn output_blocks_are_the_output_of_the_code() {
-    let full = guide::output();
+    let full = guide::output().unwrap();
     let first_four = full.split_inclusive('\n').take(4).collect::<String>();
     let blocks = text_blocks();
     assert_eq!(blocks[0], full);
@@ -62,5 +62,5 @@ fn output_blocks_are_the_output_of_the_code() {
 fn a_changed_number_is_found() {
     let changed = PAGE.replacen("14766.250", "14766.251", 1);
     assert_ne!(changed, PAGE);
-    assert!(!changed.contains(&format!("```text\n{}```", guide::output())));
+    assert!(!changed.contains(&format!("```text\n{}```", guide::output().unwrap())));
 }

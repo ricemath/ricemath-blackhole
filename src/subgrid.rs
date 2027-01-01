@@ -7,20 +7,8 @@
 //! warning when the nominal point is within 2 standard deviations of the seam.
 
 #![expect(
-    clippy::indexing_slicing,
-    reason = "numeric code indexes fixed-size arrays and slices with checked lengths"
-)]
-#![expect(
-    clippy::missing_errors_doc,
-    reason = "the errors of each function are in the shared error table of the module docs"
-)]
-#![expect(
     clippy::suboptimal_flops,
     reason = "the written form of a formula must stay as in its paper; fused forms change the bits"
-)]
-#![expect(
-    clippy::trivially_copy_pass_by_ref,
-    reason = "the signatures are the public API"
 )]
 
 use crate::accretion::{Eval, eval_bhl, eval_mdot_edd, finite, positive};
@@ -74,8 +62,8 @@ fn seam<const N: usize>(
         b.limits,
     )?;
     let mut gd = [0.0; N];
-    for (i, g) in gd.iter_mut().enumerate() {
-        *g = a.grad[i] - b.grad[i];
+    for ((g, left), right) in gd.iter_mut().zip(a.grad).zip(b.grad) {
+        *g = left - right;
     }
     let pd = combine(
         a.value - b.value,
@@ -117,7 +105,7 @@ fn eval_capped(s: &Settings, x: &[f64; 5]) -> Result<(Eval<5>, Eval<5>), Error> 
     let boost = x[4];
     positive(boost, "boost_factor")?;
     let h = eval_bhl(s, &[x[0], x[1], x[2], x[3]])?;
-    let e = eval_mdot_edd(s, &[x[0]])?;
+    let e = eval_mdot_edd(s, [x[0]])?;
     let limits = [
         h.limits[0],
         h.limits[1],
@@ -160,6 +148,9 @@ fn eval_capped(s: &Settings, x: &[f64; 5]) -> Result<(Eval<5>, Eval<5>), Error> 
 /// assert!(r > 0.0);
 /// ```
 ///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
+///
 /// # References
 ///
 /// Method: `docs/methods/subgrid.md#capped_bondi_rate_msun_yr`.
@@ -182,6 +173,9 @@ pub fn capped_bondi_rate_msun_yr(
 }
 
 /// [`capped_bondi_rate_msun_yr`] with the settings of the caller.
+///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
 ///
 /// # References
 ///
@@ -209,6 +203,9 @@ pub fn capped_bondi_rate_msun_yr_with(
 
 /// [`capped_bondi_rate_msun_yr`] with one `Measured` for each input: the result and its standard
 /// deviation, with the seam rule at the cap.
+///
+/// # Errors
+/// Returns an error for invalid inputs, settings, standard deviations or correlations, or when uncertainty is unavailable.
 ///
 /// # References
 ///
@@ -239,6 +236,9 @@ pub fn capped_bondi_rate_msun_yr_u(
 
 /// The low-level form of [`capped_bondi_rate_msun_yr`]: values, standard deviations, an optional
 /// correlation matrix and the exact gradient of the branch that is the result.
+///
+/// # Errors
+/// Returns an error for invalid inputs, settings, standard deviations or correlations, or when uncertainty is unavailable.
 ///
 /// # References
 ///
@@ -296,6 +296,9 @@ fn eval_rotation(x: &[f64; 3]) -> Result<(Eval<3>, Eval<3>), Error> {
 /// assert_eq!(f, 1.0);
 /// ```
 ///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
+///
 /// # References
 ///
 /// Method: `docs/methods/subgrid.md#rotation_limited_accretion_factor`.
@@ -310,6 +313,9 @@ pub fn rotation_limited_accretion_factor(
 }
 
 /// [`rotation_limited_accretion_factor`] with one `Measured` for each input, with the seam rule at 1.
+///
+/// # Errors
+/// Returns an error for invalid inputs, settings, standard deviations or correlations, or when uncertainty is unavailable.
 ///
 /// # References
 ///
@@ -331,6 +337,9 @@ pub fn rotation_limited_accretion_factor_u(
 /// The low-level form of [`rotation_limited_accretion_factor`]: values, standard deviations, an optional
 /// correlation matrix and the exact gradient.
 ///
+/// # Errors
+/// Returns an error for invalid inputs, settings, standard deviations or correlations, or when uncertainty is unavailable.
+///
 /// # References
 ///
 /// Same as `rotation_limited_accretion_factor` in value, units, range and errors; see its method and sources.
@@ -346,7 +355,11 @@ pub fn rotation_limited_accretion_factor_propagate(
 // ---------------------------------------------------------------------------------------------------
 // d. density boost
 
-fn eval_boost(s: &Settings, x: &[f64; 1]) -> Result<(Eval<1>, Eval<1>), Error> {
+fn eval_boost(
+    s: &Settings,
+    x: impl core::borrow::Borrow<[f64; 1]>,
+) -> Result<(Eval<1>, Eval<1>), Error> {
+    let x = x.borrow();
     let n = x[0];
     positive(n, "hydrogen_density_cm3")?;
     let set = &s.density_boost;
@@ -390,6 +403,9 @@ fn eval_boost(s: &Settings, x: &[f64; 1]) -> Result<(Eval<1>, Eval<1>), Error> {
 /// assert_eq!(ricemath_blackhole::subgrid::density_boost_factor(0.05).unwrap(), 1.0);
 /// ```
 ///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
+///
 /// # References
 ///
 /// Method: `docs/methods/subgrid.md#density_boost_factor`.
@@ -401,6 +417,9 @@ pub fn density_boost_factor(hydrogen_density_cm3: f64) -> Result<f64, Error> {
 
 /// [`density_boost_factor`] with the settings of the caller.
 ///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
+///
 /// # References
 ///
 /// Same as `density_boost_factor` in value, units, range and errors; see its method and sources.
@@ -408,12 +427,15 @@ pub fn density_boost_factor_with(
     settings: &Settings,
     hydrogen_density_cm3: f64,
 ) -> Result<f64, Error> {
-    let (a, b) = eval_boost(settings, &[hydrogen_density_cm3])?;
+    let (a, b) = eval_boost(settings, [hydrogen_density_cm3])?;
     finite(a.value.max(b.value))
 }
 
 /// [`density_boost_factor`] with one `Measured` for the density: the result and its standard deviation,
 /// with the seam rule at the threshold.
+///
+/// # Errors
+/// Returns an error for invalid inputs, settings, standard deviations or correlations, or when uncertainty is unavailable.
 ///
 /// # References
 ///
@@ -434,6 +456,9 @@ pub fn density_boost_factor_u(
 /// The low-level form of [`density_boost_factor`]: value, standard deviation, an optional correlation
 /// matrix and the exact gradient of the branch that is the result.
 ///
+/// # Errors
+/// Returns an error for invalid inputs, settings, standard deviations or correlations, or when uncertainty is unavailable.
+///
 /// # References
 ///
 /// Same as `density_boost_factor` in value, units, range and errors; see its method and sources.
@@ -443,7 +468,7 @@ pub fn density_boost_factor_propagate(
     std_devs: &[f64; 1],
     correlation: Option<&[[f64; 1]; 1]>,
 ) -> Result<Propagated<f64, 1>, UncertainError> {
-    let (a, b) = eval_boost(settings, values)?;
+    let (a, b) = eval_boost(settings, *values)?;
     seam(&a, &b, values, std_devs, correlation, "seam", true)
 }
 
@@ -470,7 +495,11 @@ fn feedback_efficiencies(s: &Settings) -> Result<(Measured<f64>, Measured<f64>),
     }
 }
 
-fn eval_feedback_power(s: &Settings, x: &[f64; 1]) -> Result<Eval<1>, Error> {
+fn eval_feedback_power(
+    s: &Settings,
+    x: impl core::borrow::Borrow<[f64; 1]>,
+) -> Result<Eval<1>, Error> {
+    let x = x.borrow();
     let mdot = x[0];
     crate::accretion::not_negative(mdot, "accretion_rate_msun_yr")?;
     let (er, ef) = feedback_efficiencies(s)?;
@@ -499,7 +528,8 @@ fn eval_feedback_power(s: &Settings, x: &[f64; 1]) -> Result<Eval<1>, Error> {
     })
 }
 
-fn eval_growth(s: &Settings, x: &[f64; 1]) -> Result<Eval<1>, Error> {
+fn eval_growth(s: &Settings, x: impl core::borrow::Borrow<[f64; 1]>) -> Result<Eval<1>, Error> {
+    let x = x.borrow();
     let mdot = x[0];
     crate::accretion::not_negative(mdot, "accretion_rate_msun_yr")?;
     let (er, _) = feedback_efficiencies(s)?;
@@ -523,6 +553,9 @@ fn eval_growth(s: &Settings, x: &[f64; 1]) -> Result<Eval<1>, Error> {
 /// let p = ricemath_blackhole::subgrid::thermal_feedback_power_erg_s(1.0).unwrap();
 /// assert!(p > 8.0e44 && p < 9.0e44);
 /// ```
+///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
 ///
 /// # References
 ///
@@ -548,6 +581,9 @@ crate::accretion::measured_forms! {
 /// let g = ricemath_blackhole::subgrid::black_hole_growth_rate_msun_yr(2.0).unwrap();
 /// assert!((g - 1.8).abs() < 1e-12);
 /// ```
+///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
 ///
 /// # References
 ///

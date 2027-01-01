@@ -14,24 +14,8 @@
 //! `bondi_hoyle_factor` and the constants.
 
 #![expect(
-    clippy::indexing_slicing,
-    reason = "numeric code indexes fixed-size arrays and slices with checked lengths"
-)]
-#![expect(
-    clippy::float_cmp,
-    reason = "exact comparison of a stored or special value, not of a computed result"
-)]
-#![expect(
-    clippy::missing_errors_doc,
-    reason = "the errors of each function are in the shared error table of the module docs"
-)]
-#![expect(
     clippy::suboptimal_flops,
     reason = "the written form of a formula must stay as in its paper; fused forms change the bits"
-)]
-#![expect(
-    clippy::trivially_copy_pass_by_ref,
-    reason = "the signatures are the public API"
 )]
 
 use crate::exact::ratio;
@@ -122,6 +106,9 @@ macro_rules! measured_forms {
     ) => {
         #[doc = concat!("`", stringify!($plain), "` with the settings of the caller. Same units, range and errors; \
                          `OutOfRange` also for a setting outside its range.")]
+        ///
+        /// # Errors
+        /// Returns an error when an input or a setting is outside its supported range.
         pub fn $with(settings: &Settings, $($a: f64),+) -> Result<f64, Error> {
             finite($eval(settings, &[$($a),+])?.value)
         }
@@ -129,6 +116,9 @@ macro_rules! measured_forms {
         #[doc = concat!("`", stringify!($plain), "` with one `Measured` for each input: the result and its \
                          standard deviation (inputs and settings), with a `near_limit` warning when an input is \
                          within 2 standard deviations of its limit. The value equals the plain result.")]
+        ///
+        /// # Errors
+        /// Returns an error for invalid inputs, settings, standard deviations or correlations, or when uncertainty is unavailable.
         pub fn $u(settings: &Settings, $($a: Measured<f64>),+) -> Result<Uncertain<f64>, UncertainError> {
             $prop(settings, &[$($a.value()),+], &[$($a.std_dev()),+], None).map(unc)
         }
@@ -136,6 +126,9 @@ macro_rules! measured_forms {
         #[doc = concat!("The low-level form of `", stringify!($plain), "`: values, standard deviations and an \
                          optional correlation matrix; gives the exact gradient. A derivative that is not \
                          finite gives `Unavailable` when its input has a standard deviation above 0.")]
+        ///
+        /// # Errors
+        /// Returns an error for invalid inputs, settings, standard deviations or correlations, or when uncertainty is unavailable.
         pub fn $prop(
             settings: &Settings,
             values: &[f64; $n],
@@ -154,7 +147,8 @@ pub(crate) use measured_forms;
 // ---------------------------------------------------------------------------------------------------
 // a. Eddington luminosity
 
-fn eval_l_edd(s: &Settings, x: &[f64; 1]) -> Result<Eval<1>, Error> {
+fn eval_l_edd(s: &Settings, x: impl core::borrow::Borrow<[f64; 1]>) -> Result<Eval<1>, Error> {
+    let x = x.borrow();
     let m = x[0];
     positive(m, "mass_msun")?;
     let mu_e = setting_mu_e(s)?;
@@ -196,6 +190,9 @@ fn eval_l_edd(s: &Settings, x: &[f64; 1]) -> Result<Eval<1>, Error> {
 /// assert!(l > 1.25e38 && l < 1.27e38);
 /// ```
 ///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
+///
 /// # References
 ///
 /// Method: `docs/methods/accretion.md#eddington_luminosity_erg_s`.
@@ -212,7 +209,11 @@ measured_forms! {
 // ---------------------------------------------------------------------------------------------------
 // b. Eddington accretion rate
 
-pub(crate) fn eval_mdot_edd(s: &Settings, x: &[f64; 1]) -> Result<Eval<1>, Error> {
+pub(crate) fn eval_mdot_edd(
+    s: &Settings,
+    x: impl core::borrow::Borrow<[f64; 1]>,
+) -> Result<Eval<1>, Error> {
+    let x = x.borrow();
     let m = x[0];
     positive(m, "mass_msun")?;
     let mu_e = setting_mu_e(s)?;
@@ -253,6 +254,9 @@ pub(crate) fn eval_mdot_edd(s: &Settings, x: &[f64; 1]) -> Result<Eval<1>, Error
 /// let r = ricemath_blackhole::accretion::eddington_accretion_rate_msun_yr(1.0e8).unwrap();
 /// assert!(r > 2.0 && r < 3.0);
 /// ```
+///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
 ///
 /// # References
 ///
@@ -360,6 +364,9 @@ fn eval_flux(st: &Settings, x: &[f64; 4]) -> Result<Eval<4>, Error> {
 /// assert!(thin_disc_flux(10.0, 1e-8, 12.0, 6.0).unwrap() > 0.0);
 /// ```
 ///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
+///
 /// # References
 ///
 /// Method: `docs/methods/accretion.md#thin_disc_flux`.
@@ -390,13 +397,13 @@ fn eval_temperature(st: &Settings, x: &[f64; 4]) -> Result<Eval<4>, Error> {
     let t = sqrt(sqrt(f.flux / k.stefan_boltzmann_constant.value()));
     let mut grad = [0.0; 4];
     if f.flux > 0.0 {
-        for i in 0..4 {
-            grad[i] = t / (4.0 * f.flux) * f.grad[i];
+        for (target, source) in grad.iter_mut().zip(f.grad) {
+            *target = t / (4.0 * f.flux) * source;
         }
     } else {
         // T is 0 and goes as the fourth root of (rate) and of (r - r_in): no finite derivative there.
         grad[1] = if x[1] == 0.0 { INF } else { 0.0 };
-        if x[2] == x[3] {
+        if x[2].partial_cmp(&x[3]) == Some(core::cmp::Ordering::Equal) {
             grad[2] = INF;
             grad[3] = -INF;
         }
@@ -430,6 +437,9 @@ fn eval_temperature(st: &Settings, x: &[f64; 4]) -> Result<Eval<4>, Error> {
 /// assert_eq!(thin_disc_temperature(10.0, 1e-8, 6.0, 6.0).unwrap(), 0.0);
 /// assert!(thin_disc_temperature(10.0, 1e-8, 9.0, 6.0).unwrap() > 1e6);
 /// ```
+///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
 ///
 /// # References
 ///
@@ -505,6 +515,9 @@ fn eval_viscous(s: &Settings, x: &[f64; 4]) -> Result<Eval<4>, Error> {
 /// assert!((viscous / dynamical - 1.0e3).abs() < 1e-9 * 1.0e3);
 /// ```
 ///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
+///
 /// # References
 ///
 /// Method: `docs/methods/accretion.md#disc_viscous_time_yr`.
@@ -562,6 +575,9 @@ fn eval_toomre(s: &Settings, x: &[f64; 3]) -> Result<Eval<3>, Error> {
 /// assert!(q > 0.0);
 /// ```
 ///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
+///
 /// # References
 ///
 /// Method: `docs/methods/accretion.md#toomre_q_gas`.
@@ -617,6 +633,9 @@ fn eval_bondi_radius(s: &Settings, x: &[f64; 2]) -> Result<Eval<2>, Error> {
 /// let r = ricemath_blackhole::accretion::bondi_radius(1.0e6, 1.0e5).unwrap();
 /// assert!(r > 1.0e16);
 /// ```
+///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
 ///
 /// # References
 ///
@@ -680,6 +699,9 @@ fn eigen(gamma: f64) -> Result<(f64, f64), Error> {
 /// assert!((l - 0.5).abs() < 1e-14);
 /// ```
 ///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
+///
 /// # References
 ///
 /// Method: `docs/methods/accretion.md#bondi_eigenvalue`.
@@ -690,6 +712,9 @@ pub fn bondi_eigenvalue(adiabatic_index: f64) -> Result<f64, Error> {
 
 /// `bondi_eigenvalue` with a standard deviation of the index. The derivative at 5/3 is not finite: the result
 /// is `Unavailable` there when the standard deviation is above 0.
+///
+/// # Errors
+/// Returns an error for invalid inputs, settings, standard deviations or correlations, or when uncertainty is unavailable.
 ///
 /// # References
 ///
@@ -706,6 +731,9 @@ pub fn bondi_eigenvalue_u(
 }
 
 /// The low-level form of `bondi_eigenvalue`: the value, its standard deviation and the exact gradient.
+///
+/// # Errors
+/// Returns an error for invalid inputs, settings, standard deviations or correlations, or when uncertainty is unavailable.
 ///
 /// # References
 ///
@@ -774,6 +802,9 @@ fn eval_bondi_rate(s: &Settings, x: &[f64; 4]) -> Result<Eval<4>, Error> {
 /// let r = ricemath_blackhole::accretion::bondi_accretion_rate_msun_yr(1.0e6, 1.0e-20, 1.0e5, 1.0).unwrap();
 /// assert!(r > 0.0);
 /// ```
+///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
 ///
 /// # References
 ///
@@ -857,6 +888,9 @@ pub(crate) fn eval_bhl(s: &Settings, x: &[f64; 4]) -> Result<Eval<4>, Error> {
 /// let r = ricemath_blackhole::accretion::bondi_hoyle_lyttleton_rate_msun_yr(1.0e6, 1.0e-20, 1.0e5, 0.0).unwrap();
 /// assert!(r > 0.0);
 /// ```
+///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
 ///
 /// # References
 ///
