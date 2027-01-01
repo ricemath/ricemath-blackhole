@@ -29,6 +29,48 @@ The code blocks on this page are run by the test gate (`python/tests/test_user_p
 
 The result is in units of G M / c^2. A plain number in gives a plain `float` out.
 
+## Number types
+
+Each scalar function keeps one name. All `float` inputs use the plain C call with
+unchanged result bits. All integer or `fractions.Fraction` inputs use checked number
+forms. The scalar functions in this release return rounded floats for ratios; a form
+marked exact returns a `Fraction`. No current scalar formula is marked exact.
+
+```pycon
+>>> from fractions import Fraction
+>>> rb.kerr.horizon_radius_rg(0.0)
+2.0
+>>> rb.kerr.horizon_radius_rg(0)
+2.0
+>>> rb.kerr.horizon_radius_rg(Fraction(0, 1))
+2.0
+>>> import numpy as np
+>>> float(rb.kerr.horizon_radius_rg(np.float32(0)))
+2.0
+
+```
+
+NumPy is optional. It is not imported by this package. When every real input is a
+`numpy.float32`, the result is a `numpy.float32`, calculated in double precision and
+rounded once. An output outside the finite float32 range is an error. Mixed floating
+inputs use the plain call. In a mix with a float, each integer must fit that float
+exactly; `2**53 + 1` is refused. Rounded integer forms apply the same check. Ratio
+numerators and denominators must fit signed 64-bit integers. A zero denominator and
+`bool` are refused. `Measured` inputs and `correlation=` retain the uncertainty call.
+Explicit settings and changes to package settings apply to each form.
+
+The shared index also names forms the present binding cannot carry:
+
+- `batch`: all seven array calls keep their double buffer interface. The index has
+  no float32, integer or ratio array forms. Kernel selection is internal to Rust.
+- `exact`: `fraction` already takes an integer numerator and denominator. Python
+  uses `Fraction` for this operation; there is no separate scalar C export, including
+  for the indexed float32 conversion.
+- `settings`: `named_set_value` is a text-key lookup whose result is already measured;
+  use settings access, which has no scalar number forms.
+- `uncertain`: `linear_from_log10` and `log10_from_linear` take measured structures,
+  rather than plain scalar arguments; no scalar C exports carry these structures.
+
 ## The same call with an uncertainty
 
 Give a `rb.Measured(value, std_dev)` and the result is an `Uncertain`: a float with `std_dev` and an optional
