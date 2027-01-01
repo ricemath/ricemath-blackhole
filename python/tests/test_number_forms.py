@@ -60,6 +60,17 @@ def bits(value: float) -> bytes:
     return struct.pack("!d", value)
 
 
+def form_arguments(values: list[Fraction], form: str) -> list[Any]:
+    """Convert the shared example to the input type selected by the test."""
+    if form == "plain":
+        return [float(v) for v in values]
+    if form == "f32":
+        return [np.float32(float(v)) for v in values]
+    if form == "i64":
+        return [int(v) for v in values]
+    return values
+
+
 class NumberForms(unittest.TestCase):
     """Exercise generated dispatch and the precision guarantees of each number form."""
 
@@ -68,7 +79,6 @@ class NumberForms(unittest.TestCase):
         for row in ROWS:
             if row["module"] not in MODULES:
                 continue
-            function, descriptor, prefix, values = example(row)
             for form, column in (
                 ("plain", "f64"),
                 ("f32", "f32"),
@@ -80,67 +90,61 @@ class NumberForms(unittest.TestCase):
                 with self.subTest(
                     module=row["module"], name=row["function"], form=form
                 ):
-                    args = (
-                        [float(v) for v in values]
-                        if form == "plain"
-                        else [np.float32(float(v)) for v in values]
-                        if form == "f32"
-                        else [int(v) for v in values]
-                        if form == "i64"
-                        else values
-                    )
-                    # Integer examples use the same integral part as the C generator.
-                    try:
-                        expected = function(*prefix, *[float(a) for a in args])
-                    except ValueError:
-                        with self.assertRaises(ValueError):
-                            function(*prefix, *args)
-                        continue
-                    result = function(*prefix, *args)
-                    if form == "f32":
-                        rounded = ctypes.c_float(expected).value
-                        self.assertTrue(math.isfinite(rounded))
-                        self.assertIsInstance(result, np.float32)
-                        self.assertEqual(bits(float(result)), bits(rounded))
-                    elif row["ratio"] == "exact" and form in ("ratio", "i64"):
-                        self.assertIsInstance(result, Fraction)
-                    else:
-                        self.assertEqual(bits(result), bits(expected))
-                    if form != "plain":
-                        # Every C export stays usable, including default and settings variants.
-                        cfn = descriptor.c(
-                            form, defaults=not row["function"].endswith("_with")
-                        )
-                        call = (
-                            [rb.settings._ptr]
-                            if row["function"].endswith("_with")
-                            else []
-                        )
-                        if prefix:
-                            raw = prefix[0].encode()
-                            call += [raw, len(raw)]
-                        call += (
-                            [_Ratio(v.numerator, v.denominator) for v in values]
-                            if form == "ratio"
-                            else [float(a) if form == "f32" else a for a in args]
-                        )
-                        output = (
-                            _Ratio()
-                            if row["ratio"] == "exact" and form != "f32"
-                            else ctypes.c_float()
-                            if form == "f32"
-                            else ctypes.c_double()
-                        )
-                        detail = Detail()
-                        self.assertEqual(
-                            cfn(*call, ctypes.byref(output), ctypes.byref(detail)), 0
-                        )
-                        actual = (
-                            Fraction(output.num, output.den)
-                            if isinstance(output, _Ratio)
-                            else output.value
-                        )
-                        self.assertEqual(actual, result)
+                    self._assert_indexed_example(row, form)
+
+    def _assert_indexed_example(self, row: dict[str, str], form: str) -> None:
+        """Compare Python dispatch with the plain result and the matching C export."""
+        function, _, prefix, values = example(row)
+        args = form_arguments(values, form)
+        # Integer examples use the same integral part as the C generator.
+        try:
+            expected = function(*prefix, *[float(a) for a in args])
+        except ValueError:
+            with self.assertRaises(ValueError):
+                function(*prefix, *args)
+            return
+        result = function(*prefix, *args)
+        if form == "f32":
+            rounded = ctypes.c_float(expected).value
+            self.assertTrue(math.isfinite(rounded))
+            self.assertIsInstance(result, np.float32)
+            self.assertEqual(bits(float(result)), bits(rounded))
+        elif row["ratio"] == "exact" and form in ("ratio", "i64"):
+            self.assertIsInstance(result, Fraction)
+        else:
+            self.assertEqual(bits(result), bits(expected))
+        if form != "plain":
+            self._assert_c_example(row, form, result)
+
+    def _assert_c_example(self, row: dict[str, str], form: str, result: Any) -> None:
+        """Every C export stays usable, including default and settings variants."""
+        _, descriptor, prefix, values = example(row)
+        defaults = not row["function"].endswith("_with")
+        cfn = descriptor.c(form, defaults=defaults)
+        call = [] if defaults else [rb.settings._ptr]
+        if prefix:
+            raw = prefix[0].encode()
+            call += [raw, len(raw)]
+        args = form_arguments(values, form)
+        call += (
+            [_Ratio(v.numerator, v.denominator) for v in values]
+            if form == "ratio"
+            else [float(a) if form == "f32" else a for a in args]
+        )
+        if row["ratio"] == "exact" and form != "f32":
+            output = _Ratio()
+        elif form == "f32":
+            output = ctypes.c_float()
+        else:
+            output = ctypes.c_double()
+        detail = Detail()
+        self.assertEqual(cfn(*call, ctypes.byref(output), ctypes.byref(detail)), 0)
+        actual = (
+            Fraction(output.num, output.den)
+            if isinstance(output, _Ratio)
+            else output.value
+        )
+        self.assertEqual(actual, result)
 
     def test_index_coverage_and_signatures(self) -> None:
         """A missing indexed C form, dispatch entry or page exclusion fails coverage."""
@@ -268,3 +272,7 @@ class NumberForms(unittest.TestCase):
             cwd=ROOT / "python",
         )
         self.assertEqual(result.returncode, 0, result.stderr)
+
+
+if __name__ == "__main__":
+    unittest.main(defaultTest=NumberForms.__name__)
