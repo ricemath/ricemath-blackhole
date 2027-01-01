@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # Builds the C library, then builds and tests the Swift package with warnings as errors, and runs the page example.
-# A missing swift is the only reason to skip. Every other fault is an error.
+# A missing swift stops the gate. Every other fault is an error.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-command -v swift >/dev/null 2>&1 || { echo "SKIPPED: Swift: swift is not installed, nothing was tested"; exit 0; }
+command -v swift >/dev/null 2>&1 || { echo "MISSING TOOL: swift" >&2; exit 1; }
 ROOT="$PWD"
 LIBDIR="$ROOT/target/release"
 SCRATCH="$ROOT/target/swift"

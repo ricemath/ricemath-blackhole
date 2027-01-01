@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Gate of the PHP package php/: made files, php -l, and the test programs of php/tests/.
-# A missing php is the only reason for SKIPPED. Every other fault is an error.
+# A missing php stops the gate. Every other fault is an error.
 set -euo pipefail
-command -v php >/dev/null 2>&1 || { echo "SKIPPED: PHP: php is not installed, nothing was tested"; exit 0; }
+command -v php >/dev/null 2>&1 || { echo "MISSING TOOL: php" >&2; exit 1; }
 here="${BASH_SOURCE[0]%/*}"
 [ "$here" = "${BASH_SOURCE[0]}" ] && here=.
 cd "$here/.."
