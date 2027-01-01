@@ -52,8 +52,6 @@ NEEDS = {
 CORE = re.compile(
     r"(cargo (test|clippy|doc)|SIMD|no_std|ARM64|Microcontroller|(crate|crates\.io) package)\b"
 )
-# Steps that need the packages of all languages together.
-TOGETHER = re.compile(r"\b(every|each|all) (language )?bindings?\b")
 NEUTRAL = ("CHANGELOG.d/", "PROVENANCE.d/", "CHANGELOG.md", "AGENTS.md", "README.md", "docs/")
 # Tool names that predate the language names used for folders.
 TOOL_ALIASES = {"pywrap": "python", "rwrap": "r", "npm": "wasm", "nuget": "csharp"}
@@ -64,7 +62,10 @@ PARTS = re.compile(
     r"done\n"
 )
 STEP = re.compile(r'^step "([^"]*)"')
-SETUP = re.compile(r"\s*(#.*|(export\s+)?[A-Za-z_]\w*=.*|export( \w+)+)?$")
+SETUP = re.compile(
+    r"\s*(#.*|(export\s+)?[A-Za-z_]\w*="
+    r"(?:[^\s\"']|\"[^\"]*\"|'[^']*')*|export( \w+)+)?$"
+)
 END = re.compile(r"^(# A step of a task|for \w+ in tools/gate\.d/|printf '\\nGATE GREEN)")
 
 
@@ -80,18 +81,23 @@ def owner(name: str) -> str | None:
             if re.fullmatch(own, name):
                 return lang
     if name.startswith("tools/"):
-        matches = set()
-        for lang, (_, _, stems) in LANGUAGES.items():
-            for stem in stems:
-                if re.search(rf"(?:^|[/_.-]){re.escape(stem)}(?:$|[/_.-])", name):
-                    matches.add(lang)
-        for alias, lang in TOOL_ALIASES.items():
-            if re.search(rf"(?:^|[/_.-]){alias}(?:$|[/_.-])", name):
-                matches.add(lang)
-        return matches.pop() if len(matches) == 1 else None
+        return tool_owner(name)
     if name.startswith(NEUTRAL):
         return ""
     return None
+
+
+def tool_owner(name: str) -> str | None:
+    """Recognize a single language token in support-file paths; shared tools stay unknown."""
+    matches = set()
+    for lang, (_, _, stems) in LANGUAGES.items():
+        for stem in stems:
+            if re.search(rf"(?:^|[/_.-]){re.escape(stem)}(?:$|[/_.-])", name):
+                matches.add(lang)
+    for alias, lang in TOOL_ALIASES.items():
+        if re.search(rf"(?:^|[/_.-]){alias}(?:$|[/_.-])", name):
+            matches.add(lang)
+    return matches.pop() if len(matches) == 1 else None
 
 
 def kept(changed: list[str]) -> set[str] | None:
@@ -214,7 +220,7 @@ def shorten(text: str, langs: set[str]) -> tuple[str, list[str]]:
             body, omitted = shorten(path.read_text(), langs)
             omitted_parts.extend(omitted)
             # Gate parts run in separate shells, so their setup stays local.
-            bodies.append("(\n" + body + "\n)\n")
+            bodies.append("(\n: \n" + body + "\n)\n")
         short = PARTS.sub(lambda _: "".join(bodies), short)
     return short.replace("GATE GREEN", "GATE GREEN (SCOPED)"), omitted_parts + [
         parts[i][0] for i in sorted(out) if parts[i][0]
