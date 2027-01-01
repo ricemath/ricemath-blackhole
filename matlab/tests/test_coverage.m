@@ -14,6 +14,12 @@ function test_coverage()
   delete(fullfile(tmp, '+ricemath', '+blackhole', 'kerr_isco_radius_rg_propagate.m'));
   gone = coverage_missing(header, tmp);
   assert(any(strcmp(gone, 'kerr_isco_radius_rg_propagate')), 'coverage: the removed form is not named');
+  delete(fullfile(tmp, '+ricemath', '+blackhole', 'kerr_horizon_radius_rg.m'));
+  gone = coverage_missing(header, tmp);
+  assert(any(strcmp(gone, 'batch_horizon_radius_rg')), 'coverage: the removed batch equivalent is not named');
+  delete(fullfile(tmp, '+ricemath', '+blackhole', 'settings_validate.m'));
+  gone = coverage_missing(header, tmp);
+  assert(any(strcmp(gone, 'settings_validate')), 'coverage: the removed validator is not named');
   % "not written yet" is no reason.
   fid = fopen(fullfile(tmp, 'README.md'), 'w');
   fprintf(fid, '- `tde_tidal_radius`: not written yet\n');

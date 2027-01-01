@@ -4,6 +4,7 @@ addpath(here);
 addpath(fileparts(here));
 test_coverage();
 test_functions();
+test_batch_equivalents();
 test_settings();
 test_readme();
 printf('matlab package: tests passed\n');

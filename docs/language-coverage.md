@@ -162,3 +162,10 @@ The command only takes lines away that the sources prove.
 | go | remnant_qnm_frequency_hz | the name is QnmFrequencyHz |
 | go | remnant_qnm_frequency_hz_propagate | the name is QnmFrequencyHzPropagate |
 | go | remnant_qnm_frequency_hz_u | the name is QnmFrequencyHzU |
+| matlab | batch_gw_frequency_hz_with | the name is ricemath.blackhole.gw_gw_frequency_hz |
+| matlab | batch_horizon_radius_rg | the name is ricemath.blackhole.kerr_horizon_radius_rg |
+| matlab | batch_isco_efficiency | the name is ricemath.blackhole.kerr_isco_efficiency |
+| matlab | batch_isco_radius_rg | the name is ricemath.blackhole.kerr_isco_radius_rg |
+| matlab | batch_orbital_frequency_hz_with | the name is ricemath.blackhole.kerr_orbital_frequency_hz |
+| matlab | batch_photon_orbit_radius_rg | the name is ricemath.blackhole.kerr_photon_orbit_radius_rg |
+| matlab | batch_strain_amplitude_face_on_with | the name is ricemath.blackhole.gw_strain_amplitude_face_on |
