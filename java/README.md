@@ -103,6 +103,8 @@ A function that uses a constant of a paper has a second form with `Settings` as 
 - `settings.yaml()` writes the settings as YAML; `settings.applyYaml(text)` reads it.
 - `settings.describe()` gives one line for each key: value, standard deviation, unit, citation and source.
 - `settings.get(key)`, `settings.set(key, value, stdDev)` and `settings.setNamed(key, setKey)` read and change one value.
+- `settings.setFraction(key, numerator, denominator)` sets an exact fraction; `settings.validate()` checks all ranges.
+- Java has no batch call: loop over the plain method.
 
 The first default settings of the process are the defaults, then the file that the variable `RICEMATH_CONFIG`
 names, then the variables `RICEMATH_BLACKHOLE_*`. The C library reads the text; the package has no second parser.

@@ -256,6 +256,29 @@ public final class Settings {
     }
 
     /**
+     * Sets one value to an exact fraction of two integers.
+     *
+     * @param key the key
+     * @param numerator the numerator
+     * @param denominator the denominator
+     */
+    public void setFraction(String key, long numerator, long denominator) {
+        try (Arena arena = Arena.ofConfined()) {
+            call("set_fraction", new MemoryLayout[] {A, A, L, L, L}, segment, Native.text(arena, key),
+                Native.length(key), numerator, denominator);
+        }
+    }
+
+    /**
+     * Checks that each value is finite and in its range.
+     *
+     * @throws BlackholeException when a value is out of range
+     */
+    public void validate() {
+        call("validate", new MemoryLayout[] {A}, segment);
+    }
+
+    /**
      * Chooses a calibration set for a group of constants.
      *
      * @param key the key of the group

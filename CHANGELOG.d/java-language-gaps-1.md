@@ -1,0 +1,1 @@
+- java: Settings.setFraction/validate, 63 coverage rows, gaps list removed, README note.
