@@ -30,9 +30,10 @@ fn matlab_task_exports_have_no_remaining_gaps() {
         mapped += 1;
     }
     assert_eq!(mapped, 7, "all seven batch exports have explicit mappings");
-    assert!(root
-        .join("matlab/+ricemath/+blackhole/settings_validate.m")
-        .is_file());
+    assert!(
+        root.join("matlab/+ricemath/+blackhole/settings_validate.m")
+            .is_file()
+    );
     let gaps = root.join("tools/language_gaps/matlab.txt");
     let text = if gaps.is_file() {
         fs::read_to_string(gaps).expect("read MATLAB gap list")
