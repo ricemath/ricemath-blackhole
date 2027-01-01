@@ -51,11 +51,7 @@ def example(row: dict[str, str]) -> tuple[Any, Any, list[str], list[Fraction]]:
     name = row["function"].removesuffix("_with")
     function = getattr(mod, name)
     descriptor = getattr(mod, "_" + name)
-    prefix = (
-        [rb.settings.describe(as_dict=True)["quasinormal_mode"]["value"]]
-        if descriptor.mode
-        else []
-    )
+    prefix = [rb.settings._set_name("quasinormal_mode")] if descriptor.mode else []
     return function, descriptor, prefix, args
 
 
@@ -265,6 +261,10 @@ class NumberForms(unittest.TestCase):
             'rb.kerr.horizon_radius_rg(0.0); assert "numpy" not in sys.modules'
         )
         result = subprocess.run(
-            [sys.executable, "-c", code], capture_output=True, text=True, check=False
+            [sys.executable, "-c", code],
+            capture_output=True,
+            text=True,
+            check=False,
+            cwd=ROOT / "python",
         )
         self.assertEqual(result.returncode, 0, result.stderr)

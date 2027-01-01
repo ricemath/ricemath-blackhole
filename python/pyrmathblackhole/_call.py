@@ -102,8 +102,6 @@ def _ratio_arg(value: Any) -> _Ratio:
 
 
 def _number_args(fn: Fn, args: list[Any]) -> tuple[str, list[Any]]:
-    if any(isinstance(a, bool) for a in args):
-        raise TypeError("bool is not a real argument")
     if all(_is_float32(a) for a in args) and fn.number_names[0] is not None:
         return "f32", [float(a) for a in args]
     if all(isinstance(a, int) for a in args) and fn.number_names[2] is not None:
@@ -189,7 +187,8 @@ def invoke(fn: Fn, settings: Settings | Mapping[str, Any] | None, args: list[Any
     d = Detail()
     if correlation is None and not any(isinstance(a, Measured) for a in args):
         form, values = _number_args(fn, args)
-        fallback = form != "plain" and fn.plain_s and "_with_" not in (fn.number_names[0] or "")
+        selected = fn.number_names[("f32", "ratio", "i64").index(form)] if form != "plain" else None
+        fallback = form != "plain" and fn.plain_s and "_with_" not in (selected or "")
         if fallback:
             # These scalar forms have no settings export: retain the existing settings call.
             values = [_checked_float(a) for a in args]
