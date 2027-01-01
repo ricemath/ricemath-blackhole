@@ -22,7 +22,8 @@ def examples() -> list[dict[str, object]]:
         parts = row["example"].split(", ")
         values = [HELPERS["number"](p) for p in parts if not p.startswith("&")]
         if any(v is None for v in values):
-            raise SystemExit("unreadable scalar number-form example")
+            message = "unreadable scalar number-form example"
+            raise SystemExit(message)
         result.append({
             "module": row["module"], "function": row["function"],
             "mode": "&Settings::DEFAULT.quasinormal_mode" in parts,
@@ -39,7 +40,8 @@ def main() -> None:
             "export const EXAMPLES = " + json.dumps(examples(), indent=2) + ";\n")
     if "--check" in sys.argv:
         if not OUT.exists() or OUT.read_text() != text:
-            raise SystemExit("wasm number-form examples differ; run the oracle generator")
+            message = "wasm number-form examples differ; run the oracle generator"
+            raise SystemExit(message)
         print("wasm number-form examples are current")
     else:
         OUT.write_text(text)

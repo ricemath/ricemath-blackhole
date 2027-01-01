@@ -149,7 +149,7 @@ def dts(mods):
             nobj = "; ".join(lead + [f"{a}: number" for a in names])
             mobj = "; ".join(lead + [f"{a}: number | Measure" for a in names])
             out.append(f"  {js}({nargs}{opt}): number;")
-            for form, kind in r["forms"].items():
+            for form in r["forms"]:
                 ending = {"f32": "F32", "ratio": "Ratio", "i64": "I64"}[form]
                 arg_type = {"f32": "number", "ratio": "RatioInput", "i64": "bigint"}[form]
                 result_type = "Ratio" if form != "f32" and r["forms"].get("ratio") == "exact" else "number"

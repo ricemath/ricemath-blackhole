@@ -20,6 +20,34 @@ def wasm_name(c_name):
     return "rmw_" + c_name[len("rm_blackhole_"):]
 
 
+def number_parameters(function, suffix, exact):
+    """Build checked wasm parameters for one scalar number form."""
+    params, args, checks = [], [], []
+    for p in function.params:
+        a = p.name
+        if p.type == "&Settings":
+            params.append("settings: u32")
+            checks.append("let settings = tri!(settings_of(settings));")
+            args.append("&settings")
+        elif p.type == "&QuasinormalMode":
+            params += ["mode_key: usize", "mode_key_len: usize"]
+            checks.append("let mode = tri!(mode_by_key(mode_key, mode_key_len));")
+            args.append("&mode")
+        elif p.kind == "real":
+            if suffix == "f32":
+                params.append(f"{a}: f32")
+            else:
+                params.append(f"{a}_num: i64")
+                if suffix == "ratio":
+                    params.append(f"{a}_den: i64")
+                den = f"{a}_den" if suffix == "ratio" else "1"
+                checks.append(f'let {a} = tri!(number_ratio_input({a}_num, {den}, "{a}", {str(not exact).lower()}));')
+            args.append(a)
+        else:
+            message = f"gen_wasm: unsupported number form: {function.name}"
+            raise SystemExit(message)
+    return params, args, checks
+
 def number_forms():
     """Build scalar number exports from the shared index and Rust signatures."""
     helpers = runpy.run_path(str(ROOT / "tools/gen_number_forms.py"))
@@ -36,29 +64,7 @@ def number_forms():
             if row[column] == "-":
                 continue
             exact = row["ratio"] == "exact" and suffix != "f32"
-            params, args, checks = [], [], []
-            for p in functions[mod, name].params:
-                a = p.name
-                if p.type == "&Settings":
-                    params.append("settings: u32")
-                    checks.append("let settings = tri!(settings_of(settings));")
-                    args.append("&settings")
-                elif p.type == "&QuasinormalMode":
-                    params += ["mode_key: usize", "mode_key_len: usize"]
-                    checks.append("let mode = tri!(mode_by_key(mode_key, mode_key_len));")
-                    args.append("&mode")
-                elif p.kind == "real":
-                    if suffix == "f32":
-                        params.append(f"{a}: f32")
-                    else:
-                        params.append(f"{a}_num: i64")
-                        if suffix == "ratio":
-                            params.append(f"{a}_den: i64")
-                        den = f"{a}_den" if suffix == "ratio" else "1"
-                        checks.append(f'let {a} = tri!(number_ratio_input({a}_num, {den}, "{a}", {str(not exact).lower()}));')
-                    args.append(a)
-                else:
-                    raise SystemExit(f"gen_wasm: unsupported number form: {mod}::{name}")
+            params, args, checks = number_parameters(functions[mod, name], suffix, exact)
             params.append("out: usize")
             path = f"ricemath_blackhole::{mod}::{name}_{'ratio' if suffix == 'i64' else suffix}"
             call = f"{path}({', '.join(args)})"
