@@ -202,9 +202,45 @@ pub(crate) fn combine<const N: usize>(
                 None if i == j => 1.0,
                 None => 0.0,
             };
-            var += gi * gj * si * sj * r;
+            if *si != 0.0 && *sj != 0.0 && r != 0.0 {
+                var += gi * gj * si * sj * r;
+            }
         }
     }
+    let std_dev = if var.is_finite() {
+        sqrt(var.max(0.0))
+    } else {
+        let mut scale: f64 = 0.0;
+        for (gi, si) in g.iter().zip(std_devs) {
+            let contribution = gi * si;
+            if contribution.is_finite() {
+                scale = scale.max(contribution.abs());
+            }
+        }
+        if !scale.is_finite() || scale == 0.0 {
+            return Err(UncertainError::Unavailable(Unavailable {
+                reason: "uncertainty overflow",
+            }));
+        }
+        let mut scaled_var = settings_var / scale / scale;
+        for (i, (gi, si)) in g.iter().zip(std_devs).enumerate() {
+            for (j, (gj, sj)) in g.iter().zip(std_devs).enumerate() {
+                let r = match correlation {
+                    Some(matrix) => matrix
+                        .get(i)
+                        .and_then(|row| row.get(j))
+                        .copied()
+                        .unwrap_or(0.0),
+                    None if i == j => 1.0,
+                    None => 0.0,
+                };
+                if *si != 0.0 && *sj != 0.0 && r != 0.0 {
+                    scaled_var += (gi * si / scale) * (gj * sj / scale) * r;
+                }
+            }
+        }
+        scale * sqrt(scaled_var.max(0.0))
+    };
     let mut warning = None;
     for ((value, sd), (name, lo, hi)) in values.iter().zip(std_devs).zip(limits) {
         let s2 = 2.0 * sd;
@@ -219,7 +255,7 @@ pub(crate) fn combine<const N: usize>(
     Ok(Propagated {
         output: Uncertain {
             value,
-            std_dev: sqrt(var.max(0.0)),
+            std_dev,
             warning,
         },
         gradient,
