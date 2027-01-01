@@ -317,7 +317,8 @@ def self_test() -> int:
     ]
     for lang in (*LANGUAGES, "rust", ""):
         selected = kept([LANGUAGES[lang][1][0] + "example"]) if lang in LANGUAGES else {lang} - {""}
-        short, left_out = shorten(text, selected or set())
+        selected = selected or set()
+        short, left_out = shorten(text, selected)
         if not valid(short):
             errors.append(f"{lang}: the shell cannot read the shorter gate")
         if any(language(title) in selected for title in left_out):
