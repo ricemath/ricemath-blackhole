@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 # Builds the Visual Basic test program and example over the C# assembly, runs them, and checks the page.
-# A missing dotnet is the only reason to skip. Every other fault is an error.
+# A missing dotnet stops the gate. Every other fault is an error.
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 ROOT="$(pwd)"
-command -v dotnet >/dev/null 2>&1 || { echo "SKIPPED: Visual Basic: dotnet is not installed, nothing was tested"; exit 0; }
+command -v dotnet >/dev/null 2>&1 || { echo "MISSING TOOL: dotnet" >&2; exit 1; }
 export DOTNET_CLI_TELEMETRY_OPTOUT=1 DOTNET_NOLOGO=1
 cargo build --release --offline --locked -p ricemath-blackhole-capi
 LIB="$ROOT/target/release/libricemath_blackhole_capi.so"

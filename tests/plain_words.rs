@@ -34,7 +34,9 @@ fn plain_words_page_has_short_distinct_explanations() {
     }
     let mut names = std::collections::BTreeSet::new();
     let mut paragraphs = std::collections::BTreeSet::new();
-    for section in [&page, &additional]
+    let second = std::fs::read_to_string(root.join("docs/pages/plain-words/part-2.md"))
+        .expect("the second plain words page must exist");
+    for section in [&page, &additional, &second]
         .into_iter()
         .flat_map(|text| text.split("\n### ").skip(1))
     {
@@ -104,20 +106,33 @@ fn plain_words_checker_self_tests_and_repository_pass() {
 }
 
 #[test]
-fn later_texts_remain_deferred_and_check_is_in_gate() {
+fn second_page_is_complete_and_check_is_in_gate() {
     let root = Path::new(env!("CARGO_MANIFEST_DIR"));
     if !root.join("docs/pages/plain-words/part-1.md").exists() {
         return; // the packaged crate has no docs folder
     }
-    let todo = std::fs::read_to_string(root.join("tools/plain-words-todo/2.txt"))
-        .expect("the second row has a deferred list");
-    let names: std::collections::BTreeSet<_> = todo.lines().collect();
-    assert_eq!(names.len(), 48);
-    assert_eq!(todo.lines().count(), 48);
-    assert!(
-        todo.lines()
-            .all(|name| name.split_whitespace().count() == 1)
-    );
+    let page = std::fs::read_to_string(root.join("docs/pages/plain-words/part-2.md"))
+        .expect("the second plain words page must exist");
+    assert!(!root.join("tools/plain-words-todo/2.txt").exists());
+    let requested = "radial_velocity_km_s schwarzschild_precession_rad relativistic_redshift roemer_delay_s
+        shapiro_delay_s final_spin_aligned final_spin_aligned_with final_spin
+        final_spin_with final_mass_fraction final_mass_fraction_with recoil_speed_km_s
+        recoil_speed_km_s_with qnm_frequency_hz qnm_frequency_hz_with qnm_quality_factor
+        by_key solar_mass info get
+        set set_fraction set_named validate
+        named_set_value capped_bondi_rate_msun_yr capped_bondi_rate_msun_yr_with rotation_limited_accretion_factor
+        density_boost_factor density_boost_factor_with thermal_feedback_power_erg_s black_hole_growth_rate_msun_yr
+        tidal_radius tidal_radius_rg penetration_factor hills_mass_msun
+        debris_energy_spread fallback_time_yr peak_fallback_rate_msun_yr fallback_rate_msun_yr
+        fallback_rate_msun_yr_with peak_fallback_eddington_ratio super_eddington_end_time_yr linear_from_log10
+        log10_from_linear momentum_driven_critical_mass_msun energy_driven_shell_speed_km_s energy_driven_outflow_speed_km_s";
+    for name in requested.split_whitespace() {
+        assert!(
+            page.contains(&format!("\n### {name}\n")),
+            "missing requested text: {name}"
+        );
+    }
+    assert_eq!(page.matches("\n### ").count(), 48);
     let gate =
         std::fs::read_to_string(root.join("tools/gate.sh")).expect("the project gate exists");
     assert!(gate.contains("for part in tools/gate.d/[0-9][0-9]-*.sh; do"));
