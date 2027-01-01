@@ -135,3 +135,11 @@ print.ricemath_blackhole_settings <- function(x, ...) {
   cat(settings_yaml(x))
   invisible(x)
 }
+
+#' Validate all settings using the C library.
+#' @rdname settings
+#' @export
+settings_validate <- function(settings = NULL) {
+  .rmb_check(.Call(rmb_settings_validate, unclass(.rmb_resolve(settings))))
+  invisible(TRUE)
+}

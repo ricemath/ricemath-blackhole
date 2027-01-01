@@ -162,6 +162,39 @@ The command only takes lines away that the sources prove.
 | go | remnant_qnm_frequency_hz | the name is QnmFrequencyHz |
 | go | remnant_qnm_frequency_hz_propagate | the name is QnmFrequencyHzPropagate |
 | go | remnant_qnm_frequency_hz_u | the name is QnmFrequencyHzU |
+| go | remnant_qnm_frequency_hz_with | the name is QnmFrequencyHz |
+| go | remnant_qnm_quality_factor | the name is QnmQualityFactor |
+| go | remnant_qnm_quality_factor_propagate | the name is QnmQualityFactorPropagate |
+| go | remnant_qnm_quality_factor_u | the name is QnmQualityFactorU |
+| go | remnant_recoil_speed_km_s_with | the name is RecoilSpeedKmS |
+| go | settings_apply_yaml | the name is Settings.ApplyYAML |
+| go | settings_default | the name is BuiltinSettings |
+| go | settings_fingerprint | the name is Settings.Fingerprint |
+| go | settings_get | the name is Settings.Get |
+| go | settings_info | the name is Info |
+| go | settings_info_count | the name is len(Info()) |
+| go | settings_set | the name is Settings.Set |
+| go | settings_set_fraction | give the quotient of two numbers to Settings.Set; Go has no separate call for an exact fraction |
+| go | settings_set_named | the name is Settings.SetNamed |
+| go | settings_validate | the name is Settings.Validate |
+| go | settings_yaml | the name is Settings.YAML |
+| go | subgrid_black_hole_growth_rate_msun_yr_with | the name is BlackHoleGrowthRateMsunYr |
+| go | subgrid_capped_bondi_rate_msun_yr_with | the name is CappedBondiRateMsunYr |
+| go | subgrid_density_boost_factor_with | the name is DensityBoostFactor |
+| go | subgrid_thermal_feedback_power_erg_s_with | the name is ThermalFeedbackPowerErgS |
+| go | tde_debris_energy_spread_with | the name is DebrisEnergySpread |
+| go | tde_fallback_rate_msun_yr_with | the name is FallbackRateMsunYr |
+| go | tde_fallback_time_yr_with | the name is FallbackTimeYr |
+| go | tde_hills_mass_msun_with | the name is HillsMassMsun |
+| go | tde_peak_fallback_eddington_ratio_with | the name is PeakFallbackEddingtonRatio |
+| go | tde_peak_fallback_rate_msun_yr_with | the name is PeakFallbackRateMsunYr |
+| go | tde_penetration_factor_with | the name is PenetrationFactor |
+| go | tde_super_eddington_end_time_yr_with | the name is SuperEddingtonEndTimeYr |
+| go | tde_tidal_radius_rg_with | the name is TidalRadiusRg |
+| go | tde_tidal_radius_with | the name is TidalRadius |
+| go | winds_energy_driven_outflow_speed_km_s_with | the name is EnergyDrivenOutflowSpeedKmS |
+| go | winds_energy_driven_shell_speed_km_s_with | the name is EnergyDrivenShellSpeedKmS |
+| go | winds_momentum_driven_critical_mass_msun_with | the name is MomentumDrivenCriticalMassMsun |
 | java | accretion_bondi_accretion_rate_msun_yr_with | the name is Blackhole.accretion_bondi_accretion_rate_msun_yr with a Settings first argument |
 | java | accretion_bondi_hoyle_lyttleton_rate_msun_yr_with | the name is Blackhole.accretion_bondi_hoyle_lyttleton_rate_msun_yr with a Settings first argument |
 | java | accretion_bondi_radius_with | the name is Blackhole.accretion_bondi_radius with a Settings first argument |
@@ -232,3 +265,10 @@ The command only takes lines away that the sources prove.
 | matlab | batch_orbital_frequency_hz_with | the name is ricemath.blackhole.kerr_orbital_frequency_hz |
 | matlab | batch_photon_orbit_radius_rg | the name is ricemath.blackhole.kerr_photon_orbit_radius_rg |
 | matlab | batch_strain_amplitude_face_on_with | the name is ricemath.blackhole.gw_strain_amplitude_face_on |
+| r | batch_gw_frequency_hz_with | the name is gw_gw_frequency_hz |
+| r | batch_horizon_radius_rg | the name is kerr_horizon_radius_rg |
+| r | batch_isco_efficiency | the name is kerr_isco_efficiency |
+| r | batch_isco_radius_rg | the name is kerr_isco_radius_rg |
+| r | batch_orbital_frequency_hz_with | the name is kerr_orbital_frequency_hz |
+| r | batch_photon_orbit_radius_rg | the name is kerr_photon_orbit_radius_rg |
+| r | batch_strain_amplitude_face_on_with | the name is gw_strain_amplitude_face_on |
