@@ -8,6 +8,7 @@ Files: excel-xll/src/udf_list.h and excel-xll/src/udf_u_list.h (the lists of fun
 excel-xll/README.md (between the marks `functions:start` and `functions:end`).
 Input: capi/include/ricemath_blackhole.h and spec/functions/<name>.yaml.
 """
+import re
 import sys
 from pathlib import Path
 
@@ -33,6 +34,36 @@ def entries():
                 "p_s": forms["propagate"][0].startswith("const rm_blackhole_settings*"),
             })
     return out
+
+
+def batch_entries(rows):
+    """Derive worksheet batch names and scalar signatures from the C header."""
+    out = []
+    for name in re.findall(r"^int32_t rm_blackhole_(batch_\w+)\(", pw.HEADER.read_text(), re.MULTILINE):
+        short = name.removeprefix("batch_").removesuffix("_with")
+        scalar = next(e for e in rows if e["short"] == short)
+        out.append({**scalar, "name": name, "scalar": scalar["name"]})
+    return out
+
+
+def render_batch_wrappers(rows):
+    """Expose ranges through the same scalar dispatch and settings as individual cells."""
+    out = []
+    for e in batch_entries(rows):
+        names = e["args"] + (["settings"] if e["with"] else [])
+        out += [f"RMX_EXPORT LPXLOPER12 RMX_CALL rmx_{e['name']}({', '.join('LPXLOPER12 ' + n for n in names)})",
+                "{", f"    LPXLOPER12 a[] = {{{', '.join(e['args'])}}};",
+                f"    return rmx_xl_batch(RMX_IDX_{e['scalar']}, a, {'settings' if e['with'] else 'NULL'});", "}", ""]
+    return "\n".join(out)
+
+
+def render_batch_registration(rows):
+    """Rows included by the registration table, generated with the wrappers."""
+    out = [f"/* {BANNER} */"]
+    for e in batch_entries(rows):
+        args = e["args"] + (["settings"] if e["with"] else [])
+        out.append(f'{{"rmx_{e["name"]}", "BLACKHOLE_{e["name"].upper()}", "{",".join(args)}"}},')
+    return "\n".join(out) + "\n"
 
 
 def xl_args(e, form):
@@ -136,7 +167,7 @@ def render_wrappers(rows):
         one(e, "_u", "u", uform)
     for e in rows:
         one(e, "_p", "propagate", prop)
-    return "\n".join(c)
+    return "\n".join(c) + "\n" + render_batch_wrappers(rows)
 
 
 def render_readme_functions(rows):
@@ -158,6 +189,11 @@ def render_readme_functions(rows):
         out.append("- Result: one number. Forms with uncertainty: "
                    f"`BLACKHOLE_{up}_U` and `BLACKHOLE_{up}_PROPAGATE`.")
         out.append("")
+    out += ["### Batch calls", "", "Inputs are equal-shaped numeric ranges or single cells. The result has the same shape.",
+            "Each element uses the corresponding scalar function; a bad element gives one error for the whole call.", ""]
+    for e in batch_entries(rows):
+        args = e["args"] + (["settings"] if e["with"] else [])
+        out += [f"- `=BLACKHOLE_{e['name'].upper()}({', '.join(args)})`", ""]
     out.append(END)
     return "\n".join(out)
 
@@ -172,6 +208,7 @@ def readme_text(rows):
 def main():
     rows = entries()
     files = {
+        "excel-xll/generated/batch_registration.h": render_batch_registration(rows),
         "excel-xll/src/udf_list.h": render_list(rows),
         "excel-xll/src/udf_u_list.h": render_u_list(rows),
         "excel-xll/generated/dispatch.c": render_dispatch(rows) + "\n",
