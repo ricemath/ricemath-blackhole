@@ -143,7 +143,7 @@ test_that("the seven batch equivalents replay reference vectors", {
   for (module in names(groups)) {
     for (id in groups[[module]]) {
       selected <- Filter(function(row) row$id == id && !is.null(find_fn(module, id)), rows)
-      expect_gt(length(selected), 1L, info = id)
+      expect_true(length(selected) > 1L, info = id)
       fn <- find_fn(module, id)
       n <- length(selected[[1L]]$x)
       args <- lapply(seq_len(n), function(i) vapply(selected, function(row) row$x[[i]], 0))
@@ -162,7 +162,8 @@ test_that("the seven batch equivalents replay reference vectors", {
 
 # Given changed settings, When passed to vector calls, Then each element matches the explicit scalar call.
 test_that("batch frequency and strain equivalents accept explicit settings", {
-  s <- settings_from_env(c(RICEMATH_BLACKHOLE_CONSTANTS__SPEED_OF_LIGHT = "3e8"))
+  speed <- settings_get(settings(), "constants.speed_of_light")[[1L]]
+  s <- settings_set(settings(), constants.speed_of_light = speed * 2)
   for (id in c("orbital_frequency_hz", "gw_frequency_hz", "strain_amplitude_face_on")) {
     rows <- Filter(function(row) row$id == id, reference_rows())
     fn <- find_fn(rows[[1L]]$stem, id)
