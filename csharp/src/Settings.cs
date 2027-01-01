@@ -116,6 +116,40 @@ public sealed unsafe class Settings
         return new Settings(block.ToBytes());
     }
 
+    /// <summary>A copy with one exact fraction set; a bad fraction leaves this object unchanged.</summary>
+    public Settings WithFraction(string key, long numerator, long denominator)
+    {
+        byte[] k = Encoding.UTF8.GetBytes(key);
+        using var block = new Block(bytes);
+        Detail d = default;
+        int status;
+        fixed (byte* kp = k)
+        {
+            status = Native.rm_blackhole_settings_set_fraction(block.Ptr, kp, (nuint)k.Length, numerator, denominator, &d);
+        }
+
+        Blackhole.Check(status, d);
+        return new Settings(block.ToBytes());
+    }
+
+    /// <summary>The native 64-bit FNV-1a fingerprint of the settings YAML, not a security hash.</summary>
+    public ulong Fingerprint()
+    {
+        using var block = new Block(bytes);
+        Detail d = default;
+        ulong output;
+        Blackhole.Check(Native.rm_blackhole_settings_fingerprint(block.Ptr, &output, &d), d);
+        return output;
+    }
+
+    /// <summary>Checks that every native setting is finite and in its permitted range.</summary>
+    public void Validate()
+    {
+        using var block = new Block(bytes);
+        Detail d = default;
+        Blackhole.Check(Native.rm_blackhole_settings_validate(block.Ptr, &d), d);
+    }
+
     /// <summary>A copy with a field set to a named set (for example <c>constants</c> to <c>codata2022_iau2015</c>).</summary>
     public Settings With(string key, string setName)
     {

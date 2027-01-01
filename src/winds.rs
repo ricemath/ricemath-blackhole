@@ -10,11 +10,6 @@
 //! Each function has the plain call, `_with` (settings of the caller), `_u` (inputs with a standard
 //! deviation) and `_propagate` (value, exact gradient and a correlation matrix).
 
-#![expect(
-    clippy::missing_errors_doc,
-    reason = "the errors of each function are in the shared error table of the module docs"
-)]
-
 use crate::accretion::{Eval, finite, measured_forms, positive, svar, unc};
 use crate::kerr::combine;
 use crate::{Error, Measured, Propagated, Settings, Uncertain, UncertainError};
@@ -102,6 +97,9 @@ fn eval_m_sigma(s: &Settings, x: &[f64; 2]) -> Result<Eval<2>, Error> {
 /// assert!(m > 1.0e7 && m < 1.0e9);
 /// ```
 ///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
+///
 /// # References
 ///
 /// Method: `docs/methods/winds.md#momentum_driven_critical_mass_msun`.
@@ -167,6 +165,9 @@ fn eval_shell(s: &Settings, x: &[f64; 3]) -> Result<Eval<3>, Error> {
 /// assert!((v / 925.0 - 1.0).abs() < 0.02);
 /// ```
 ///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
+///
 /// # References
 ///
 /// Method: `docs/methods/winds.md#energy_driven_shell_speed_km_s`.
@@ -225,6 +226,9 @@ fn eval_outflow(s: &Settings, x: &[f64; 4]) -> Result<Eval<4>, Error> {
 /// let v = ricemath_blackhole::winds::energy_driven_outflow_speed_km_s(200.0, 1.0, 1.0, 5.0 / 3.0).unwrap();
 /// assert!((v / 1230.0 - 1.0).abs() < 0.02);
 /// ```
+///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
 ///
 /// # References
 ///

@@ -34,6 +34,9 @@ export function coverageGaps(headerText: string, excelDir: string): Gap[] {
     // A name in the README with a reason ("not available because ...") is allowed; "not written yet" is not.
     const named = (need: string) => readme.split("\n").some((l: string) => l.includes(`\`${need}\``) && /not available because \w+/.test(l) && !/not written yet/i.test(l));
     if (!ids.has(id) && !named(id)) gaps.push({ name, need: id });
+    if (forms.has("with") && !ids.get(id)?.parameters.some((p) => p.name === "settings") && !named(`${id}_WITH`)) {
+      gaps.push({ name, need: `${id} with the argument settings` });
+    }
     if (forms.has("u") && !ids.has(`${id}_U`) && !named(`${id}_U`)) gaps.push({ name, need: `${id}_U` });
     if (forms.has("propagate")) {
       const u = ids.get(`${id}_U`);
