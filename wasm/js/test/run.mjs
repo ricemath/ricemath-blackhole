@@ -65,3 +65,7 @@ const r = spawnSync(process.execPath, [file], { encoding: "utf8" });
 assert.equal(r.status, 0, `example failed: ${r.stderr}`);
 assert.equal(r.stdout, want[1], "output of the README example");
 console.log("js tests: README example output matches");
+
+// Number forms use the same artifact that passed the plain API tests.
+process.env.BLACKHOLE_WASM = wasmPath;
+await import("./number-forms.test.mjs");

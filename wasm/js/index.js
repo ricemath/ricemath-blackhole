@@ -259,10 +259,10 @@ const isMeasure = (v) => v !== null && typeof v === "object" && "value" in v;
 const isNamedForm = (a) => a !== null && typeof a === "object" && !Array.isArray(a) && !isMeasure(a);
 
 // Reads the call: positional values or one object with the Rust argument names, then the options.
-function readCall(path, spec, args) {
+function readCall(path, spec, args, form = null) {
   const names = spec.args;
   let lead = null, raw, options;
-  if (isNamedForm(args[0])) {
+  if (isNamedForm(args[0]) && !(form === "ratio" && ("num" in args[0] || "den" in args[0]))) {
     const obj = args[0];
     const known = new Set(spec.text ? [spec.text, ...names] : names);
     for (const k of Object.keys(obj)) {
@@ -281,6 +281,19 @@ function readCall(path, spec, args) {
   const values = [], stdDevs = [];
   let uncertain = false;
   raw.forEach((v, i) => {
+    if (form === "ratio" || form === "i64") {
+      values.push(ratioValue(v, names[i], spec.forms.ratio === "exact", form === "i64"));
+      stdDevs.push(0);
+      return;
+    }
+    if (form === "f32") {
+      if (typeof v !== "number") throw new BlackholeError("BadArgument", "a number is needed", names[i]);
+      const rounded = Math.fround(v);
+      if (!Number.isFinite(rounded)) throw new BlackholeError("NotFinite", "input does not fit f32", names[i]);
+      values.push(rounded);
+      stdDevs.push(0);
+      return;
+    }
     if (isMeasure(v)) {
       uncertain = true;
       values.push(v.value);
@@ -302,6 +315,44 @@ function readCall(path, spec, args) {
     throw new BlackholeError("BadArgument", "settings must be a Settings object", "settings");
   }
   return { lead, values, stdDevs, uncertain, settings, correlation: options?.correlation };
+}
+
+function ratioValue(value, argument, exact, integerOnly) {
+  const pair = typeof value === "bigint" ? { num: value, den: 1n } : value;
+  if ((integerOnly && typeof value !== "bigint") || pair === null || typeof pair !== "object" ||
+      typeof pair.num !== "bigint" || typeof pair.den !== "bigint") {
+    throw new BlackholeError("BadArgument", "a bigint or a ratio with bigint parts is needed", argument);
+  }
+  const { num, den } = pair;
+  if (num < -(1n << 63n) || num >= (1n << 63n) || den < -(1n << 63n) || den >= (1n << 63n) || den === 0n) {
+    throw new BlackholeError("OutOfRange", "ratio parts must fit signed 64 bits and the denominator must be nonzero", argument);
+  }
+  if (!exact && num % den === 0n && BigInt(Number(num / den)) !== num / den) {
+    throw new BlackholeError("OutOfRange", "integer cannot be represented exactly as a number", argument);
+  }
+  return [num, den];
+}
+
+function callForm(mod, path, spec, args, form) {
+  const { lead, values, settings } = readCall(path, spec, args, form);
+  return scope((alloc) => {
+    const head = [];
+    if (settings && spec.with) head.push(handleOf(settings));
+    if (spec.text) head.push(...putText(alloc, lead));
+    const exact = form !== "f32" && spec.forms.ratio === "exact";
+    const out = alloc(exact ? 32 : 8);
+    const inputs = form === "i64" ? values.map((v) => v[0]) : values.flat();
+    const base = `rmw_${mod}_${spec.rust}${settings && spec.with ? "_with" : ""}_${form}`;
+    const status = X[base](...head, ...inputs, out);
+    if (status !== 0) fail(status, alloc, spec.args);
+    const d = view();
+    if (exact) {
+      const integer128 = (p) => d.getBigUint64(p, true) + (d.getBigInt64(p + 8, true) << 64n);
+      return { num: integer128(out), den: integer128(out + 16) };
+    }
+    const value = d.getFloat64(out, true);
+    return form === "f32" ? Math.fround(value) : value;
+  });
 }
 
 const WARNINGS = [null, "nearLimit", "outsideCalibration"];
@@ -349,6 +400,10 @@ function makeModule(mod) {
   const o = {};
   for (const [js, spec] of Object.entries(FUNCTIONS[mod])) {
     o[js] = (...args) => call(mod, `${mod}.${js}`, spec, args);
+    for (const form of Object.keys(spec.forms)) {
+      const name = js + { f32: "F32", ratio: "Ratio", i64: "I64" }[form];
+      o[name] = (...args) => callForm(mod, `${mod}.${name}`, spec, args, form);
+    }
   }
   return Object.freeze(o);
 }

@@ -202,9 +202,16 @@ pub(crate) fn combine<const N: usize>(
                 None if i == j => 1.0,
                 None => 0.0,
             };
-            var += gi * gj * si * sj * r;
+            if *si != 0.0 && *sj != 0.0 && r != 0.0 {
+                var += gi * gj * si * sj * r;
+            }
         }
     }
+    let std_dev = if var.is_finite() {
+        sqrt(var.max(0.0))
+    } else {
+        scaled_std_dev(&g, std_devs, correlation, settings_var)?
+    };
     let mut warning = None;
     for ((value, sd), (name, lo, hi)) in values.iter().zip(std_devs).zip(limits) {
         let s2 = 2.0 * sd;
@@ -219,11 +226,60 @@ pub(crate) fn combine<const N: usize>(
     Ok(Propagated {
         output: Uncertain {
             value,
-            std_dev: sqrt(var.max(0.0)),
+            std_dev,
             warning,
         },
         gradient,
     })
+}
+
+fn scaled_std_dev<const N: usize>(
+    gradient: &[f64; N],
+    std_devs: &[f64; N],
+    correlation: Option<&[[f64; N]; N]>,
+    settings_var: f64,
+) -> Result<f64, UncertainError> {
+    let mut scale: f64 = 0.0;
+    for (gi, si) in gradient.iter().zip(std_devs) {
+        if *si == 0.0 {
+            continue;
+        }
+        let magnitude = gi.abs() * si.abs();
+        if magnitude.is_infinite() {
+            return Err(UncertainError::Unavailable(Unavailable {
+                reason: "uncertainty overflow",
+            }));
+        }
+        scale = scale.max(magnitude);
+    }
+    if scale == 0.0 {
+        return Err(UncertainError::Unavailable(Unavailable {
+            reason: "uncertainty overflow",
+        }));
+    }
+    let mut scaled_var = settings_var / scale / scale;
+    for (i, (gi, si)) in gradient.iter().zip(std_devs).enumerate() {
+        for (j, (gj, sj)) in gradient.iter().zip(std_devs).enumerate() {
+            let r = match correlation {
+                Some(matrix) => matrix
+                    .get(i)
+                    .and_then(|row| row.get(j))
+                    .copied()
+                    .unwrap_or(0.0),
+                None if i == j => 1.0,
+                None => 0.0,
+            };
+            if *si != 0.0 && *sj != 0.0 && r != 0.0 {
+                scaled_var += (gi * si / scale) * (gj * sj / scale) * r;
+            }
+        }
+    }
+    if !scaled_var.is_finite() {
+        return Err(UncertainError::Unavailable(Unavailable {
+            reason: "uncertainty overflow",
+        }));
+    }
+    Ok(scale * sqrt(scaled_var.max(0.0)))
 }
 
 fn unc<const N: usize>(p: Propagated<f64, N>) -> Uncertain<f64> {
@@ -1316,3 +1372,36 @@ pub fn spin_from_isco_efficiency_propagate(
 #[path = "generated/kerr.rs"]
 mod forms;
 pub use forms::*;
+
+#[cfg(test)]
+mod variance_overflow_tests {
+    use super::{UncertainError, combine};
+
+    fn run<const N: usize>(
+        gradient: [f64; N],
+        std_devs: [f64; N],
+        correlation: Option<[[f64; N]; N]>,
+    ) -> Result<f64, UncertainError> {
+        let values = [1.0; N];
+        let limits = [("input", 0.0, 2.0); N];
+        combine(
+            1.0,
+            gradient,
+            &values,
+            &std_devs,
+            correlation.as_ref(),
+            0.0,
+            limits,
+        )
+        .map(|result| result.output.std_dev)
+    }
+
+    #[test]
+    fn overflowed_variance_uses_scaled_sum() {
+        assert_eq!(run([1.0e200, 1.0], [0.0, 1.0], None).unwrap(), 1.0);
+        let r = [[1.0, -0.5], [-0.5, 1.0]];
+        let got = run([1.0e200, 1.0e200], [1.0, 1.0], Some(r)).unwrap();
+        assert!((got / 1.0e200 - 1.0).abs() < 1.0e-14);
+        assert!((run([3.0, 4.0], [1.0, 2.0], None).unwrap() - libm::sqrt(73.0)).abs() < 1.0e-14);
+    }
+}

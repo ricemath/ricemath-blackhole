@@ -409,3 +409,22 @@ func TestSettingsChangeTheResult(t *testing.T) {
 		}
 	}
 }
+
+func TestVarianceOverflowScaledFallback(t *testing.T) {
+	limits := []limit{{name: "first", lo: -math.MaxFloat64, hi: math.MaxFloat64}, {name: "second", lo: -math.MaxFloat64, hi: math.MaxFloat64}}
+	makeEval := func(gradient []float64) eval {
+		return eval{value: 1, grad: gradient, limits: limits}
+	}
+	first, err := combine(makeEval([]float64{1e200, 1}), []float64{1, 1}, []float64{0, 1}, nil)
+	if err != nil || first.Output.StdDev != 1 {
+		t.Fatalf("zero deviation: got %v, err %v; want 1", first.Output.StdDev, err)
+	}
+	correlated, err := combine(makeEval([]float64{1e200, 1e200}), []float64{1, 1}, []float64{1, 1}, [][]float64{{1, -0.5}, {-0.5, 1}})
+	if err != nil || math.Abs(correlated.Output.StdDev/1e200-1) > 1e-14 {
+		t.Fatalf("negative correlation: got %v, err %v; want 1e200", correlated.Output.StdDev, err)
+	}
+	ordinary, err := combine(makeEval([]float64{3, 4}), []float64{1, 1}, []float64{1, 2}, nil)
+	if err != nil || math.Abs(ordinary.Output.StdDev-math.Sqrt(73)) > 1e-14 {
+		t.Fatalf("ordinary: got %v, err %v; want sqrt(73)", ordinary.Output.StdDev, err)
+	}
+}

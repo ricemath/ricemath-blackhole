@@ -72,6 +72,46 @@ OutOfRange spin argument `spin` is outside its range
 * The quasinormal modes (`remnant.qnmFrequencyHz`, `remnant.qnmQualityFactor`) take the mode key (a text) first.
 * The calls `_propagate`, the batch calls and the module `exact` are not in this package yet.
 
+## Number types
+
+Use the usual name for JavaScript numbers. Add `F32` to round each input with
+`Math.fround` and return a single precision result. Add `Ratio` for exact inputs:
+each input is a `bigint` or `{ num, den }` with `bigint` parts, and you can mix them.
+Add `I64` for inputs that are all `bigint`. Each input integer and each part of a
+fraction must fit a signed 64-bit integer. A zero denominator is an error.
+
+```js
+import { load, kerr } from "@ricemath/blackhole";
+await load();
+console.log(kerr.horizonRadiusRg(0));
+console.log(kerr.horizonRadiusRgF32(0));
+console.log(kerr.horizonRadiusRgRatio({ num: 0n, den: 1n }));
+console.log(kerr.horizonRadiusRgI64(0n));
+```
+
+Output:
+
+```text
+2
+2
+2
+2
+```
+
+These calls also accept named inputs and the usual settings option. A `Ratio`
+or `I64` result is `{ num, den }` when the shared function list marks its formula
+as exact, and a `number` otherwise. The current list has no exact scalar result
+in this package. A rounded form refuses an integer it cannot represent exactly,
+including `2n ** 53n + 1n`; fractions with an integer value have the same check.
+An input or result outside the finite range of single precision is an error in
+an `F32` call. Measured inputs use the usual name and `{ value, stdDev }`.
+
+The function `exact::fraction` has no JavaScript form: its integer numerator and
+denominator are not exposed by the current WebAssembly binding. Batch functions
+use slices and output work memory; this package does not expose that interface,
+so they have no additional number forms. Settings lookups take text keys and
+already return a measured value; they have no additional number forms.
+
 ## Settings
 
 `new Settings()` has the default values. Methods: `get`, `set`, `setFraction`, `setNamed`, `applyYaml`,
