@@ -169,3 +169,10 @@ The command only takes lines away that the sources prove.
 | matlab | batch_orbital_frequency_hz_with | the name is ricemath.blackhole.kerr_orbital_frequency_hz |
 | matlab | batch_photon_orbit_radius_rg | the name is ricemath.blackhole.kerr_photon_orbit_radius_rg |
 | matlab | batch_strain_amplitude_face_on_with | the name is ricemath.blackhole.gw_strain_amplitude_face_on |
+| r | batch_gw_frequency_hz_with | the name is gw_gw_frequency_hz |
+| r | batch_horizon_radius_rg | the name is kerr_horizon_radius_rg |
+| r | batch_isco_efficiency | the name is kerr_isco_efficiency |
+| r | batch_isco_radius_rg | the name is kerr_isco_radius_rg |
+| r | batch_orbital_frequency_hz_with | the name is kerr_orbital_frequency_hz |
+| r | batch_photon_orbit_radius_rg | the name is kerr_photon_orbit_radius_rg |
+| r | batch_strain_amplitude_face_on_with | the name is gw_strain_amplitude_face_on |

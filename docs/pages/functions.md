@@ -540,6 +540,11 @@ let dw = orbit::schwarzschild_precession_rad(4.0e6, 1000.0, 0.5).unwrap(); // ab
 
 ## Batch calls
 
+In R, the vector functions `kerr_horizon_radius_rg`, `kerr_isco_radius_rg`,
+`kerr_photon_orbit_radius_rg`, `kerr_isco_efficiency`, `kerr_orbital_frequency_hz`,
+`gw_gw_frequency_hz` and `gw_strain_amplitude_face_on` provide these batch operations.
+The frequency and strain calls accept an explicit `settings` argument. See `r/README.md`.
+
 A batch call takes one slice for each input and writes into a result slice of the caller. Each element has the bits of the plain function. A wrong length gives `BatchError::Length` and writes nothing. An invalid element gets NaN and the call returns `BatchError::Element` with the first such index and the error of the plain function. `batch::batch_kernel()` returns `"scalar"`.
 
 | Call | Plain function |
