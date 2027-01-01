@@ -1,0 +1,1 @@
+- Perl: expose the seven C batch calls, exact fraction settings assignment and settings validation; document the existing settings-option names for 45 C functions and replay the new calls against the shared reference data.

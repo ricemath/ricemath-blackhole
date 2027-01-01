@@ -318,4 +318,28 @@ sub Math::RiceMath::Blackhole::orbit_sky_offset_north_arcsec { return Math::Rice
 # orbit_true_anomaly_rad($eccentric_anomaly_rad, $eccentricity, { std_dev => ..., settings => ..., correlation => ... })
 sub Math::RiceMath::Blackhole::orbit_true_anomaly_rad { return Math::RiceMath::Blackhole::_invoke( 'orbit_true_anomaly_rad', @_ ) }
 
+%Math::RiceMath::Blackhole::BATCH = (
+    batch_horizon_radius_rg => [ ['spin'], 0 ],
+    batch_isco_radius_rg => [ ['spin'], 0 ],
+    batch_photon_orbit_radius_rg => [ ['spin'], 0 ],
+    batch_isco_efficiency => [ ['spin'], 0 ],
+    batch_orbital_frequency_hz_with => [ ['mass_msun', 'spin', 'radius_rg'], 1 ],
+    batch_gw_frequency_hz_with => [ ['orbital_period_yr', 'redshift'], 1 ],
+    batch_strain_amplitude_face_on_with => [ ['chirp_mass_msun', 'gw_frequency_hz', 'distance_mpc'], 1 ],
+);
+
+sub Math::RiceMath::Blackhole::batch_horizon_radius_rg { return Math::RiceMath::Blackhole::_invoke_batch( 'batch_horizon_radius_rg', @_ ) }
+
+sub Math::RiceMath::Blackhole::batch_isco_radius_rg { return Math::RiceMath::Blackhole::_invoke_batch( 'batch_isco_radius_rg', @_ ) }
+
+sub Math::RiceMath::Blackhole::batch_photon_orbit_radius_rg { return Math::RiceMath::Blackhole::_invoke_batch( 'batch_photon_orbit_radius_rg', @_ ) }
+
+sub Math::RiceMath::Blackhole::batch_isco_efficiency { return Math::RiceMath::Blackhole::_invoke_batch( 'batch_isco_efficiency', @_ ) }
+
+sub Math::RiceMath::Blackhole::batch_orbital_frequency_hz_with { return Math::RiceMath::Blackhole::_invoke_batch( 'batch_orbital_frequency_hz_with', @_ ) }
+
+sub Math::RiceMath::Blackhole::batch_gw_frequency_hz_with { return Math::RiceMath::Blackhole::_invoke_batch( 'batch_gw_frequency_hz_with', @_ ) }
+
+sub Math::RiceMath::Blackhole::batch_strain_amplitude_face_on_with { return Math::RiceMath::Blackhole::_invoke_batch( 'batch_strain_amplitude_face_on_with', @_ ) }
+
 1;

@@ -105,6 +105,8 @@ set_default_settings($s);
 |---|---|
 | `settings(%keys)` | a copy of the default settings, with the keys replaced |
 | `settings_set($s, %keys)` | a copy of `$s`; a value is a number, `[value, std_dev]` or the name of a set |
+| `settings_set_fraction($s, $key, $num, $den)` | a copy of `$s` with an exact integer fraction assigned by the core |
+| `settings_validate($s)` | true for valid settings; raises an error otherwise |
 | `settings_get($s, $key)` | the list `(value, std_dev)` |
 | `settings_from_file($path)` | settings from a YAML file |
 | `settings_from_env(\%env)` | settings from the variables `RICEMATH_BLACKHOLE_*` of the hash (default `%ENV`) |
@@ -119,6 +121,10 @@ The keys are in `docs/pages/settings.md`.
 Each function has a plain form and an uncertain form. A function with the mode key `mode_key` takes the key of a
 set of quasinormal modes as its first argument, for example `berti06_l2_m2_n0`. Units are SI, or they are in the
 name of the input (`mass_msun`, `radius_kpc`).
+
+Batch functions take one array reference per input and return an array reference.
+The last argument can hold the `settings` option. Empty inputs return an empty array.
+A bad element raises an error and the input arrays stay unchanged.
 
 The list below has all functions of the module.
 
@@ -557,6 +563,51 @@ The list below has all functions of the module.
 - Units: radians.
 - Result: `f`, in the same turn as `E`.
 - Valid inputs: `E` finite, `0 <= e < 1`.
+
+### `batch_horizon_radius_rg`
+
+- Inputs: spin (array references of equal length).
+- Result: an array reference of values in input order.
+- Errors: an invalid element raises the same exception as the scalar call.
+
+### `batch_isco_radius_rg`
+
+- Inputs: spin (array references of equal length).
+- Result: an array reference of values in input order.
+- Errors: an invalid element raises the same exception as the scalar call.
+
+### `batch_photon_orbit_radius_rg`
+
+- Inputs: spin (array references of equal length).
+- Result: an array reference of values in input order.
+- Errors: an invalid element raises the same exception as the scalar call.
+
+### `batch_isco_efficiency`
+
+- Inputs: spin (array references of equal length).
+- Result: an array reference of values in input order.
+- Errors: an invalid element raises the same exception as the scalar call.
+
+### `batch_orbital_frequency_hz_with`
+
+- Inputs: mass_msun, spin, radius_rg (array references of equal length).
+- Result: an array reference of values in input order.
+- Options: `settings`, as for the scalar call.
+- Errors: an invalid element raises the same exception as the scalar call.
+
+### `batch_gw_frequency_hz_with`
+
+- Inputs: orbital_period_yr, redshift (array references of equal length).
+- Result: an array reference of values in input order.
+- Options: `settings`, as for the scalar call.
+- Errors: an invalid element raises the same exception as the scalar call.
+
+### `batch_strain_amplitude_face_on_with`
+
+- Inputs: chirp_mass_msun, gw_frequency_hz, distance_mpc (array references of equal length).
+- Result: an array reference of values in input order.
+- Options: `settings`, as for the scalar call.
+- Errors: an invalid element raises the same exception as the scalar call.
 
 <!-- functions:end -->
 
