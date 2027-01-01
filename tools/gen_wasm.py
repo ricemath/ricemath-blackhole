@@ -48,6 +48,7 @@ def number_parameters(function, suffix, exact):
             raise SystemExit(message)
     return params, args, checks
 
+
 def number_forms():
     """Build scalar number exports from the shared index and Rust signatures."""
     helpers = runpy.run_path(str(ROOT / "tools/gen_number_forms.py"))

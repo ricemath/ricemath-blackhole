@@ -33,6 +33,13 @@ export async function run(wasm) {
   same(kerr.gravitationalRadius(10, { settings: new Settings() }), kerr.gravitationalRadius(10), "default settings handle");
   same(kerr.orbitalFrequencyHz({ mass_msun: 10, spin: 0.5, radius_rg: 6 }), kerr.orbitalFrequencyHz(10, 0.5, 6), "named, 3 arguments");
 
+  // Number forms retain named calls, mixed integers/fractions, and the settings option.
+  same(kerr.horizonRadiusRgF32({ spin: 0.5 }), Math.fround(kerr.horizonRadiusRg(Math.fround(0.5))), "f32 named call");
+  same(kerr.horizonRadiusRgRatio({ num: 1n, den: 2n }), kerr.horizonRadiusRg(0.5), "ratio call");
+  same(kerr.horizonRadiusRgRatio({ spin: { num: 1n, den: 2n } }), kerr.horizonRadiusRg(0.5), "ratio named call");
+  same(kerr.gravitationalRadiusI64(10n), kerr.gravitationalRadius(10), "integer call");
+  same(accretion.bondiRadiusRatio(10n, { num: 1n, den: 2n }), accretion.bondiRadius(10, 0.5), "mixed exact inputs");
+
   // uncertain
   const u = kerr.gravitationalRadius({ value: 10, stdDev: 0.5 });
   same(u.value, kerr.gravitationalRadius(10), "uncertain value is the plain value");
@@ -109,6 +116,14 @@ export async function run(wasm) {
   }
   same(memoryBytes(), before, "memory size after 6000 calls");
   const typeCheckOnly = () => {
+    // @ts-expect-error ratio inputs must have bigint parts
+    kerr.horizonRadiusRgRatio({ num: 1, den: 2 });
+    // @ts-expect-error a rounded JavaScript number is not an exact integer input
+    kerr.gravitationalRadiusRatio(10);
+    // @ts-expect-error I64 takes integers only
+    kerr.gravitationalRadiusI64({ num: 1n, den: 2n });
+    // @ts-expect-error F32 takes numbers only
+    kerr.horizonRadiusRgF32(1n);
     // @ts-expect-error a text is not a number
     kerr.iscoRadiusRg("0.5");
     // @ts-expect-error a function without settings has no options

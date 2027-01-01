@@ -1,0 +1,1 @@
+- JavaScript: add generated F32, Ratio and I64 forms, exact bigint input checks, TypeScript declarations and coverage against the number-form index.
