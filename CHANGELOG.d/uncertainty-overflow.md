@@ -1,0 +1,1 @@
+- Uncertainty propagation now scales overflowed variance sums instead of reporting a zero standard deviation.

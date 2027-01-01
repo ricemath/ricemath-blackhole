@@ -200,10 +200,52 @@ func combine(e eval, values, stdDevs []float64, correlation [][]float64) (Propag
 			case i == j:
 				r = 1
 			}
-			variance += g[i] * g[j] * stdDevs[i] * stdDevs[j] * r
+			if stdDevs[i] != 0 && stdDevs[j] != 0 && r != 0 {
+				variance += g[i] * g[j] * stdDevs[i] * stdDevs[j] * r
+			}
 		}
 	}
-	out := Uncertain{Value: e.value, StdDev: math.Sqrt(math.Max(variance, 0))}
+	stdDev := float64(0)
+	if finiteNumber(variance) {
+		stdDev = math.Sqrt(math.Max(variance, 0))
+	} else {
+		scale := float64(0)
+		unrepresentable := false
+		for i := 0; i < n; i++ {
+			contribution := g[i] * stdDevs[i]
+			if finiteNumber(contribution) {
+				scale = math.Max(scale, math.Abs(contribution))
+			} else {
+				unrepresentable = true
+			}
+		}
+		if unrepresentable || !finiteNumber(scale) || scale == 0 {
+			return Propagated{}, newError(KindUnavailable, "uncertainty", "uncertainty overflow", 0)
+		}
+		scaledVariance := e.svar / scale / scale
+		for i := 0; i < n; i++ {
+			for j := 0; j < n; j++ {
+				r := float64(0)
+				switch {
+				case correlation != nil:
+					r = correlation[i][j]
+				case i == j:
+					r = 1
+				}
+				if stdDevs[i] != 0 && stdDevs[j] != 0 && r != 0 {
+					scaledVariance += (g[i] * stdDevs[i] / scale) * (g[j] * stdDevs[j] / scale) * r
+				}
+			}
+		}
+		if !finiteNumber(scaledVariance) {
+			return Propagated{}, newError(KindUnavailable, "uncertainty", "uncertainty overflow", 0)
+		}
+		stdDev = scale * math.Sqrt(math.Max(scaledVariance, 0))
+		if !finiteNumber(stdDev) {
+			return Propagated{}, newError(KindUnavailable, "uncertainty", "uncertainty overflow", 0)
+		}
+	}
+	out := Uncertain{Value: e.value, StdDev: stdDev}
 	for i, lim := range e.limits {
 		if values[i]-2*stdDevs[i] < lim.lo || values[i]+2*stdDevs[i] > lim.hi {
 			out.Warning = &Warning{Kind: "near_limit", Input: lim.name}
