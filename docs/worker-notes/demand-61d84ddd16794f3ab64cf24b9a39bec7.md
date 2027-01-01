@@ -8,3 +8,4 @@ Added index-driven tests for scalar examples and C symbols, integer precision, r
 The language coverage checker and assistant catalog pass. Added the Number types page and excluded non-scalar entries; lint, formatting and workspace clippy are being checked.
 All indexed scalar examples, page coverage, dispatch, precision and settings tests pass; the existing plain replay still matches C bit for bit. Workspace clippy passed; the remaining named Python tests and wheel contract are running.
 All 42 named Python tests passed in 45.685 seconds, including the installed wheel. Generator, language coverage, assistant checks, formatting, ruff, lint policy and workspace clippy passed; the full gate is intentionally reserved for merge tests.
+Finished: 42 Python tests passed, final 7-test isolated forms run passed in 3.776 seconds, 100% type completeness, both workspace and SIMD clippy clean. Full gate remains for merge tests under the session instruction.
