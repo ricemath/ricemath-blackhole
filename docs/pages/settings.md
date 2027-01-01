@@ -152,7 +152,7 @@ The Excel functions take the settings as YAML text in the last input `settings`.
 `SETTINGS_VALIDATE` returns true or an error. `SETTINGS_FINGERPRINT` returns decimal text to preserve all 64 bits.
 `SETTINGS_FROM_YAML`, `SETTINGS_FROM_ENV`, `SETTINGS_SET_DEFAULT`, `SETTINGS_YAML` and `DESCRIBE_SETTINGS` have the same use as the R functions of the same names. See `excel/README.md`.
 
-The C# assembly in `csharp/` has the same settings: `Settings.Defaults()`, `Settings.FromFile`, `Settings.FromEnvironment`, `Settings.SetDefault`, `With`, `Get`, `ToYaml` and `Describe`. See `csharp/README.md`.
+The C# assembly in `csharp/` has the same settings: `Settings.Defaults()`, `Settings.FromFile`, `Settings.FromEnvironment`, `Settings.SetDefault`, `With`, `WithFraction`, `Get`, `ToYaml`, `Fingerprint`, `Validate` and `Describe`. See `csharp/README.md`.
 
 The Fortran module `ricemath_blackhole` in `fortran/` has the same functions, settings and errors. See `fortran/README.md`.
 

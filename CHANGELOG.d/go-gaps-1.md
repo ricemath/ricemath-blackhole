@@ -1,0 +1,1 @@
+- Record the existing Go names for 29 settings and quasinormal-mode C functions, and the Go package's seven batch-call reasons, in the shared language coverage table; replay the measured QNM frequency form alongside the plain and propagated forms.

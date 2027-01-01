@@ -1,0 +1,1 @@
+- Add C# native batch calls, exact fraction settings, settings fingerprints and validation, with reference replay and error tests.
