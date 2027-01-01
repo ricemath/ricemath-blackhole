@@ -1,11 +1,6 @@
 //! Tests of `tde`: fixtures from tools/oracle/tde.py, identities, invalid inputs, seams, settings and a
 //! Monte Carlo check with a fixed seed.
 
-#![expect(
-    clippy::float_cmp,
-    reason = "fixture identities and zero uncertainty are compared exactly; computed results use tolerances"
-)]
-
 use ricemath_blackhole::{
     Error, Measured, Settings, UncertainError, WarningKind, accretion, tde as t,
 };
@@ -17,7 +12,8 @@ const DATA: &str = include_str!("data/tde.tsv");
 const YEAR: f64 = 31_557_600.0;
 
 fn close(got: f64, want: f64, rel: f64) -> bool {
-    got == want || (got - want).abs() <= rel * want.abs()
+    got.partial_cmp(&want) == Some(core::cmp::Ordering::Equal)
+        || (got - want).abs() <= rel * want.abs()
 }
 
 fn out_of_range<T: core::fmt::Debug>(r: Result<T, Error>, arg: &str) {
@@ -258,7 +254,9 @@ fn a_setting_changes_only_its_users() {
         let mut s = base;
         s.set(key, Measured::exact(v)).unwrap();
         let c = all(&s);
-        (0..10).map(|i| c[i] != b[i]).collect::<Vec<_>>()
+        (0..10)
+            .map(|i| c[i].partial_cmp(&b[i]) != Some(core::cmp::Ordering::Equal))
+            .collect::<Vec<_>>()
     };
     let f = false;
     let tr = true;
