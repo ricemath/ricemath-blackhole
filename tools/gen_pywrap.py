@@ -23,7 +23,7 @@ def parse_header():
     text = HEADER.read_text()
     found = {}
     for name, params in re.findall(r"^int32_t rm_blackhole_(\w+)\((.*?)\);", text, re.MULTILINE):
-        if name.startswith(("settings_", "batch_")):
+        if name.startswith(("settings_", "batch_")) or (name.endswith(("_f32", "_ratio", "_i64")) and any(t in params for t in ("float", "rm_ratio", "int64_t"))):
             continue
         form = "plain"
         for suffix, key in (("_propagate", "propagate"), ("_u", "u"), ("_with", "with")):
@@ -35,6 +35,17 @@ def parse_header():
             sys.exit(f"gen_pywrap: no module for {name}")
         found.setdefault(module, {}).setdefault(name[len(module) + 1:], {})[form] = params.split(", ")
     return found
+
+
+def number_exclusions(prefix):
+    """Return the page section naming C-only number forms for another language."""
+    names = [name for name, params in re.findall(
+        r"^int32_t rm_blackhole_(\w+)\((.*?)\);", HEADER.read_text(), re.MULTILINE)
+        if name.endswith(("_f32", "_ratio", "_i64"))
+        and any(t in params for t in ("float", "rm_ratio", "int64_t"))]
+    reason = "the forms of this language come with its own task"
+    return "\n## C number forms\n\n" + "\n".join(
+        f"{prefix}{name}`: {reason}" for name in names) + "\n"
 
 
 def python_args(params):

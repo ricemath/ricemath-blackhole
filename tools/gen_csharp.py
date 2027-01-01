@@ -278,7 +278,7 @@ def render_readme(rows):
                ("- `settings.Validate()`: checks the native settings ranges and throws "
                 "`BlackholeException` for invalid settings.")]
     return (text.replace("{{EXAMPLE}}", example).replace("{{OUTPUT}}", output)
-            .replace("{{TABLES}}", "\n".join(tables)).replace("{{COUNT}}", str(len(rows))))
+            .replace("{{TABLES}}", "\n".join(tables)).replace("{{COUNT}}", str(len(rows)))) + pw.number_exclusions("- `rm_blackhole_")
 
 
 def main():

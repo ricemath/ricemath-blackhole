@@ -12,6 +12,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 HEADER = ROOT / "capi" / "include" / "ricemath_blackhole.h"
 OUT = ROOT / "go" / "forms_gen.go"
+PAGE = ROOT / "go" / "README.md"
+NUMBER_SUFFIXES = ("_f32", "_ratio", "_i64")
+PAGE_START = "<!-- C number forms: generated -->"
+PAGE_END = "<!-- C number forms: end -->"
 MODULES = ["kerr", "accretion", "binary", "gw", "orbit", "remnant", "subgrid", "tde", "winds"]
 SUFFIXES = ("_with", "_u", "_propagate")
 # Functions with a text argument (the mode key) are written by hand in go/remnant_qnm.go.
@@ -35,13 +39,18 @@ def declarations():
     return found
 
 
+def is_number_form(name, decls):
+    return name.endswith(NUMBER_SUFFIXES) and name.rsplit("_", 1)[0] in decls
+
+
 def functions(decls):
     out = []
     for module in MODULES:
         if not (ROOT / "go" / (module + ".go")).exists():
             continue
         for full, params in decls.items():
-            if not full.startswith(module + "_") or full.endswith(SUFFIXES) or full in HAND_WRITTEN:
+            if (not full.startswith(module + "_") or full.endswith(SUFFIXES)
+                    or full in HAND_WRITTEN or is_number_form(full, decls)):
                 continue
             name = full[len(module) + 1:]
             args = [p.split()[-1] for p in params if p.startswith("double ") and p.split()[-1] != "out"]
@@ -86,10 +95,27 @@ def build():
 
 def main():
     text = build()
+    reasons = [PAGE_START,
+               "The C number forms below are excluded from this Go package:", ""]
+    decls = declarations()
+    reasons.extend(f"- `{name}`: the forms of this language come with its own task"
+                   for name in decls if is_number_form(name, decls))
+    reasons.append(PAGE_END)
+    block = "\n".join(reasons)
+    page = PAGE.read_text(encoding="utf-8")
+    if PAGE_START in page:
+        start = page.index(PAGE_START)
+        end = page.index(PAGE_END, start) + len(PAGE_END)
+        page = page[:start] + block + page[end:]
+    else:
+        page = page.replace("## Release notes", block + "\n\n## Release notes", 1)
     if "--check" not in sys.argv:
         OUT.write_text(text, encoding="utf-8")
+        PAGE.write_text(page, encoding="utf-8")
     elif OUT.read_text(encoding="utf-8") != text:
         sys.exit("gen_go_forms: go/forms_gen.go differs; run tools/gen_go_forms.py")
+    elif PAGE.read_text(encoding="utf-8") != page:
+        sys.exit("gen_go_forms: go/README.md differs; run tools/gen_go_forms.py")
     else:
         print("gen_go_forms: go/forms_gen.go is current")
 

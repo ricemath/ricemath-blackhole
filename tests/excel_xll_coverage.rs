@@ -153,7 +153,7 @@ fn a_copy_without_one_function_fails_and_names_it() {
 
 #[test]
 fn a_reason_in_the_readme_excuses_a_function_but_not_written_yet_does_not() {
-    let [h, l, u, w, _] = files();
+    let [h, l, u, w, r] = files();
     let l2: String = l
         .lines()
         .filter(|x| !x.starts_with("RMX_UDF(kerr_isco_radius_rg,"))
@@ -161,9 +161,12 @@ fn a_reason_in_the_readme_excuses_a_function_but_not_written_yet_does_not() {
         .join("\n");
     let good = "Not in the add-in: `kerr_isco_radius_rg`: Excel cannot show this result.";
     let bad = "Not in the add-in: `kerr_isco_radius_rg`: not written yet.";
-    assert_eq!(missing(&h, &l2, &u, &w, good), Vec::<String>::new());
     assert_eq!(
-        missing(&h, &l2, &u, &w, bad),
+        missing(&h, &l2, &u, &w, &format!("{r}\n{good}")),
+        Vec::<String>::new()
+    );
+    assert_eq!(
+        missing(&h, &l2, &u, &w, &format!("{r}\n{bad}")),
         vec!["kerr_isco_radius_rg".to_string()]
     );
 }

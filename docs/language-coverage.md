@@ -17,6 +17,42 @@ The command only takes lines away that the sources prove.
 
 | language | function | reason |
 | --- | --- | --- |
+| wasm | *_f32 | the forms of this language come with its own task |
+| wasm | *_ratio | the forms of this language come with its own task |
+| wasm | *_i64 | the forms of this language come with its own task |
+| python | *_f32 | the forms of this language come with its own task |
+| python | *_ratio | the forms of this language come with its own task |
+| python | *_i64 | the forms of this language come with its own task |
+| go | *_f32 | the forms of this language come with its own task |
+| go | *_ratio | the forms of this language come with its own task |
+| go | *_i64 | the forms of this language come with its own task |
+| ada | *_f32 | the forms of this language come with its own task |
+| ada | *_ratio | the forms of this language come with its own task |
+| ada | *_i64 | the forms of this language come with its own task |
+| r | *_f32 | the forms of this language come with its own task |
+| r | *_ratio | the forms of this language come with its own task |
+| r | *_i64 | the forms of this language come with its own task |
+| java | *_f32 | the forms of this language come with its own task |
+| java | *_ratio | the forms of this language come with its own task |
+| java | *_i64 | the forms of this language come with its own task |
+| csharp | *_f32 | the forms of this language come with its own task |
+| csharp | *_ratio | the forms of this language come with its own task |
+| csharp | *_i64 | the forms of this language come with its own task |
+| fortran | *_f32 | the forms of this language come with its own task |
+| fortran | *_ratio | the forms of this language come with its own task |
+| fortran | *_i64 | the forms of this language come with its own task |
+| perl | *_f32 | the forms of this language come with its own task |
+| perl | *_ratio | the forms of this language come with its own task |
+| perl | *_i64 | the forms of this language come with its own task |
+| matlab | *_f32 | the forms of this language come with its own task |
+| matlab | *_ratio | the forms of this language come with its own task |
+| matlab | *_i64 | the forms of this language come with its own task |
+| excel | *_f32 | the forms of this language come with its own task |
+| excel | *_ratio | the forms of this language come with its own task |
+| excel | *_i64 | the forms of this language come with its own task |
+| excel-xll | *_f32 | the forms of this language come with its own task |
+| excel-xll | *_ratio | the forms of this language come with its own task |
+| excel-xll | *_i64 | the forms of this language come with its own task |
 | ada | batch_gw_frequency_hz_with | a C entry point for arrays and lengths; an Ada program loops over the plain function |
 | ada | batch_horizon_radius_rg | a C entry point for arrays and lengths; an Ada program loops over the plain function |
 | ada | batch_isco_efficiency | a C entry point for arrays and lengths; an Ada program loops over the plain function |

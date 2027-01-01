@@ -1,0 +1,1 @@
+- Keep Kotlin header coverage complete for C settings number forms, and count Java function mappings separately from number-form policies.

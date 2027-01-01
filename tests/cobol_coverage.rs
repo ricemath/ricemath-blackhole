@@ -60,7 +60,8 @@ fn missing(names: &[String], files: &[(String, String)]) -> Vec<String> {
             path.ends_with("README.md")
                 && text.lines().any(|l| {
                     l.starts_with("Not available:")
-                        && l.contains(&format!("rm_blackhole_{name}"))
+                        && l.split(|c: char| !c.is_alphanumeric() && c != '_')
+                            .any(|word| word == format!("rm_blackhole_{name}"))
                         && !l.to_lowercase().contains("not written yet")
                 })
         });

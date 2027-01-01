@@ -15,7 +15,8 @@ foreach (['Maven Central', 'NuGet', 'composer require ricemath/'] as $banned) {
 require_ok(preg_match('/```php\n(.*?)```/s', $page, $code) === 1, 'the page has no example');
 require_ok(preg_match('/```text\n(.*?)```/s', $page, $output) === 1, 'the page has no output of the example');
 
-foreach (header_names() as $name) {
+require_ok(str_contains($page, 'the forms of this language come with its own task'), 'the page must explain deferred C number forms');
+foreach (package_names(header_names()) as $name) {
     $base = preg_replace('/_(with|u|propagate)$/', '', $name);
     $listed = str_contains($page, "`Blackhole::$base`") || str_contains($page, "| `$name` |");
     require_ok($listed, "the page has no line for $name");

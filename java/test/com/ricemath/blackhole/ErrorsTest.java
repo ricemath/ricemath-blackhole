@@ -21,6 +21,10 @@ public final class ErrorsTest {
                 continue;
             }
             Method m = Check.plain(name);
+            if (m == null && java.nio.file.Files.readString(Check.root().resolve("java/README.md"))
+                    .contains("Not provided: `" + name + "`: ")) {
+                continue; // CoverageTest verifies each explicitly documented exclusion.
+            }
             Check.require(m != null, "no plain method " + name);
             int n = m.getParameterCount() - (m.getParameterTypes().length > 0 && m.getParameterTypes()[0] == String.class ? 1 : 0);
             for (int bad = 0; bad < n; bad++) {

@@ -11,7 +11,16 @@ final class CoverageTests: XCTestCase {
                 listed.insert(String(cells[0]))
             }
         }
-        return names.filter { !sources.contains("rm_blackhole_\($0)(") && !listed.contains("rm_blackhole_\($0)") }
+        return packageNames(names).filter { !sources.contains("rm_blackhole_\($0)(") && !listed.contains("rm_blackhole_\($0)") }
+    }
+
+    /// Defer a C number form only when its plain export is in the same header.
+    static func packageNames(_ names: [String]) -> [String] {
+        let all = Set(names)
+        let forms = ["_f32", "_ratio", "_i64"]
+        return names.filter { name in
+            !forms.contains { name.hasSuffix($0) && all.contains(String(name.dropLast($0.count))) }
+        }
     }
 
     static func headerNames() throws -> [String] {
@@ -34,6 +43,20 @@ final class CoverageTests: XCTestCase {
         let reasons = try Root.read("swift/not-in-this-package.tsv")
         let gone = Self.missing(names: names, sources: try Self.sources(), reasons: reasons)
         XCTAssertEqual(gone, [], "no Swift call and no line in swift/not-in-this-package.tsv for: \(gone)")
+    }
+
+    func testOnlyFormsWithPlainExportsAreDeferred() {
+        // Given C forms, when checking coverage, then an orphan form remains a missing function.
+        let plain = ["example", "example_with", "settings_only_with"]
+        var names = plain
+        var expected = plain
+        for suffix in ["_f32", "_ratio", "_i64"] {
+            names += plain.map { $0 + suffix }
+            names.append("orphan" + suffix)
+            expected.append("orphan" + suffix)
+        }
+        XCTAssertEqual(Self.packageNames(names), expected)
+        XCTAssertEqual(Self.missing(names: names, sources: "", reasons: ""), expected)
     }
 
     func testMissingFunctionIsNamed() throws {

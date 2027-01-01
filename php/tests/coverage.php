@@ -19,7 +19,19 @@ function missing(array $names, string $source, array $reasons): array
     return $out;
 }
 
-$names = header_names();
+// Given C forms, when checking PHP coverage, then only forms with a plain companion are deferred.
+$sample = ['example', 'example_with', 'settings_only_with'];
+$expected = $sample;
+foreach (['f32', 'ratio', 'i64'] as $suffix) {
+    foreach (['example', 'example_with', 'settings_only_with'] as $plain) {
+        $sample[] = "{$plain}_$suffix";
+    }
+    $sample[] = "orphan_$suffix";
+    $expected[] = "orphan_$suffix";
+}
+require_ok(package_names($sample) === $expected, 'defer only C number forms with an existing plain export');
+
+$names = package_names(header_names());
 require_ok(count($names) > 0, 'the test found no function in the C header');
 
 $source = '';

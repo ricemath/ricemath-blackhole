@@ -9,6 +9,39 @@ use std::path::{Path, PathBuf};
 use std::process::Command;
 
 #[test]
+fn go_forms_stay_current_when_the_c_header_has_number_forms() {
+    let root = Path::new(env!("CARGO_MANIFEST_DIR"));
+    let generator = root.join("tools/gen_go_forms.py");
+    if !generator.is_file() {
+        return;
+    }
+    if !tool_present::tool_present("python3", "--version")
+        || !tool_present::tool_present("gofmt", "-h")
+    {
+        return;
+    }
+    let run = Command::new("python3")
+        .arg("-I")
+        .arg(generator)
+        .arg("--check")
+        .output()
+        .expect("the Go forms generator can run");
+    assert!(
+        run.status.success(),
+        "{}",
+        String::from_utf8_lossy(&run.stderr)
+    );
+    let source =
+        fs::read_to_string(root.join("go/forms_gen.go")).expect("generated Go forms can be read");
+    assert!(source.contains("func PeakFallbackEddingtonRatio("));
+    assert!(source.contains("func PeakFallbackEddingtonRatioU("));
+    assert!(source.contains("func PeakFallbackEddingtonRatioPropagate("));
+    assert!(!source.contains("func GravitationalRadiusF32("));
+    assert!(!source.contains("func GravitationalRadiusRatio("));
+    assert!(!source.contains("func GravitationalRadiusI64("));
+}
+
+#[test]
 fn an_integer_that_f64_cannot_hold_is_refused() {
     let limit = 9_007_199_254_740_992_i64;
     assert_eq!(limit.to_f64(), Some(9_007_199_254_740_992.0));

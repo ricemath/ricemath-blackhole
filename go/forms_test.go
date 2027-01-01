@@ -137,6 +137,8 @@ func headerFunctions(t *testing.T) map[string][]string {
 
 func TestFormsCoverTheHeader(t *testing.T) {
 	decls := headerFunctions(t)
+	_, _, page := coverageInputs(t)
+	reasons := readmeReasons(page)
 	have := map[string]bool{}
 	for _, f := range Forms() {
 		have[f.Module+"_"+f.Name] = true
@@ -150,6 +152,9 @@ func TestFormsCoverTheHeader(t *testing.T) {
 			if !strings.HasPrefix(full, module+"_") || strings.HasSuffix(full, "_with") ||
 				strings.HasSuffix(full, "_u") || strings.HasSuffix(full, "_propagate") {
 				continue
+			}
+			if reason, omitted := reasons[full]; omitted && !noReason.MatchString(reason) {
+				continue // documented C forms need no generated Go wrapper
 			}
 			count++
 			if strings.HasPrefix(full, "remnant_qnm_") {
