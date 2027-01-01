@@ -1,0 +1,24 @@
+-examples/guide_numbers.rs
+-examples/guide_ratio.rs
+src/accretion.rs 1
+src/binary.rs 1
+src/config.rs 1
+src/gw.rs 1
+-src/kerr.rs
+src/orbit.rs 1
+src/remnant.rs 1
+-src/settings.rs
+-src/simd/aarch64.rs
+-src/simd/x86_64.rs
+src/subgrid.rs 1
+src/tde.rs 1
+-src/uncertain.rs
+-src/winds.rs
+-tests/accretion.rs
+-tests/binary.rs
+-tests/kerr.rs
+-tests/orbit.rs
+-tests/remnant.rs
+-tests/tde.rs
+-tests/tool_present/mod.rs
+-tests/winds.rs

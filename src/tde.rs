@@ -12,20 +12,8 @@
 //! mass): they do not compare `M` with it. Each function has the plain call, `_with`, `_u` and `_propagate`.
 
 #![expect(
-    clippy::indexing_slicing,
-    reason = "numeric code indexes fixed-size arrays and slices with checked lengths"
-)]
-#![expect(
-    clippy::missing_errors_doc,
-    reason = "the errors of each function are in the shared error table of the module docs"
-)]
-#![expect(
     clippy::suboptimal_flops,
     reason = "the written form of a formula must stay as in its paper; fused forms change the bits"
-)]
-#![expect(
-    clippy::needless_range_loop,
-    reason = "the loop index is also a coefficient order"
 )]
 
 use crate::accretion::{Eval, finite, measured_forms, positive, unc};
@@ -165,7 +153,9 @@ impl Pw {
     fn new(a: [f64; 3], terms: &[(usize, f64)]) -> Pw {
         let mut f = [0.0; NF];
         for (i, p) in terms {
-            f[*i] = *p;
+            if let Some(target) = f.get_mut(*i) {
+                *target = *p;
+            }
         }
         Pw { a, f }
     }
@@ -173,11 +163,11 @@ impl Pw {
     /// `self * other^p`.
     fn mul(&self, other: &Pw, p: f64) -> Pw {
         let mut r = *self;
-        for i in 0..3 {
-            r.a[i] += p * other.a[i];
+        for (target, source) in r.a.iter_mut().zip(other.a) {
+            *target += p * source;
         }
-        for i in 0..NF {
-            r.f[i] += p * other.f[i];
+        for (target, source) in r.f.iter_mut().zip(other.f) {
+            *target += p * source;
         }
         r
     }
@@ -230,7 +220,9 @@ fn pw_ratio() -> Pw {
         (G, -1.0),
         (YR, -1.0),
     ] {
-        r.f[i] += p;
+        if let Some(target) = r.f.get_mut(i) {
+            *target += p;
+        }
     }
     r
 }
@@ -248,13 +240,13 @@ fn fin<const N: usize>(
     limits: [Limit; N],
 ) -> Eval<N> {
     let mut grad = [0.0; N];
-    for i in 0..N {
-        grad[i] = value * ex[i] / xs[i];
+    for ((target, exponent), x) in grad.iter_mut().zip(ex).zip(xs) {
+        *target = value * exponent / x;
     }
     let mut sum = 0.0;
-    for i in 0..NF {
+    for (i, power) in pw.f.iter().enumerate() {
         let m = factor(s, i);
-        let t = pw.f[i] * m.std_dev() / m.value();
+        let t = power * m.std_dev() / m.value();
         sum += t * t;
     }
     let t = dn * s.fallback_decay_index.std_dev();
@@ -335,6 +327,9 @@ fn eval_tidal(s: &Settings, x: &[f64; 3]) -> Result<Eval<3>, Error> {
 /// assert!(r > 6.0e10 && r < 8.0e10);
 /// ```
 ///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
+///
 /// # References
 ///
 /// Method: `docs/methods/tde.md#tidal_radius`.
@@ -382,6 +377,9 @@ fn eval_tidal_rg(s: &Settings, x: &[f64; 3]) -> Result<Eval<3>, Error> {
 /// let r = ricemath_blackhole::tde::tidal_radius_rg(1.0e6, 1.0, 1.0).unwrap();
 /// assert!(r > 40.0 && r < 60.0);
 /// ```
+///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
 ///
 /// # References
 ///
@@ -436,6 +434,9 @@ fn eval_beta(s: &Settings, x: &[f64; 4]) -> Result<Eval<4>, Error> {
 /// let b = ricemath_blackhole::tde::penetration_factor(1.0e6, 1.0, 1.0, rt).unwrap();
 /// assert!((b - 1.0).abs() < 1e-12);
 /// ```
+///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
 ///
 /// # References
 ///
@@ -505,6 +506,9 @@ fn eval_hills(s: &Settings, x: &[f64; 2]) -> Result<Eval<2>, Error> {
 /// assert!(m > 5.0e7 && m < 2.0e8);
 /// ```
 ///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
+///
 /// # References
 ///
 /// Method: `docs/methods/tde.md#hills_mass_msun`.
@@ -540,6 +544,9 @@ fn eval_spread(s: &Settings, x: &[f64; 3]) -> Result<Eval<3>, Error> {
 /// let e = ricemath_blackhole::tde::debris_energy_spread(1.0e6, 1.0, 1.0).unwrap();
 /// assert!(e > 1.0e12 && e < 1.0e14);
 /// ```
+///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
 ///
 /// # References
 ///
@@ -586,6 +593,9 @@ fn eval_tfb(s: &Settings, x: &[f64; 3]) -> Result<Eval<3>, Error> {
 /// assert!(t > 0.1 && t < 0.12);
 /// ```
 ///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
+///
 /// # References
 ///
 /// Method: `docs/methods/tde.md#fallback_time_yr`.
@@ -631,6 +641,9 @@ fn eval_peak(s: &Settings, x: &[f64; 3]) -> Result<Eval<3>, Error> {
 /// let r = ricemath_blackhole::tde::peak_fallback_rate_msun_yr(1.0e6, 1.0, 1.0).unwrap();
 /// assert!(r > 2.0 && r < 4.0);
 /// ```
+///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
 ///
 /// # References
 ///
@@ -702,6 +715,9 @@ fn eval_rate(s: &Settings, x: &[f64; 4]) -> Result<Eval<4>, Error> {
 /// assert!((r / p - 1.0).abs() < 1e-12);
 /// ```
 ///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
+///
 /// # References
 ///
 /// Method: `docs/methods/tde.md#fallback_rate_msun_yr`.
@@ -722,6 +738,9 @@ pub fn fallback_rate_msun_yr(
 }
 
 /// `fallback_rate_msun_yr` with the settings of the caller. Same units, range and errors.
+///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
 ///
 /// # References
 ///
@@ -745,6 +764,9 @@ pub fn fallback_rate_msun_yr_with(
 /// `fallback_rate_msun_yr` with one `Measured` for each input: the result and its standard deviation,
 /// with the seam rule at `t = t_fb` (the time and `t_fb` are taken as independent; the standard deviation of
 /// `t_fb` comes from the star arguments and the settings).
+///
+/// # Errors
+/// Returns an error for invalid inputs, settings, standard deviations or correlations, or when uncertainty is unavailable.
 ///
 /// # References
 ///
@@ -778,6 +800,9 @@ pub fn fallback_rate_msun_yr_u(
 /// The low-level form of `fallback_rate_msun_yr`: values, standard deviations and an optional correlation
 /// matrix; gives the exact gradient (0 before `t_fb`), with the seam rule at `t = t_fb`.
 ///
+/// # Errors
+/// Returns an error for invalid inputs, settings, standard deviations or correlations, or when uncertainty is unavailable.
+///
 /// # References
 ///
 /// Same as `fallback_rate_msun_yr` in value, units, range and errors; see its method and sources.
@@ -801,8 +826,8 @@ pub fn fallback_rate_msun_yr_propagate(
     let star_v = [values[1], values[2], values[3]];
     let tf = eval_tfb(settings, &star_v)?;
     let mut var = tf.svar + std_devs[0] * std_devs[0];
-    for i in 0..3 {
-        let g = tf.grad[i] * std_devs[i + 1];
+    for (derivative, sd) in tf.grad.iter().zip(std_devs.iter().skip(1)) {
+        let g = derivative * sd;
         var += g * g;
     }
     let half = 2.0 * sqrt(var);
@@ -860,6 +885,9 @@ fn eval_ratio(s: &Settings, x: &[f64; 3]) -> Result<Eval<3>, Error> {
 /// assert!(r > 130.0 && r < 138.0);
 /// ```
 ///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
+///
 /// # References
 ///
 /// Method: `docs/methods/tde.md#peak_fallback_eddington_ratio`.
@@ -913,6 +941,9 @@ fn eval_tedd(s: &Settings, x: &[f64; 3]) -> Result<Eval<3>, Error> {
 /// let t = ricemath_blackhole::tde::super_eddington_end_time_yr(1.0e6, 1.0, 1.0).unwrap();
 /// assert!(t > 1.5 && t < 3.0);
 /// ```
+///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
 ///
 /// # References
 ///
