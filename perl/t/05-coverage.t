@@ -61,6 +61,22 @@ my @ok = missing_forms($header, \%copy,
     "- `$victim` (plain): needs a file system\n- `$victim` (u): the same\n- `$victim` (propagate): the same\n");
 ok(!(grep { index($_, $victim) == 0 } @ok), 'a README line with a reason is accepted');
 
+# Each deferred C number form needs its own reason, even when its plain function exists.
+my %number_forms;
+for my $name (keys %{$header}) {
+    if ($name =~ /\A(.+)_(?:f32|ratio|i64)\z/ && $header->{$1}) { $number_forms{$name} = $header->{$name} }
+}
+cmp_ok(scalar keys %number_forms, '>', 0, 'the header has deferred C number forms');
+my @unexplained = missing_forms(\%number_forms, \%have, '');
+is(scalar @unexplained, scalar keys %number_forms, 'each deferred C number form requires a reason');
+my @explained = missing_forms(\%number_forms, \%have, readme_text());
+is_deeply(\@explained, [], 'the generated README explains every deferred C number form');
+my ($number_victim) = sort keys %number_forms;
+my $without_reason = readme_text();
+$without_reason =~ s/^- `\Q$number_victim\E` \(plain\): .*\n//m;
+my @lost_reason = missing_forms(\%number_forms, \%have, $without_reason);
+is_deeply(\@lost_reason, ["$number_victim (plain)"], 'a removed reason names the deferred C number form');
+
 # Each function of perl/ is a function of the header.
 my @extra = grep { !$header->{$_} } sort keys %have;
 is_deeply(\@extra, [], 'perl/ has no function that the header does not have');
