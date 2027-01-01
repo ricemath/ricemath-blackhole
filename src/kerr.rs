@@ -282,38 +282,6 @@ fn scaled_std_dev<const N: usize>(
     Ok(scale * sqrt(scaled_var.max(0.0)))
 }
 
-#[cfg(test)]
-mod variance_overflow_tests {
-    use super::{UncertainError, combine};
-
-    fn run<const N: usize>(
-        gradient: [f64; N],
-        std_devs: [f64; N],
-        correlation: Option<[[f64; N]; N]>,
-    ) -> Result<f64, UncertainError> {
-        let values = [1.0; N];
-        let limits = [("input", 0.0, 2.0); N];
-        combine(
-            1.0,
-            gradient,
-            &values,
-            &std_devs,
-            correlation.as_ref(),
-            0.0,
-            limits,
-        )
-        .map(|result| result.output.std_dev)
-    }
-
-    #[test]
-    fn overflowed_variance_uses_scaled_sum() {
-        assert_eq!(run([1.0e200, 1.0], [0.0, 1.0], None).unwrap(), 1.0);
-        let r = [[1.0, -0.5], [-0.5, 1.0]];
-        let got = run([1.0e200, 1.0e200], [1.0, 1.0], Some(r)).unwrap();
-        assert!((got / 1.0e200 - 1.0).abs() < 1.0e-14);
-        assert!((run([3.0, 4.0], [1.0, 2.0], None).unwrap() - libm::sqrt(73.0)).abs() < 1.0e-14);
-    }
-}
 
 fn unc<const N: usize>(p: Propagated<f64, N>) -> Uncertain<f64> {
     p.output
@@ -1405,3 +1373,37 @@ pub fn spin_from_isco_efficiency_propagate(
 #[path = "generated/kerr.rs"]
 mod forms;
 pub use forms::*;
+
+#[cfg(test)]
+mod variance_overflow_tests {
+    use super::{UncertainError, combine};
+
+    fn run<const N: usize>(
+        gradient: [f64; N],
+        std_devs: [f64; N],
+        correlation: Option<[[f64; N]; N]>,
+    ) -> Result<f64, UncertainError> {
+        let values = [1.0; N];
+        let limits = [("input", 0.0, 2.0); N];
+        combine(
+            1.0,
+            gradient,
+            &values,
+            &std_devs,
+            correlation.as_ref(),
+            0.0,
+            limits,
+        )
+        .map(|result| result.output.std_dev)
+    }
+
+    #[test]
+    fn overflowed_variance_uses_scaled_sum() {
+        assert_eq!(run([1.0e200, 1.0], [0.0, 1.0], None).unwrap(), 1.0);
+        let r = [[1.0, -0.5], [-0.5, 1.0]];
+        let got = run([1.0e200, 1.0e200], [1.0, 1.0], Some(r)).unwrap();
+        assert!((got / 1.0e200 - 1.0).abs() < 1.0e-14);
+        assert!((run([3.0, 4.0], [1.0, 2.0], None).unwrap() - libm::sqrt(73.0)).abs() < 1.0e-14);
+    }
+}
+
