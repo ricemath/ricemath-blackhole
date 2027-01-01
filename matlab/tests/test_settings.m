@@ -45,13 +45,14 @@ function test_settings()
   % Malformed settings objects give a MATLAB error, never a process failure.
   invalid = {3, struct(), struct('block', uint8([])), struct('block', double(before)), ...
              struct('block', zeros(size(before), 'uint8'))};
+  kinds = {'BadArgument', 'BadArgument', 'BadArgument', 'BadArgument', 'OutOfRange'};
   for k = 1:numel(invalid)
     caught = false;
     try
       ricemath.blackhole.settings_validate(invalid{k});
     catch err
       caught = true;
-      assert(strcmp(err.identifier, 'ricemath:blackhole:BadArgument'));
+      assert(strcmp(err.identifier, ['ricemath:blackhole:' kinds{k}]));
     end
     assert(caught, 'invalid settings passed validation');
   end

@@ -13,7 +13,10 @@ fn matlab_task_exports_have_no_remaining_gaps() {
     let coverage = fs::read_to_string(root.join("docs/language-coverage.md"))
         .expect("read language coverage mappings");
     let mut mapped = 0;
-    for line in coverage.lines().filter(|line| line.starts_with("| matlab | batch_")) {
+    for line in coverage
+        .lines()
+        .filter(|line| line.starts_with("| matlab | batch_"))
+    {
         let reason = line.split('|').nth(3).expect("mapping reason").trim();
         let target = reason
             .strip_prefix("the name is ricemath.blackhole.")
