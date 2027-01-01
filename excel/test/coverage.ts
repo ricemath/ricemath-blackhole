@@ -11,6 +11,8 @@ export function headerFunctions(headerText: string): Map<string, Set<string>> {
   for (const m of headerText.matchAll(/^int32_t rm_blackhole_(\w+)\(/gm)) {
     let name = m[1];
     if (name.startsWith("settings_") || name.startsWith("batch_")) continue;
+    // The forms _f32, _ratio and _i64 come with their own task for this language (docs/language-coverage.md).
+    if (/_(f32|ratio|i64)$/.test(name)) continue;
     let form = "plain";
     for (const suffix of ["propagate", "u", "with"]) {
       if (name.endsWith(`_${suffix}`)) { form = suffix; name = name.slice(0, -suffix.length - 1); break; }
