@@ -47,9 +47,10 @@ fn perl_page_explains_each_deferred_c_number_form() {
         }
         count += 1;
         assert!(
-            page.lines().any(|line| line == format!(
-                "- `{name}` (plain): the forms of this language come with its own task"
-            )),
+            page.lines().any(|line| line
+                == format!(
+                    "- `{name}` (plain): the forms of this language come with its own task"
+                )),
             "Perl page has no reason for deferred C form {name}"
         );
     }
