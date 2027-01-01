@@ -38,6 +38,15 @@ function header_names(): array
     return $found[1];
 }
 
+/** Keep names covered by PHP; defer C number forms only when their plain export exists. */
+function package_names(array $names): array
+{
+    return array_values(array_filter($names, static function (string $name) use ($names): bool {
+        $plain = preg_replace('/_(f32|ratio|i64)$/', '', $name);
+        return $plain === $name || !in_array($plain, $names, true);
+    }));
+}
+
 /** Return the number of a text: the words inf and nan are read, as in the data files. */
 function number(string $text): float
 {

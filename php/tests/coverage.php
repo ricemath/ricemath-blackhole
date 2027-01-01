@@ -19,8 +19,19 @@ function missing(array $names, string $source, array $reasons): array
     return $out;
 }
 
-$names = array_values(array_filter(header_names(), fn($n) => !preg_match('/_(f32|ratio|i64)$/', $n) || !in_array(preg_replace('/_(f32|ratio|i64)$/', '', $n), header_names(), true)));
-// The C number forms come with the own task of this language.
+// Given C forms, when checking PHP coverage, then only forms with a plain companion are deferred.
+$sample = ['example', 'example_with', 'settings_only_with'];
+$expected = $sample;
+foreach (['f32', 'ratio', 'i64'] as $suffix) {
+    foreach (['example', 'example_with', 'settings_only_with'] as $plain) {
+        $sample[] = "{$plain}_$suffix";
+    }
+    $sample[] = "orphan_$suffix";
+    $expected[] = "orphan_$suffix";
+}
+require_ok(package_names($sample) === $expected, 'defer only C number forms with an existing plain export');
+
+$names = package_names(header_names());
 require_ok(count($names) > 0, 'the test found no function in the C header');
 
 $source = '';

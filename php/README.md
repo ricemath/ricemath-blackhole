@@ -85,7 +85,8 @@ OutOfRange spin
 
 Each function is a static method of `Blackhole`. The name is the module and the function, for example
 `kerr_isco_radius_rg`. All numbers are `float`. A function that needs a quasinormal mode takes the key of the mode
-(a `string`) as its first argument. The C library has no `float` (single precision) forms.
+(a `string`) as its first argument. The C library also exports `_f32`, `_ratio` and `_i64` forms;
+PHP does not expose these C forms yet: the forms of this language come with its own task.
 
 ## Errors
 
