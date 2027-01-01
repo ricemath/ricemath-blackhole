@@ -586,7 +586,7 @@ name (`<module>_<function>`). Give `std_dev` in the options to get an uncertain 
 
 ## MATLAB and GNU Octave
 
-Each function above is `ricemath.blackhole.<module>_<function>` in `matlab/`, with the inputs, units and results of this page. See `matlab/README.md`.
+Each function above is `ricemath.blackhole.<module>_<function>` in `matlab/`, with the inputs, units and results of this page. The seven batch operations use these same functions with array inputs and optional `opts.settings`; the name mapping is in `matlab/README.md`. See that page for array shapes, broadcasting and errors.
 
 ## Excel
 
