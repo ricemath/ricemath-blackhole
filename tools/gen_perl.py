@@ -101,7 +101,7 @@ def render():
         out.append(f"sub Math::RiceMath::Blackhole::{name} {{ return Math::RiceMath::Blackhole::_invoke_batch( '{name}', @_ ) }}")
         out.append("")
     out += ["1;", ""]
-    return "\n".join(out), len(rows), render_functions(rows)
+    return "\n".join(out), len(rows) + len(batch_rows()), render_functions(rows)
 
 
 def main():
