@@ -30,10 +30,7 @@ fn check_scope(assertions: &str) {
     if !root.join("tools/gate_scope.py").is_file() {
         return;
     }
-    let script = format!(
-        "import runpy\ng = runpy.run_path('tools/gate_scope.py')\n{}",
-        assertions
-    );
+    let script = format!("import runpy\ng = runpy.run_path('tools/gate_scope.py')\n{assertions}");
     let run = Command::new("python3")
         .args(["-I", "-c", &script])
         .current_dir(root)
@@ -51,7 +48,7 @@ fn check_scope(assertions: &str) {
 fn language_changes_keep_only_their_dependencies_and_repository_checks() {
     // Given one language, when review steps are selected, then unrelated bindings are omitted.
     check_scope(
-        r#"
+        r"
 for lang, (_, folders, _) in g['LANGUAGES'].items():
     selected = g['kept']([folders[0] + 'example'])
     assert selected is not None and lang in selected
@@ -66,7 +63,7 @@ for lang, (_, folders, _) in g['LANGUAGES'].items():
 assert g['kept'](['tools/gen_pywrap.py']) == {'python'}
 assert g['kept'](['tools/php_test.sh']) == {'php'}
 assert {'xll', 'excel', 'wasm'} <= g['kept'](['excel-xll/src/core.c'])
-"#,
+",
     );
 }
 
@@ -74,7 +71,7 @@ assert {'xll', 'excel', 'wasm'} <= g['kept'](['excel-xll/src/core.c'])
 fn rust_tests_keep_core_steps_without_bindings() {
     // Given Rust tests, when review steps are selected, then Rust and repository checks run.
     check_scope(
-        r#"
+        r"
 selected = g['kept'](['tests/gate_scope.rs'])
 assert selected == {'rust'}, selected
 short, omitted = g['shorten'](g['GATE'].read_text(), selected)
@@ -85,7 +82,7 @@ assert 'Perl CPAN archive' not in short
 for name in ['src/lib.rs', 'capi/src/lib.rs', 'unknown.file']:
     assert g['kept']([name]) is None
     assert g['kept'](['php/example.php', name]) is None
-"#,
+",
     );
 }
 
@@ -93,12 +90,12 @@ for name in ['src/lib.rs', 'capi/src/lib.rs', 'unknown.file']:
 fn language_support_files_have_an_owner() {
     // Given language support files, when classified, then only named language scopes apply.
     check_scope(
-        r#"
+        r"
 for name in ['tools/gate.d/80-php.sh', 'tools/language_gaps/php.txt', 'tools/lint/php.toml']:
     assert g['kept']([name]) == {'php'}, name
 assert g['kept'](['tools/gate.d/80-shared.sh']) is None
 assert g['kept'](['tools/lint/ruff.toml']) is None
-"#,
+",
     );
 }
 
@@ -106,7 +103,7 @@ assert g['kept'](['tools/lint/ruff.toml']) is None
 fn documentation_keeps_repository_checks_without_binding_tests() {
     // Given general documentation, when selected, then its repository checks remain.
     check_scope(
-        r#"
+        r"
 for name in ['AGENTS.md', 'README.md', 'docs/pages/functions.md']:
     selected = g['kept']([name])
     assert selected == set(), (name, selected)
@@ -116,7 +113,7 @@ for name in ['AGENTS.md', 'README.md', 'docs/pages/functions.md']:
     assert 'PHP package tests' not in short
 assert g['kept'](['docs/php.md']) == {'php'}
 assert g['kept'](['php/README.md', 'README.md']) == {'php'}
-"#,
+",
     );
 }
 
@@ -134,5 +131,5 @@ fn merge_without_review_base_keeps_the_whole_gate() {
         .output()
         .expect("python3 runs the gate selector");
     assert_eq!(run.status.code(), Some(3));
-    assert!(run.stdout.is_empty());
+    assert_eq!(run.stdout, [] as [u8; 0]);
 }
