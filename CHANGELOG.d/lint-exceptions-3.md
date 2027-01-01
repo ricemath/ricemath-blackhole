@@ -1,0 +1,1 @@
+- Removed 54 lint exceptions (80 to 26) by documenting errors, using checked access and ordered iterators, splitting the YAML scanner, propagating example errors, and isolating SIMD memory operations; public library signatures and arithmetic order are unchanged.

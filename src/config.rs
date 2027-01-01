@@ -3,11 +3,6 @@
 //! One parser serves both forms. It knows no field: it finds keys through the table of
 //! `settings.rs`. It does not allocate memory.
 
-#![expect(
-    clippy::indexing_slicing,
-    reason = "numeric code indexes fixed-size arrays and slices with checked lengths"
-)]
-
 use crate::settings::{SET_SLOTS, SLOTS, Settings, Target, resolve, slot_ok};
 use crate::uncertain::Measured;
 use core::fmt;
@@ -184,7 +179,7 @@ fn unquote(v: &str) -> Option<&str> {
     match b.first() {
         Some(&q) if q == b'\'' || q == b'"' => {
             let inner = v.get(1..v.len().checked_sub(1)?)?;
-            if b.len() >= 2 && b[b.len() - 1] == q && !inner.as_bytes().contains(&q) {
+            if b.len() >= 2 && b.last() == Some(&q) && !inner.as_bytes().contains(&q) {
                 Some(inner)
             } else {
                 None
@@ -240,104 +235,86 @@ fn bytes_of<'a>(parent: &'a str, child: &'a str) -> impl Iterator<Item = u8> + '
         .chain(c.bytes())
 }
 
-#[expect(
-    clippy::too_many_lines,
-    reason = "one pass over the lines with a small state; splitting it would hide the order of the checks"
-)]
-/// Scans the section of the YAML text; `visit` gets each `key: value` in order.
-/// Stops with `Ok` before the line `limit` (0 for no limit).
-fn scan_yaml(
-    text: &str,
-    check_dups: bool,
-    limit: u32,
-    visit: Visit<'_>,
-) -> Result<usize, ConfigError> {
-    let mut count = 0usize;
-    let (mut in_section, mut seen, mut started) = (false, false, false);
-    let mut indent1: Option<usize> = None;
-    let mut indent2: Option<usize> = None;
-    let mut open: Option<&str> = None;
-    let mut pending: Option<ConfigError> = None;
-    for (n, raw) in text.split('\n').enumerate() {
-        let line_no = u(n + 1);
-        if limit != 0 && line_no >= limit {
-            break;
+/// State of the restricted YAML scanner; borrowed names always refer to the input text.
+#[derive(Default)]
+struct YamlScan<'a> {
+    in_section: bool,
+    seen: bool,
+    started: bool,
+    indent1: Option<usize>,
+    indent2: Option<usize>,
+    open: Option<&'a str>,
+    pending: Option<ConfigError>,
+}
+
+impl<'a> YamlScan<'a> {
+    fn section(&mut self, text: &str, content: &str, line_no: u32) -> Result<(), ConfigError> {
+        if content == "---" && !self.started {
+            self.started = true;
+            return Ok(());
         }
-        let line = raw.strip_suffix('\r').unwrap_or(raw);
-        let indent = line.bytes().take_while(|&b| b == b' ').count();
-        let rest = line.get(indent..).unwrap_or("");
-        let content = strip_comment(rest).trim_end();
-        if content.trim().is_empty() {
-            continue;
+        self.started = true;
+        let Some(colon) = content.find(':') else {
+            self.in_section = false;
+            return Ok(());
+        };
+        let name = content.get(..colon).unwrap_or("").trim_end();
+        if name != SECTION {
+            self.in_section = false;
+            return Ok(());
         }
-        if let Some(p) = pending.take() {
-            if !(in_section && indent2.is_some_and(|i2| indent > i2)) {
+        if self.seen {
+            return Err(err(
+                ConfigErrorKind::DuplicateSection,
+                line_no,
+                range(text, name),
+            ));
+        }
+        self.seen = true;
+        self.in_section = true;
+        self.indent1 = None;
+        self.indent2 = None;
+        self.open = None;
+        let v = content.get(colon + 1..).unwrap_or("").trim();
+        if !v.is_empty() {
+            let kind = if v.starts_with(['{', '[']) {
+                ConfigErrorKind::NotSupported
+            } else {
+                ConfigErrorKind::BadSyntax
+            };
+            return Err(err(kind, line_no, range(text, v)));
+        }
+        Ok(())
+    }
+
+    fn check_pending(&mut self, indent: usize) -> Result<(), ConfigError> {
+        if let Some(p) = self.pending.take() {
+            if !(self.in_section && self.indent2.is_some_and(|i2| indent > i2)) {
                 return Err(p);
             }
         }
-        if in_section && rest.starts_with('\t') {
-            return Err(err(
-                ConfigErrorKind::BadSyntax,
-                line_no,
-                range(text, content),
-            ));
-        }
-        if indent == 0 {
-            if content == "---" && !started {
-                started = true;
-                continue;
-            }
-            started = true;
-            let Some(colon) = content.find(':') else {
-                in_section = false;
-                continue;
-            };
-            let name = content.get(..colon).unwrap_or("").trim_end();
-            if name != SECTION {
-                in_section = false;
-                continue;
-            }
-            if seen {
-                return Err(err(
-                    ConfigErrorKind::DuplicateSection,
-                    line_no,
-                    range(text, name),
-                ));
-            }
-            seen = true;
-            in_section = true;
-            indent1 = None;
-            indent2 = None;
-            open = None;
-            let v = content.get(colon + 1..).unwrap_or("").trim();
-            if !v.is_empty() {
-                let kind = if v.starts_with(['{', '[']) {
-                    ConfigErrorKind::NotSupported
-                } else {
-                    ConfigErrorKind::BadSyntax
-                };
-                return Err(err(kind, line_no, range(text, v)));
-            }
-            continue;
-        }
-        if !in_section {
-            continue;
-        }
-        let whole = range(text, content);
-        if rest.starts_with('\t') {
-            return Err(err(ConfigErrorKind::BadSyntax, line_no, whole));
-        }
-        let level2 = match indent1 {
+        Ok(())
+    }
+
+    fn level(
+        &mut self,
+        indent: usize,
+        line_no: u32,
+        whole: (u32, u32),
+    ) -> Result<bool, ConfigError> {
+        let level2 = match self.indent1 {
             None => {
-                indent1 = Some(indent);
+                self.indent1 = Some(indent);
                 false
             }
             Some(i1) if indent == i1 => false,
             Some(i1) if indent < i1 => return Err(err(ConfigErrorKind::BadSyntax, line_no, whole)),
-            Some(_) => match indent2 {
-                _ if open.is_none() => return Err(err(ConfigErrorKind::BadSyntax, line_no, whole)),
+            Some(_) => match self.indent2 {
+                _ if self.open.is_none() => {
+                    return Err(err(ConfigErrorKind::BadSyntax, line_no, whole));
+                }
                 None => {
-                    indent2 = Some(indent);
+                    self.indent2 = Some(indent);
                     true
                 }
                 Some(i2) if indent == i2 => true,
@@ -347,40 +324,54 @@ fn scan_yaml(
                 Some(_) => return Err(err(ConfigErrorKind::BadSyntax, line_no, whole)),
             },
         };
-        if content == "-"
-            || content.starts_with("- ")
-            || content.starts_with(['[', '{', '&', '*', '!', '|', '>'])
-        {
-            return Err(err(ConfigErrorKind::NotSupported, line_no, whole));
+        Ok(level2)
+    }
+
+    fn line(
+        &mut self,
+        text: &'a str,
+        raw: &'a str,
+        line_no: u32,
+    ) -> Result<Option<Item<'a>>, ConfigError> {
+        let line = raw.strip_suffix('\r').unwrap_or(raw);
+        let indent = line.bytes().take_while(|&b| b == b' ').count();
+        let rest = line.get(indent..).unwrap_or("");
+        let content = strip_comment(rest).trim_end();
+        if content.trim().is_empty() {
+            return Ok(None);
         }
-        let colon = content
-            .char_indices()
-            .find(|&(i, c)| {
-                c == ':'
-                    && content
-                        .get(i + 1..)
-                        .is_some_and(|t| t.is_empty() || t.starts_with(' '))
-            })
-            .map(|(i, _)| i);
-        let Some(colon) = colon else {
+        self.check_pending(indent)?;
+        if self.in_section && rest.starts_with('\t') {
+            return Err(err(
+                ConfigErrorKind::BadSyntax,
+                line_no,
+                range(text, content),
+            ));
+        }
+        if indent == 0 {
+            self.section(text, content, line_no)?;
+            return Ok(None);
+        }
+        if !self.in_section {
+            return Ok(None);
+        }
+        let whole = range(text, content);
+        if rest.starts_with('\t') {
             return Err(err(ConfigErrorKind::BadSyntax, line_no, whole));
-        };
-        let key = content.get(..colon).unwrap_or("").trim_end();
-        let vtext = content.get(colon + 1..).unwrap_or("").trim();
-        if !key_ok(key) {
-            return Err(err(ConfigErrorKind::BadSyntax, line_no, range(text, key)));
         }
+        let level2 = self.level(indent, line_no, whole)?;
+        let (key, vtext) = yaml_pair(text, content, line_no, whole)?;
         if !level2 {
-            indent2 = None;
-            open = None;
+            self.indent2 = None;
+            self.open = None;
         }
         if vtext.is_empty() {
             if level2 {
-                pending = Some(err(ConfigErrorKind::BadSyntax, line_no, whole));
+                self.pending = Some(err(ConfigErrorKind::BadSyntax, line_no, whole));
             } else {
-                open = Some(key);
+                self.open = Some(key);
             }
-            continue;
+            return Ok(None);
         }
         if vtext.starts_with(['[', '{', '&', '*', '!', '|', '>']) {
             return Err(err(
@@ -395,8 +386,8 @@ fn scan_yaml(
         if vtext.len() == value.len() && !word_ok(value) && !value.contains('/') {
             return Err(err(ConfigErrorKind::BadSyntax, line_no, range(text, vtext)));
         }
-        let parent = if level2 { open.unwrap_or("") } else { "" };
-        let item = Item {
+        let parent = if level2 { self.open.unwrap_or("") } else { "" };
+        Ok(Some(Item {
             parent,
             child: key,
             value,
@@ -404,11 +395,63 @@ fn scan_yaml(
             key: range(text, key),
             val: range(text, value),
             fold: false,
+        }))
+    }
+}
+
+fn yaml_pair<'a>(
+    text: &str,
+    content: &'a str,
+    line_no: u32,
+    whole: (u32, u32),
+) -> Result<(&'a str, &'a str), ConfigError> {
+    if content == "-"
+        || content.starts_with("- ")
+        || content.starts_with(['[', '{', '&', '*', '!', '|', '>'])
+    {
+        return Err(err(ConfigErrorKind::NotSupported, line_no, whole));
+    }
+    let colon = content
+        .char_indices()
+        .find(|&(i, c)| {
+            c == ':'
+                && content
+                    .get(i + 1..)
+                    .is_some_and(|t| t.is_empty() || t.starts_with(' '))
+        })
+        .map(|(i, _)| i);
+    let Some(colon) = colon else {
+        return Err(err(ConfigErrorKind::BadSyntax, line_no, whole));
+    };
+    let key = content.get(..colon).unwrap_or("").trim_end();
+    let vtext = content.get(colon + 1..).unwrap_or("").trim();
+    if !key_ok(key) {
+        return Err(err(ConfigErrorKind::BadSyntax, line_no, range(text, key)));
+    }
+    Ok((key, vtext))
+}
+
+/// Scans the section in input order and stops before limit (0 means no limit).
+fn scan_yaml(
+    text: &str,
+    check_dups: bool,
+    limit: u32,
+    visit: Visit<'_>,
+) -> Result<usize, ConfigError> {
+    let mut count = 0;
+    let mut state = YamlScan::default();
+    for (n, raw) in text.split('\n').enumerate() {
+        let line_no = u(n + 1);
+        if limit != 0 && line_no >= limit {
+            break;
+        }
+        let Some(item) = state.line(text, raw, line_no)? else {
+            continue;
         };
         if check_dups {
             let mut found = false;
             scan_yaml(text, false, line_no, &mut |earlier: &Item<'_>| {
-                if bytes_of(earlier.parent, earlier.child).eq(bytes_of(parent, key)) {
+                if bytes_of(earlier.parent, earlier.child).eq(bytes_of(item.parent, item.child)) {
                     found = true;
                 }
                 Ok(())
@@ -420,8 +463,8 @@ fn scan_yaml(
         visit(&item)?;
         count += 1;
     }
-    if let Some(p) = pending {
-        return Err(p);
+    if let Some(pending) = state.pending {
+        return Err(pending);
     }
     Ok(count)
 }
@@ -476,30 +519,34 @@ impl Settings {
         };
         match target {
             Target::Set(i) => {
-                if (phase == Phase::All || phase == Phase::Set)
-                    && !(SET_SLOTS[i].select)(self, it.value)
-                {
+                let entry = SET_SLOTS
+                    .get(i)
+                    .ok_or_else(|| fail(ConfigErrorKind::UnknownKey, it.key))?;
+                if (phase == Phase::All || phase == Phase::Set) && !(entry.select)(self, it.value) {
                     return Err(fail(ConfigErrorKind::UnknownSet, it.val));
                 }
             }
             Target::Value { slot, sd } => {
+                let entry = SLOTS
+                    .get(slot)
+                    .ok_or_else(|| fail(ConfigErrorKind::UnknownKey, it.key))?;
                 let Some(v) = number(it.value) else {
                     return Err(fail(ConfigErrorKind::BadNumber, it.val));
                 };
-                let old = (SLOTS[slot].get)(self);
+                let old = (entry.get)(self);
                 if sd {
                     if v < 0.0 {
                         return Err(fail(ConfigErrorKind::NegativeStdDev, it.val));
                     }
                     if phase == Phase::All || phase == Phase::Sd {
-                        (SLOTS[slot].put)(self, crate::uncertain::raw(old.value(), v));
+                        (entry.put)(self, crate::uncertain::raw(old.value(), v));
                     }
                 } else {
-                    if !slot_ok(&SLOTS[slot], crate::uncertain::raw(v, 0.0)) {
+                    if !slot_ok(entry, crate::uncertain::raw(v, 0.0)) {
                         return Err(fail(ConfigErrorKind::OutOfRange, it.val));
                     }
                     if phase == Phase::All || phase == Phase::Value {
-                        (SLOTS[slot].put)(self, crate::uncertain::raw(v, 0.0));
+                        (entry.put)(self, crate::uncertain::raw(v, 0.0));
                     }
                 }
             }
@@ -692,14 +739,14 @@ impl fmt::Write for DigitCount {
 }
 
 /// The fraction `p/q` that `yaml()` writes for an exact value (section 4 rule 5 of `spec/exact.md`).
-#[expect(
-    clippy::float_cmp,
-    reason = "the test compares a parsed value with its exact text"
-)]
 fn written_fraction(v: Measured<f64>) -> Option<(i64, i64)> {
     use fmt::Write;
     let x = v.value();
-    if v.std_dev() != 0.0 || !x.is_finite() || libm::floor(x) == x || libm::fabs(x) > 1e9 {
+    if v.std_dev() != 0.0
+        || !x.is_finite()
+        || libm::floor(x).to_bits() == x.to_bits()
+        || libm::fabs(x) > 1e9
+    {
         return None;
     }
     let mut count = DigitCount(0, false);
@@ -707,15 +754,16 @@ fn written_fraction(v: Measured<f64>) -> Option<(i64, i64)> {
     if count.0 <= 15 {
         return None;
     }
-    (1..=100_000_i64).find_map(|q| {
+    (1..=100_000_u32).find_map(|q| {
         // exact-ok: the search bound of a fraction, an integer count
         #[expect(
             clippy::cast_possible_truncation,
             reason = "the product is a rounded value of a bounded search"
         )]
-        #[expect(clippy::cast_precision_loss, reason = "the search bound is below 2^53")]
-        let p = libm::round(x * q as f64) as i64;
-        (crate::exact::fraction(p, q) == Some(x)).then_some((p, q))
+        let p = libm::round(x * f64::from(q)) as i64;
+        crate::exact::fraction(p, i64::from(q))
+            .filter(|fraction| fraction.to_bits() == x.to_bits())
+            .map(|_| (p, i64::from(q)))
     })
 }
 

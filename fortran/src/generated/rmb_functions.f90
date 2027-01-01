@@ -7,6 +7,13 @@ module rmb_functions
   private
   public :: measured, uncertain
 
+  public :: batch_horizon_radius_rg
+  public :: batch_isco_radius_rg
+  public :: batch_photon_orbit_radius_rg
+  public :: batch_isco_efficiency
+  public :: batch_orbital_frequency_hz_with
+  public :: batch_gw_frequency_hz_with
+  public :: batch_strain_amplitude_face_on_with
   interface
     function c_kerr_gravitational_radius(mass_msun, out, &
       detail) bind(c, name="rm_blackhole_kerr_gravitational_radius") result(st)
@@ -2639,6 +2646,85 @@ module rmb_functions
       type(c_detail), intent(inout) :: detail
       integer(c_int32_t) :: st
     end function c_orbit_true_anomaly_rad_propagate
+    function c_batch_horizon_radius_rg(spin, len, out, out_len, &
+      detail) bind(c, name="rm_blackhole_batch_horizon_radius_rg") result(st)
+      import
+      real(c_double), intent(in) :: spin(*)
+      integer(c_size_t), value :: len
+      real(c_double), intent(inout) :: out(*)
+      integer(c_size_t), value :: out_len
+      type(c_detail), intent(inout) :: detail
+      integer(c_int32_t) :: st
+    end function c_batch_horizon_radius_rg
+    function c_batch_isco_radius_rg(spin, len, out, out_len, &
+      detail) bind(c, name="rm_blackhole_batch_isco_radius_rg") result(st)
+      import
+      real(c_double), intent(in) :: spin(*)
+      integer(c_size_t), value :: len
+      real(c_double), intent(inout) :: out(*)
+      integer(c_size_t), value :: out_len
+      type(c_detail), intent(inout) :: detail
+      integer(c_int32_t) :: st
+    end function c_batch_isco_radius_rg
+    function c_batch_photon_orbit_radius_rg(spin, len, out, out_len, &
+      detail) bind(c, name="rm_blackhole_batch_photon_orbit_radius_rg") result(st)
+      import
+      real(c_double), intent(in) :: spin(*)
+      integer(c_size_t), value :: len
+      real(c_double), intent(inout) :: out(*)
+      integer(c_size_t), value :: out_len
+      type(c_detail), intent(inout) :: detail
+      integer(c_int32_t) :: st
+    end function c_batch_photon_orbit_radius_rg
+    function c_batch_isco_efficiency(spin, len, out, out_len, &
+      detail) bind(c, name="rm_blackhole_batch_isco_efficiency") result(st)
+      import
+      real(c_double), intent(in) :: spin(*)
+      integer(c_size_t), value :: len
+      real(c_double), intent(inout) :: out(*)
+      integer(c_size_t), value :: out_len
+      type(c_detail), intent(inout) :: detail
+      integer(c_int32_t) :: st
+    end function c_batch_isco_efficiency
+    function c_batch_orbital_frequency_hz_with(settings, mass_msun, spin, radius_rg, len, out, &
+      out_len, detail) bind(c, name="rm_blackhole_batch_orbital_frequency_hz_with") result(st)
+      import
+      integer(c_int64_t), intent(in) :: settings(*)
+      real(c_double), intent(in) :: mass_msun(*)
+      real(c_double), intent(in) :: spin(*)
+      real(c_double), intent(in) :: radius_rg(*)
+      integer(c_size_t), value :: len
+      real(c_double), intent(inout) :: out(*)
+      integer(c_size_t), value :: out_len
+      type(c_detail), intent(inout) :: detail
+      integer(c_int32_t) :: st
+    end function c_batch_orbital_frequency_hz_with
+    function c_batch_gw_frequency_hz_with(settings, orbital_period_yr, redshift, len, out, &
+      out_len, detail) bind(c, name="rm_blackhole_batch_gw_frequency_hz_with") result(st)
+      import
+      integer(c_int64_t), intent(in) :: settings(*)
+      real(c_double), intent(in) :: orbital_period_yr(*)
+      real(c_double), intent(in) :: redshift(*)
+      integer(c_size_t), value :: len
+      real(c_double), intent(inout) :: out(*)
+      integer(c_size_t), value :: out_len
+      type(c_detail), intent(inout) :: detail
+      integer(c_int32_t) :: st
+    end function c_batch_gw_frequency_hz_with
+    function c_batch_strain_amplitude_face_on_with(settings, chirp_mass_msun, gw_frequency_hz, &
+      distance_mpc, len, out, out_len, &
+      detail) bind(c, name="rm_blackhole_batch_strain_amplitude_face_on_with") result(st)
+      import
+      integer(c_int64_t), intent(in) :: settings(*)
+      real(c_double), intent(in) :: chirp_mass_msun(*)
+      real(c_double), intent(in) :: gw_frequency_hz(*)
+      real(c_double), intent(in) :: distance_mpc(*)
+      integer(c_size_t), value :: len
+      real(c_double), intent(inout) :: out(*)
+      integer(c_size_t), value :: out_len
+      type(c_detail), intent(inout) :: detail
+      integer(c_int32_t) :: st
+    end function c_batch_strain_amplitude_face_on_with
   end interface
 
   public :: kerr_gravitational_radius, kerr_gravitational_radius_propagate
@@ -8310,5 +8396,155 @@ contains
     call report(st, det, stat, errmsg)
     if (st == 0) res = to_uncertain(cu)
   end function orbit_true_anomaly_rad_m
+
+  subroutine batch_horizon_radius_rg(spin, out, stat, errmsg)
+    real(dp), intent(in) :: spin(:)
+    real(dp), intent(inout) :: out(:)
+    integer, intent(out), optional :: stat
+    character(len=*), intent(out), optional :: errmsg
+    type(c_detail) :: det
+    integer(c_int32_t) :: st
+    if ( &
+      size(out) /= size(spin)) then
+      call fail_text(rmb_bad_argument, "length", &
+        "all input and output arrays must have the same length", stat, errmsg)
+      return
+    end if
+    st = c_batch_horizon_radius_rg(spin, size(spin, kind=c_size_t), out, size(out, kind=c_size_t), &
+      det)
+    call report(st, det, stat, errmsg)
+  end subroutine batch_horizon_radius_rg
+
+  subroutine batch_isco_radius_rg(spin, out, stat, errmsg)
+    real(dp), intent(in) :: spin(:)
+    real(dp), intent(inout) :: out(:)
+    integer, intent(out), optional :: stat
+    character(len=*), intent(out), optional :: errmsg
+    type(c_detail) :: det
+    integer(c_int32_t) :: st
+    if ( &
+      size(out) /= size(spin)) then
+      call fail_text(rmb_bad_argument, "length", &
+        "all input and output arrays must have the same length", stat, errmsg)
+      return
+    end if
+    st = c_batch_isco_radius_rg(spin, size(spin, kind=c_size_t), out, size(out, kind=c_size_t), &
+      det)
+    call report(st, det, stat, errmsg)
+  end subroutine batch_isco_radius_rg
+
+  subroutine batch_photon_orbit_radius_rg(spin, out, stat, errmsg)
+    real(dp), intent(in) :: spin(:)
+    real(dp), intent(inout) :: out(:)
+    integer, intent(out), optional :: stat
+    character(len=*), intent(out), optional :: errmsg
+    type(c_detail) :: det
+    integer(c_int32_t) :: st
+    if ( &
+      size(out) /= size(spin)) then
+      call fail_text(rmb_bad_argument, "length", &
+        "all input and output arrays must have the same length", stat, errmsg)
+      return
+    end if
+    st = c_batch_photon_orbit_radius_rg(spin, size(spin, kind=c_size_t), out, &
+      size(out, kind=c_size_t), det)
+    call report(st, det, stat, errmsg)
+  end subroutine batch_photon_orbit_radius_rg
+
+  subroutine batch_isco_efficiency(spin, out, stat, errmsg)
+    real(dp), intent(in) :: spin(:)
+    real(dp), intent(inout) :: out(:)
+    integer, intent(out), optional :: stat
+    character(len=*), intent(out), optional :: errmsg
+    type(c_detail) :: det
+    integer(c_int32_t) :: st
+    if ( &
+      size(out) /= size(spin)) then
+      call fail_text(rmb_bad_argument, "length", &
+        "all input and output arrays must have the same length", stat, errmsg)
+      return
+    end if
+    st = c_batch_isco_efficiency(spin, size(spin, kind=c_size_t), out, size(out, kind=c_size_t), &
+      det)
+    call report(st, det, stat, errmsg)
+  end subroutine batch_isco_efficiency
+
+  subroutine batch_orbital_frequency_hz_with(mass_msun, spin, radius_rg, out, settings, stat, &
+      errmsg)
+    real(dp), intent(in) :: mass_msun(:)
+    real(dp), intent(in) :: spin(:)
+    real(dp), intent(in) :: radius_rg(:)
+    real(dp), intent(inout) :: out(:)
+    type(settings_t), intent(in), optional, target :: settings
+    integer(c_int64_t), pointer :: b(:)
+    integer, intent(out), optional :: stat
+    character(len=*), intent(out), optional :: errmsg
+    type(c_detail) :: det
+    integer(c_int32_t) :: st
+    if ( &
+      size(spin) /= size(mass_msun) .or. &
+      size(radius_rg) /= size(mass_msun) .or. &
+      size(out) /= size(mass_msun)) then
+      call fail_text(rmb_bad_argument, "length", &
+        "all input and output arrays must have the same length", stat, errmsg)
+      return
+    end if
+    b => pick(settings, stat, errmsg)
+    if (.not. associated(b)) return
+    st = c_batch_orbital_frequency_hz_with(b, mass_msun, spin, radius_rg, &
+      size(mass_msun, kind=c_size_t), out, size(out, kind=c_size_t), det)
+    call report(st, det, stat, errmsg)
+  end subroutine batch_orbital_frequency_hz_with
+
+  subroutine batch_gw_frequency_hz_with(orbital_period_yr, redshift, out, settings, stat, errmsg)
+    real(dp), intent(in) :: orbital_period_yr(:)
+    real(dp), intent(in) :: redshift(:)
+    real(dp), intent(inout) :: out(:)
+    type(settings_t), intent(in), optional, target :: settings
+    integer(c_int64_t), pointer :: b(:)
+    integer, intent(out), optional :: stat
+    character(len=*), intent(out), optional :: errmsg
+    type(c_detail) :: det
+    integer(c_int32_t) :: st
+    if ( &
+      size(redshift) /= size(orbital_period_yr) .or. &
+      size(out) /= size(orbital_period_yr)) then
+      call fail_text(rmb_bad_argument, "length", &
+        "all input and output arrays must have the same length", stat, errmsg)
+      return
+    end if
+    b => pick(settings, stat, errmsg)
+    if (.not. associated(b)) return
+    st = c_batch_gw_frequency_hz_with(b, orbital_period_yr, redshift, &
+      size(orbital_period_yr, kind=c_size_t), out, size(out, kind=c_size_t), det)
+    call report(st, det, stat, errmsg)
+  end subroutine batch_gw_frequency_hz_with
+
+  subroutine batch_strain_amplitude_face_on_with(chirp_mass_msun, gw_frequency_hz, distance_mpc, &
+      out, settings, stat, errmsg)
+    real(dp), intent(in) :: chirp_mass_msun(:)
+    real(dp), intent(in) :: gw_frequency_hz(:)
+    real(dp), intent(in) :: distance_mpc(:)
+    real(dp), intent(inout) :: out(:)
+    type(settings_t), intent(in), optional, target :: settings
+    integer(c_int64_t), pointer :: b(:)
+    integer, intent(out), optional :: stat
+    character(len=*), intent(out), optional :: errmsg
+    type(c_detail) :: det
+    integer(c_int32_t) :: st
+    if ( &
+      size(gw_frequency_hz) /= size(chirp_mass_msun) .or. &
+      size(distance_mpc) /= size(chirp_mass_msun) .or. &
+      size(out) /= size(chirp_mass_msun)) then
+      call fail_text(rmb_bad_argument, "length", &
+        "all input and output arrays must have the same length", stat, errmsg)
+      return
+    end if
+    b => pick(settings, stat, errmsg)
+    if (.not. associated(b)) return
+    st = c_batch_strain_amplitude_face_on_with(b, chirp_mass_msun, gw_frequency_hz, distance_mpc, &
+      size(chirp_mass_msun, kind=c_size_t), out, size(out, kind=c_size_t), det)
+    call report(st, det, stat, errmsg)
+  end subroutine batch_strain_amplitude_face_on_with
 
 end module rmb_functions

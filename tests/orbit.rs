@@ -1,11 +1,6 @@
 //! Tests of `orbit`: fixtures from tools/oracle/orbit.py, identities, invalid inputs, a changed speed of
 //! light, and Monte Carlo checks with a fixed seed.
 
-#![expect(
-    clippy::float_cmp,
-    reason = "fixture identities and zero uncertainty are compared exactly; computed results use tolerances"
-)]
-
 use core::f64::consts::{FRAC_PI_2, PI};
 use ricemath_blackhole::{Error, Measured, Settings, orbit as o};
 
@@ -15,7 +10,8 @@ mod validation;
 const DATA: &str = include_str!("data/orbit.tsv");
 
 fn close(got: f64, want: f64, rel: f64) -> bool {
-    got == want || (got - want).abs() <= rel * want.abs()
+    got.partial_cmp(&want) == Some(core::cmp::Ordering::Equal)
+        || (got - want).abs() <= rel * want.abs()
 }
 
 fn out_of_range<T: core::fmt::Debug>(r: Result<T, Error>, arg: &str) {

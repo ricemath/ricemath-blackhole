@@ -701,4 +701,34 @@ internal static unsafe partial class Native
     [LibraryImport(Lib)]
     internal static partial int rm_blackhole_orbit_true_anomaly_rad_propagate(double* values, double* stdDevs, double* correlation, double* gradient, NativeUncertain* @out, Detail* detail);
 
+    [LibraryImport(Lib)]
+    internal static partial int rm_blackhole_batch_horizon_radius_rg(double* spin, nuint len, double* @out, nuint outLen, Detail* detail);
+
+    [LibraryImport(Lib)]
+    internal static partial int rm_blackhole_batch_isco_radius_rg(double* spin, nuint len, double* @out, nuint outLen, Detail* detail);
+
+    [LibraryImport(Lib)]
+    internal static partial int rm_blackhole_batch_photon_orbit_radius_rg(double* spin, nuint len, double* @out, nuint outLen, Detail* detail);
+
+    [LibraryImport(Lib)]
+    internal static partial int rm_blackhole_batch_isco_efficiency(double* spin, nuint len, double* @out, nuint outLen, Detail* detail);
+
+    [LibraryImport(Lib)]
+    internal static partial int rm_blackhole_batch_orbital_frequency_hz_with(void* settings, double* massMsun, double* spin, double* radiusRg, nuint len, double* @out, nuint outLen, Detail* detail);
+
+    [LibraryImport(Lib)]
+    internal static partial int rm_blackhole_batch_gw_frequency_hz_with(void* settings, double* orbitalPeriodYr, double* redshift, nuint len, double* @out, nuint outLen, Detail* detail);
+
+    [LibraryImport(Lib)]
+    internal static partial int rm_blackhole_batch_strain_amplitude_face_on_with(void* settings, double* chirpMassMsun, double* gwFrequencyHz, double* distanceMpc, nuint len, double* @out, nuint outLen, Detail* detail);
+
+    [LibraryImport(Lib)]
+    internal static partial int rm_blackhole_settings_set_fraction(void* settings, byte* key, nuint keyLen, long num, long den, Detail* detail);
+
+    [LibraryImport(Lib)]
+    internal static partial int rm_blackhole_settings_fingerprint(void* settings, ulong* @out, Detail* detail);
+
+    [LibraryImport(Lib)]
+    internal static partial int rm_blackhole_settings_validate(void* settings, Detail* detail);
+
 }
