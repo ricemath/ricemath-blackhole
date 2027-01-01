@@ -205,11 +205,11 @@ func combine(e eval, values, stdDevs []float64, correlation [][]float64) (Propag
 			}
 		}
 	}
-	stdDev := 0
+	stdDev := float64(0)
 	if finiteNumber(variance) {
 		stdDev = math.Sqrt(math.Max(variance, 0))
 	} else {
-		scale := 0
+		scale := float64(0)
 		unrepresentable := false
 		for i := 0; i < n; i++ {
 			contribution := g[i] * stdDevs[i]
