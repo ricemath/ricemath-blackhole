@@ -54,7 +54,15 @@ CORE = re.compile(
 )
 # Steps that need the packages of all languages together.
 TOGETHER = re.compile(r"\b(every|each|all) (language )?bindings?\b")
-NEUTRAL = ("CHANGELOG.d/", "PROVENANCE.d/", "CHANGELOG.md", "docs/language-coverage.md")
+NEUTRAL = ("CHANGELOG.d/", "PROVENANCE.d/", "CHANGELOG.md", "AGENTS.md", "README.md", "docs/")
+# Tool names that predate the language names used for folders.
+TOOL_ALIASES = {"pywrap": "python", "rwrap": "r", "npm": "wasm", "nuget": "csharp"}
+PARTS = re.compile(
+    r"(?m)^for part in tools/gate\.d/\[0-9\]\[0-9\]-\*\.sh; do\n"
+    r'    \[ -f "\$part" \] \|\| continue\n'
+    r'    \(\. "\./\$part"\)\n'
+    r"done\n"
+)
 STEP = re.compile(r'^step "([^"]*)"')
 SETUP = re.compile(r"\s*(#.*|(export\s+)?[A-Za-z_]\w*=.*|export( \w+)+)?$")
 END = re.compile(r"^(# A step of a task|for \w+ in tools/gate\.d/|printf '\\nGATE GREEN)")
@@ -62,22 +70,34 @@ END = re.compile(r"^(# A step of a task|for \w+ in tools/gate\.d/|printf '\\nGAT
 
 def owner(name: str) -> str | None:
     """Return the language of a changed file, "" for a neutral file and None for each other file."""
-    if name.startswith(NEUTRAL):
-        return ""
+    if name.startswith("tests/"):
+        return "rust"
     for lang, (_, folders, stems) in LANGUAGES.items():
         if name.startswith(folders):
             return lang
         for stem in stems:
-            own = rf"(docs/{stem}\.md|docs/{stem}/.+|tools/{stem}/.+|tools/gen_{stem}\.\w+)"
+            own = rf"(docs/{stem}\.md|docs/{stem}/.+|tools/{stem}/.+)"
             if re.fullmatch(own, name):
                 return lang
+    if name.startswith("tools/"):
+        matches = set()
+        for lang, (_, _, stems) in LANGUAGES.items():
+            for stem in stems:
+                if re.search(rf"(?:^|[/_.-]){re.escape(stem)}(?:$|[/_.-])", name):
+                    matches.add(lang)
+        for alias, lang in TOOL_ALIASES.items():
+            if re.search(rf"(?:^|[/_.-]){alias}(?:$|[/_.-])", name):
+                matches.add(lang)
+        return matches.pop() if len(matches) == 1 else None
+    if name.startswith(NEUTRAL):
+        return ""
     return None
 
 
 def kept(changed: list[str]) -> set[str] | None:
     """Return the languages whose steps run, or None for the whole gate."""
     owners = [owner(name) for name in changed]
-    if None in owners or not any(owners):
+    if not changed or None in owners:
         return None
     langs = {str(x) for x in owners if x}
     langs |= {lang for lang, uses in NEEDS.items() if langs & set(uses)}
@@ -88,6 +108,14 @@ def kept(changed: list[str]) -> set[str] | None:
 
 def language(title: str) -> str | None:
     """Return the language of a step title; a title that names two languages belongs to none."""
+    aliases = {
+        "NuGet:": "csharp",
+        "Guide Python examples": "python",
+        "Assistant catalog:": "python",
+    }
+    for prefix, lang in aliases.items():
+        if title.startswith(prefix):
+            return lang
     found = [
         k for k, (words, _, _) in LANGUAGES.items() if re.match(rf"(?:{words})(?![\w+#])", title)
     ]
@@ -155,12 +183,28 @@ def folders(body: str) -> set[str]:
 
 def shorten(text: str, langs: set[str]) -> tuple[str, list[str]]:
     """Return the gate without the steps that are not needed, and the titles of these steps."""
+    omitted_parts = []
+    if PARTS.search(text):
+        bodies = []
+        for path in sorted((ROOT / "tools/gate.d").glob("[0-9][0-9]-*.sh")):
+            body, omitted = shorten(path.read_text(), langs)
+            omitted_parts.extend(omitted)
+            # Gate parts run in separate shells, so their setup stays local.
+            bodies.append("(\n" + body + "\n)\n")
+        text = PARTS.sub(lambda _: "".join(bodies), text)
+    # Language lint executes only the selected languages supported by this checker.
+    lint_languages = {"wasm", "go", "ada", "r", "java", "csharp", "fortran",
+                      "cobol", "perl", "matlab", "excel"}
+    lint = sorted(langs & lint_languages)
+    text = text.replace("sh tools/lint.sh --all", "sh tools/lint.sh " + " ".join(lint)
+                        if lint else ": # no selected language uses tools/lint.sh")
     parts = sections(text)
     out = {
         i
         for i, (title, _) in enumerate(parts[:-1])
         if title
-        and (language(title) not in {None, *langs} or CORE.match(title) or TOGETHER.search(title))
+        and (language(title) not in {None, *langs}
+             or ("rust" not in langs and CORE.match(title)))
     }
     # The setup lines before a step belong to it.
     out |= {i for i, (title, _) in enumerate(parts) if i and not title and i + 1 in out}
@@ -172,7 +216,7 @@ def shorten(text: str, langs: set[str]) -> tuple[str, list[str]]:
         if i in out and (shared or any(uses(later, name) for name in names(body))):
             out.remove(i)
     short = "".join(body for i, (_, body) in enumerate(parts) if i not in out)
-    return short.replace("GATE GREEN", "GATE GREEN (SCOPED)"), [
+    return short.replace("GATE GREEN", "GATE GREEN (SCOPED)"), omitted_parts + [
         parts[i][0] for i in sorted(out) if parts[i][0]
     ]
 
@@ -207,7 +251,7 @@ def self_test() -> int:
         f"{files}: wrong languages"
         for files, want in (
             (["perl/a.pm", "src/lib.rs"], None),
-            (["CHANGELOG.md"], None),
+            (["CHANGELOG.md"], set()),
             ([], None),
             (["perl/a.pm", "CHANGELOG.md"], {"perl"}),
             (["perl/a.pm", "r/b.R"], {"perl", "r"}),
