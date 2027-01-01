@@ -2,9 +2,9 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
+from fractions import Fraction
 from typing import Any
 
-from fractions import Fraction
 from ._call import Fn, Measured, Settings, Uncertain, _Float32, invoke
 
 __all__ = ["energy_driven_outflow_speed_km_s", "energy_driven_shell_speed_km_s", "momentum_driven_critical_mass_msun"]
@@ -13,7 +13,7 @@ __all__ = ["energy_driven_outflow_speed_km_s", "energy_driven_shell_speed_km_s",
 _energy_driven_outflow_speed_km_s = Fn("winds_energy_driven_outflow_speed_km_s", 4, False, True, True, True, ('winds_energy_driven_outflow_speed_km_s_f32', 'winds_energy_driven_outflow_speed_km_s_ratio', 'winds_energy_driven_outflow_speed_km_s_i64'), False, ('winds_energy_driven_outflow_speed_km_s_f32', 'winds_energy_driven_outflow_speed_km_s_ratio', 'winds_energy_driven_outflow_speed_km_s_i64'))
 
 
-def energy_driven_outflow_speed_km_s(velocity_dispersion_km_s: float | int | Fraction | _Float32 | Measured, eddington_ratio: float | int | Fraction | _Float32 | Measured, gas_fraction_ratio: float | int | Fraction | _Float32 | Measured, adiabatic_index: float | int | Fraction | _Float32 | Measured, *, settings: Settings | Mapping[str, Any] | None = None, correlation: list[list[float]] | None = None) -> float | Fraction | _Float32 | Uncertain:
+def energy_driven_outflow_speed_km_s(velocity_dispersion_km_s: float | Fraction | _Float32 | Measured, eddington_ratio: float | Fraction | _Float32 | Measured, gas_fraction_ratio: float | Fraction | _Float32 | Measured, adiabatic_index: float | Fraction | _Float32 | Measured, *, settings: Settings | Mapping[str, Any] | None = None, correlation: list[list[float]] | None = None) -> float | Fraction | _Float32 | Uncertain:
     """v_out = (gamma + 1)/2 times the shell speed.
 
     Units: sigma in km/s; result in km/s.
@@ -33,7 +33,7 @@ def energy_driven_outflow_speed_km_s(velocity_dispersion_km_s: float | int | Fra
 _energy_driven_shell_speed_km_s = Fn("winds_energy_driven_shell_speed_km_s", 3, False, True, True, True, ('winds_energy_driven_shell_speed_km_s_f32', 'winds_energy_driven_shell_speed_km_s_ratio', 'winds_energy_driven_shell_speed_km_s_i64'), False, ('winds_energy_driven_shell_speed_km_s_f32', 'winds_energy_driven_shell_speed_km_s_ratio', 'winds_energy_driven_shell_speed_km_s_i64'))
 
 
-def energy_driven_shell_speed_km_s(velocity_dispersion_km_s: float | int | Fraction | _Float32 | Measured, eddington_ratio: float | int | Fraction | _Float32 | Measured, gas_fraction_ratio: float | int | Fraction | _Float32 | Measured, *, settings: Settings | Mapping[str, Any] | None = None, correlation: list[list[float]] | None = None) -> float | Fraction | _Float32 | Uncertain:
+def energy_driven_shell_speed_km_s(velocity_dispersion_km_s: float | Fraction | _Float32 | Measured, eddington_ratio: float | Fraction | _Float32 | Measured, gas_fraction_ratio: float | Fraction | _Float32 | Measured, *, settings: Settings | Mapping[str, Any] | None = None, correlation: list[list[float]] | None = None) -> float | Fraction | _Float32 | Uncertain:
     """v = (2 eta l q sigma^2 c / 3)^(1/3), q = f_c / f_g.
 
     Units: sigma in km/s; result in km/s.
@@ -53,7 +53,7 @@ def energy_driven_shell_speed_km_s(velocity_dispersion_km_s: float | int | Fract
 _momentum_driven_critical_mass_msun = Fn("winds_momentum_driven_critical_mass_msun", 2, False, True, True, True, ('winds_momentum_driven_critical_mass_msun_f32', 'winds_momentum_driven_critical_mass_msun_ratio', 'winds_momentum_driven_critical_mass_msun_i64'), False, ('winds_momentum_driven_critical_mass_msun_f32', 'winds_momentum_driven_critical_mass_msun_ratio', 'winds_momentum_driven_critical_mass_msun_i64'))
 
 
-def momentum_driven_critical_mass_msun(velocity_dispersion_km_s: float | int | Fraction | _Float32 | Measured, gas_fraction: float | int | Fraction | _Float32 | Measured, *, settings: Settings | Mapping[str, Any] | None = None, correlation: list[list[float]] | None = None) -> float | Fraction | _Float32 | Uncertain:
+def momentum_driven_critical_mass_msun(velocity_dispersion_km_s: float | Fraction | _Float32 | Measured, gas_fraction: float | Fraction | _Float32 | Measured, *, settings: Settings | Mapping[str, Any] | None = None, correlation: list[list[float]] | None = None) -> float | Fraction | _Float32 | Uncertain:
     """M_sigma = f_g kappa sigma^4 / (pi G^2), kappa = sigma_T / (m_p mu_e).
 
     Units: sigma in km/s; result in solar masses.

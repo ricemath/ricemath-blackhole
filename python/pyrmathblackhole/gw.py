@@ -2,9 +2,9 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
+from fractions import Fraction
 from typing import Any
 
-from fractions import Fraction
 from ._call import Fn, Measured, Settings, Uncertain, _Float32, invoke
 
 __all__ = ["background_characteristic_strain", "gw_frequency_hz", "hellings_downs", "strain_amplitude_face_on"]
@@ -13,7 +13,7 @@ __all__ = ["background_characteristic_strain", "gw_frequency_hz", "hellings_down
 _background_characteristic_strain = Fn("gw_background_characteristic_strain", 4, False, False, False, False, ('gw_background_characteristic_strain_f32', 'gw_background_characteristic_strain_ratio', 'gw_background_characteristic_strain_i64'), False, ('gw_background_characteristic_strain_f32', 'gw_background_characteristic_strain_ratio', 'gw_background_characteristic_strain_i64'))
 
 
-def background_characteristic_strain(frequency_hz: float | int | Fraction | _Float32 | Measured, amplitude: float | int | Fraction | _Float32 | Measured, reference_frequency_hz: float | int | Fraction | _Float32 | Measured, spectral_exponent: float | int | Fraction | _Float32 | Measured, *, settings: Settings | Mapping[str, Any] | None = None, correlation: list[list[float]] | None = None) -> float | Fraction | _Float32 | Uncertain:
+def background_characteristic_strain(frequency_hz: float | Fraction | _Float32 | Measured, amplitude: float | Fraction | _Float32 | Measured, reference_frequency_hz: float | Fraction | _Float32 | Measured, spectral_exponent: float | Fraction | _Float32 | Measured, *, settings: Settings | Mapping[str, Any] | None = None, correlation: list[list[float]] | None = None) -> float | Fraction | _Float32 | Uncertain:
     """h_c = A (f / f_ref)^alpha.
 
     Units: frequencies in hertz; amplitude and result have no unit.
@@ -33,7 +33,7 @@ def background_characteristic_strain(frequency_hz: float | int | Fraction | _Flo
 _gw_frequency_hz = Fn("gw_gw_frequency_hz", 2, False, True, True, True, ('gw_gw_frequency_hz_f32', 'gw_gw_frequency_hz_ratio', 'gw_gw_frequency_hz_i64'), False, ('gw_gw_frequency_hz_f32', 'gw_gw_frequency_hz_ratio', 'gw_gw_frequency_hz_i64'))
 
 
-def gw_frequency_hz(orbital_period_yr: float | int | Fraction | _Float32 | Measured, redshift: float | int | Fraction | _Float32 | Measured, *, settings: Settings | Mapping[str, Any] | None = None, correlation: list[list[float]] | None = None) -> float | Fraction | _Float32 | Uncertain:
+def gw_frequency_hz(orbital_period_yr: float | Fraction | _Float32 | Measured, redshift: float | Fraction | _Float32 | Measured, *, settings: Settings | Mapping[str, Any] | None = None, correlation: list[list[float]] | None = None) -> float | Fraction | _Float32 | Uncertain:
     """f = 2 / (P (1 + z)).
 
     Units: period in years (frame of the source), result in hertz.
@@ -53,7 +53,7 @@ def gw_frequency_hz(orbital_period_yr: float | int | Fraction | _Float32 | Measu
 _hellings_downs = Fn("gw_hellings_downs", 1, False, False, False, False, ('gw_hellings_downs_f32', 'gw_hellings_downs_ratio', 'gw_hellings_downs_i64'), False, ('gw_hellings_downs_f32', 'gw_hellings_downs_ratio', 'gw_hellings_downs_i64'))
 
 
-def hellings_downs(separation_rad: float | int | Fraction | _Float32 | Measured, *, settings: Settings | Mapping[str, Any] | None = None, correlation: list[list[float]] | None = None) -> float | Fraction | _Float32 | Uncertain:
+def hellings_downs(separation_rad: float | Fraction | _Float32 | Measured, *, settings: Settings | Mapping[str, Any] | None = None, correlation: list[list[float]] | None = None) -> float | Fraction | _Float32 | Uncertain:
     """Gamma = 1/2 - x/4 + (3/2) x ln(x), x = sin^2(angle/2); 1/2 at angle 0 (two different pulsars).
 
     Units: angle in radians; result has no unit.
@@ -73,7 +73,7 @@ def hellings_downs(separation_rad: float | int | Fraction | _Float32 | Measured,
 _strain_amplitude_face_on = Fn("gw_strain_amplitude_face_on", 3, False, True, True, True, ('gw_strain_amplitude_face_on_f32', 'gw_strain_amplitude_face_on_ratio', 'gw_strain_amplitude_face_on_i64'), False, ('gw_strain_amplitude_face_on_f32', 'gw_strain_amplitude_face_on_ratio', 'gw_strain_amplitude_face_on_i64'))
 
 
-def strain_amplitude_face_on(chirp_mass_msun: float | int | Fraction | _Float32 | Measured, gw_frequency_hz: float | int | Fraction | _Float32 | Measured, distance_mpc: float | int | Fraction | _Float32 | Measured, *, settings: Settings | Mapping[str, Any] | None = None, correlation: list[list[float]] | None = None) -> float | Fraction | _Float32 | Uncertain:
+def strain_amplitude_face_on(chirp_mass_msun: float | Fraction | _Float32 | Measured, gw_frequency_hz: float | Fraction | _Float32 | Measured, distance_mpc: float | Fraction | _Float32 | Measured, *, settings: Settings | Mapping[str, Any] | None = None, correlation: list[list[float]] | None = None) -> float | Fraction | _Float32 | Uncertain:
     """h0 = 4 (G Mc)^(5/3) (pi f)^(2/3) / (c^4 D).
 
     Units: chirp mass in solar masses, frequency in hertz, distance in megaparsec; result has no unit.

@@ -88,11 +88,10 @@ def reference_rows():
 
 def render_module(module, funcs, refs, numbers):
     out = [f'"""Functions of the module `{module}`. {BANNER}"""', "from __future__ import annotations", "",
-           "from collections.abc import Mapping", "from typing import Any", "",
-           "from fractions import Fraction", "from ._call import Fn, Measured, QnmMode, Settings, Uncertain, _Float32, invoke", ""]
+           "from collections.abc import Mapping", "from fractions import Fraction", "from typing import Any", "",
+           "from ._call import Fn, Measured, QnmMode, Settings, Uncertain, _Float32, invoke", ""]
     uses_mode = any(python_args(f["plain"])[1] for f in funcs.values())
     if not uses_mode:
-        out[6] = "from fractions import Fraction"
         out[7] = "from ._call import Fn, Measured, Settings, Uncertain, _Float32, invoke"
     names = sorted(funcs)
     out.append("__all__ = [" + ", ".join(f'"{n}"' for n in names) + "]")
@@ -110,7 +109,7 @@ def render_module(module, funcs, refs, numbers):
         defaults = tuple(f"{module}_{short}_{suffix}" if base[column] != "-" else None
                          for suffix, column in (("f32", "f32"), ("ratio", "ratio"), ("i64", "integer")))
         out += ["", "", f'_{short} = Fn("{module}_{short}", {flags}, {number_names!r}, {row["ratio"] == "exact"}, {defaults!r})', "", ""]
-        sig = [f"{a}: float | int | Fraction | _Float32 | Measured" for a in args]
+        sig = [f"{a}: float | Fraction | _Float32 | Measured" for a in args]
         if mode:
             sig.insert(0, "mode_key: QnmMode | str")
         sig += ["*", "settings: Settings | Mapping[str, Any] | None = None",

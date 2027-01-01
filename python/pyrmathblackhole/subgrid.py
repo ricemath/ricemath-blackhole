@@ -2,9 +2,9 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
+from fractions import Fraction
 from typing import Any
 
-from fractions import Fraction
 from ._call import Fn, Measured, Settings, Uncertain, _Float32, invoke
 
 __all__ = ["black_hole_growth_rate_msun_yr", "capped_bondi_rate_msun_yr", "density_boost_factor", "rotation_limited_accretion_factor", "thermal_feedback_power_erg_s"]
@@ -13,7 +13,7 @@ __all__ = ["black_hole_growth_rate_msun_yr", "capped_bondi_rate_msun_yr", "densi
 _black_hole_growth_rate_msun_yr = Fn("subgrid_black_hole_growth_rate_msun_yr", 1, False, True, True, True, ('subgrid_black_hole_growth_rate_msun_yr_f32', 'subgrid_black_hole_growth_rate_msun_yr_ratio', 'subgrid_black_hole_growth_rate_msun_yr_i64'), False, ('subgrid_black_hole_growth_rate_msun_yr_f32', 'subgrid_black_hole_growth_rate_msun_yr_ratio', 'subgrid_black_hole_growth_rate_msun_yr_i64'))
 
 
-def black_hole_growth_rate_msun_yr(accretion_rate_msun_yr: float | int | Fraction | _Float32 | Measured, *, settings: Settings | Mapping[str, Any] | None = None, correlation: list[list[float]] | None = None) -> float | Fraction | _Float32 | Uncertain:
+def black_hole_growth_rate_msun_yr(accretion_rate_msun_yr: float | Fraction | _Float32 | Measured, *, settings: Settings | Mapping[str, Any] | None = None, correlation: list[list[float]] | None = None) -> float | Fraction | _Float32 | Uncertain:
     """(1 - eps_r) Mdot.
 
     Units: solar masses for each year.
@@ -33,7 +33,7 @@ def black_hole_growth_rate_msun_yr(accretion_rate_msun_yr: float | int | Fractio
 _capped_bondi_rate_msun_yr = Fn("subgrid_capped_bondi_rate_msun_yr", 5, False, True, True, True, ('subgrid_capped_bondi_rate_msun_yr_with_f32', 'subgrid_capped_bondi_rate_msun_yr_with_ratio', 'subgrid_capped_bondi_rate_msun_yr_with_i64'), False, ('subgrid_capped_bondi_rate_msun_yr_f32', 'subgrid_capped_bondi_rate_msun_yr_ratio', 'subgrid_capped_bondi_rate_msun_yr_i64'))
 
 
-def capped_bondi_rate_msun_yr(mass_msun: float | int | Fraction | _Float32 | Measured, density: float | int | Fraction | _Float32 | Measured, sound_speed: float | int | Fraction | _Float32 | Measured, relative_speed: float | int | Fraction | _Float32 | Measured, boost_factor: float | int | Fraction | _Float32 | Measured, *, settings: Settings | Mapping[str, Any] | None = None, correlation: list[list[float]] | None = None) -> float | Fraction | _Float32 | Uncertain:
+def capped_bondi_rate_msun_yr(mass_msun: float | Fraction | _Float32 | Measured, density: float | Fraction | _Float32 | Measured, sound_speed: float | Fraction | _Float32 | Measured, relative_speed: float | Fraction | _Float32 | Measured, boost_factor: float | Fraction | _Float32 | Measured, *, settings: Settings | Mapping[str, Any] | None = None, correlation: list[list[float]] | None = None) -> float | Fraction | _Float32 | Uncertain:
     """min(boost_factor * Bondi-Hoyle-Lyttleton rate, Eddington accretion rate).
 
     Units: mass in solar masses; density in kg/m^3; speeds in m/s; result in solar masses for each year.
@@ -53,7 +53,7 @@ def capped_bondi_rate_msun_yr(mass_msun: float | int | Fraction | _Float32 | Mea
 _density_boost_factor = Fn("subgrid_density_boost_factor", 1, False, True, True, True, ('subgrid_density_boost_factor_with_f32', 'subgrid_density_boost_factor_with_ratio', 'subgrid_density_boost_factor_with_i64'), False, ('subgrid_density_boost_factor_f32', 'subgrid_density_boost_factor_ratio', 'subgrid_density_boost_factor_i64'))
 
 
-def density_boost_factor(hydrogen_density_cm3: float | int | Fraction | _Float32 | Measured, *, settings: Settings | Mapping[str, Any] | None = None, correlation: list[list[float]] | None = None) -> float | Fraction | _Float32 | Uncertain:
+def density_boost_factor(hydrogen_density_cm3: float | Fraction | _Float32 | Measured, *, settings: Settings | Mapping[str, Any] | None = None, correlation: list[list[float]] | None = None) -> float | Fraction | _Float32 | Uncertain:
     """1 for n <= n*, else (n / n*)^slope.
 
     Units: n in hydrogen atoms for each cm^3; no unit for the result.
@@ -73,7 +73,7 @@ def density_boost_factor(hydrogen_density_cm3: float | int | Fraction | _Float32
 _rotation_limited_accretion_factor = Fn("subgrid_rotation_limited_accretion_factor", 3, False, False, False, False, ('subgrid_rotation_limited_accretion_factor_f32', 'subgrid_rotation_limited_accretion_factor_ratio', 'subgrid_rotation_limited_accretion_factor_i64'), False, ('subgrid_rotation_limited_accretion_factor_f32', 'subgrid_rotation_limited_accretion_factor_ratio', 'subgrid_rotation_limited_accretion_factor_i64'))
 
 
-def rotation_limited_accretion_factor(sound_speed: float | int | Fraction | _Float32 | Measured, rotation_speed: float | int | Fraction | _Float32 | Measured, viscosity_parameter: float | int | Fraction | _Float32 | Measured, *, settings: Settings | Mapping[str, Any] | None = None, correlation: list[list[float]] | None = None) -> float | Fraction | _Float32 | Uncertain:
+def rotation_limited_accretion_factor(sound_speed: float | Fraction | _Float32 | Measured, rotation_speed: float | Fraction | _Float32 | Measured, viscosity_parameter: float | Fraction | _Float32 | Measured, *, settings: Settings | Mapping[str, Any] | None = None, correlation: list[list[float]] | None = None) -> float | Fraction | _Float32 | Uncertain:
     """min(1, (c_s / V_phi)^3 / C_visc).
 
     Units: speeds in one unit; no unit for the result.
@@ -93,7 +93,7 @@ def rotation_limited_accretion_factor(sound_speed: float | int | Fraction | _Flo
 _thermal_feedback_power_erg_s = Fn("subgrid_thermal_feedback_power_erg_s", 1, False, True, True, True, ('subgrid_thermal_feedback_power_erg_s_f32', 'subgrid_thermal_feedback_power_erg_s_ratio', 'subgrid_thermal_feedback_power_erg_s_i64'), False, ('subgrid_thermal_feedback_power_erg_s_f32', 'subgrid_thermal_feedback_power_erg_s_ratio', 'subgrid_thermal_feedback_power_erg_s_i64'))
 
 
-def thermal_feedback_power_erg_s(accretion_rate_msun_yr: float | int | Fraction | _Float32 | Measured, *, settings: Settings | Mapping[str, Any] | None = None, correlation: list[list[float]] | None = None) -> float | Fraction | _Float32 | Uncertain:
+def thermal_feedback_power_erg_s(accretion_rate_msun_yr: float | Fraction | _Float32 | Measured, *, settings: Settings | Mapping[str, Any] | None = None, correlation: list[list[float]] | None = None) -> float | Fraction | _Float32 | Uncertain:
     """eps_f eps_r Mdot c^2; Mdot is the rate at which gas flows to the hole, before the radiated part is taken off.
 
     Units: Mdot in solar masses for each year; result in erg/s.

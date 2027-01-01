@@ -2,9 +2,9 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
+from fractions import Fraction
 from typing import Any
 
-from fractions import Fraction
 from ._call import Fn, Measured, Settings, Uncertain, _Float32, invoke
 
 __all__ = ["bondi_accretion_rate_msun_yr", "bondi_eigenvalue", "bondi_hoyle_lyttleton_rate_msun_yr", "bondi_radius", "disc_viscous_time_yr", "eddington_accretion_rate_msun_yr", "eddington_luminosity_erg_s", "thin_disc_flux", "thin_disc_temperature", "toomre_q_gas"]
@@ -13,7 +13,7 @@ __all__ = ["bondi_accretion_rate_msun_yr", "bondi_eigenvalue", "bondi_hoyle_lytt
 _bondi_accretion_rate_msun_yr = Fn("accretion_bondi_accretion_rate_msun_yr", 4, False, True, True, True, ('accretion_bondi_accretion_rate_msun_yr_f32', 'accretion_bondi_accretion_rate_msun_yr_ratio', 'accretion_bondi_accretion_rate_msun_yr_i64'), False, ('accretion_bondi_accretion_rate_msun_yr_f32', 'accretion_bondi_accretion_rate_msun_yr_ratio', 'accretion_bondi_accretion_rate_msun_yr_i64'))
 
 
-def bondi_accretion_rate_msun_yr(mass_msun: float | int | Fraction | _Float32 | Measured, density: float | int | Fraction | _Float32 | Measured, sound_speed: float | int | Fraction | _Float32 | Measured, adiabatic_index: float | int | Fraction | _Float32 | Measured, *, settings: Settings | Mapping[str, Any] | None = None, correlation: list[list[float]] | None = None) -> float | Fraction | _Float32 | Uncertain:
+def bondi_accretion_rate_msun_yr(mass_msun: float | Fraction | _Float32 | Measured, density: float | Fraction | _Float32 | Measured, sound_speed: float | Fraction | _Float32 | Measured, adiabatic_index: float | Fraction | _Float32 | Measured, *, settings: Settings | Mapping[str, Any] | None = None, correlation: list[list[float]] | None = None) -> float | Fraction | _Float32 | Uncertain:
     """Mdot = 4 pi lambda (G M)^2 rho / c_s^3.
 
     Units: mass in solar masses; density in kg/m^3; sound speed in m/s; result in solar masses for each year.
@@ -33,7 +33,7 @@ def bondi_accretion_rate_msun_yr(mass_msun: float | int | Fraction | _Float32 | 
 _bondi_eigenvalue = Fn("accretion_bondi_eigenvalue", 1, False, False, False, False, ('accretion_bondi_eigenvalue_f32', 'accretion_bondi_eigenvalue_ratio', 'accretion_bondi_eigenvalue_i64'), False, ('accretion_bondi_eigenvalue_f32', 'accretion_bondi_eigenvalue_ratio', 'accretion_bondi_eigenvalue_i64'))
 
 
-def bondi_eigenvalue(adiabatic_index: float | int | Fraction | _Float32 | Measured, *, settings: Settings | Mapping[str, Any] | None = None, correlation: list[list[float]] | None = None) -> float | Fraction | _Float32 | Uncertain:
+def bondi_eigenvalue(adiabatic_index: float | Fraction | _Float32 | Measured, *, settings: Settings | Mapping[str, Any] | None = None, correlation: list[list[float]] | None = None) -> float | Fraction | _Float32 | Uncertain:
     """ln(lambda) = -2 ln 2 - (2 - 3 d) ln(1 - 3 d / 2) / (2 d), d = gamma - 1; series near d = 0.
 
     Units: no unit.
@@ -53,7 +53,7 @@ def bondi_eigenvalue(adiabatic_index: float | int | Fraction | _Float32 | Measur
 _bondi_hoyle_lyttleton_rate_msun_yr = Fn("accretion_bondi_hoyle_lyttleton_rate_msun_yr", 4, False, True, True, True, ('accretion_bondi_hoyle_lyttleton_rate_msun_yr_f32', 'accretion_bondi_hoyle_lyttleton_rate_msun_yr_ratio', 'accretion_bondi_hoyle_lyttleton_rate_msun_yr_i64'), False, ('accretion_bondi_hoyle_lyttleton_rate_msun_yr_f32', 'accretion_bondi_hoyle_lyttleton_rate_msun_yr_ratio', 'accretion_bondi_hoyle_lyttleton_rate_msun_yr_i64'))
 
 
-def bondi_hoyle_lyttleton_rate_msun_yr(mass_msun: float | int | Fraction | _Float32 | Measured, density: float | int | Fraction | _Float32 | Measured, sound_speed: float | int | Fraction | _Float32 | Measured, relative_speed: float | int | Fraction | _Float32 | Measured, *, settings: Settings | Mapping[str, Any] | None = None, correlation: list[list[float]] | None = None) -> float | Fraction | _Float32 | Uncertain:
+def bondi_hoyle_lyttleton_rate_msun_yr(mass_msun: float | Fraction | _Float32 | Measured, density: float | Fraction | _Float32 | Measured, sound_speed: float | Fraction | _Float32 | Measured, relative_speed: float | Fraction | _Float32 | Measured, *, settings: Settings | Mapping[str, Any] | None = None, correlation: list[list[float]] | None = None) -> float | Fraction | _Float32 | Uncertain:
     """Mdot = f pi (G M)^2 rho / (c_s^2 + v^2)^(3/2).
 
     Units: mass in solar masses; density in kg/m^3; speeds in m/s; result in solar masses for each year.
@@ -73,7 +73,7 @@ def bondi_hoyle_lyttleton_rate_msun_yr(mass_msun: float | int | Fraction | _Floa
 _bondi_radius = Fn("accretion_bondi_radius", 2, False, True, True, True, ('accretion_bondi_radius_f32', 'accretion_bondi_radius_ratio', 'accretion_bondi_radius_i64'), False, ('accretion_bondi_radius_f32', 'accretion_bondi_radius_ratio', 'accretion_bondi_radius_i64'))
 
 
-def bondi_radius(mass_msun: float | int | Fraction | _Float32 | Measured, sound_speed: float | int | Fraction | _Float32 | Measured, *, settings: Settings | Mapping[str, Any] | None = None, correlation: list[list[float]] | None = None) -> float | Fraction | _Float32 | Uncertain:
+def bondi_radius(mass_msun: float | Fraction | _Float32 | Measured, sound_speed: float | Fraction | _Float32 | Measured, *, settings: Settings | Mapping[str, Any] | None = None, correlation: list[list[float]] | None = None) -> float | Fraction | _Float32 | Uncertain:
     """R_B = f G M / c_s^2.
 
     Units: mass in solar masses; sound speed in m/s; result in metres.
@@ -93,7 +93,7 @@ def bondi_radius(mass_msun: float | int | Fraction | _Float32 | Measured, sound_
 _disc_viscous_time_yr = Fn("accretion_disc_viscous_time_yr", 4, False, True, True, True, ('accretion_disc_viscous_time_yr_f32', 'accretion_disc_viscous_time_yr_ratio', 'accretion_disc_viscous_time_yr_i64'), False, ('accretion_disc_viscous_time_yr_f32', 'accretion_disc_viscous_time_yr_ratio', 'accretion_disc_viscous_time_yr_i64'))
 
 
-def disc_viscous_time_yr(mass_msun: float | int | Fraction | _Float32 | Measured, radius_rg: float | int | Fraction | _Float32 | Measured, viscosity_alpha: float | int | Fraction | _Float32 | Measured, aspect_ratio: float | int | Fraction | _Float32 | Measured, *, settings: Settings | Mapping[str, Any] | None = None, correlation: list[list[float]] | None = None) -> float | Fraction | _Float32 | Uncertain:
+def disc_viscous_time_yr(mass_msun: float | Fraction | _Float32 | Measured, radius_rg: float | Fraction | _Float32 | Measured, viscosity_alpha: float | Fraction | _Float32 | Measured, aspect_ratio: float | Fraction | _Float32 | Measured, *, settings: Settings | Mapping[str, Any] | None = None, correlation: list[list[float]] | None = None) -> float | Fraction | _Float32 | Uncertain:
     """t = R^2 / nu = 1 / (alpha (H/R)^2 Omega), Omega = sqrt(G M / R^3).
 
     Units: mass in solar masses; radius in G M / c^2; result in Julian years.
@@ -113,7 +113,7 @@ def disc_viscous_time_yr(mass_msun: float | int | Fraction | _Float32 | Measured
 _eddington_accretion_rate_msun_yr = Fn("accretion_eddington_accretion_rate_msun_yr", 1, False, True, True, True, ('accretion_eddington_accretion_rate_msun_yr_f32', 'accretion_eddington_accretion_rate_msun_yr_ratio', 'accretion_eddington_accretion_rate_msun_yr_i64'), False, ('accretion_eddington_accretion_rate_msun_yr_f32', 'accretion_eddington_accretion_rate_msun_yr_ratio', 'accretion_eddington_accretion_rate_msun_yr_i64'))
 
 
-def eddington_accretion_rate_msun_yr(mass_msun: float | int | Fraction | _Float32 | Measured, *, settings: Settings | Mapping[str, Any] | None = None, correlation: list[list[float]] | None = None) -> float | Fraction | _Float32 | Uncertain:
+def eddington_accretion_rate_msun_yr(mass_msun: float | Fraction | _Float32 | Measured, *, settings: Settings | Mapping[str, Any] | None = None, correlation: list[list[float]] | None = None) -> float | Fraction | _Float32 | Uncertain:
     """Mdot = L_Edd / (eta c^2), in solar masses for each Julian year.
 
     Units: mass in solar masses; result in solar masses for each year.
@@ -133,7 +133,7 @@ def eddington_accretion_rate_msun_yr(mass_msun: float | int | Fraction | _Float3
 _eddington_luminosity_erg_s = Fn("accretion_eddington_luminosity_erg_s", 1, False, True, True, True, ('accretion_eddington_luminosity_erg_s_f32', 'accretion_eddington_luminosity_erg_s_ratio', 'accretion_eddington_luminosity_erg_s_i64'), False, ('accretion_eddington_luminosity_erg_s_f32', 'accretion_eddington_luminosity_erg_s_ratio', 'accretion_eddington_luminosity_erg_s_i64'))
 
 
-def eddington_luminosity_erg_s(mass_msun: float | int | Fraction | _Float32 | Measured, *, settings: Settings | Mapping[str, Any] | None = None, correlation: list[list[float]] | None = None) -> float | Fraction | _Float32 | Uncertain:
+def eddington_luminosity_erg_s(mass_msun: float | Fraction | _Float32 | Measured, *, settings: Settings | Mapping[str, Any] | None = None, correlation: list[list[float]] | None = None) -> float | Fraction | _Float32 | Uncertain:
     """L = 4 pi G M m_p c mu_e / sigma_T, times 1e7 for erg/s.
 
     Units: mass in solar masses; result in erg/s.
@@ -153,7 +153,7 @@ def eddington_luminosity_erg_s(mass_msun: float | int | Fraction | _Float32 | Me
 _thin_disc_flux = Fn("accretion_thin_disc_flux", 4, False, True, True, True, ('accretion_thin_disc_flux_f32', 'accretion_thin_disc_flux_ratio', 'accretion_thin_disc_flux_i64'), False, ('accretion_thin_disc_flux_f32', 'accretion_thin_disc_flux_ratio', 'accretion_thin_disc_flux_i64'))
 
 
-def thin_disc_flux(mass_msun: float | int | Fraction | _Float32 | Measured, accretion_rate_msun_yr: float | int | Fraction | _Float32 | Measured, radius_rg: float | int | Fraction | _Float32 | Measured, inner_radius_rg: float | int | Fraction | _Float32 | Measured, *, settings: Settings | Mapping[str, Any] | None = None, correlation: list[list[float]] | None = None) -> float | Fraction | _Float32 | Uncertain:
+def thin_disc_flux(mass_msun: float | Fraction | _Float32 | Measured, accretion_rate_msun_yr: float | Fraction | _Float32 | Measured, radius_rg: float | Fraction | _Float32 | Measured, inner_radius_rg: float | Fraction | _Float32 | Measured, *, settings: Settings | Mapping[str, Any] | None = None, correlation: list[list[float]] | None = None) -> float | Fraction | _Float32 | Uncertain:
     """F = 3 G M Mdot / (8 pi R^3) (1 - sqrt(r_in / r)), R = r G M / c^2.
 
     Units: mass in solar masses; rate in solar masses for each year; radii in G M / c^2; result in W/m^2.
@@ -173,7 +173,7 @@ def thin_disc_flux(mass_msun: float | int | Fraction | _Float32 | Measured, accr
 _thin_disc_temperature = Fn("accretion_thin_disc_temperature", 4, False, True, True, True, ('accretion_thin_disc_temperature_f32', 'accretion_thin_disc_temperature_ratio', 'accretion_thin_disc_temperature_i64'), False, ('accretion_thin_disc_temperature_f32', 'accretion_thin_disc_temperature_ratio', 'accretion_thin_disc_temperature_i64'))
 
 
-def thin_disc_temperature(mass_msun: float | int | Fraction | _Float32 | Measured, accretion_rate_msun_yr: float | int | Fraction | _Float32 | Measured, radius_rg: float | int | Fraction | _Float32 | Measured, inner_radius_rg: float | int | Fraction | _Float32 | Measured, *, settings: Settings | Mapping[str, Any] | None = None, correlation: list[list[float]] | None = None) -> float | Fraction | _Float32 | Uncertain:
+def thin_disc_temperature(mass_msun: float | Fraction | _Float32 | Measured, accretion_rate_msun_yr: float | Fraction | _Float32 | Measured, radius_rg: float | Fraction | _Float32 | Measured, inner_radius_rg: float | Fraction | _Float32 | Measured, *, settings: Settings | Mapping[str, Any] | None = None, correlation: list[list[float]] | None = None) -> float | Fraction | _Float32 | Uncertain:
     """T = (F / sigma_SB)^(1/4), no colour correction.
 
     Units: as thin_disc_flux; result in K.
@@ -193,7 +193,7 @@ def thin_disc_temperature(mass_msun: float | int | Fraction | _Float32 | Measure
 _toomre_q_gas = Fn("accretion_toomre_q_gas", 3, False, True, True, True, ('accretion_toomre_q_gas_f32', 'accretion_toomre_q_gas_ratio', 'accretion_toomre_q_gas_i64'), False, ('accretion_toomre_q_gas_f32', 'accretion_toomre_q_gas_ratio', 'accretion_toomre_q_gas_i64'))
 
 
-def toomre_q_gas(sound_speed: float | int | Fraction | _Float32 | Measured, epicyclic_frequency: float | int | Fraction | _Float32 | Measured, surface_density: float | int | Fraction | _Float32 | Measured, *, settings: Settings | Mapping[str, Any] | None = None, correlation: list[list[float]] | None = None) -> float | Fraction | _Float32 | Uncertain:
+def toomre_q_gas(sound_speed: float | Fraction | _Float32 | Measured, epicyclic_frequency: float | Fraction | _Float32 | Measured, surface_density: float | Fraction | _Float32 | Measured, *, settings: Settings | Mapping[str, Any] | None = None, correlation: list[list[float]] | None = None) -> float | Fraction | _Float32 | Uncertain:
     """Q = c_s kappa / (pi G Sigma).
 
     Units: sound speed in m/s; kappa in rad/s; Sigma in kg/m^2; no unit.

@@ -2,9 +2,9 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
+from fractions import Fraction
 from typing import Any
 
-from fractions import Fraction
 from ._call import Fn, Measured, Settings, Uncertain, _Float32, invoke
 
 __all__ = ["eccentric_anomaly_rad", "orbital_period_yr", "radial_velocity_km_s", "relativistic_redshift", "roemer_delay_s", "schwarzschild_precession_rad", "shapiro_delay_s", "sky_offset_east_arcsec", "sky_offset_north_arcsec", "true_anomaly_rad"]
@@ -13,7 +13,7 @@ __all__ = ["eccentric_anomaly_rad", "orbital_period_yr", "radial_velocity_km_s",
 _eccentric_anomaly_rad = Fn("orbit_eccentric_anomaly_rad", 2, False, False, False, False, ('orbit_eccentric_anomaly_rad_f32', 'orbit_eccentric_anomaly_rad_ratio', 'orbit_eccentric_anomaly_rad_i64'), False, ('orbit_eccentric_anomaly_rad_f32', 'orbit_eccentric_anomaly_rad_ratio', 'orbit_eccentric_anomaly_rad_i64'))
 
 
-def eccentric_anomaly_rad(mean_anomaly_rad: float | int | Fraction | _Float32 | Measured, eccentricity: float | int | Fraction | _Float32 | Measured, *, settings: Settings | Mapping[str, Any] | None = None, correlation: list[list[float]] | None = None) -> float | Fraction | _Float32 | Uncertain:
+def eccentric_anomaly_rad(mean_anomaly_rad: float | Fraction | _Float32 | Measured, eccentricity: float | Fraction | _Float32 | Measured, *, settings: Settings | Mapping[str, Any] | None = None, correlation: list[list[float]] | None = None) -> float | Fraction | _Float32 | Uncertain:
     """E - e sin E = m.
 
     Units: radians.
@@ -33,7 +33,7 @@ def eccentric_anomaly_rad(mean_anomaly_rad: float | int | Fraction | _Float32 | 
 _orbital_period_yr = Fn("orbit_orbital_period_yr", 2, False, True, True, True, ('orbit_orbital_period_yr_f32', 'orbit_orbital_period_yr_ratio', 'orbit_orbital_period_yr_i64'), False, ('orbit_orbital_period_yr_f32', 'orbit_orbital_period_yr_ratio', 'orbit_orbital_period_yr_i64'))
 
 
-def orbital_period_yr(mass_msun: float | int | Fraction | _Float32 | Measured, semi_major_axis_au: float | int | Fraction | _Float32 | Measured, *, settings: Settings | Mapping[str, Any] | None = None, correlation: list[list[float]] | None = None) -> float | Fraction | _Float32 | Uncertain:
+def orbital_period_yr(mass_msun: float | Fraction | _Float32 | Measured, semi_major_axis_au: float | Fraction | _Float32 | Measured, *, settings: Settings | Mapping[str, Any] | None = None, correlation: list[list[float]] | None = None) -> float | Fraction | _Float32 | Uncertain:
     """P = 2 pi sqrt(a^3 / (G M)).
 
     Units: mass in solar masses, a in au; result in Julian years.
@@ -53,7 +53,7 @@ def orbital_period_yr(mass_msun: float | int | Fraction | _Float32 | Measured, s
 _radial_velocity_km_s = Fn("orbit_radial_velocity_km_s", 6, False, True, True, True, ('orbit_radial_velocity_km_s_f32', 'orbit_radial_velocity_km_s_ratio', 'orbit_radial_velocity_km_s_i64'), False, ('orbit_radial_velocity_km_s_f32', 'orbit_radial_velocity_km_s_ratio', 'orbit_radial_velocity_km_s_i64'))
 
 
-def radial_velocity_km_s(mass_msun: float | int | Fraction | _Float32 | Measured, semi_major_axis_au: float | int | Fraction | _Float32 | Measured, eccentricity: float | int | Fraction | _Float32 | Measured, inclination_rad: float | int | Fraction | _Float32 | Measured, pericentre_rad: float | int | Fraction | _Float32 | Measured, eccentric_anomaly_rad: float | int | Fraction | _Float32 | Measured, *, settings: Settings | Mapping[str, Any] | None = None, correlation: list[list[float]] | None = None) -> float | Fraction | _Float32 | Uncertain:
+def radial_velocity_km_s(mass_msun: float | Fraction | _Float32 | Measured, semi_major_axis_au: float | Fraction | _Float32 | Measured, eccentricity: float | Fraction | _Float32 | Measured, inclination_rad: float | Fraction | _Float32 | Measured, pericentre_rad: float | Fraction | _Float32 | Measured, eccentric_anomaly_rad: float | Fraction | _Float32 | Measured, *, settings: Settings | Mapping[str, Any] | None = None, correlation: list[list[float]] | None = None) -> float | Fraction | _Float32 | Uncertain:
     """dz/dt = K (cos(w + f) + e cos w), K = sin i sqrt(G M / (a (1 - e^2))).
 
     Units: mass in solar masses, a in au, angles in radians; result in km/s, positive away from the observer.
@@ -73,7 +73,7 @@ def radial_velocity_km_s(mass_msun: float | int | Fraction | _Float32 | Measured
 _relativistic_redshift = Fn("orbit_relativistic_redshift", 4, False, True, True, True, ('orbit_relativistic_redshift_f32', 'orbit_relativistic_redshift_ratio', 'orbit_relativistic_redshift_i64'), False, ('orbit_relativistic_redshift_f32', 'orbit_relativistic_redshift_ratio', 'orbit_relativistic_redshift_i64'))
 
 
-def relativistic_redshift(mass_msun: float | int | Fraction | _Float32 | Measured, semi_major_axis_au: float | int | Fraction | _Float32 | Measured, eccentricity: float | int | Fraction | _Float32 | Measured, eccentric_anomaly_rad: float | int | Fraction | _Float32 | Measured, *, settings: Settings | Mapping[str, Any] | None = None, correlation: list[list[float]] | None = None) -> float | Fraction | _Float32 | Uncertain:
+def relativistic_redshift(mass_msun: float | Fraction | _Float32 | Measured, semi_major_axis_au: float | Fraction | _Float32 | Measured, eccentricity: float | Fraction | _Float32 | Measured, eccentric_anomaly_rad: float | Fraction | _Float32 | Measured, *, settings: Settings | Mapping[str, Any] | None = None, correlation: list[list[float]] | None = None) -> float | Fraction | _Float32 | Uncertain:
     """z = G M / (r c^2) + v^2 / (2 c^2) = (G M / c^2) (2/r - 1/(2a)).
 
     Units: mass in solar masses, a in au; result has no dimension.
@@ -93,7 +93,7 @@ def relativistic_redshift(mass_msun: float | int | Fraction | _Float32 | Measure
 _roemer_delay_s = Fn("orbit_roemer_delay_s", 5, False, True, True, True, ('orbit_roemer_delay_s_f32', 'orbit_roemer_delay_s_ratio', 'orbit_roemer_delay_s_i64'), False, ('orbit_roemer_delay_s_f32', 'orbit_roemer_delay_s_ratio', 'orbit_roemer_delay_s_i64'))
 
 
-def roemer_delay_s(semi_major_axis_au: float | int | Fraction | _Float32 | Measured, eccentricity: float | int | Fraction | _Float32 | Measured, inclination_rad: float | int | Fraction | _Float32 | Measured, pericentre_rad: float | int | Fraction | _Float32 | Measured, eccentric_anomaly_rad: float | int | Fraction | _Float32 | Measured, *, settings: Settings | Mapping[str, Any] | None = None, correlation: list[list[float]] | None = None) -> float | Fraction | _Float32 | Uncertain:
+def roemer_delay_s(semi_major_axis_au: float | Fraction | _Float32 | Measured, eccentricity: float | Fraction | _Float32 | Measured, inclination_rad: float | Fraction | _Float32 | Measured, pericentre_rad: float | Fraction | _Float32 | Measured, eccentric_anomaly_rad: float | Fraction | _Float32 | Measured, *, settings: Settings | Mapping[str, Any] | None = None, correlation: list[list[float]] | None = None) -> float | Fraction | _Float32 | Uncertain:
     """delay = z / c, z = r sin i sin(w + f).
 
     Units: a in au, angles in radians; result in seconds.
@@ -113,7 +113,7 @@ def roemer_delay_s(semi_major_axis_au: float | int | Fraction | _Float32 | Measu
 _schwarzschild_precession_rad = Fn("orbit_schwarzschild_precession_rad", 3, False, True, True, True, ('orbit_schwarzschild_precession_rad_f32', 'orbit_schwarzschild_precession_rad_ratio', 'orbit_schwarzschild_precession_rad_i64'), False, ('orbit_schwarzschild_precession_rad_f32', 'orbit_schwarzschild_precession_rad_ratio', 'orbit_schwarzschild_precession_rad_i64'))
 
 
-def schwarzschild_precession_rad(mass_msun: float | int | Fraction | _Float32 | Measured, semi_major_axis_au: float | int | Fraction | _Float32 | Measured, eccentricity: float | int | Fraction | _Float32 | Measured, *, settings: Settings | Mapping[str, Any] | None = None, correlation: list[list[float]] | None = None) -> float | Fraction | _Float32 | Uncertain:
+def schwarzschild_precession_rad(mass_msun: float | Fraction | _Float32 | Measured, semi_major_axis_au: float | Fraction | _Float32 | Measured, eccentricity: float | Fraction | _Float32 | Measured, *, settings: Settings | Mapping[str, Any] | None = None, correlation: list[list[float]] | None = None) -> float | Fraction | _Float32 | Uncertain:
     """d(w) = 6 pi G M / (c^2 a (1 - e^2)) per orbit.
 
     Units: mass in solar masses, a in au; result in radians.
@@ -133,7 +133,7 @@ def schwarzschild_precession_rad(mass_msun: float | int | Fraction | _Float32 | 
 _shapiro_delay_s = Fn("orbit_shapiro_delay_s", 5, False, True, True, True, ('orbit_shapiro_delay_s_f32', 'orbit_shapiro_delay_s_ratio', 'orbit_shapiro_delay_s_i64'), False, ('orbit_shapiro_delay_s_f32', 'orbit_shapiro_delay_s_ratio', 'orbit_shapiro_delay_s_i64'))
 
 
-def shapiro_delay_s(mass_msun: float | int | Fraction | _Float32 | Measured, eccentricity: float | int | Fraction | _Float32 | Measured, inclination_rad: float | int | Fraction | _Float32 | Measured, pericentre_rad: float | int | Fraction | _Float32 | Measured, eccentric_anomaly_rad: float | int | Fraction | _Float32 | Measured, *, settings: Settings | Mapping[str, Any] | None = None, correlation: list[list[float]] | None = None) -> float | Fraction | _Float32 | Uncertain:
+def shapiro_delay_s(mass_msun: float | Fraction | _Float32 | Measured, eccentricity: float | Fraction | _Float32 | Measured, inclination_rad: float | Fraction | _Float32 | Measured, pericentre_rad: float | Fraction | _Float32 | Measured, eccentric_anomaly_rad: float | Fraction | _Float32 | Measured, *, settings: Settings | Mapping[str, Any] | None = None, correlation: list[list[float]] | None = None) -> float | Fraction | _Float32 | Uncertain:
     """delay = -(2 G M / c^3) ln((r - z) / a) = -(2 G M / c^3) ln(1 - e cos E - sin i (sqrt(1 - e^2) sin E cos w + (cos E - e) sin w)).
 
     Units: mass in solar masses, angles in radians; result in seconds.
@@ -153,7 +153,7 @@ def shapiro_delay_s(mass_msun: float | int | Fraction | _Float32 | Measured, ecc
 _sky_offset_east_arcsec = Fn("orbit_sky_offset_east_arcsec", 6, False, False, False, False, ('orbit_sky_offset_east_arcsec_f32', 'orbit_sky_offset_east_arcsec_ratio', 'orbit_sky_offset_east_arcsec_i64'), False, ('orbit_sky_offset_east_arcsec_f32', 'orbit_sky_offset_east_arcsec_ratio', 'orbit_sky_offset_east_arcsec_i64'))
 
 
-def sky_offset_east_arcsec(semi_major_axis_arcsec: float | int | Fraction | _Float32 | Measured, eccentricity: float | int | Fraction | _Float32 | Measured, inclination_rad: float | int | Fraction | _Float32 | Measured, node_rad: float | int | Fraction | _Float32 | Measured, pericentre_rad: float | int | Fraction | _Float32 | Measured, eccentric_anomaly_rad: float | int | Fraction | _Float32 | Measured, *, settings: Settings | Mapping[str, Any] | None = None, correlation: list[list[float]] | None = None) -> float | Fraction | _Float32 | Uncertain:
+def sky_offset_east_arcsec(semi_major_axis_arcsec: float | Fraction | _Float32 | Measured, eccentricity: float | Fraction | _Float32 | Measured, inclination_rad: float | Fraction | _Float32 | Measured, node_rad: float | Fraction | _Float32 | Measured, pericentre_rad: float | Fraction | _Float32 | Measured, eccentric_anomaly_rad: float | Fraction | _Float32 | Measured, *, settings: Settings | Mapping[str, Any] | None = None, correlation: list[list[float]] | None = None) -> float | Fraction | _Float32 | Uncertain:
     """east = r (sin(node) cos u + cos(node) sin u cos i), u = w + f.
 
     Units: a and result in arcseconds, angles in radians.
@@ -173,7 +173,7 @@ def sky_offset_east_arcsec(semi_major_axis_arcsec: float | int | Fraction | _Flo
 _sky_offset_north_arcsec = Fn("orbit_sky_offset_north_arcsec", 6, False, False, False, False, ('orbit_sky_offset_north_arcsec_f32', 'orbit_sky_offset_north_arcsec_ratio', 'orbit_sky_offset_north_arcsec_i64'), False, ('orbit_sky_offset_north_arcsec_f32', 'orbit_sky_offset_north_arcsec_ratio', 'orbit_sky_offset_north_arcsec_i64'))
 
 
-def sky_offset_north_arcsec(semi_major_axis_arcsec: float | int | Fraction | _Float32 | Measured, eccentricity: float | int | Fraction | _Float32 | Measured, inclination_rad: float | int | Fraction | _Float32 | Measured, node_rad: float | int | Fraction | _Float32 | Measured, pericentre_rad: float | int | Fraction | _Float32 | Measured, eccentric_anomaly_rad: float | int | Fraction | _Float32 | Measured, *, settings: Settings | Mapping[str, Any] | None = None, correlation: list[list[float]] | None = None) -> float | Fraction | _Float32 | Uncertain:
+def sky_offset_north_arcsec(semi_major_axis_arcsec: float | Fraction | _Float32 | Measured, eccentricity: float | Fraction | _Float32 | Measured, inclination_rad: float | Fraction | _Float32 | Measured, node_rad: float | Fraction | _Float32 | Measured, pericentre_rad: float | Fraction | _Float32 | Measured, eccentric_anomaly_rad: float | Fraction | _Float32 | Measured, *, settings: Settings | Mapping[str, Any] | None = None, correlation: list[list[float]] | None = None) -> float | Fraction | _Float32 | Uncertain:
     """north = r (cos(node) cos u - sin(node) sin u cos i), u = w + f, r = a (1 - e cos E).
 
     Units: a and result in arcseconds, angles in radians.
@@ -193,7 +193,7 @@ def sky_offset_north_arcsec(semi_major_axis_arcsec: float | int | Fraction | _Fl
 _true_anomaly_rad = Fn("orbit_true_anomaly_rad", 2, False, False, False, False, ('orbit_true_anomaly_rad_f32', 'orbit_true_anomaly_rad_ratio', 'orbit_true_anomaly_rad_i64'), False, ('orbit_true_anomaly_rad_f32', 'orbit_true_anomaly_rad_ratio', 'orbit_true_anomaly_rad_i64'))
 
 
-def true_anomaly_rad(eccentric_anomaly_rad: float | int | Fraction | _Float32 | Measured, eccentricity: float | int | Fraction | _Float32 | Measured, *, settings: Settings | Mapping[str, Any] | None = None, correlation: list[list[float]] | None = None) -> float | Fraction | _Float32 | Uncertain:
+def true_anomaly_rad(eccentric_anomaly_rad: float | Fraction | _Float32 | Measured, eccentricity: float | Fraction | _Float32 | Measured, *, settings: Settings | Mapping[str, Any] | None = None, correlation: list[list[float]] | None = None) -> float | Fraction | _Float32 | Uncertain:
     """f = E + 2 atan(b sin E / (1 - b cos E)), b = e / (1 + sqrt(1 - e^2)).
 
     Units: radians.

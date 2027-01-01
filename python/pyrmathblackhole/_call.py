@@ -109,9 +109,8 @@ def _number_args(fn: Fn, args: list[Any]) -> tuple[str, list[Any]]:
         if any(not -(2**63) <= a < 2**63 for a in args):
             raise OverflowError("integer must fit signed 64-bit")
         return "i64", args
-    if all(isinstance(a, (int, Fraction)) for a in args):
-        if fn.number_names[1] is not None:
-            return "ratio", [_ratio_arg(a) for a in args]
+    if all(isinstance(a, (int, Fraction)) for a in args) and fn.number_names[1] is not None:
+        return "ratio", [_ratio_arg(a) for a in args]
     return "plain", [_checked_float(a) for a in args]
 
 

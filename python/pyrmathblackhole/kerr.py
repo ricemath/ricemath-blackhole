@@ -2,9 +2,9 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
+from fractions import Fraction
 from typing import Any
 
-from fractions import Fraction
 from ._call import Fn, Measured, Settings, Uncertain, _Float32, invoke
 
 __all__ = ["gravitational_radius", "horizon_radius_rg", "isco_efficiency", "isco_radius_rg", "orbit_specific_energy", "orbital_frequency_hz", "photon_orbit_radius_rg", "radial_epicyclic_frequency_hz", "spin_from_isco_efficiency", "vertical_epicyclic_frequency_hz"]
@@ -13,7 +13,7 @@ __all__ = ["gravitational_radius", "horizon_radius_rg", "isco_efficiency", "isco
 _gravitational_radius = Fn("kerr_gravitational_radius", 1, False, True, True, True, ('kerr_gravitational_radius_with_f32', 'kerr_gravitational_radius_with_ratio', 'kerr_gravitational_radius_with_i64'), False, ('kerr_gravitational_radius_f32', 'kerr_gravitational_radius_ratio', 'kerr_gravitational_radius_i64'))
 
 
-def gravitational_radius(mass_msun: float | int | Fraction | _Float32 | Measured, *, settings: Settings | Mapping[str, Any] | None = None, correlation: list[list[float]] | None = None) -> float | Fraction | _Float32 | Uncertain:
+def gravitational_radius(mass_msun: float | Fraction | _Float32 | Measured, *, settings: Settings | Mapping[str, Any] | None = None, correlation: list[list[float]] | None = None) -> float | Fraction | _Float32 | Uncertain:
     """r_g = G M / c^2, G M = solar_mass_parameter * mass_msun.
 
     Units: mass in solar masses; result in metres.
@@ -33,7 +33,7 @@ def gravitational_radius(mass_msun: float | int | Fraction | _Float32 | Measured
 _horizon_radius_rg = Fn("kerr_horizon_radius_rg", 1, False, False, False, False, ('kerr_horizon_radius_rg_f32', 'kerr_horizon_radius_rg_ratio', 'kerr_horizon_radius_rg_i64'), False, ('kerr_horizon_radius_rg_f32', 'kerr_horizon_radius_rg_ratio', 'kerr_horizon_radius_rg_i64'))
 
 
-def horizon_radius_rg(spin: float | int | Fraction | _Float32 | Measured, *, settings: Settings | Mapping[str, Any] | None = None, correlation: list[list[float]] | None = None) -> float | Fraction | _Float32 | Uncertain:
+def horizon_radius_rg(spin: float | Fraction | _Float32 | Measured, *, settings: Settings | Mapping[str, Any] | None = None, correlation: list[list[float]] | None = None) -> float | Fraction | _Float32 | Uncertain:
     """1 + sqrt((1 - a)(1 + a)).
 
     Units: spin has no unit; result in G M / c^2.
@@ -53,7 +53,7 @@ def horizon_radius_rg(spin: float | int | Fraction | _Float32 | Measured, *, set
 _isco_efficiency = Fn("kerr_isco_efficiency", 1, False, False, False, False, ('kerr_isco_efficiency_f32', 'kerr_isco_efficiency_ratio', 'kerr_isco_efficiency_i64'), False, ('kerr_isco_efficiency_f32', 'kerr_isco_efficiency_ratio', 'kerr_isco_efficiency_i64'))
 
 
-def isco_efficiency(spin: float | int | Fraction | _Float32 | Measured, *, settings: Settings | Mapping[str, Any] | None = None, correlation: list[list[float]] | None = None) -> float | Fraction | _Float32 | Uncertain:
+def isco_efficiency(spin: float | Fraction | _Float32 | Measured, *, settings: Settings | Mapping[str, Any] | None = None, correlation: list[list[float]] | None = None) -> float | Fraction | _Float32 | Uncertain:
     """1 - sqrt(1 - 2/(3r)) = q / (1 + sqrt(1 - q)), q = 2/(3r), r = isco_radius_rg(spin); photons that the hole captures are not included.
 
     Units: spin has no unit; result has no unit.
@@ -73,7 +73,7 @@ def isco_efficiency(spin: float | int | Fraction | _Float32 | Measured, *, setti
 _isco_radius_rg = Fn("kerr_isco_radius_rg", 1, False, False, False, False, ('kerr_isco_radius_rg_f32', 'kerr_isco_radius_rg_ratio', 'kerr_isco_radius_rg_i64'), False, ('kerr_isco_radius_rg_f32', 'kerr_isco_radius_rg_ratio', 'kerr_isco_radius_rg_i64'))
 
 
-def isco_radius_rg(spin: float | int | Fraction | _Float32 | Measured, *, settings: Settings | Mapping[str, Any] | None = None, correlation: list[list[float]] | None = None) -> float | Fraction | _Float32 | Uncertain:
+def isco_radius_rg(spin: float | Fraction | _Float32 | Measured, *, settings: Settings | Mapping[str, Any] | None = None, correlation: list[list[float]] | None = None) -> float | Fraction | _Float32 | Uncertain:
     """r = 3 + Z2 - s sqrt((3 - Z1)(3 + Z1 + 2 Z2)); Z1 = 1 + (1-a^2)^(1/3)((1+a)^(1/3)+(1-a)^(1/3)); Z2 = sqrt(3a^2+Z1^2); one Newton step on F = r^2 - 6r + 8a sqrt(r) - 3a^2 for |a| <= 99/100.
 
     Units: spin has no unit; result in G M / c^2.
@@ -93,7 +93,7 @@ def isco_radius_rg(spin: float | int | Fraction | _Float32 | Measured, *, settin
 _orbit_specific_energy = Fn("kerr_orbit_specific_energy", 2, False, False, False, False, ('kerr_orbit_specific_energy_f32', 'kerr_orbit_specific_energy_ratio', 'kerr_orbit_specific_energy_i64'), False, ('kerr_orbit_specific_energy_f32', 'kerr_orbit_specific_energy_ratio', 'kerr_orbit_specific_energy_i64'))
 
 
-def orbit_specific_energy(spin: float | int | Fraction | _Float32 | Measured, radius_rg: float | int | Fraction | _Float32 | Measured, *, settings: Settings | Mapping[str, Any] | None = None, correlation: list[list[float]] | None = None) -> float | Fraction | _Float32 | Uncertain:
+def orbit_specific_energy(spin: float | Fraction | _Float32 | Measured, radius_rg: float | Fraction | _Float32 | Measured, *, settings: Settings | Mapping[str, Any] | None = None, correlation: list[list[float]] | None = None) -> float | Fraction | _Float32 | Uncertain:
     """(r^(3/2) - 2 r^(1/2) + a) / (r^(3/4) sqrt(r^(3/2) - 3 r^(1/2) + 2a)).
 
     Units: spin has no unit; radius in G M / c^2; result in units of the rest-mass energy.
@@ -113,7 +113,7 @@ def orbit_specific_energy(spin: float | int | Fraction | _Float32 | Measured, ra
 _orbital_frequency_hz = Fn("kerr_orbital_frequency_hz", 3, False, True, True, True, ('kerr_orbital_frequency_hz_with_f32', 'kerr_orbital_frequency_hz_with_ratio', 'kerr_orbital_frequency_hz_with_i64'), False, ('kerr_orbital_frequency_hz_f32', 'kerr_orbital_frequency_hz_ratio', 'kerr_orbital_frequency_hz_i64'))
 
 
-def orbital_frequency_hz(mass_msun: float | int | Fraction | _Float32 | Measured, spin: float | int | Fraction | _Float32 | Measured, radius_rg: float | int | Fraction | _Float32 | Measured, *, settings: Settings | Mapping[str, Any] | None = None, correlation: list[list[float]] | None = None) -> float | Fraction | _Float32 | Uncertain:
+def orbital_frequency_hz(mass_msun: float | Fraction | _Float32 | Measured, spin: float | Fraction | _Float32 | Measured, radius_rg: float | Fraction | _Float32 | Measured, *, settings: Settings | Mapping[str, Any] | None = None, correlation: list[list[float]] | None = None) -> float | Fraction | _Float32 | Uncertain:
     """c^3 / (2 pi G M) / (r^(3/2) + a).
 
     Units: mass in solar masses; radius in G M / c^2; result in hertz.
@@ -133,7 +133,7 @@ def orbital_frequency_hz(mass_msun: float | int | Fraction | _Float32 | Measured
 _photon_orbit_radius_rg = Fn("kerr_photon_orbit_radius_rg", 1, False, False, False, False, ('kerr_photon_orbit_radius_rg_f32', 'kerr_photon_orbit_radius_rg_ratio', 'kerr_photon_orbit_radius_rg_i64'), False, ('kerr_photon_orbit_radius_rg_f32', 'kerr_photon_orbit_radius_rg_ratio', 'kerr_photon_orbit_radius_rg_i64'))
 
 
-def photon_orbit_radius_rg(spin: float | int | Fraction | _Float32 | Measured, *, settings: Settings | Mapping[str, Any] | None = None, correlation: list[list[float]] | None = None) -> float | Fraction | _Float32 | Uncertain:
+def photon_orbit_radius_rg(spin: float | Fraction | _Float32 | Measured, *, settings: Settings | Mapping[str, Any] | None = None, correlation: list[list[float]] | None = None) -> float | Fraction | _Float32 | Uncertain:
     """2 (1 + cos((2/3) arccos(-a))).
 
     Units: spin has no unit; result in G M / c^2.
@@ -153,7 +153,7 @@ def photon_orbit_radius_rg(spin: float | int | Fraction | _Float32 | Measured, *
 _radial_epicyclic_frequency_hz = Fn("kerr_radial_epicyclic_frequency_hz", 3, False, True, True, True, ('kerr_radial_epicyclic_frequency_hz_with_f32', 'kerr_radial_epicyclic_frequency_hz_with_ratio', 'kerr_radial_epicyclic_frequency_hz_with_i64'), False, ('kerr_radial_epicyclic_frequency_hz_f32', 'kerr_radial_epicyclic_frequency_hz_ratio', 'kerr_radial_epicyclic_frequency_hz_i64'))
 
 
-def radial_epicyclic_frequency_hz(mass_msun: float | int | Fraction | _Float32 | Measured, spin: float | int | Fraction | _Float32 | Measured, radius_rg: float | int | Fraction | _Float32 | Measured, *, settings: Settings | Mapping[str, Any] | None = None, correlation: list[list[float]] | None = None) -> float | Fraction | _Float32 | Uncertain:
+def radial_epicyclic_frequency_hz(mass_msun: float | Fraction | _Float32 | Measured, spin: float | Fraction | _Float32 | Measured, radius_rg: float | Fraction | _Float32 | Measured, *, settings: Settings | Mapping[str, Any] | None = None, correlation: list[list[float]] | None = None) -> float | Fraction | _Float32 | Uncertain:
     """orbital_frequency_hz * sqrt(1 - 6/r + 8a r^(-3/2) - 3a^2/r^2); 0 at the ISCO.
 
     Units: mass in solar masses; radius in G M / c^2; result in hertz.
@@ -173,7 +173,7 @@ def radial_epicyclic_frequency_hz(mass_msun: float | int | Fraction | _Float32 |
 _spin_from_isco_efficiency = Fn("kerr_spin_from_isco_efficiency", 1, False, False, False, False, ('kerr_spin_from_isco_efficiency_f32', 'kerr_spin_from_isco_efficiency_ratio', 'kerr_spin_from_isco_efficiency_i64'), False, ('kerr_spin_from_isco_efficiency_f32', 'kerr_spin_from_isco_efficiency_ratio', 'kerr_spin_from_isco_efficiency_i64'))
 
 
-def spin_from_isco_efficiency(efficiency: float | int | Fraction | _Float32 | Measured, *, settings: Settings | Mapping[str, Any] | None = None, correlation: list[list[float]] | None = None) -> float | Fraction | _Float32 | Uncertain:
+def spin_from_isco_efficiency(efficiency: float | Fraction | _Float32 | Measured, *, settings: Settings | Mapping[str, Any] | None = None, correlation: list[list[float]] | None = None) -> float | Fraction | _Float32 | Uncertain:
     """r = 2 / (3 eta (2 - eta)); a = (sqrt(r)/3)(4 - sqrt(3r - 2)); closed form, no root search.
 
     Units: efficiency has no unit; result is the spin.
@@ -193,7 +193,7 @@ def spin_from_isco_efficiency(efficiency: float | int | Fraction | _Float32 | Me
 _vertical_epicyclic_frequency_hz = Fn("kerr_vertical_epicyclic_frequency_hz", 3, False, True, True, True, ('kerr_vertical_epicyclic_frequency_hz_with_f32', 'kerr_vertical_epicyclic_frequency_hz_with_ratio', 'kerr_vertical_epicyclic_frequency_hz_with_i64'), False, ('kerr_vertical_epicyclic_frequency_hz_f32', 'kerr_vertical_epicyclic_frequency_hz_ratio', 'kerr_vertical_epicyclic_frequency_hz_i64'))
 
 
-def vertical_epicyclic_frequency_hz(mass_msun: float | int | Fraction | _Float32 | Measured, spin: float | int | Fraction | _Float32 | Measured, radius_rg: float | int | Fraction | _Float32 | Measured, *, settings: Settings | Mapping[str, Any] | None = None, correlation: list[list[float]] | None = None) -> float | Fraction | _Float32 | Uncertain:
+def vertical_epicyclic_frequency_hz(mass_msun: float | Fraction | _Float32 | Measured, spin: float | Fraction | _Float32 | Measured, radius_rg: float | Fraction | _Float32 | Measured, *, settings: Settings | Mapping[str, Any] | None = None, correlation: list[list[float]] | None = None) -> float | Fraction | _Float32 | Uncertain:
     """orbital_frequency_hz * sqrt(1 - 4a r^(-3/2) + 3a^2/r^2).
 
     Units: mass in solar masses; radius in G M / c^2; result in hertz.
