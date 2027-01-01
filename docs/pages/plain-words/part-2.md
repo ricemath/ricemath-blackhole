@@ -93,11 +93,11 @@ The website shows each text on the page of its function. The formulas, units and
 
 ### set_named
 
-**In plain words:** Selects a whole stored set of constants or fitted values for a named setting. Use it when switching a calculation to another published choice without replacing each value separately.
+**In plain words:** Sets a named choice to a whole stored set of constants or fitted values. Use it when switching a calculation to another published choice without replacing each value separately.
 
 ### validate
 
-**In plain words:** Checks whether all settings and their uncertainties contain allowed numbers. Use it before a calculation after changing settings directly, so that a bad value can be reported.
+**In plain words:** Tells you whether all settings and their uncertainties contain allowed numbers. Use it before a calculation after changing settings directly, so that a bad value can be reported.
 
 ### named_set_value
 
@@ -169,7 +169,7 @@ The website shows each text on the page of its function. The formulas, units and
 
 ### peak_fallback_eddington_ratio
 
-**In plain words:** Compares the peak stellar debris return rate with the gas intake rate limited by radiation pushing back. Use it to judge how strongly the returning supply exceeds that limit after a star is torn apart.
+**In plain words:** Tells you how the peak stellar debris return rate compares with the gas intake rate limited by radiation pushing back. Use it to judge how strongly the returning supply exceeds that limit after a star is torn apart.
 
 ### super_eddington_end_time_yr
 
@@ -185,12 +185,12 @@ The website shows each text on the page of its function. The formulas, units and
 
 ### momentum_driven_critical_mass_msun
 
-**In plain words:** Estimates the critical black hole mass for a gas shell pushed by a wind's momentum. Use it when studying how a black hole's wind acts on the gas in its galaxy.
+**In plain words:** Estimates the critical black hole mass for a shell of gas driven by the push of a wind. Use it when studying how a black hole's wind acts on the gas in its galaxy.
 
 ### energy_driven_shell_speed_km_s
 
-**In plain words:** Estimates how fast a gas shell moves when driven by energy from a black hole's wind. Use it when a galaxy model needs the speed of the gas just behind the outward moving shock.
+**In plain words:** Estimates how fast a gas shell moves when driven by energy from a black hole's wind. Use it when a galaxy model needs the speed of the gas just behind the wind's outer front.
 
 ### energy_driven_outflow_speed_km_s
 
-**In plain words:** Gives the speed of the outer shock driven by energy from a black hole's wind. Use it to track the front entering gas at rest, rather than the gas shell behind it.
+**In plain words:** Gives the speed of the outer shock, the advancing front driven by energy from a black hole's wind. Use it to track the front entering gas at rest, rather than the gas shell behind it.
