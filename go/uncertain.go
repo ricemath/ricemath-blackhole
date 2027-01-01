@@ -237,6 +237,9 @@ func combine(e eval, values, stdDevs []float64, correlation [][]float64) (Propag
 				}
 			}
 		}
+		if !finiteNumber(scaledVariance) {
+			return Propagated{}, newError(KindUnavailable, "uncertainty", "uncertainty overflow", 0)
+		}
 		stdDev = scale * math.Sqrt(math.Max(scaledVariance, 0))
 	}
 	out := Uncertain{Value: e.value, StdDev: stdDev}

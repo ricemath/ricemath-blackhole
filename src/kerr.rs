@@ -242,6 +242,11 @@ pub(crate) fn combine<const N: usize>(
                 }
             }
         }
+        if !scaled_var.is_finite() {
+            return Err(UncertainError::Unavailable(Unavailable {
+                reason: "uncertainty overflow",
+            }));
+        }
         scale * sqrt(scaled_var.max(0.0))
     };
     let mut warning = None;
