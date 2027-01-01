@@ -106,7 +106,10 @@ def render_module(module, funcs, refs, numbers):
         row = numbers.get((module, short + "_with"), numbers[module, short])
         number_names = tuple(f"{module}_{row["function"]}_{suffix}" if row[column] != "-" else None
                              for suffix, column in (("f32", "f32"), ("ratio", "ratio"), ("i64", "integer")))
-        out += ["", "", f'_{short} = Fn("{module}_{short}", {flags}, {number_names!r}, {row["ratio"] == "exact"})', "", ""]
+        base = numbers[module, short]
+        defaults = tuple(f"{module}_{short}_{suffix}" if base[column] != "-" else None
+                         for suffix, column in (("f32", "f32"), ("ratio", "ratio"), ("i64", "integer")))
+        out += ["", "", f'_{short} = Fn("{module}_{short}", {flags}, {number_names!r}, {row["ratio"] == "exact"}, {defaults!r})', "", ""]
         sig = [f"{a}: float | int | Fraction | _Float32 | Measured" for a in args]
         if mode:
             sig.insert(0, "mode_key: QnmMode | str")

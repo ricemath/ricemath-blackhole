@@ -10,7 +10,7 @@ from ._call import Fn, Measured, QnmMode, Settings, Uncertain, _Float32, invoke
 __all__ = ["final_mass_fraction", "final_spin", "final_spin_aligned", "qnm_frequency_hz", "qnm_quality_factor", "recoil_speed_km_s"]
 
 
-_final_mass_fraction = Fn("remnant_final_mass_fraction", 3, False, True, True, True, ('remnant_final_mass_fraction_with_f32', 'remnant_final_mass_fraction_with_ratio', 'remnant_final_mass_fraction_with_i64'), False)
+_final_mass_fraction = Fn("remnant_final_mass_fraction", 3, False, True, True, True, ('remnant_final_mass_fraction_with_f32', 'remnant_final_mass_fraction_with_ratio', 'remnant_final_mass_fraction_with_i64'), False, ('remnant_final_mass_fraction_f32', 'remnant_final_mass_fraction_ratio', 'remnant_final_mass_fraction_i64'))
 
 
 def final_mass_fraction(mass_ratio: float | int | Fraction | _Float32 | Measured, spin1_parallel: float | int | Fraction | _Float32 | Measured, spin2_parallel: float | int | Fraction | _Float32 | Measured, *, settings: Settings | Mapping[str, Any] | None = None, correlation: list[list[float]] | None = None) -> float | Fraction | _Float32 | Uncertain:
@@ -29,7 +29,7 @@ def final_mass_fraction(mass_ratio: float | int | Fraction | _Float32 | Measured
     return invoke(_final_mass_fraction, settings, [mass_ratio, spin1_parallel, spin2_parallel], None, correlation)
 
 
-_final_spin = Fn("remnant_final_spin", 6, False, True, True, True, ('remnant_final_spin_with_f32', 'remnant_final_spin_with_ratio', 'remnant_final_spin_with_i64'), False)
+_final_spin = Fn("remnant_final_spin", 6, False, True, True, True, ('remnant_final_spin_with_f32', 'remnant_final_spin_with_ratio', 'remnant_final_spin_with_i64'), False, ('remnant_final_spin_f32', 'remnant_final_spin_ratio', 'remnant_final_spin_i64'))
 
 
 def final_spin(mass_ratio: float | int | Fraction | _Float32 | Measured, spin1: float | int | Fraction | _Float32 | Measured, spin2: float | int | Fraction | _Float32 | Measured, tilt1_rad: float | int | Fraction | _Float32 | Measured, tilt2_rad: float | int | Fraction | _Float32 | Measured, delta_phi_rad: float | int | Fraction | _Float32 | Measured, *, settings: Settings | Mapping[str, Any] | None = None, correlation: list[list[float]] | None = None) -> float | Fraction | _Float32 | Uncertain:
@@ -48,7 +48,7 @@ def final_spin(mass_ratio: float | int | Fraction | _Float32 | Measured, spin1: 
     return invoke(_final_spin, settings, [mass_ratio, spin1, spin2, tilt1_rad, tilt2_rad, delta_phi_rad], None, correlation)
 
 
-_final_spin_aligned = Fn("remnant_final_spin_aligned", 3, False, True, True, True, ('remnant_final_spin_aligned_with_f32', 'remnant_final_spin_aligned_with_ratio', 'remnant_final_spin_aligned_with_i64'), False)
+_final_spin_aligned = Fn("remnant_final_spin_aligned", 3, False, True, True, True, ('remnant_final_spin_aligned_with_f32', 'remnant_final_spin_aligned_with_ratio', 'remnant_final_spin_aligned_with_i64'), False, ('remnant_final_spin_aligned_f32', 'remnant_final_spin_aligned_ratio', 'remnant_final_spin_aligned_i64'))
 
 
 def final_spin_aligned(mass_ratio: float | int | Fraction | _Float32 | Measured, spin1_parallel: float | int | Fraction | _Float32 | Measured, spin2_parallel: float | int | Fraction | _Float32 | Measured, *, settings: Settings | Mapping[str, Any] | None = None, correlation: list[list[float]] | None = None) -> float | Fraction | _Float32 | Uncertain:
@@ -67,7 +67,7 @@ def final_spin_aligned(mass_ratio: float | int | Fraction | _Float32 | Measured,
     return invoke(_final_spin_aligned, settings, [mass_ratio, spin1_parallel, spin2_parallel], None, correlation)
 
 
-_qnm_frequency_hz = Fn("remnant_qnm_frequency_hz", 2, True, True, True, True, ('remnant_qnm_frequency_hz_with_f32', 'remnant_qnm_frequency_hz_with_ratio', 'remnant_qnm_frequency_hz_with_i64'), False)
+_qnm_frequency_hz = Fn("remnant_qnm_frequency_hz", 2, True, True, True, True, ('remnant_qnm_frequency_hz_with_f32', 'remnant_qnm_frequency_hz_with_ratio', 'remnant_qnm_frequency_hz_with_i64'), False, ('remnant_qnm_frequency_hz_f32', 'remnant_qnm_frequency_hz_ratio', 'remnant_qnm_frequency_hz_i64'))
 
 
 def qnm_frequency_hz(mode_key: QnmMode | str, mass_final_msun: float | int | Fraction | _Float32 | Measured, spin_final: float | int | Fraction | _Float32 | Measured, *, settings: Settings | Mapping[str, Any] | None = None, correlation: list[list[float]] | None = None) -> float | Fraction | _Float32 | Uncertain:
@@ -86,7 +86,7 @@ def qnm_frequency_hz(mode_key: QnmMode | str, mass_final_msun: float | int | Fra
     return invoke(_qnm_frequency_hz, settings, [mass_final_msun, spin_final], mode_key, correlation)
 
 
-_qnm_quality_factor = Fn("remnant_qnm_quality_factor", 1, True, False, False, False, ('remnant_qnm_quality_factor_f32', 'remnant_qnm_quality_factor_ratio', 'remnant_qnm_quality_factor_i64'), False)
+_qnm_quality_factor = Fn("remnant_qnm_quality_factor", 1, True, False, False, False, ('remnant_qnm_quality_factor_f32', 'remnant_qnm_quality_factor_ratio', 'remnant_qnm_quality_factor_i64'), False, ('remnant_qnm_quality_factor_f32', 'remnant_qnm_quality_factor_ratio', 'remnant_qnm_quality_factor_i64'))
 
 
 def qnm_quality_factor(mode_key: QnmMode | str, spin_final: float | int | Fraction | _Float32 | Measured, *, settings: Settings | Mapping[str, Any] | None = None, correlation: list[list[float]] | None = None) -> float | Fraction | _Float32 | Uncertain:
@@ -105,7 +105,7 @@ def qnm_quality_factor(mode_key: QnmMode | str, spin_final: float | int | Fracti
     return invoke(_qnm_quality_factor, settings, [spin_final], mode_key, correlation)
 
 
-_recoil_speed_km_s = Fn("remnant_recoil_speed_km_s", 7, False, True, True, True, ('remnant_recoil_speed_km_s_with_f32', 'remnant_recoil_speed_km_s_with_ratio', 'remnant_recoil_speed_km_s_with_i64'), False)
+_recoil_speed_km_s = Fn("remnant_recoil_speed_km_s", 7, False, True, True, True, ('remnant_recoil_speed_km_s_with_f32', 'remnant_recoil_speed_km_s_with_ratio', 'remnant_recoil_speed_km_s_with_i64'), False, ('remnant_recoil_speed_km_s_f32', 'remnant_recoil_speed_km_s_ratio', 'remnant_recoil_speed_km_s_i64'))
 
 
 def recoil_speed_km_s(mass_ratio: float | int | Fraction | _Float32 | Measured, spin1: float | int | Fraction | _Float32 | Measured, spin2: float | int | Fraction | _Float32 | Measured, tilt1_rad: float | int | Fraction | _Float32 | Measured, tilt2_rad: float | int | Fraction | _Float32 | Measured, delta_phi_rad: float | int | Fraction | _Float32 | Measured, phase_rad: float | int | Fraction | _Float32 | Measured, *, settings: Settings | Mapping[str, Any] | None = None, correlation: list[list[float]] | None = None) -> float | Fraction | _Float32 | Uncertain:

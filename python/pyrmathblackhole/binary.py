@@ -10,7 +10,7 @@ from ._call import Fn, Measured, Settings, Uncertain, _Float32, invoke
 __all__ = ["chirp_mass_msun", "eccentricity_enhancement", "merger_time_yr", "stellar_hardening_time_yr"]
 
 
-_chirp_mass_msun = Fn("binary_chirp_mass_msun", 2, False, False, False, False, ('binary_chirp_mass_msun_f32', 'binary_chirp_mass_msun_ratio', 'binary_chirp_mass_msun_i64'), False)
+_chirp_mass_msun = Fn("binary_chirp_mass_msun", 2, False, False, False, False, ('binary_chirp_mass_msun_f32', 'binary_chirp_mass_msun_ratio', 'binary_chirp_mass_msun_i64'), False, ('binary_chirp_mass_msun_f32', 'binary_chirp_mass_msun_ratio', 'binary_chirp_mass_msun_i64'))
 
 
 def chirp_mass_msun(mass1_msun: float | int | Fraction | _Float32 | Measured, mass2_msun: float | int | Fraction | _Float32 | Measured, *, settings: Settings | Mapping[str, Any] | None = None, correlation: list[list[float]] | None = None) -> float | Fraction | _Float32 | Uncertain:
@@ -29,7 +29,7 @@ def chirp_mass_msun(mass1_msun: float | int | Fraction | _Float32 | Measured, ma
     return invoke(_chirp_mass_msun, settings, [mass1_msun, mass2_msun], None, correlation)
 
 
-_eccentricity_enhancement = Fn("binary_eccentricity_enhancement", 1, False, False, False, False, ('binary_eccentricity_enhancement_f32', 'binary_eccentricity_enhancement_ratio', 'binary_eccentricity_enhancement_i64'), False)
+_eccentricity_enhancement = Fn("binary_eccentricity_enhancement", 1, False, False, False, False, ('binary_eccentricity_enhancement_f32', 'binary_eccentricity_enhancement_ratio', 'binary_eccentricity_enhancement_i64'), False, ('binary_eccentricity_enhancement_f32', 'binary_eccentricity_enhancement_ratio', 'binary_eccentricity_enhancement_i64'))
 
 
 def eccentricity_enhancement(eccentricity: float | int | Fraction | _Float32 | Measured, *, settings: Settings | Mapping[str, Any] | None = None, correlation: list[list[float]] | None = None) -> float | Fraction | _Float32 | Uncertain:
@@ -48,7 +48,7 @@ def eccentricity_enhancement(eccentricity: float | int | Fraction | _Float32 | M
     return invoke(_eccentricity_enhancement, settings, [eccentricity], None, correlation)
 
 
-_merger_time_yr = Fn("binary_merger_time_yr", 4, False, True, True, True, ('binary_merger_time_yr_with_f32', 'binary_merger_time_yr_with_ratio', 'binary_merger_time_yr_with_i64'), False)
+_merger_time_yr = Fn("binary_merger_time_yr", 4, False, True, True, True, ('binary_merger_time_yr_with_f32', 'binary_merger_time_yr_with_ratio', 'binary_merger_time_yr_with_i64'), False, ('binary_merger_time_yr_f32', 'binary_merger_time_yr_ratio', 'binary_merger_time_yr_i64'))
 
 
 def merger_time_yr(mass1_msun: float | int | Fraction | _Float32 | Measured, mass2_msun: float | int | Fraction | _Float32 | Measured, semi_major_axis_pc: float | int | Fraction | _Float32 | Measured, eccentricity: float | int | Fraction | _Float32 | Measured, *, settings: Settings | Mapping[str, Any] | None = None, correlation: list[list[float]] | None = None) -> float | Fraction | _Float32 | Uncertain:
@@ -67,7 +67,7 @@ def merger_time_yr(mass1_msun: float | int | Fraction | _Float32 | Measured, mas
     return invoke(_merger_time_yr, settings, [mass1_msun, mass2_msun, semi_major_axis_pc, eccentricity], None, correlation)
 
 
-_stellar_hardening_time_yr = Fn("binary_stellar_hardening_time_yr", 4, False, True, True, True, ('binary_stellar_hardening_time_yr_f32', 'binary_stellar_hardening_time_yr_ratio', 'binary_stellar_hardening_time_yr_i64'), False)
+_stellar_hardening_time_yr = Fn("binary_stellar_hardening_time_yr", 4, False, True, True, True, ('binary_stellar_hardening_time_yr_f32', 'binary_stellar_hardening_time_yr_ratio', 'binary_stellar_hardening_time_yr_i64'), False, ('binary_stellar_hardening_time_yr_f32', 'binary_stellar_hardening_time_yr_ratio', 'binary_stellar_hardening_time_yr_i64'))
 
 
 def stellar_hardening_time_yr(semi_major_axis_pc: float | int | Fraction | _Float32 | Measured, stellar_density_msun_pc3: float | int | Fraction | _Float32 | Measured, velocity_dispersion_km_s: float | int | Fraction | _Float32 | Measured, hardening_rate: float | int | Fraction | _Float32 | Measured, *, settings: Settings | Mapping[str, Any] | None = None, correlation: list[list[float]] | None = None) -> float | Fraction | _Float32 | Uncertain:

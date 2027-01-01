@@ -10,7 +10,7 @@ from ._call import Fn, Measured, Settings, Uncertain, _Float32, invoke
 __all__ = ["black_hole_growth_rate_msun_yr", "capped_bondi_rate_msun_yr", "density_boost_factor", "rotation_limited_accretion_factor", "thermal_feedback_power_erg_s"]
 
 
-_black_hole_growth_rate_msun_yr = Fn("subgrid_black_hole_growth_rate_msun_yr", 1, False, True, True, True, ('subgrid_black_hole_growth_rate_msun_yr_f32', 'subgrid_black_hole_growth_rate_msun_yr_ratio', 'subgrid_black_hole_growth_rate_msun_yr_i64'), False)
+_black_hole_growth_rate_msun_yr = Fn("subgrid_black_hole_growth_rate_msun_yr", 1, False, True, True, True, ('subgrid_black_hole_growth_rate_msun_yr_f32', 'subgrid_black_hole_growth_rate_msun_yr_ratio', 'subgrid_black_hole_growth_rate_msun_yr_i64'), False, ('subgrid_black_hole_growth_rate_msun_yr_f32', 'subgrid_black_hole_growth_rate_msun_yr_ratio', 'subgrid_black_hole_growth_rate_msun_yr_i64'))
 
 
 def black_hole_growth_rate_msun_yr(accretion_rate_msun_yr: float | int | Fraction | _Float32 | Measured, *, settings: Settings | Mapping[str, Any] | None = None, correlation: list[list[float]] | None = None) -> float | Fraction | _Float32 | Uncertain:
@@ -29,7 +29,7 @@ def black_hole_growth_rate_msun_yr(accretion_rate_msun_yr: float | int | Fractio
     return invoke(_black_hole_growth_rate_msun_yr, settings, [accretion_rate_msun_yr], None, correlation)
 
 
-_capped_bondi_rate_msun_yr = Fn("subgrid_capped_bondi_rate_msun_yr", 5, False, True, True, True, ('subgrid_capped_bondi_rate_msun_yr_with_f32', 'subgrid_capped_bondi_rate_msun_yr_with_ratio', 'subgrid_capped_bondi_rate_msun_yr_with_i64'), False)
+_capped_bondi_rate_msun_yr = Fn("subgrid_capped_bondi_rate_msun_yr", 5, False, True, True, True, ('subgrid_capped_bondi_rate_msun_yr_with_f32', 'subgrid_capped_bondi_rate_msun_yr_with_ratio', 'subgrid_capped_bondi_rate_msun_yr_with_i64'), False, ('subgrid_capped_bondi_rate_msun_yr_f32', 'subgrid_capped_bondi_rate_msun_yr_ratio', 'subgrid_capped_bondi_rate_msun_yr_i64'))
 
 
 def capped_bondi_rate_msun_yr(mass_msun: float | int | Fraction | _Float32 | Measured, density: float | int | Fraction | _Float32 | Measured, sound_speed: float | int | Fraction | _Float32 | Measured, relative_speed: float | int | Fraction | _Float32 | Measured, boost_factor: float | int | Fraction | _Float32 | Measured, *, settings: Settings | Mapping[str, Any] | None = None, correlation: list[list[float]] | None = None) -> float | Fraction | _Float32 | Uncertain:
@@ -48,7 +48,7 @@ def capped_bondi_rate_msun_yr(mass_msun: float | int | Fraction | _Float32 | Mea
     return invoke(_capped_bondi_rate_msun_yr, settings, [mass_msun, density, sound_speed, relative_speed, boost_factor], None, correlation)
 
 
-_density_boost_factor = Fn("subgrid_density_boost_factor", 1, False, True, True, True, ('subgrid_density_boost_factor_with_f32', 'subgrid_density_boost_factor_with_ratio', 'subgrid_density_boost_factor_with_i64'), False)
+_density_boost_factor = Fn("subgrid_density_boost_factor", 1, False, True, True, True, ('subgrid_density_boost_factor_with_f32', 'subgrid_density_boost_factor_with_ratio', 'subgrid_density_boost_factor_with_i64'), False, ('subgrid_density_boost_factor_f32', 'subgrid_density_boost_factor_ratio', 'subgrid_density_boost_factor_i64'))
 
 
 def density_boost_factor(hydrogen_density_cm3: float | int | Fraction | _Float32 | Measured, *, settings: Settings | Mapping[str, Any] | None = None, correlation: list[list[float]] | None = None) -> float | Fraction | _Float32 | Uncertain:
@@ -67,7 +67,7 @@ def density_boost_factor(hydrogen_density_cm3: float | int | Fraction | _Float32
     return invoke(_density_boost_factor, settings, [hydrogen_density_cm3], None, correlation)
 
 
-_rotation_limited_accretion_factor = Fn("subgrid_rotation_limited_accretion_factor", 3, False, False, False, False, ('subgrid_rotation_limited_accretion_factor_f32', 'subgrid_rotation_limited_accretion_factor_ratio', 'subgrid_rotation_limited_accretion_factor_i64'), False)
+_rotation_limited_accretion_factor = Fn("subgrid_rotation_limited_accretion_factor", 3, False, False, False, False, ('subgrid_rotation_limited_accretion_factor_f32', 'subgrid_rotation_limited_accretion_factor_ratio', 'subgrid_rotation_limited_accretion_factor_i64'), False, ('subgrid_rotation_limited_accretion_factor_f32', 'subgrid_rotation_limited_accretion_factor_ratio', 'subgrid_rotation_limited_accretion_factor_i64'))
 
 
 def rotation_limited_accretion_factor(sound_speed: float | int | Fraction | _Float32 | Measured, rotation_speed: float | int | Fraction | _Float32 | Measured, viscosity_parameter: float | int | Fraction | _Float32 | Measured, *, settings: Settings | Mapping[str, Any] | None = None, correlation: list[list[float]] | None = None) -> float | Fraction | _Float32 | Uncertain:
@@ -86,7 +86,7 @@ def rotation_limited_accretion_factor(sound_speed: float | int | Fraction | _Flo
     return invoke(_rotation_limited_accretion_factor, settings, [sound_speed, rotation_speed, viscosity_parameter], None, correlation)
 
 
-_thermal_feedback_power_erg_s = Fn("subgrid_thermal_feedback_power_erg_s", 1, False, True, True, True, ('subgrid_thermal_feedback_power_erg_s_f32', 'subgrid_thermal_feedback_power_erg_s_ratio', 'subgrid_thermal_feedback_power_erg_s_i64'), False)
+_thermal_feedback_power_erg_s = Fn("subgrid_thermal_feedback_power_erg_s", 1, False, True, True, True, ('subgrid_thermal_feedback_power_erg_s_f32', 'subgrid_thermal_feedback_power_erg_s_ratio', 'subgrid_thermal_feedback_power_erg_s_i64'), False, ('subgrid_thermal_feedback_power_erg_s_f32', 'subgrid_thermal_feedback_power_erg_s_ratio', 'subgrid_thermal_feedback_power_erg_s_i64'))
 
 
 def thermal_feedback_power_erg_s(accretion_rate_msun_yr: float | int | Fraction | _Float32 | Measured, *, settings: Settings | Mapping[str, Any] | None = None, correlation: list[list[float]] | None = None) -> float | Fraction | _Float32 | Uncertain:

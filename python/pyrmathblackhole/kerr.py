@@ -10,7 +10,7 @@ from ._call import Fn, Measured, Settings, Uncertain, _Float32, invoke
 __all__ = ["gravitational_radius", "horizon_radius_rg", "isco_efficiency", "isco_radius_rg", "orbit_specific_energy", "orbital_frequency_hz", "photon_orbit_radius_rg", "radial_epicyclic_frequency_hz", "spin_from_isco_efficiency", "vertical_epicyclic_frequency_hz"]
 
 
-_gravitational_radius = Fn("kerr_gravitational_radius", 1, False, True, True, True, ('kerr_gravitational_radius_with_f32', 'kerr_gravitational_radius_with_ratio', 'kerr_gravitational_radius_with_i64'), False)
+_gravitational_radius = Fn("kerr_gravitational_radius", 1, False, True, True, True, ('kerr_gravitational_radius_with_f32', 'kerr_gravitational_radius_with_ratio', 'kerr_gravitational_radius_with_i64'), False, ('kerr_gravitational_radius_f32', 'kerr_gravitational_radius_ratio', 'kerr_gravitational_radius_i64'))
 
 
 def gravitational_radius(mass_msun: float | int | Fraction | _Float32 | Measured, *, settings: Settings | Mapping[str, Any] | None = None, correlation: list[list[float]] | None = None) -> float | Fraction | _Float32 | Uncertain:
@@ -29,7 +29,7 @@ def gravitational_radius(mass_msun: float | int | Fraction | _Float32 | Measured
     return invoke(_gravitational_radius, settings, [mass_msun], None, correlation)
 
 
-_horizon_radius_rg = Fn("kerr_horizon_radius_rg", 1, False, False, False, False, ('kerr_horizon_radius_rg_f32', 'kerr_horizon_radius_rg_ratio', 'kerr_horizon_radius_rg_i64'), False)
+_horizon_radius_rg = Fn("kerr_horizon_radius_rg", 1, False, False, False, False, ('kerr_horizon_radius_rg_f32', 'kerr_horizon_radius_rg_ratio', 'kerr_horizon_radius_rg_i64'), False, ('kerr_horizon_radius_rg_f32', 'kerr_horizon_radius_rg_ratio', 'kerr_horizon_radius_rg_i64'))
 
 
 def horizon_radius_rg(spin: float | int | Fraction | _Float32 | Measured, *, settings: Settings | Mapping[str, Any] | None = None, correlation: list[list[float]] | None = None) -> float | Fraction | _Float32 | Uncertain:
@@ -48,7 +48,7 @@ def horizon_radius_rg(spin: float | int | Fraction | _Float32 | Measured, *, set
     return invoke(_horizon_radius_rg, settings, [spin], None, correlation)
 
 
-_isco_efficiency = Fn("kerr_isco_efficiency", 1, False, False, False, False, ('kerr_isco_efficiency_f32', 'kerr_isco_efficiency_ratio', 'kerr_isco_efficiency_i64'), False)
+_isco_efficiency = Fn("kerr_isco_efficiency", 1, False, False, False, False, ('kerr_isco_efficiency_f32', 'kerr_isco_efficiency_ratio', 'kerr_isco_efficiency_i64'), False, ('kerr_isco_efficiency_f32', 'kerr_isco_efficiency_ratio', 'kerr_isco_efficiency_i64'))
 
 
 def isco_efficiency(spin: float | int | Fraction | _Float32 | Measured, *, settings: Settings | Mapping[str, Any] | None = None, correlation: list[list[float]] | None = None) -> float | Fraction | _Float32 | Uncertain:
@@ -67,7 +67,7 @@ def isco_efficiency(spin: float | int | Fraction | _Float32 | Measured, *, setti
     return invoke(_isco_efficiency, settings, [spin], None, correlation)
 
 
-_isco_radius_rg = Fn("kerr_isco_radius_rg", 1, False, False, False, False, ('kerr_isco_radius_rg_f32', 'kerr_isco_radius_rg_ratio', 'kerr_isco_radius_rg_i64'), False)
+_isco_radius_rg = Fn("kerr_isco_radius_rg", 1, False, False, False, False, ('kerr_isco_radius_rg_f32', 'kerr_isco_radius_rg_ratio', 'kerr_isco_radius_rg_i64'), False, ('kerr_isco_radius_rg_f32', 'kerr_isco_radius_rg_ratio', 'kerr_isco_radius_rg_i64'))
 
 
 def isco_radius_rg(spin: float | int | Fraction | _Float32 | Measured, *, settings: Settings | Mapping[str, Any] | None = None, correlation: list[list[float]] | None = None) -> float | Fraction | _Float32 | Uncertain:
@@ -86,7 +86,7 @@ def isco_radius_rg(spin: float | int | Fraction | _Float32 | Measured, *, settin
     return invoke(_isco_radius_rg, settings, [spin], None, correlation)
 
 
-_orbit_specific_energy = Fn("kerr_orbit_specific_energy", 2, False, False, False, False, ('kerr_orbit_specific_energy_f32', 'kerr_orbit_specific_energy_ratio', 'kerr_orbit_specific_energy_i64'), False)
+_orbit_specific_energy = Fn("kerr_orbit_specific_energy", 2, False, False, False, False, ('kerr_orbit_specific_energy_f32', 'kerr_orbit_specific_energy_ratio', 'kerr_orbit_specific_energy_i64'), False, ('kerr_orbit_specific_energy_f32', 'kerr_orbit_specific_energy_ratio', 'kerr_orbit_specific_energy_i64'))
 
 
 def orbit_specific_energy(spin: float | int | Fraction | _Float32 | Measured, radius_rg: float | int | Fraction | _Float32 | Measured, *, settings: Settings | Mapping[str, Any] | None = None, correlation: list[list[float]] | None = None) -> float | Fraction | _Float32 | Uncertain:
@@ -105,7 +105,7 @@ def orbit_specific_energy(spin: float | int | Fraction | _Float32 | Measured, ra
     return invoke(_orbit_specific_energy, settings, [spin, radius_rg], None, correlation)
 
 
-_orbital_frequency_hz = Fn("kerr_orbital_frequency_hz", 3, False, True, True, True, ('kerr_orbital_frequency_hz_with_f32', 'kerr_orbital_frequency_hz_with_ratio', 'kerr_orbital_frequency_hz_with_i64'), False)
+_orbital_frequency_hz = Fn("kerr_orbital_frequency_hz", 3, False, True, True, True, ('kerr_orbital_frequency_hz_with_f32', 'kerr_orbital_frequency_hz_with_ratio', 'kerr_orbital_frequency_hz_with_i64'), False, ('kerr_orbital_frequency_hz_f32', 'kerr_orbital_frequency_hz_ratio', 'kerr_orbital_frequency_hz_i64'))
 
 
 def orbital_frequency_hz(mass_msun: float | int | Fraction | _Float32 | Measured, spin: float | int | Fraction | _Float32 | Measured, radius_rg: float | int | Fraction | _Float32 | Measured, *, settings: Settings | Mapping[str, Any] | None = None, correlation: list[list[float]] | None = None) -> float | Fraction | _Float32 | Uncertain:
@@ -124,7 +124,7 @@ def orbital_frequency_hz(mass_msun: float | int | Fraction | _Float32 | Measured
     return invoke(_orbital_frequency_hz, settings, [mass_msun, spin, radius_rg], None, correlation)
 
 
-_photon_orbit_radius_rg = Fn("kerr_photon_orbit_radius_rg", 1, False, False, False, False, ('kerr_photon_orbit_radius_rg_f32', 'kerr_photon_orbit_radius_rg_ratio', 'kerr_photon_orbit_radius_rg_i64'), False)
+_photon_orbit_radius_rg = Fn("kerr_photon_orbit_radius_rg", 1, False, False, False, False, ('kerr_photon_orbit_radius_rg_f32', 'kerr_photon_orbit_radius_rg_ratio', 'kerr_photon_orbit_radius_rg_i64'), False, ('kerr_photon_orbit_radius_rg_f32', 'kerr_photon_orbit_radius_rg_ratio', 'kerr_photon_orbit_radius_rg_i64'))
 
 
 def photon_orbit_radius_rg(spin: float | int | Fraction | _Float32 | Measured, *, settings: Settings | Mapping[str, Any] | None = None, correlation: list[list[float]] | None = None) -> float | Fraction | _Float32 | Uncertain:
@@ -143,7 +143,7 @@ def photon_orbit_radius_rg(spin: float | int | Fraction | _Float32 | Measured, *
     return invoke(_photon_orbit_radius_rg, settings, [spin], None, correlation)
 
 
-_radial_epicyclic_frequency_hz = Fn("kerr_radial_epicyclic_frequency_hz", 3, False, True, True, True, ('kerr_radial_epicyclic_frequency_hz_with_f32', 'kerr_radial_epicyclic_frequency_hz_with_ratio', 'kerr_radial_epicyclic_frequency_hz_with_i64'), False)
+_radial_epicyclic_frequency_hz = Fn("kerr_radial_epicyclic_frequency_hz", 3, False, True, True, True, ('kerr_radial_epicyclic_frequency_hz_with_f32', 'kerr_radial_epicyclic_frequency_hz_with_ratio', 'kerr_radial_epicyclic_frequency_hz_with_i64'), False, ('kerr_radial_epicyclic_frequency_hz_f32', 'kerr_radial_epicyclic_frequency_hz_ratio', 'kerr_radial_epicyclic_frequency_hz_i64'))
 
 
 def radial_epicyclic_frequency_hz(mass_msun: float | int | Fraction | _Float32 | Measured, spin: float | int | Fraction | _Float32 | Measured, radius_rg: float | int | Fraction | _Float32 | Measured, *, settings: Settings | Mapping[str, Any] | None = None, correlation: list[list[float]] | None = None) -> float | Fraction | _Float32 | Uncertain:
@@ -162,7 +162,7 @@ def radial_epicyclic_frequency_hz(mass_msun: float | int | Fraction | _Float32 |
     return invoke(_radial_epicyclic_frequency_hz, settings, [mass_msun, spin, radius_rg], None, correlation)
 
 
-_spin_from_isco_efficiency = Fn("kerr_spin_from_isco_efficiency", 1, False, False, False, False, ('kerr_spin_from_isco_efficiency_f32', 'kerr_spin_from_isco_efficiency_ratio', 'kerr_spin_from_isco_efficiency_i64'), False)
+_spin_from_isco_efficiency = Fn("kerr_spin_from_isco_efficiency", 1, False, False, False, False, ('kerr_spin_from_isco_efficiency_f32', 'kerr_spin_from_isco_efficiency_ratio', 'kerr_spin_from_isco_efficiency_i64'), False, ('kerr_spin_from_isco_efficiency_f32', 'kerr_spin_from_isco_efficiency_ratio', 'kerr_spin_from_isco_efficiency_i64'))
 
 
 def spin_from_isco_efficiency(efficiency: float | int | Fraction | _Float32 | Measured, *, settings: Settings | Mapping[str, Any] | None = None, correlation: list[list[float]] | None = None) -> float | Fraction | _Float32 | Uncertain:
@@ -181,7 +181,7 @@ def spin_from_isco_efficiency(efficiency: float | int | Fraction | _Float32 | Me
     return invoke(_spin_from_isco_efficiency, settings, [efficiency], None, correlation)
 
 
-_vertical_epicyclic_frequency_hz = Fn("kerr_vertical_epicyclic_frequency_hz", 3, False, True, True, True, ('kerr_vertical_epicyclic_frequency_hz_with_f32', 'kerr_vertical_epicyclic_frequency_hz_with_ratio', 'kerr_vertical_epicyclic_frequency_hz_with_i64'), False)
+_vertical_epicyclic_frequency_hz = Fn("kerr_vertical_epicyclic_frequency_hz", 3, False, True, True, True, ('kerr_vertical_epicyclic_frequency_hz_with_f32', 'kerr_vertical_epicyclic_frequency_hz_with_ratio', 'kerr_vertical_epicyclic_frequency_hz_with_i64'), False, ('kerr_vertical_epicyclic_frequency_hz_f32', 'kerr_vertical_epicyclic_frequency_hz_ratio', 'kerr_vertical_epicyclic_frequency_hz_i64'))
 
 
 def vertical_epicyclic_frequency_hz(mass_msun: float | int | Fraction | _Float32 | Measured, spin: float | int | Fraction | _Float32 | Measured, radius_rg: float | int | Fraction | _Float32 | Measured, *, settings: Settings | Mapping[str, Any] | None = None, correlation: list[list[float]] | None = None) -> float | Fraction | _Float32 | Uncertain:

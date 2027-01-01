@@ -120,15 +120,18 @@ class Fn:
     """One function: the C names and the shape of each form (built from the header by tools/gen_pywrap.py)."""
 
     def __init__(self, name: str, n: int, mode: bool, plain_s: bool, u_s: bool, p_s: bool,
-                 number_names: tuple[str | None, str | None, str | None], exact: bool) -> None:
+                 number_names: tuple[str | None, str | None, str | None], exact: bool,
+                 default_names: tuple[str | None, str | None, str | None]) -> None:
         self.name, self.n, self.mode = name, n, mode
         self.plain_s, self.u_s, self.p_s = plain_s, u_s, p_s
         self.number_names, self.exact = number_names, exact
-        self._cache: dict[str, Any] = {}
+        self.default_names = default_names
+        self._cache: dict[tuple[str, bool], Any] = {}
 
-    def c(self, form: str) -> Any:
-        if form not in self._cache and form in ("f32", "ratio", "i64"):
-            name = self.number_names[("f32", "ratio", "i64").index(form)]
+    def c(self, form: str, *, defaults: bool = False) -> Any:
+        key = (form, defaults)
+        if key not in self._cache and form in ("f32", "ratio", "i64"):
+            name = (self.default_names if defaults else self.number_names)[("f32", "ratio", "i64").index(form)]
             fn = getattr(LIB, f"rm_blackhole_{name}")
             scalar = {"f32": ctypes.c_float, "ratio": _Ratio, "i64": ctypes.c_int64}[form]
             output = _Ratio if self.exact and form != "f32" else ctypes.c_float if form == "f32" else c_double
@@ -137,8 +140,8 @@ class Fn:
                 args += [c_char_p, c_size_t]
             fn.argtypes = args + [scalar] * self.n + [POINTER(output), POINTER(Detail)]
             fn.restype = c_int32
-            self._cache[form] = fn
-        if form not in self._cache:
+            self._cache[key] = fn
+        if key not in self._cache:
             suffix = {"plain": "_with" if self.plain_s else "", "u": "_u", "propagate": "_propagate"}[form]
             fn = getattr(LIB, f"rm_blackhole_{self.name}{suffix}")
             has_s = {"plain": self.plain_s, "u": self.u_s, "propagate": self.p_s}[form]
@@ -153,8 +156,8 @@ class Fn:
                 args += [POINTER(c_double)] * 4 + [POINTER(CUncertain)]
             fn.argtypes = args + [POINTER(Detail)]
             fn.restype = c_int32
-            self._cache[form] = fn
-        return self._cache[form]
+            self._cache[key] = fn
+        return self._cache[key]
 
 
 def _prefix(fn: Fn, form: str, settings: Settings | Mapping[str, Any] | None, mode_key: Any) -> list[Any]:

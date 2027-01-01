@@ -10,7 +10,7 @@ from ._call import Fn, Measured, Settings, Uncertain, _Float32, invoke
 __all__ = ["debris_energy_spread", "fallback_rate_msun_yr", "fallback_time_yr", "hills_mass_msun", "peak_fallback_eddington_ratio", "peak_fallback_rate_msun_yr", "penetration_factor", "super_eddington_end_time_yr", "tidal_radius", "tidal_radius_rg"]
 
 
-_debris_energy_spread = Fn("tde_debris_energy_spread", 3, False, True, True, True, ('tde_debris_energy_spread_f32', 'tde_debris_energy_spread_ratio', 'tde_debris_energy_spread_i64'), False)
+_debris_energy_spread = Fn("tde_debris_energy_spread", 3, False, True, True, True, ('tde_debris_energy_spread_f32', 'tde_debris_energy_spread_ratio', 'tde_debris_energy_spread_i64'), False, ('tde_debris_energy_spread_f32', 'tde_debris_energy_spread_ratio', 'tde_debris_energy_spread_i64'))
 
 
 def debris_energy_spread(mass_msun: float | int | Fraction | _Float32 | Measured, star_mass_msun: float | int | Fraction | _Float32 | Measured, star_radius_rsun: float | int | Fraction | _Float32 | Measured, *, settings: Settings | Mapping[str, Any] | None = None, correlation: list[list[float]] | None = None) -> float | Fraction | _Float32 | Uncertain:
@@ -29,7 +29,7 @@ def debris_energy_spread(mass_msun: float | int | Fraction | _Float32 | Measured
     return invoke(_debris_energy_spread, settings, [mass_msun, star_mass_msun, star_radius_rsun], None, correlation)
 
 
-_fallback_rate_msun_yr = Fn("tde_fallback_rate_msun_yr", 4, False, True, True, True, ('tde_fallback_rate_msun_yr_with_f32', 'tde_fallback_rate_msun_yr_with_ratio', 'tde_fallback_rate_msun_yr_with_i64'), False)
+_fallback_rate_msun_yr = Fn("tde_fallback_rate_msun_yr", 4, False, True, True, True, ('tde_fallback_rate_msun_yr_with_f32', 'tde_fallback_rate_msun_yr_with_ratio', 'tde_fallback_rate_msun_yr_with_i64'), False, ('tde_fallback_rate_msun_yr_f32', 'tde_fallback_rate_msun_yr_ratio', 'tde_fallback_rate_msun_yr_i64'))
 
 
 def fallback_rate_msun_yr(time_yr: float | int | Fraction | _Float32 | Measured, mass_msun: float | int | Fraction | _Float32 | Measured, star_mass_msun: float | int | Fraction | _Float32 | Measured, star_radius_rsun: float | int | Fraction | _Float32 | Measured, *, settings: Settings | Mapping[str, Any] | None = None, correlation: list[list[float]] | None = None) -> float | Fraction | _Float32 | Uncertain:
@@ -48,7 +48,7 @@ def fallback_rate_msun_yr(time_yr: float | int | Fraction | _Float32 | Measured,
     return invoke(_fallback_rate_msun_yr, settings, [time_yr, mass_msun, star_mass_msun, star_radius_rsun], None, correlation)
 
 
-_fallback_time_yr = Fn("tde_fallback_time_yr", 3, False, True, True, True, ('tde_fallback_time_yr_f32', 'tde_fallback_time_yr_ratio', 'tde_fallback_time_yr_i64'), False)
+_fallback_time_yr = Fn("tde_fallback_time_yr", 3, False, True, True, True, ('tde_fallback_time_yr_f32', 'tde_fallback_time_yr_ratio', 'tde_fallback_time_yr_i64'), False, ('tde_fallback_time_yr_f32', 'tde_fallback_time_yr_ratio', 'tde_fallback_time_yr_i64'))
 
 
 def fallback_time_yr(mass_msun: float | int | Fraction | _Float32 | Measured, star_mass_msun: float | int | Fraction | _Float32 | Measured, star_radius_rsun: float | int | Fraction | _Float32 | Measured, *, settings: Settings | Mapping[str, Any] | None = None, correlation: list[list[float]] | None = None) -> float | Fraction | _Float32 | Uncertain:
@@ -67,7 +67,7 @@ def fallback_time_yr(mass_msun: float | int | Fraction | _Float32 | Measured, st
     return invoke(_fallback_time_yr, settings, [mass_msun, star_mass_msun, star_radius_rsun], None, correlation)
 
 
-_hills_mass_msun = Fn("tde_hills_mass_msun", 2, False, True, True, True, ('tde_hills_mass_msun_f32', 'tde_hills_mass_msun_ratio', 'tde_hills_mass_msun_i64'), False)
+_hills_mass_msun = Fn("tde_hills_mass_msun", 2, False, True, True, True, ('tde_hills_mass_msun_f32', 'tde_hills_mass_msun_ratio', 'tde_hills_mass_msun_i64'), False, ('tde_hills_mass_msun_f32', 'tde_hills_mass_msun_ratio', 'tde_hills_mass_msun_i64'))
 
 
 def hills_mass_msun(star_mass_msun: float | int | Fraction | _Float32 | Measured, star_radius_rsun: float | int | Fraction | _Float32 | Measured, *, settings: Settings | Mapping[str, Any] | None = None, correlation: list[list[float]] | None = None) -> float | Fraction | _Float32 | Uncertain:
@@ -86,7 +86,7 @@ def hills_mass_msun(star_mass_msun: float | int | Fraction | _Float32 | Measured
     return invoke(_hills_mass_msun, settings, [star_mass_msun, star_radius_rsun], None, correlation)
 
 
-_peak_fallback_eddington_ratio = Fn("tde_peak_fallback_eddington_ratio", 3, False, True, True, True, ('tde_peak_fallback_eddington_ratio_f32', 'tde_peak_fallback_eddington_ratio_ratio', 'tde_peak_fallback_eddington_ratio_i64'), False)
+_peak_fallback_eddington_ratio = Fn("tde_peak_fallback_eddington_ratio", 3, False, True, True, True, ('tde_peak_fallback_eddington_ratio_f32', 'tde_peak_fallback_eddington_ratio_ratio', 'tde_peak_fallback_eddington_ratio_i64'), False, ('tde_peak_fallback_eddington_ratio_f32', 'tde_peak_fallback_eddington_ratio_ratio', 'tde_peak_fallback_eddington_ratio_i64'))
 
 
 def peak_fallback_eddington_ratio(mass_msun: float | int | Fraction | _Float32 | Measured, star_mass_msun: float | int | Fraction | _Float32 | Measured, star_radius_rsun: float | int | Fraction | _Float32 | Measured, *, settings: Settings | Mapping[str, Any] | None = None, correlation: list[list[float]] | None = None) -> float | Fraction | _Float32 | Uncertain:
@@ -105,7 +105,7 @@ def peak_fallback_eddington_ratio(mass_msun: float | int | Fraction | _Float32 |
     return invoke(_peak_fallback_eddington_ratio, settings, [mass_msun, star_mass_msun, star_radius_rsun], None, correlation)
 
 
-_peak_fallback_rate_msun_yr = Fn("tde_peak_fallback_rate_msun_yr", 3, False, True, True, True, ('tde_peak_fallback_rate_msun_yr_f32', 'tde_peak_fallback_rate_msun_yr_ratio', 'tde_peak_fallback_rate_msun_yr_i64'), False)
+_peak_fallback_rate_msun_yr = Fn("tde_peak_fallback_rate_msun_yr", 3, False, True, True, True, ('tde_peak_fallback_rate_msun_yr_f32', 'tde_peak_fallback_rate_msun_yr_ratio', 'tde_peak_fallback_rate_msun_yr_i64'), False, ('tde_peak_fallback_rate_msun_yr_f32', 'tde_peak_fallback_rate_msun_yr_ratio', 'tde_peak_fallback_rate_msun_yr_i64'))
 
 
 def peak_fallback_rate_msun_yr(mass_msun: float | int | Fraction | _Float32 | Measured, star_mass_msun: float | int | Fraction | _Float32 | Measured, star_radius_rsun: float | int | Fraction | _Float32 | Measured, *, settings: Settings | Mapping[str, Any] | None = None, correlation: list[list[float]] | None = None) -> float | Fraction | _Float32 | Uncertain:
@@ -124,7 +124,7 @@ def peak_fallback_rate_msun_yr(mass_msun: float | int | Fraction | _Float32 | Me
     return invoke(_peak_fallback_rate_msun_yr, settings, [mass_msun, star_mass_msun, star_radius_rsun], None, correlation)
 
 
-_penetration_factor = Fn("tde_penetration_factor", 4, False, True, True, True, ('tde_penetration_factor_f32', 'tde_penetration_factor_ratio', 'tde_penetration_factor_i64'), False)
+_penetration_factor = Fn("tde_penetration_factor", 4, False, True, True, True, ('tde_penetration_factor_f32', 'tde_penetration_factor_ratio', 'tde_penetration_factor_i64'), False, ('tde_penetration_factor_f32', 'tde_penetration_factor_ratio', 'tde_penetration_factor_i64'))
 
 
 def penetration_factor(mass_msun: float | int | Fraction | _Float32 | Measured, star_mass_msun: float | int | Fraction | _Float32 | Measured, star_radius_rsun: float | int | Fraction | _Float32 | Measured, pericentre_radius: float | int | Fraction | _Float32 | Measured, *, settings: Settings | Mapping[str, Any] | None = None, correlation: list[list[float]] | None = None) -> float | Fraction | _Float32 | Uncertain:
@@ -143,7 +143,7 @@ def penetration_factor(mass_msun: float | int | Fraction | _Float32 | Measured, 
     return invoke(_penetration_factor, settings, [mass_msun, star_mass_msun, star_radius_rsun, pericentre_radius], None, correlation)
 
 
-_super_eddington_end_time_yr = Fn("tde_super_eddington_end_time_yr", 3, False, True, True, True, ('tde_super_eddington_end_time_yr_f32', 'tde_super_eddington_end_time_yr_ratio', 'tde_super_eddington_end_time_yr_i64'), False)
+_super_eddington_end_time_yr = Fn("tde_super_eddington_end_time_yr", 3, False, True, True, True, ('tde_super_eddington_end_time_yr_f32', 'tde_super_eddington_end_time_yr_ratio', 'tde_super_eddington_end_time_yr_i64'), False, ('tde_super_eddington_end_time_yr_f32', 'tde_super_eddington_end_time_yr_ratio', 'tde_super_eddington_end_time_yr_i64'))
 
 
 def super_eddington_end_time_yr(mass_msun: float | int | Fraction | _Float32 | Measured, star_mass_msun: float | int | Fraction | _Float32 | Measured, star_radius_rsun: float | int | Fraction | _Float32 | Measured, *, settings: Settings | Mapping[str, Any] | None = None, correlation: list[list[float]] | None = None) -> float | Fraction | _Float32 | Uncertain:
@@ -162,7 +162,7 @@ def super_eddington_end_time_yr(mass_msun: float | int | Fraction | _Float32 | M
     return invoke(_super_eddington_end_time_yr, settings, [mass_msun, star_mass_msun, star_radius_rsun], None, correlation)
 
 
-_tidal_radius = Fn("tde_tidal_radius", 3, False, True, True, True, ('tde_tidal_radius_f32', 'tde_tidal_radius_ratio', 'tde_tidal_radius_i64'), False)
+_tidal_radius = Fn("tde_tidal_radius", 3, False, True, True, True, ('tde_tidal_radius_f32', 'tde_tidal_radius_ratio', 'tde_tidal_radius_i64'), False, ('tde_tidal_radius_f32', 'tde_tidal_radius_ratio', 'tde_tidal_radius_i64'))
 
 
 def tidal_radius(mass_msun: float | int | Fraction | _Float32 | Measured, star_mass_msun: float | int | Fraction | _Float32 | Measured, star_radius_rsun: float | int | Fraction | _Float32 | Measured, *, settings: Settings | Mapping[str, Any] | None = None, correlation: list[list[float]] | None = None) -> float | Fraction | _Float32 | Uncertain:
@@ -181,7 +181,7 @@ def tidal_radius(mass_msun: float | int | Fraction | _Float32 | Measured, star_m
     return invoke(_tidal_radius, settings, [mass_msun, star_mass_msun, star_radius_rsun], None, correlation)
 
 
-_tidal_radius_rg = Fn("tde_tidal_radius_rg", 3, False, True, True, True, ('tde_tidal_radius_rg_f32', 'tde_tidal_radius_rg_ratio', 'tde_tidal_radius_rg_i64'), False)
+_tidal_radius_rg = Fn("tde_tidal_radius_rg", 3, False, True, True, True, ('tde_tidal_radius_rg_f32', 'tde_tidal_radius_rg_ratio', 'tde_tidal_radius_rg_i64'), False, ('tde_tidal_radius_rg_f32', 'tde_tidal_radius_rg_ratio', 'tde_tidal_radius_rg_i64'))
 
 
 def tidal_radius_rg(mass_msun: float | int | Fraction | _Float32 | Measured, star_mass_msun: float | int | Fraction | _Float32 | Measured, star_radius_rsun: float | int | Fraction | _Float32 | Measured, *, settings: Settings | Mapping[str, Any] | None = None, correlation: list[list[float]] | None = None) -> float | Fraction | _Float32 | Uncertain:

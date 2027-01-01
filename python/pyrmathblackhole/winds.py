@@ -10,7 +10,7 @@ from ._call import Fn, Measured, Settings, Uncertain, _Float32, invoke
 __all__ = ["energy_driven_outflow_speed_km_s", "energy_driven_shell_speed_km_s", "momentum_driven_critical_mass_msun"]
 
 
-_energy_driven_outflow_speed_km_s = Fn("winds_energy_driven_outflow_speed_km_s", 4, False, True, True, True, ('winds_energy_driven_outflow_speed_km_s_f32', 'winds_energy_driven_outflow_speed_km_s_ratio', 'winds_energy_driven_outflow_speed_km_s_i64'), False)
+_energy_driven_outflow_speed_km_s = Fn("winds_energy_driven_outflow_speed_km_s", 4, False, True, True, True, ('winds_energy_driven_outflow_speed_km_s_f32', 'winds_energy_driven_outflow_speed_km_s_ratio', 'winds_energy_driven_outflow_speed_km_s_i64'), False, ('winds_energy_driven_outflow_speed_km_s_f32', 'winds_energy_driven_outflow_speed_km_s_ratio', 'winds_energy_driven_outflow_speed_km_s_i64'))
 
 
 def energy_driven_outflow_speed_km_s(velocity_dispersion_km_s: float | int | Fraction | _Float32 | Measured, eddington_ratio: float | int | Fraction | _Float32 | Measured, gas_fraction_ratio: float | int | Fraction | _Float32 | Measured, adiabatic_index: float | int | Fraction | _Float32 | Measured, *, settings: Settings | Mapping[str, Any] | None = None, correlation: list[list[float]] | None = None) -> float | Fraction | _Float32 | Uncertain:
@@ -29,7 +29,7 @@ def energy_driven_outflow_speed_km_s(velocity_dispersion_km_s: float | int | Fra
     return invoke(_energy_driven_outflow_speed_km_s, settings, [velocity_dispersion_km_s, eddington_ratio, gas_fraction_ratio, adiabatic_index], None, correlation)
 
 
-_energy_driven_shell_speed_km_s = Fn("winds_energy_driven_shell_speed_km_s", 3, False, True, True, True, ('winds_energy_driven_shell_speed_km_s_f32', 'winds_energy_driven_shell_speed_km_s_ratio', 'winds_energy_driven_shell_speed_km_s_i64'), False)
+_energy_driven_shell_speed_km_s = Fn("winds_energy_driven_shell_speed_km_s", 3, False, True, True, True, ('winds_energy_driven_shell_speed_km_s_f32', 'winds_energy_driven_shell_speed_km_s_ratio', 'winds_energy_driven_shell_speed_km_s_i64'), False, ('winds_energy_driven_shell_speed_km_s_f32', 'winds_energy_driven_shell_speed_km_s_ratio', 'winds_energy_driven_shell_speed_km_s_i64'))
 
 
 def energy_driven_shell_speed_km_s(velocity_dispersion_km_s: float | int | Fraction | _Float32 | Measured, eddington_ratio: float | int | Fraction | _Float32 | Measured, gas_fraction_ratio: float | int | Fraction | _Float32 | Measured, *, settings: Settings | Mapping[str, Any] | None = None, correlation: list[list[float]] | None = None) -> float | Fraction | _Float32 | Uncertain:
@@ -48,7 +48,7 @@ def energy_driven_shell_speed_km_s(velocity_dispersion_km_s: float | int | Fract
     return invoke(_energy_driven_shell_speed_km_s, settings, [velocity_dispersion_km_s, eddington_ratio, gas_fraction_ratio], None, correlation)
 
 
-_momentum_driven_critical_mass_msun = Fn("winds_momentum_driven_critical_mass_msun", 2, False, True, True, True, ('winds_momentum_driven_critical_mass_msun_f32', 'winds_momentum_driven_critical_mass_msun_ratio', 'winds_momentum_driven_critical_mass_msun_i64'), False)
+_momentum_driven_critical_mass_msun = Fn("winds_momentum_driven_critical_mass_msun", 2, False, True, True, True, ('winds_momentum_driven_critical_mass_msun_f32', 'winds_momentum_driven_critical_mass_msun_ratio', 'winds_momentum_driven_critical_mass_msun_i64'), False, ('winds_momentum_driven_critical_mass_msun_f32', 'winds_momentum_driven_critical_mass_msun_ratio', 'winds_momentum_driven_critical_mass_msun_i64'))
 
 
 def momentum_driven_critical_mass_msun(velocity_dispersion_km_s: float | int | Fraction | _Float32 | Measured, gas_fraction: float | int | Fraction | _Float32 | Measured, *, settings: Settings | Mapping[str, Any] | None = None, correlation: list[list[float]] | None = None) -> float | Fraction | _Float32 | Uncertain:
