@@ -575,7 +575,7 @@ The COBOL package (`cobol/README.md`) lists each function of this page with its 
 
 Each function of this page is in `excel/` as `RICEMATH.BLACKHOLE.<MODULE>_<FUNCTION>` in capital letters, for example `KERR_ISCO_RADIUS_RG`. The form with standard deviations ends with `_U`. The list is in `excel/README.md`.
 
-The C# assembly has the same functions: each C# method has the name of the function in Pascal case (`kerr::isco_radius_rg` is `Blackhole.KerrIscoRadiusRg`). `csharp/README.md` lists each method with its inputs and units.
+The C# assembly has the same functions: each C# method has the name of the function in Pascal case (`kerr::isco_radius_rg` is `Blackhole.KerrIscoRadiusRg`). `csharp/README.md` lists each method with its inputs and units. Batch methods accept input arrays: `BatchHorizonRadiusRg`, `BatchIscoRadiusRg`, `BatchPhotonOrbitRadiusRg`, `BatchIscoEfficiency`, `BatchOrbitalFrequencyHz`, `BatchGwFrequencyHz` and `BatchStrainAmplitudeFaceOn`. The last three accept optional settings.
 
 The Fortran module `ricemath_blackhole` in `fortran/` has the same functions, settings and errors. See `fortran/README.md`.
 
