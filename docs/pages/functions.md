@@ -540,6 +540,11 @@ let dw = orbit::schwarzschild_precession_rad(4.0e6, 1000.0, 0.5).unwrap(); // ab
 
 ## Batch calls
 
+In R, the vector functions `kerr_horizon_radius_rg`, `kerr_isco_radius_rg`,
+`kerr_photon_orbit_radius_rg`, `kerr_isco_efficiency`, `kerr_orbital_frequency_hz`,
+`gw_gw_frequency_hz` and `gw_strain_amplitude_face_on` provide these batch operations.
+The frequency and strain calls accept an explicit `settings` argument. See `r/README.md`.
+
 A batch call takes one slice for each input and writes into a result slice of the caller. Each element has the bits of the plain function. A wrong length gives `BatchError::Length` and writes nothing. An invalid element gets NaN and the call returns `BatchError::Element` with the first such index and the error of the plain function. `batch::batch_kernel()` returns `"scalar"`.
 
 | Call | Plain function |
@@ -575,9 +580,14 @@ The COBOL package (`cobol/README.md`) lists each function of this page with its 
 
 Each function of this page is in `excel/` as `RICEMATH.BLACKHOLE.<MODULE>_<FUNCTION>` in capital letters, for example `KERR_ISCO_RADIUS_RG`. The form with standard deviations ends with `_U`. The list is in `excel/README.md`.
 
-The C# assembly has the same functions: each C# method has the name of the function in Pascal case (`kerr::isco_radius_rg` is `Blackhole.KerrIscoRadiusRg`). `csharp/README.md` lists each method with its inputs and units.
+The C# assembly has the same functions: each C# method has the name of the function in Pascal case (`kerr::isco_radius_rg` is `Blackhole.KerrIscoRadiusRg`). `csharp/README.md` lists each method with its inputs and units. Batch methods accept input arrays: `BatchHorizonRadiusRg`, `BatchIscoRadiusRg`, `BatchPhotonOrbitRadiusRg`, `BatchIscoEfficiency`, `BatchOrbitalFrequencyHz`, `BatchGwFrequencyHz` and `BatchStrainAmplitudeFaceOn`. The last three accept optional settings.
 
 The Fortran module `ricemath_blackhole` in `fortran/` has the same functions, settings and errors. See `fortran/README.md`.
+The batch subroutines are `batch_horizon_radius_rg`, `batch_isco_radius_rg`,
+`batch_photon_orbit_radius_rg`, `batch_isco_efficiency`, `batch_orbital_frequency_hz_with`,
+`batch_gw_frequency_hz_with` and `batch_strain_amplitude_face_on_with`. They take input arrays
+and a caller-provided `out` array of the same length, with optional `stat` and `errmsg`.
+The `_with` forms also take optional `settings`.
 
 ## Perl
 
@@ -586,7 +596,7 @@ name (`<module>_<function>`). Give `std_dev` in the options to get an uncertain 
 
 ## MATLAB and GNU Octave
 
-Each function above is `ricemath.blackhole.<module>_<function>` in `matlab/`, with the inputs, units and results of this page. See `matlab/README.md`.
+Each function above is `ricemath.blackhole.<module>_<function>` in `matlab/`, with the inputs, units and results of this page. The seven batch operations use these same functions with array inputs and optional `opts.settings`; the name mapping is in `matlab/README.md`. See that page for array shapes, broadcasting and errors.
 
 ## Excel
 

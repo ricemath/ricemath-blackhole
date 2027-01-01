@@ -131,3 +131,46 @@ test_that("std_dev gives an uncertain result and settings change the result", {
   expect_s3_class(tryCatch(kerr_gravitational_radius(1, std_dev = list(wrong = 1)), error = function(e) e),
                   "ricemath_blackhole_error")
 })
+
+# Given reference rows, When called as vectors, Then the seven C batch equivalents replay each row.
+test_that("the seven batch equivalents replay reference vectors", {
+  groups <- list(
+    kerr = c("horizon_radius_rg", "isco_radius_rg", "isco_efficiency", "photon_orbit_radius_rg",
+             "orbital_frequency_hz"),
+    gw = c("gw_frequency_hz", "strain_amplitude_face_on")
+  )
+  rows <- reference_rows()
+  for (module in names(groups)) {
+    for (id in groups[[module]]) {
+      selected <- Filter(function(row) row$id == id && !is.null(find_fn(module, id)), rows)
+      expect_true(length(selected) > 1L, info = id)
+      fn <- find_fn(module, id)
+      n <- length(selected[[1L]]$x)
+      args <- lapply(seq_len(n), function(i) vapply(selected, function(row) row$x[[i]], 0))
+      got <- do.call(fn, args)
+      expect_equal(got, vapply(selected, function(row) row$value, 0), tolerance = 1e-6, info = id)
+      scalar <- vapply(selected, function(row) do.call(fn, as.list(unname(row$x))), 0)
+      expect_identical(got, scalar, info = id)
+      expect_length(do.call(fn, lapply(args, function(x) numeric())), 0L)
+      args[[1L]][[length(args[[1L]])]] <- NaN
+      err <- tryCatch(do.call(fn, args), ricemath_blackhole_error = function(e) e)
+      expect_s3_class(err, "ricemath_blackhole_error")
+      expect_identical(err$index, length(selected), info = id)
+    }
+  }
+})
+
+# Given changed settings, When passed to vector calls, Then each element matches the explicit scalar call.
+test_that("batch frequency and strain equivalents accept explicit settings", {
+  speed <- settings_get(settings(), "constants.speed_of_light")[[1L]]
+  s <- settings_set(settings(), constants.speed_of_light = speed * 2)
+  for (id in c("orbital_frequency_hz", "gw_frequency_hz", "strain_amplitude_face_on")) {
+    rows <- Filter(function(row) row$id == id, reference_rows())
+    fn <- find_fn(rows[[1L]]$stem, id)
+    n <- length(rows[[1L]]$x)
+    args <- lapply(seq_len(n), function(i) vapply(rows, function(row) row$x[[i]], 0))
+    got <- do.call(fn, c(args, list(settings = s)))
+    scalar <- vapply(rows, function(row) do.call(fn, c(as.list(unname(row$x)), list(settings = s))), 0)
+    expect_identical(got, scalar, info = id)
+  }
+})

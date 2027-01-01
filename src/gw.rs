@@ -6,20 +6,8 @@
 //! `name_with` too.
 
 #![expect(
-    clippy::float_cmp,
-    reason = "exact comparison of a stored or special value, not of a computed result"
-)]
-#![expect(
-    clippy::missing_errors_doc,
-    reason = "the errors of each function are in the shared error table of the module docs"
-)]
-#![expect(
     clippy::suboptimal_flops,
     reason = "the written form of a formula must stay as in its paper; fused forms change the bits"
-)]
-#![expect(
-    clippy::trivially_copy_pass_by_ref,
-    reason = "the signatures are the public API"
 )]
 
 use crate::accretion::{Eval, finite, measured_forms, positive, svar, unc};
@@ -61,6 +49,9 @@ fn eval_freq(s: &Settings, x: &[f64; 2]) -> Result<Eval<2>, Error> {
 /// let f = ricemath_blackhole::gw::gw_frequency_hz(1.0, 0.0).unwrap();
 /// assert!((f * 31_557_600.0 / 2.0 - 1.0).abs() < 1e-12);
 /// ```
+///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
 ///
 /// # References
 ///
@@ -133,6 +124,9 @@ fn eval_strain(s: &Settings, x: &[f64; 3]) -> Result<Eval<3>, Error> {
 /// assert!(h > 0.0 && h < 1.0e-10);
 /// ```
 ///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
+///
 /// # References
 ///
 /// Method: `docs/methods/gw.md#strain_amplitude_face_on`.
@@ -199,6 +193,9 @@ fn eval_hc(_s: &Settings, x: &[f64; 4]) -> Result<Eval<4>, Error> {
 /// assert!(h > 1.0e-15);
 /// ```
 ///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
+///
 /// # References
 ///
 /// Method: `docs/methods/gw.md#background_characteristic_strain`.
@@ -231,7 +228,8 @@ forms_plain! {
 // ---------------------------------------------------------------------------------------------------
 // h. Hellings-Downs curve
 
-fn eval_hd(_s: &Settings, x: &[f64; 1]) -> Result<Eval<1>, Error> {
+fn eval_hd(_s: &Settings, x: impl core::borrow::Borrow<[f64; 1]>) -> Result<Eval<1>, Error> {
+    let x = x.borrow();
     let t = x[0];
     if !(t.is_finite() && (0.0..=PI).contains(&t)) {
         return Err(Error::OutOfRange {
@@ -247,7 +245,7 @@ fn eval_hd(_s: &Settings, x: &[f64; 1]) -> Result<Eval<1>, Error> {
         let dx = sh * cos(t / 2.0);
         (
             0.5 - xx / 4.0 + 1.5 * xx * lnx,
-            if xx == 1.0 {
+            if xx.to_bits() == 1.0_f64.to_bits() {
                 0.0
             } else {
                 (-0.25 + 1.5 * (lnx + 1.0)) * dx
@@ -274,12 +272,15 @@ fn eval_hd(_s: &Settings, x: &[f64; 1]) -> Result<Eval<1>, Error> {
 /// assert_eq!(ricemath_blackhole::gw::hellings_downs(0.0).unwrap(), 0.5);
 /// ```
 ///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
+///
 /// # References
 ///
 /// Method: `docs/methods/gw.md#hellings_downs`.
 /// - Romano and Allen 2024, Eq. (48), p. 18 of the arXiv PDF; formula; read: direct.
 pub fn hellings_downs(separation_rad: f64) -> Result<f64, Error> {
-    finite(eval_hd(&Settings::DEFAULT, &[separation_rad])?.value)
+    finite(eval_hd(&Settings::DEFAULT, [separation_rad])?.value)
 }
 
 forms_plain! {

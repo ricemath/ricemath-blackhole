@@ -1,0 +1,1 @@
+- R: document the seven vector functions that provide the C batch operations, add their reference replay tests, and expose `settings_validate()` through the C validator.

@@ -237,6 +237,27 @@ The units: an input with no unit in its name is in SI units or has no dimension.
 | `OrbitSkyOffsetNorthArcsec` | semiMajorAxisArcsec, eccentricity, inclinationRad, nodeRad, pericentreRad, eccentricAnomalyRad | a and result in arcseconds, angles in radians | north offset in arcseconds | `a` above 0, `0 <= e < 1`, `0 <= i <= pi`, other angles finite |
 | `OrbitTrueAnomalyRad` | eccentricAnomalyRad, eccentricity | radians | `f`, in the same turn as `E` | `E` finite, `0 <= e < 1` |
 
+## Batch calls
+
+Each method returns a `double[]` in input order. Input arrays must have equal lengths.
+Empty arrays return an empty result. A null array gives `ArgumentNullException`.
+An invalid element throws `BlackholeException`; no partial result is returned.
+
+| Method | Input arrays |
+|---|---|
+| `BatchHorizonRadiusRg` | spin |
+| `BatchIscoRadiusRg` | spin |
+| `BatchPhotonOrbitRadiusRg` | spin |
+| `BatchIscoEfficiency` | spin |
+| `BatchOrbitalFrequencyHz` | massMsun, spin, radiusRg, settings (optional) |
+| `BatchGwFrequencyHz` | orbitalPeriodYr, redshift, settings (optional) |
+| `BatchStrainAmplitudeFaceOn` | chirpMassMsun, gwFrequencyHz, distanceMpc, settings (optional) |
+
+## Exact settings and validation
+
+- `settings.WithFraction(key, numerator, denominator)`: returns a new settings object with an exact fraction; the original is unchanged.
+- `settings.Fingerprint()`: returns the native 64-bit FNV-1a fingerprint of the settings YAML; this is not a security hash.
+- `settings.Validate()`: checks the native settings ranges and throws `BlackholeException` for invalid settings.
 ## Release notes
 
 - 0.1.0: first release of the C# assembly, with all functions of the C library in the plain form, the uncertain

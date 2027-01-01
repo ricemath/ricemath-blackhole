@@ -1,0 +1,1 @@
+- Document the seven MATLAB array equivalents of the C batch functions and expose settings_validate, with replay and coverage checks.

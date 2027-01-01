@@ -10,16 +10,8 @@
 //! Functions that use no setting have `name`, `name_u` and `name_propagate` (no `settings` argument).
 
 #![expect(
-    clippy::missing_errors_doc,
-    reason = "the errors of each function are in the shared error table of the module docs"
-)]
-#![expect(
     clippy::suboptimal_flops,
     reason = "the written form of a formula must stay as in its paper; fused forms change the bits"
-)]
-#![expect(
-    clippy::trivially_copy_pass_by_ref,
-    reason = "the signatures are the public API"
 )]
 
 use crate::accretion::{Eval, finite, measured_forms, positive, svar, unc};
@@ -40,12 +32,18 @@ macro_rules! forms_plain {
         #[doc = concat!("`", stringify!($plain), "` with one `Measured` for each input: the result and its \
                          standard deviation, with a `near_limit` warning when an input is within 2 standard \
                          deviations of its limit. The value equals the plain result.")]
+        ///
+        /// # Errors
+        /// Returns an error for invalid inputs, settings, standard deviations or correlations, or when uncertainty is unavailable.
         pub fn $u($($a: Measured<f64>),+) -> Result<Uncertain<f64>, UncertainError> {
             $prop(&[$($a.value()),+], &[$($a.std_dev()),+], None).map(unc)
         }
 
         #[doc = concat!("The low-level form of `", stringify!($plain), "`: values, standard deviations and an \
                          optional correlation matrix; gives the exact gradient.")]
+        ///
+        /// # Errors
+        /// Returns an error for invalid inputs, settings, standard deviations or correlations, or when uncertainty is unavailable.
         pub fn $prop(
             values: &[f64; $n],
             std_devs: &[f64; $n],
@@ -100,6 +98,9 @@ fn eval_chirp(_s: &Settings, x: &[f64; 2]) -> Result<Eval<2>, Error> {
 /// assert!((mc / 8.706e7 - 1.0).abs() < 1e-3);
 /// ```
 ///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
+///
 /// # References
 ///
 /// Method: `docs/methods/binary.md#chirp_mass_msun`.
@@ -116,7 +117,11 @@ forms_plain! {
 // ---------------------------------------------------------------------------------------------------
 // b. eccentricity enhancement
 
-fn eval_enhancement(_s: &Settings, x: &[f64; 1]) -> Result<Eval<1>, Error> {
+fn eval_enhancement(
+    _s: &Settings,
+    x: impl core::borrow::Borrow<[f64; 1]>,
+) -> Result<Eval<1>, Error> {
+    let x = x.borrow();
     let e = x[0];
     eccentricity(e)?;
     let e2 = e * e;
@@ -144,12 +149,15 @@ fn eval_enhancement(_s: &Settings, x: &[f64; 1]) -> Result<Eval<1>, Error> {
 /// assert_eq!(ricemath_blackhole::binary::eccentricity_enhancement(0.0).unwrap(), 1.0);
 /// ```
 ///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
+///
 /// # References
 ///
 /// Method: `docs/methods/binary.md#eccentricity_enhancement`.
 /// - Enoki and Nagashima 2007, Eq. (2.3), p. 3 of the arXiv PDF; formula; read: direct.
 pub fn eccentricity_enhancement(eccentricity: f64) -> Result<f64, Error> {
-    finite(eval_enhancement(&Settings::DEFAULT, &[eccentricity])?.value)
+    finite(eval_enhancement(&Settings::DEFAULT, [eccentricity])?.value)
 }
 
 forms_plain! {
@@ -261,6 +269,9 @@ fn eval_merger(s: &Settings, x: &[f64; 4]) -> Result<Eval<4>, Error> {
 /// assert!(t > 2.90e6 && t < 2.92e6);
 /// ```
 ///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
+///
 /// # References
 ///
 /// Method: `docs/methods/binary.md#merger_time_yr`.
@@ -281,6 +292,9 @@ pub fn merger_time_yr(
 }
 
 /// `merger_time_yr` with the settings of the caller. Same units, range and errors.
+///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
 ///
 /// # References
 ///
@@ -304,6 +318,9 @@ pub fn merger_time_yr_with(
 /// `merger_time_yr` with one `Measured` for each input: the result and its standard deviation (inputs,
 /// constants and coefficients of the set), with the warning `outside_calibration` for an eccentricity
 /// outside the range of the set, or `near_limit`.
+///
+/// # Errors
+/// Returns an error for invalid inputs, settings, standard deviations or correlations, or when uncertainty is unavailable.
 ///
 /// # References
 ///
@@ -336,6 +353,9 @@ pub fn merger_time_yr_u(
 
 /// The low-level form of `merger_time_yr`: values, standard deviations, an optional correlation matrix;
 /// gives the exact gradient.
+///
+/// # Errors
+/// Returns an error for invalid inputs, settings, standard deviations or correlations, or when uncertainty is unavailable.
 ///
 /// # References
 ///
@@ -416,6 +436,9 @@ fn eval_hardening(s: &Settings, x: &[f64; 4]) -> Result<Eval<4>, Error> {
 /// let t = ricemath_blackhole::binary::stellar_hardening_time_yr(1.0, 1.0e5, 200.0, 16.0).unwrap();
 /// assert!(t > 0.0);
 /// ```
+///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
 ///
 /// # References
 ///

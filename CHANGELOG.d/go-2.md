@@ -1,0 +1,1 @@
+- Record the Go names and settings equivalents for 33 C header functions, with a regression check of the mapped declarations and optional settings arguments.

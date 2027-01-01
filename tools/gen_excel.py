@@ -7,6 +7,7 @@ Files in excel/generated/: table.ts (one row for each function), functions.json 
 metadata) and manifest.xml (the add-in manifest). Input: capi/include/ricemath_blackhole.h and
 spec/functions/<name>.yaml, read with the helpers of tools/gen_pywrap.py.
 """
+import csv
 import json
 import sys
 from pathlib import Path
@@ -52,7 +53,10 @@ def render_table(rows):
     for r in rows:
         out.append("  " + json.dumps({k: r[k] for k in ("id", "module", "js", "args", "text", "with", "u", "propagate")},
                                       separators=(", ", ": ")) + ",")
-    out += ["];", ""]
+    with (ROOT / "spec" / "settings.tsv").open() as source:
+        keys = [row["key"] for row in csv.DictReader(source, delimiter="\t") if row["kind"] == "value"]
+    out += ["];", "", "// Numeric fields outside named sets must also survive worksheet YAML round trips.",
+            "export const VALUE_SETTINGS: string[] = " + json.dumps(keys) + ";", ""]
     return "\n".join(out)
 
 
@@ -89,6 +93,26 @@ def render_json(rows):
 
 
 SETTINGS_FUNCTIONS = [
+    ("SETTINGS_DEFAULT", "Built-in settings as YAML text, independent of the worksheet default.", []),
+    ("SETTINGS_APPLY_YAML", "Applies YAML to a copy of settings; gives the resulting YAML text.",
+     [param("text", "YAML text to apply."), param("settings", "Base settings as YAML text.", optional=True)]),
+    ("SETTINGS_GET", "One setting as a row: value, std_dev.",
+     [param("key", "Setting key."), param("settings", "Settings as YAML text.", optional=True)]),
+    ("SETTINGS_SET", "Changes one numeric setting in a copy; gives YAML text.",
+     [param("key", "Setting key."), param("value", "Finite numeric value."),
+      param("std_dev", "Standard deviation, zero when omitted.", optional=True),
+      param("settings", "Settings as YAML text.", optional=True)]),
+    ("SETTINGS_SET_FRACTION", "Changes one setting to an exact fraction in a copy; gives YAML text.",
+     [param("key", "Setting key."), param("numerator", "Exact integer numerator."),
+      param("denominator", "Positive exact integer denominator."),
+      param("settings", "Settings as YAML text.", optional=True)]),
+    ("SETTINGS_SET_NAMED", "Selects a named calibration or constants set in a copy; gives YAML text.",
+     [param("key", "Set field key."), param("set_key", "Named set key."),
+      param("settings", "Settings as YAML text.", optional=True)]),
+    ("SETTINGS_FINGERPRINT", "The unsigned 64-bit settings fingerprint as decimal text, without rounding.",
+     [param("settings", "Settings as YAML text.", optional=True)]),
+    ("SETTINGS_VALIDATE", "True when settings are valid; invalid settings give an error.",
+     [param("settings", "Settings as YAML text.", optional=True)]),
     ("SETTINGS", "The settings that the library uses with no settings argument, as YAML text.", []),
     ("SETTINGS_FROM_YAML", "Settings from YAML text (the text of a file), as YAML text.",
      [param("text", "YAML text of the settings.")]),
