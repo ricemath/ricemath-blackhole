@@ -11,7 +11,10 @@ fn java_packet_names_are_recorded_and_gap_list_is_gone() {
         return;
     }
     let coverage = fs::read_to_string(root.join("docs/language-coverage.md")).expect("coverage");
-    let rows = coverage.lines().filter(|l| l.starts_with("| java | ")).count();
+    let rows = coverage
+        .lines()
+        .filter(|l| l.starts_with("| java | "))
+        .count();
     assert_eq!(rows, 63);
     assert!(!root.join("tools/language_gaps/java.txt").exists());
     let settings = fs::read_to_string(root.join("java/src/com/ricemath/blackhole/Settings.java"))
