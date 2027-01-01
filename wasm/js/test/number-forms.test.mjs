@@ -113,6 +113,7 @@ test("integer precision, zero denominators, type and range errors are explicit",
   bad(() => bh.kerr.gravitationalRadiusF32(2 ** 128), "NotFinite", "mass_msun");
   bad(() => bh.kerr.gravitationalRadiusF32({ value: 1 }), "BadArgument", "mass_msun");
   assert.equal(bh.kerr.gravitationalRadiusRatio({ num: -2n, den: -2n }), bh.kerr.gravitationalRadius(1));
+  assert.equal(bh.kerr.gravitationalRadiusRatio({ num: -(1n << 63n), den: -(1n << 63n) }), bh.kerr.gravitationalRadius(1));
   assert.equal(bh.kerr.gravitationalRadiusRatio(large + 1n), bh.kerr.gravitationalRadius(Number(large + 1n)));
   assert.equal(bh.kerr.gravitationalRadiusRatio((1n << 63n) - 1024n), bh.kerr.gravitationalRadius(Number((1n << 63n) - 1024n)));
   bad(() => bh.kerr.horizonRadiusRgRatio(-(1n << 63n)), "OutOfRange", "spin");

@@ -57,6 +57,9 @@ export async function run(wasm) {
   s.set("constants.speed_of_light", 3e8);
   same(s.get("constants.speed_of_light").value, 3e8, "set");
   ok(kerr.gravitationalRadius(10, { settings: s }) !== kerr.gravitationalRadius(10), "settings used");
+  same(kerr.gravitationalRadiusRatio(10n, { settings: s }), kerr.gravitationalRadius(10, { settings: s }), "ratio uses custom settings");
+  same(kerr.gravitationalRadiusI64(10n, { settings: s }), kerr.gravitationalRadius(10, { settings: s }), "integer uses custom settings");
+  same(kerr.gravitationalRadiusF32(10, { settings: s }), Math.fround(kerr.gravitationalRadius(10, { settings: s })), "f32 uses custom settings");
   ok(s.yaml().includes("speed_of_light"), "yaml text");
   const fp = s.fingerprint();
   s.reset();
