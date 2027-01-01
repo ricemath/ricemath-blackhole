@@ -131,5 +131,5 @@ fn merge_without_review_base_keeps_the_whole_gate() {
         .output()
         .expect("python3 runs the gate selector");
     assert_eq!(run.status.code(), Some(3));
-    assert_eq!(run.stdout, [] as [u8; 0]);
+    assert_eq!(run.stdout.as_slice(), b"");
 }
