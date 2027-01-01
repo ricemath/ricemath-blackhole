@@ -210,13 +210,16 @@ func combine(e eval, values, stdDevs []float64, correlation [][]float64) (Propag
 		stdDev = math.Sqrt(math.Max(variance, 0))
 	} else {
 		scale := 0.0
+		unrepresentable := false
 		for i := 0; i < n; i++ {
 			contribution := g[i] * stdDevs[i]
 			if finiteNumber(contribution) {
 				scale = math.Max(scale, math.Abs(contribution))
+			} else {
+				unrepresentable = true
 			}
 		}
-		if !finiteNumber(scale) || scale == 0 {
+		if unrepresentable || !finiteNumber(scale) || scale == 0 {
 			return Propagated{}, newError(KindUnavailable, "uncertainty", "uncertainty overflow", 0)
 		}
 		scaledVariance := e.svar / scale / scale

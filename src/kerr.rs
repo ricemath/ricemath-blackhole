@@ -211,13 +211,16 @@ pub(crate) fn combine<const N: usize>(
         sqrt(var.max(0.0))
     } else {
         let mut scale: f64 = 0.0;
+        let mut unrepresentable = false;
         for (gi, si) in g.iter().zip(std_devs) {
             let contribution = gi * si;
             if contribution.is_finite() {
                 scale = scale.max(contribution.abs());
+            } else {
+                unrepresentable = true;
             }
         }
-        if !scale.is_finite() || scale == 0.0 {
+        if unrepresentable || !scale.is_finite() || scale == 0.0 {
             return Err(UncertainError::Unavailable(Unavailable {
                 reason: "uncertainty overflow",
             }));
@@ -291,7 +294,7 @@ mod variance_overflow_tests {
         let r = [[1.0, -0.5], [-0.5, 1.0]];
         let got = run([1.0e200, 1.0e200], [1.0, 1.0], Some(r)).unwrap();
         assert!((got / 1.0e200 - 1.0).abs() < 1.0e-14);
-        assert_eq!(run([3.0, 4.0], [1.0, 2.0], None).unwrap(), 5.0);
+        assert!((run([3.0, 4.0], [1.0, 2.0], None).unwrap() - libm::sqrt(73.0)).abs() < 1.0e-14);
     }
 }
 
