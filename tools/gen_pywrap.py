@@ -104,7 +104,7 @@ def render_module(module, funcs, refs, numbers):
                  f'{forms["u"][0].startswith("const rm_blackhole_settings*")}, '
                  f'{forms["propagate"][0].startswith("const rm_blackhole_settings*")}')
         row = numbers.get((module, short + "_with"), numbers[module, short])
-        number_names = tuple(f"{module}_{row["function"]}_{suffix}" if row[column] != "-" else None
+        number_names = tuple(f"{module}_{row['function']}_{suffix}" if row[column] != "-" else None
                              for suffix, column in (("f32", "f32"), ("ratio", "ratio"), ("i64", "integer")))
         base = numbers[module, short]
         defaults = tuple(f"{module}_{short}_{suffix}" if base[column] != "-" else None

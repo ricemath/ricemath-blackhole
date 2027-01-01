@@ -89,7 +89,8 @@ def _is_float32(value: Any) -> bool:
 
 def _checked_float(value: Any) -> float:
     result = float(value)
-    if isinstance(value, (int, Fraction)) and (isinstance(value, int) or value.denominator == 1) and result != value:
+    integer = isinstance(value, int) or isinstance(value, Fraction) and value.denominator == 1
+    if integer and result != value:
         raise ValueError("integer cannot be represented exactly by a float")
     return result
 
@@ -129,10 +130,12 @@ class Fn:
     def c(self, form: str, *, defaults: bool = False) -> Any:
         key = (form, defaults)
         if key not in self._cache and form in ("f32", "ratio", "i64"):
-            name = (self.default_names if defaults else self.number_names)[("f32", "ratio", "i64").index(form)]
+            names = self.default_names if defaults else self.number_names
+            name = names[("f32", "ratio", "i64").index(form)]
             fn = getattr(LIB, f"rm_blackhole_{name}")
             scalar = {"f32": ctypes.c_float, "ratio": _Ratio, "i64": ctypes.c_int64}[form]
-            output = _Ratio if self.exact and form != "f32" else ctypes.c_float if form == "f32" else c_double
+            output = (_Ratio if self.exact and form != "f32" else
+                      ctypes.c_float if form == "f32" else c_double)
             args: list[Any] = [c_void_p] if name is not None and "_with_" in name else []
             if self.mode:
                 args += [c_char_p, c_size_t]
@@ -187,15 +190,17 @@ def invoke(fn: Fn, settings: Settings | Mapping[str, Any] | None, args: list[Any
     d = Detail()
     if correlation is None and not any(isinstance(a, Measured) for a in args):
         form, values = _number_args(fn, args)
-        selected = fn.number_names[("f32", "ratio", "i64").index(form)] if form != "plain" else None
+        selected = (fn.number_names[("f32", "ratio", "i64").index(form)]
+                    if form != "plain" else None)
         fallback = form != "plain" and fn.plain_s and "_with_" not in (selected or "")
         if fallback:
             # These scalar forms have no settings export: retain the existing settings call.
             values = [_checked_float(a) for a in args]
-        output = _Ratio if fn.exact and form in ("ratio", "i64") else ctypes.c_float if form == "f32" and not fallback else c_double
+        output = (_Ratio if fn.exact and form in ("ratio", "i64") else
+                  ctypes.c_float if form == "f32" and not fallback else c_double)
         out = output()
-        status = fn.c("plain" if fallback else form)(*_prefix(fn, "plain", settings, mode_key), *values,
-                               ctypes.byref(out), ctypes.byref(d))
+        status = fn.c("plain" if fallback else form)(
+            *_prefix(fn, "plain", settings, mode_key), *values, ctypes.byref(out), ctypes.byref(d))
         _check(status, d)
         if isinstance(out, _Ratio):
             return Fraction(out.num, out.den)
