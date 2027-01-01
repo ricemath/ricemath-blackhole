@@ -59,3 +59,20 @@ test_that("the settings after each case have the bits of the Rust call", {
     }
   }
 })
+
+# Given config replay cases, When validated, Then every resulting settings object remains valid and unchanged.
+test_that("settings_validate replays the configuration cases without mutation", {
+  expect_true(settings_validate())
+  expect_true(settings_validate(list()))
+  for (case in config_cases()) {
+    s <- run_case(case)$settings
+    before <- s
+    result <- withVisible(settings_validate(s))
+    expect_true(result$value, info = case[[1L]])
+    expect_false(result$visible)
+    expect_identical(s, before)
+  }
+  err <- tryCatch(settings_validate(1), ricemath_blackhole_error = function(e) e)
+  expect_s3_class(err, "ricemath_blackhole_error")
+  expect_identical(err$argument, "settings")
+})
