@@ -313,9 +313,9 @@ mod tests {
 
     #[test]
     fn gravitational_radius_with_forms() {
-        let single = gravitational_radius_with_f32(&Settings::DEFAULT, number::rounded(2.0));
-        assert_eq!(single.unwrap().to_bits(), number::rounded(super::super::gravitational_radius_with(&Settings::DEFAULT, f64::from(number::rounded(2.0))).unwrap()).to_bits());
-        assert_eq!(gravitational_radius_with_ratio(&Settings::DEFAULT, 2_i64), super::super::gravitational_radius_with(&Settings::DEFAULT, 2.0));
+        let single = gravitational_radius_with_f32(&Settings::DEFAULT, number::rounded(1.0));
+        assert_eq!(single.unwrap().to_bits(), number::rounded(super::super::gravitational_radius_with(&Settings::DEFAULT, f64::from(number::rounded(1.0))).unwrap()).to_bits());
+        assert_eq!(gravitational_radius_with_ratio(&Settings::DEFAULT, 1_i64), super::super::gravitational_radius_with(&Settings::DEFAULT, 1.0));
         let big = gravitational_radius_with_ratio(&Settings::DEFAULT, 9_007_199_254_740_993_i64);
         assert_eq!(big.err(), Some(number::refused("mass_msun")));
     }
@@ -376,10 +376,10 @@ mod tests {
 
     #[test]
     fn orbital_frequency_hz_with_forms() {
-        let single = orbital_frequency_hz_with_f32(&Settings::DEFAULT, number::rounded(10.0), number::rounded(0.5), number::rounded(8.0));
-        assert_eq!(single.unwrap().to_bits(), number::rounded(super::super::orbital_frequency_hz_with(&Settings::DEFAULT, f64::from(number::rounded(10.0)), f64::from(number::rounded(0.5)), f64::from(number::rounded(8.0))).unwrap()).to_bits());
-        assert_eq!(orbital_frequency_hz_with_ratio(&Settings::DEFAULT, 10_i64, (1, 2), 8_i64), super::super::orbital_frequency_hz_with(&Settings::DEFAULT, 10.0, 0.5, 8.0));
-        let big = orbital_frequency_hz_with_ratio(&Settings::DEFAULT, 9_007_199_254_740_993_i64, (1, 2), 8_i64);
+        let single = orbital_frequency_hz_with_f32(&Settings::DEFAULT, number::rounded(10.0), number::rounded(0.0), number::rounded(6.0));
+        assert_eq!(single.unwrap().to_bits(), number::rounded(super::super::orbital_frequency_hz_with(&Settings::DEFAULT, f64::from(number::rounded(10.0)), f64::from(number::rounded(0.0)), f64::from(number::rounded(6.0))).unwrap()).to_bits());
+        assert_eq!(orbital_frequency_hz_with_ratio(&Settings::DEFAULT, 10_i64, 0_i64, 6_i64), super::super::orbital_frequency_hz_with(&Settings::DEFAULT, 10.0, 0.0, 6.0));
+        let big = orbital_frequency_hz_with_ratio(&Settings::DEFAULT, 9_007_199_254_740_993_i64, 0_i64, 6_i64);
         assert_eq!(big.err(), Some(number::refused("mass_msun")));
     }
 
@@ -394,10 +394,10 @@ mod tests {
 
     #[test]
     fn radial_epicyclic_frequency_hz_with_forms() {
-        let single = radial_epicyclic_frequency_hz_with_f32(&Settings::DEFAULT, number::rounded(10.0), number::rounded(0.0), number::rounded(6.0));
-        assert_eq!(single.unwrap().to_bits(), number::rounded(super::super::radial_epicyclic_frequency_hz_with(&Settings::DEFAULT, f64::from(number::rounded(10.0)), f64::from(number::rounded(0.0)), f64::from(number::rounded(6.0))).unwrap()).to_bits());
-        assert_eq!(radial_epicyclic_frequency_hz_with_ratio(&Settings::DEFAULT, 10_i64, 0_i64, 6_i64), super::super::radial_epicyclic_frequency_hz_with(&Settings::DEFAULT, 10.0, 0.0, 6.0));
-        let big = radial_epicyclic_frequency_hz_with_ratio(&Settings::DEFAULT, 9_007_199_254_740_993_i64, 0_i64, 6_i64);
+        let single = radial_epicyclic_frequency_hz_with_f32(&Settings::DEFAULT, number::rounded(10.0), number::rounded(0.0), number::rounded(12.0));
+        assert_eq!(single.unwrap().to_bits(), number::rounded(super::super::radial_epicyclic_frequency_hz_with(&Settings::DEFAULT, f64::from(number::rounded(10.0)), f64::from(number::rounded(0.0)), f64::from(number::rounded(12.0))).unwrap()).to_bits());
+        assert_eq!(radial_epicyclic_frequency_hz_with_ratio(&Settings::DEFAULT, 10_i64, 0_i64, 12_i64), super::super::radial_epicyclic_frequency_hz_with(&Settings::DEFAULT, 10.0, 0.0, 12.0));
+        let big = radial_epicyclic_frequency_hz_with_ratio(&Settings::DEFAULT, 9_007_199_254_740_993_i64, 0_i64, 12_i64);
         assert_eq!(big.err(), Some(number::refused("mass_msun")));
     }
 
@@ -412,10 +412,19 @@ mod tests {
 
     #[test]
     fn vertical_epicyclic_frequency_hz_with_forms() {
-        let single = vertical_epicyclic_frequency_hz_with_f32(&Settings::DEFAULT, number::rounded(10.0), number::rounded(0.5), number::rounded(8.0));
-        assert_eq!(single.unwrap().to_bits(), number::rounded(super::super::vertical_epicyclic_frequency_hz_with(&Settings::DEFAULT, f64::from(number::rounded(10.0)), f64::from(number::rounded(0.5)), f64::from(number::rounded(8.0))).unwrap()).to_bits());
-        assert_eq!(vertical_epicyclic_frequency_hz_with_ratio(&Settings::DEFAULT, 10_i64, (1, 2), 8_i64), super::super::vertical_epicyclic_frequency_hz_with(&Settings::DEFAULT, 10.0, 0.5, 8.0));
-        let big = vertical_epicyclic_frequency_hz_with_ratio(&Settings::DEFAULT, 9_007_199_254_740_993_i64, (1, 2), 8_i64);
+        let single = vertical_epicyclic_frequency_hz_with_f32(&Settings::DEFAULT, number::rounded(10.0), number::rounded(0.0), number::rounded(6.0));
+        assert_eq!(single.unwrap().to_bits(), number::rounded(super::super::vertical_epicyclic_frequency_hz_with(&Settings::DEFAULT, f64::from(number::rounded(10.0)), f64::from(number::rounded(0.0)), f64::from(number::rounded(6.0))).unwrap()).to_bits());
+        assert_eq!(vertical_epicyclic_frequency_hz_with_ratio(&Settings::DEFAULT, 10_i64, 0_i64, 6_i64), super::super::vertical_epicyclic_frequency_hz_with(&Settings::DEFAULT, 10.0, 0.0, 6.0));
+        let big = vertical_epicyclic_frequency_hz_with_ratio(&Settings::DEFAULT, 9_007_199_254_740_993_i64, 0_i64, 6_i64);
         assert_eq!(big.err(), Some(number::refused("mass_msun")));
+    }
+
+    #[test]
+    fn spin_from_isco_efficiency_forms() {
+        let single = spin_from_isco_efficiency_f32(number::rounded(0.1));
+        assert_eq!(single.unwrap().to_bits(), number::rounded(super::super::spin_from_isco_efficiency(f64::from(number::rounded(0.1))).unwrap()).to_bits());
+        assert_eq!(spin_from_isco_efficiency_ratio((1, 10)), super::super::spin_from_isco_efficiency(0.1));
+        let big = spin_from_isco_efficiency_ratio(9_007_199_254_740_993_i64);
+        assert_eq!(big.err(), Some(number::refused("efficiency")));
     }
 }
