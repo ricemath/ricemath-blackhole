@@ -442,3 +442,24 @@ fn settings_enter_the_standard_deviation() {
     let plain = kerr::gravitational_radius_with(&s, 10.0).unwrap();
     assert_eq!(u.value.to_bits(), plain.to_bits());
 }
+
+#[test]
+fn public_propagation_does_not_zero_after_variance_overflow() {
+    let values = [0.5, 8.0];
+    let exact_and_large = kerr::orbit_specific_energy_propagate(&values, &[0.0, 1.0e200], None)
+        .unwrap();
+    assert!(exact_and_large.output.std_dev.is_finite());
+    assert!(exact_and_large.output.std_dev > 0.0);
+
+    let correlation = [[1.0, -0.5], [-0.5, 1.0]];
+    let correlated = kerr::orbit_specific_energy_propagate(
+        &values,
+        &[1.0e200, 1.0e200],
+        Some(&correlation),
+    )
+    .unwrap();
+    let [g0, g1] = correlated.gradient;
+    let scaled = libm::sqrt(g0 * g0 + g1 * g1 - g0 * g1);
+    assert!(correlated.output.std_dev.is_finite());
+    assert!((correlated.output.std_dev / 1.0e200 / scaled - 1.0).abs() < 1.0e-14);
+}
