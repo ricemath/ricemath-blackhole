@@ -83,6 +83,17 @@ public final class ConfigCasesTest {
         double after = Blackhole.kerr_gravitational_radius(1.0);
         Check.require(before != after && after == Blackhole.kerr_gravitational_radius(fromEnv, 1.0), "set default");
         Check.require(d.describe().contains("eddington_rate_efficiency = 0.1 +- 0.0"), "describe: " + d.describe().lines().limit(4).toList());
+        Settings frac = Settings.defaults();
+        frac.setFraction("bound_debris_fraction", 1, 4);
+        Check.require(frac.get("bound_debris_fraction").value() == 0.25, "setFraction");
+        frac.validate();
+        try {
+            frac.set("bound_debris_fraction", 2.0, 0.0);
+            frac.validate();
+            Check.require(false, "validate accepted 2.0");
+        } catch (BlackholeException e) {
+            Check.require(e.status() != 0, "validate status");
+        }
         Check.finish("config", count);
     }
 }
