@@ -324,9 +324,11 @@ sub _invoke_batch {
         push @buffers, pack 'd*', @{$args[$i]};
     }
     my (@types, @call);
+    my $settings;
     if ($has_s) {
+        $settings = _resolve($opts->{settings});
         push @types, 'opaque';
-        push @call, _ptr(_resolve($opts->{settings})->{bytes});
+        push @call, _ptr($settings->{bytes});
     }
     push @types, ('opaque') x @buffers, 'size_t', 'opaque', 'size_t', 'opaque';
     my $out = "\0" x (8 * $len);
