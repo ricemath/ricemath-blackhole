@@ -241,6 +241,9 @@ fn scaled_std_dev<const N: usize>(
 ) -> Result<f64, UncertainError> {
     let mut scale: f64 = 0.0;
     for (gi, si) in gradient.iter().zip(std_devs) {
+        if *si == 0.0 {
+            continue;
+        }
         let magnitude = gi.abs() * si.abs();
         if magnitude.is_infinite() {
             return Err(UncertainError::Unavailable(Unavailable {
