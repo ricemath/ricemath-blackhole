@@ -2,12 +2,13 @@
 
 import csv
 import json
+import runpy
 import sys
-from fractions import Fraction
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "wasm/js/test/number-form-examples.js"
+HELPERS = runpy.run_path(str(ROOT / "tools/gen_number_forms.py"))
 MODULES = {"kerr", "accretion", "winds", "subgrid", "tde", "binary", "gw", "remnant", "orbit"}
 
 
@@ -19,7 +20,9 @@ def examples() -> list[dict[str, object]]:
         if row["module"] not in MODULES:
             continue
         parts = row["example"].split(", ")
-        values = [Fraction(p) for p in parts if not p.startswith("&")]
+        values = [HELPERS["number"](p) for p in parts if not p.startswith("&")]
+        if any(v is None for v in values):
+            raise SystemExit("unreadable scalar number-form example")
         result.append({
             "module": row["module"], "function": row["function"],
             "mode": "&Settings::DEFAULT.quasinormal_mode" in parts,

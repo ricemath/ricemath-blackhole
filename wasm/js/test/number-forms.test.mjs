@@ -10,7 +10,7 @@ const index = fs.readFileSync(new URL("docs/number-forms.tsv", root), "utf8").tr
 const columns = index.shift().split("\t");
 const rows = index.map((line) => Object.fromEntries(line.split("\t").map((c, i) => [columns[i], c])));
 const suffixes = { f32: "F32", ratio: "Ratio", integer: "I64" };
-const wasm = fs.readFileSync(new URL("target/wasm32-unknown-unknown/release/ricemath_blackhole_wasm.wasm", root));
+const wasm = fs.readFileSync(process.env.BLACKHOLE_WASM ?? new URL("target/wasm32-unknown-unknown/release/ricemath_blackhole_wasm.wasm", root));
 await bh.init(wasm);
 
 function outcome(call) {
