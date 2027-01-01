@@ -21,3 +21,8 @@ removing a reason names that form. Synthetic plain-function reason tests use
 only that function's header entry, so similarly named C forms cannot mask them.
 `capi/tests/number_forms_coverage.rs` independently checks the generated page
 against the actual C exports.
+
+Kotlin coverage compares each number form with its raw C companion before
+normalizing settings names. Its synthetic coverage cases retain orphan suffix
+names and cover functions with only a settings variant. Java coverage counts
+concrete mappings separately from the three wildcard number-form policies.
