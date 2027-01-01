@@ -22,7 +22,11 @@ WHOLE = 3
 LANGUAGES = {
     "wasm": (r"WebAssembly|wasm", ("wasm/",), ("wasm",)),
     "excel": (r"Excel(?! XLL)", ("excel/",), ("excel",)),
-    "xll": (r"XLL|Excel XLL", ("excel-xll/", "xll/"), ("excel-xll", "excel_xll", "xll")),
+    "xll": (
+        r"XLL|Excel XLL",
+        ("excel-xll/", "xll/"),
+        ("excel-xll", "excel_xll", "xll"),
+    ),
     "sheets": (r"Google Sheets", ("sheets/",), ("sheets",)),
     "libreoffice": (r"LibreOffice", ("libreoffice/",), ("libreoffice",)),
     "python": (r"Python", ("python/",), ("python",)),
@@ -52,32 +56,65 @@ NEEDS = {
 CORE = re.compile(
     r"(cargo (test|clippy|doc)|SIMD|no_std|ARM64|Microcontroller|(crate|crates\.io) package)\b"
 )
-# Steps that need the packages of all languages together.
-TOGETHER = re.compile(r"\b(every|each|all) (language )?bindings?\b")
-NEUTRAL = ("CHANGELOG.d/", "PROVENANCE.d/", "CHANGELOG.md", "docs/language-coverage.md")
+NEUTRAL = (
+    "CHANGELOG.d/",
+    "PROVENANCE.d/",
+    "CHANGELOG.md",
+    "AGENTS.md",
+    "README.md",
+    "docs/",
+)
+# Tool names that predate the language names used for folders.
+TOOL_ALIASES = {"pywrap": "python", "rwrap": "r", "npm": "wasm", "nuget": "csharp"}
+PARTS = re.compile(
+    r"(?m)^for part in tools/gate\.d/\[0-9\]\[0-9\]-\*\.sh; do\n"
+    r'    \[ -f "\$part" \] \|\| continue\n'
+    r'    \(\. "\./\$part"\)\n'
+    r"done\n"
+)
 STEP = re.compile(r'^step "([^"]*)"')
-SETUP = re.compile(r"\s*(#.*|(export\s+)?[A-Za-z_]\w*=.*|export( \w+)+)?$")
+SETUP = re.compile(
+    r"\s*(#.*|(export\s+)?[A-Za-z_]\w*="
+    r"(?:[^\s\"']|\"[^\"]*\"|'[^']*')*|export( \w+)+)?$"
+)
 END = re.compile(r"^(# A step of a task|for \w+ in tools/gate\.d/|printf '\\nGATE GREEN)")
 
 
 def owner(name: str) -> str | None:
     """Return the language of a changed file, "" for a neutral file and None for each other file."""
-    if name.startswith(NEUTRAL):
-        return ""
+    if name.startswith("tests/"):
+        return "rust"
     for lang, (_, folders, stems) in LANGUAGES.items():
         if name.startswith(folders):
             return lang
         for stem in stems:
-            own = rf"(docs/{stem}\.md|docs/{stem}/.+|tools/{stem}/.+|tools/gen_{stem}\.\w+)"
+            own = rf"(docs/{stem}\.md|docs/{stem}/.+|tools/{stem}/.+)"
             if re.fullmatch(own, name):
                 return lang
+    if name.startswith("tools/"):
+        return tool_owner(name)
+    if name.startswith(NEUTRAL):
+        return ""
     return None
+
+
+def tool_owner(name: str) -> str | None:
+    """Recognize a single language token in support-file paths; shared tools stay unknown."""
+    matches = set()
+    for lang, (_, _, stems) in LANGUAGES.items():
+        for stem in stems:
+            if re.search(rf"(?:^|[/_.-]){re.escape(stem)}(?:$|[/_.-])", name):
+                matches.add(lang)
+    for alias, lang in TOOL_ALIASES.items():
+        if re.search(rf"(?:^|[/_.-]){alias}(?:$|[/_.-])", name):
+            matches.add(lang)
+    return matches.pop() if len(matches) == 1 else None
 
 
 def kept(changed: list[str]) -> set[str] | None:
     """Return the languages whose steps run, or None for the whole gate."""
     owners = [owner(name) for name in changed]
-    if None in owners or not any(owners):
+    if not changed or None in owners:
         return None
     langs = {str(x) for x in owners if x}
     langs |= {lang for lang, uses in NEEDS.items() if langs & set(uses)}
@@ -88,6 +125,12 @@ def kept(changed: list[str]) -> set[str] | None:
 
 def language(title: str) -> str | None:
     """Return the language of a step title; a title that names two languages belongs to none."""
+    aliases = {
+        "NuGet:": "csharp",
+    }
+    for prefix, lang in aliases.items():
+        if title.startswith(prefix):
+            return lang
     found = [
         k for k, (words, _, _) in LANGUAGES.items() if re.match(rf"(?:{words})(?![\w+#])", title)
     ]
@@ -131,6 +174,12 @@ def split_setup(title: str, body: str) -> list[tuple[str, str]]:
 
 def names(body: str) -> set[str]:
     """Return the variables and functions that the lines set."""
+    # Embedded Python keyword arguments are not shell assignments.
+    body = re.sub(
+        r"(?ms)<<-?\s*(['\"]?)([A-Za-z_]\w*)\1[^\n]*\n.*?^\2[ \t]*$",
+        "",
+        body,
+    )
     variables = re.findall(r"^\s*(?:export\s+)?([A-Za-z_]\w*)\+?=", body, re.MULTILINE)
     functions = re.findall(r"^\s*(?:function\s+)?([A-Za-z_]\w*)\s*\(\)", body, re.MULTILINE)
     return {*variables, *functions}
@@ -155,12 +204,33 @@ def folders(body: str) -> set[str]:
 
 def shorten(text: str, langs: set[str]) -> tuple[str, list[str]]:
     """Return the gate without the steps that are not needed, and the titles of these steps."""
+    # Language lint executes only the selected languages supported by this checker.
+    lint_languages = {
+        "wasm",
+        "go",
+        "ada",
+        "r",
+        "java",
+        "csharp",
+        "fortran",
+        "cobol",
+        "perl",
+        "matlab",
+        "excel",
+    }
+    lint = sorted(langs & lint_languages)
+    text = text.replace(
+        "sh tools/lint.sh --all",
+        "sh tools/lint.sh " + " ".join(lint)
+        if lint
+        else ": # no selected language uses tools/lint.sh",
+    )
     parts = sections(text)
     out = {
         i
-        for i, (title, _) in enumerate(parts[:-1])
+        for i, (title, _) in enumerate(parts)
         if title
-        and (language(title) not in {None, *langs} or CORE.match(title) or TOGETHER.search(title))
+        and (language(title) not in {None, *langs} or ("rust" not in langs and CORE.match(title)))
     }
     # The setup lines before a step belong to it.
     out |= {i for i, (title, _) in enumerate(parts) if i and not title and i + 1 in out}
@@ -172,7 +242,16 @@ def shorten(text: str, langs: set[str]) -> tuple[str, list[str]]:
         if i in out and (shared or any(uses(later, name) for name in names(body))):
             out.remove(i)
     short = "".join(body for i, (_, body) in enumerate(parts) if i not in out)
-    return short.replace("GATE GREEN", "GATE GREEN (SCOPED)"), [
+    omitted_parts = []
+    if PARTS.search(short):
+        bodies = []
+        for path in sorted((ROOT / "tools/gate.d").glob("[0-9][0-9]-*.sh")):
+            body, omitted = shorten(path.read_text(), langs)
+            omitted_parts.extend(omitted)
+            # Gate parts run in separate shells, so their setup stays local.
+            bodies.append("(\n:\n" + body + "\n)\n")
+        short = PARTS.sub(lambda _: "".join(bodies), short)
+    return short.replace("GATE GREEN", "GATE GREEN (SCOPED)"), omitted_parts + [
         parts[i][0] for i in sorted(out) if parts[i][0]
     ]
 
@@ -181,7 +260,12 @@ async def _run(program: str, *args: str, text: str = "") -> tuple[int, str]:
     """Run a program with a text as its input; return its exit code and its output."""
     pipe = asyncio.subprocess.PIPE
     done = await asyncio.create_subprocess_exec(
-        program, *args, cwd=ROOT, stdin=pipe, stdout=pipe, stderr=asyncio.subprocess.DEVNULL
+        program,
+        *args,
+        cwd=ROOT,
+        stdin=pipe,
+        stdout=pipe,
+        stderr=asyncio.subprocess.DEVNULL,
     )
     out, _ = await done.communicate(text.encode())
     return done.returncode or 0, out.decode()
@@ -207,21 +291,55 @@ def self_test() -> int:
         f"{files}: wrong languages"
         for files, want in (
             (["perl/a.pm", "src/lib.rs"], None),
-            (["CHANGELOG.md"], None),
+            (["capi/src/lib.rs"], None),
+            (["unknown.file"], None),
+            (["php/a.php", "unknown.file"], None),
+            (["tests/gate_scope.rs"], {"rust"}),
+            (["tools/gate.d/80-php.sh"], {"php"}),
+            (["tools/gate.d/80-shared.sh"], None),
+            (["tools/language_gaps/php.txt"], {"php"}),
+            (["tools/lint/php.toml"], {"php"}),
+            (["tools/lint/ruff.toml"], None),
+            (["tools/gen_pywrap.py"], {"python"}),
+            (["tools/gen_rwrap.py"], {"r"}),
+            (["AGENTS.md"], set()),
+            (["README.md"], set()),
+            (["docs/pages/functions.md"], set()),
+            (["docs/php.md"], {"php"}),
+            (["php/a.php", "docs/pages/functions.md"], {"php"}),
+            (["excel-xll/src/core.c"], {"xll", "excel", "wasm"}),
+            (["CHANGELOG.md"], set()),
             ([], None),
             (["perl/a.pm", "CHANGELOG.md"], {"perl"}),
             (["perl/a.pm", "r/b.R"], {"perl", "r"}),
         )
         if kept(files) != want
     ]
-    for lang in LANGUAGES:
-        short, left_out = shorten(text, {lang})
+    for lang in (*LANGUAGES, "rust", ""):
+        selected = kept([LANGUAGES[lang][1][0] + "example"]) if lang in LANGUAGES else {lang} - {""}
+        selected = selected or set()
+        short, left_out = shorten(text, selected)
         if not valid(short):
             errors.append(f"{lang}: the shell cannot read the shorter gate")
-        if any(language(title) == lang for title in left_out):
+        if any(language(title) in selected for title in left_out):
             errors.append(f"{lang}: its own step is left out")
         if "GATE GREEN (SCOPED)" not in short:
             errors.append(f"{lang}: it does not print GATE GREEN (SCOPED)")
+        titles = {match[1] for line in short.splitlines() if (match := STEP.match(line))}
+        # The expanded gate parts must also leave unrelated language steps out.
+        if any(language(title) not in {None, *selected} for title in titles):
+            errors.append(f"{lang}: an unrelated language step remains")
+        if lang == "rust" and "cargo clippy and cargo test" not in titles:
+            errors.append("rust: its core tests are left out")
+        if not {"Made files: pages", "Basics: files, versions, links, workflows"} <= titles:
+            errors.append(f"{lang}: repository checks are left out")
+    # An environment assignment followed by a command is part of its step, not setup.
+    if names("python3 - <<'PY'\nrun(\n    env=value,\n)\nPY\n"):
+        errors.append("embedded source was mistaken for shell setup")
+    sample = 'step "Perl: package"\necho build\nREADY=1 node test.mjs\n'
+    short, _ = shorten(sample, {"php"})
+    if "node test.mjs" in short:
+        errors.append("an environment-prefixed command escaped its omitted step")
     print("\n".join(errors) or "gate_scope self-test: ok")
     return 1 if errors else 0
 

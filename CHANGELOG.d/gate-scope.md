@@ -1,0 +1,1 @@
+- Review gates recognize language support files, Rust-only tests and general documentation, and omit unrelated language gate parts and lint steps. Merge gates still run in full.
