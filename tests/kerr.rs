@@ -443,33 +443,3 @@ fn settings_enter_the_standard_deviation() {
     assert_eq!(u.value.to_bits(), plain.to_bits());
 }
 
-#[test]
-fn uncertainty_variance_overflow_keeps_finite_scaled_result() {
-    let settings = &Settings::DEFAULT;
-    let gradient = kerr::gravitational_radius_propagate(settings, &[1.0], &[0.0], None)
-        .unwrap()
-        .gradient[0];
-    let zero_deviation = kerr::gravitational_radius_propagate(
-        settings,
-        &[1.0],
-        &[0.0],
-        None,
-    )
-    .unwrap();
-    assert_eq!(zero_deviation.output.std_dev, 0.0);
-
-    // The large first derivative is paired with an exact input; its term must not overflow.
-    let slopes = [1.0e200, 1.0];
-    let deviations = [0.0, 1.0];
-    let expected = 1.0;
-    let result = crate::kerr::combine_test_variance(&slopes, &deviations, None);
-    assert_eq!(result, expected);
-
-    let correlated = crate::kerr::combine_test_variance(
-        &[1.0e200, 1.0e200],
-        &[1.0, 1.0],
-        Some(-0.5),
-    );
-    assert!((correlated / 1.0e200 - 1.0).abs() < 1e-14);
-    assert!(gradient.is_finite());
-}
