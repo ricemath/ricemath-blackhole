@@ -14,3 +14,10 @@ Batch and measured-structure calls have no extra forms in the shared list. Other
 languages retain their existing interfaces and document the new C-only exports.
 The Ada generator maintains these exclusions on its user page; its Rust page
 checks and AUnit header coverage both verify the reasons against the C header.
+
+Perl exclusions are generated with the function list in `perl/README.md`.
+The coverage test checks that every deferred form has its own reason and that
+removing a reason names that form. Synthetic plain-function reason tests use
+only that function's header entry, so similarly named C forms cannot mask them.
+`capi/tests/number_forms_coverage.rs` independently checks the generated page
+against the actual C exports.
