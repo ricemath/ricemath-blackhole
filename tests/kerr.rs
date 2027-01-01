@@ -442,4 +442,3 @@ fn settings_enter_the_standard_deviation() {
     let plain = kerr::gravitational_radius_with(&s, 10.0).unwrap();
     assert_eq!(u.value.to_bits(), plain.to_bits());
 }
-
