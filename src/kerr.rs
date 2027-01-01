@@ -282,7 +282,6 @@ fn scaled_std_dev<const N: usize>(
     Ok(scale * sqrt(scaled_var.max(0.0)))
 }
 
-
 fn unc<const N: usize>(p: Propagated<f64, N>) -> Uncertain<f64> {
     p.output
 }
@@ -1406,4 +1405,3 @@ mod variance_overflow_tests {
         assert!((run([3.0, 4.0], [1.0, 2.0], None).unwrap() - libm::sqrt(73.0)).abs() < 1.0e-14);
     }
 }
-
