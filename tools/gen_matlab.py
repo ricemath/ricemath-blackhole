@@ -262,7 +262,7 @@ def render_readme(rows):
 
 
 def render_validate():
-    """The settings validator uses the same failure conversion as the other settings calls."""
+    """Render the settings validator with the shared settings failure conversion."""
     return "\n".join([
         f"% {BANNER}",
         "function settings_validate(s)",
