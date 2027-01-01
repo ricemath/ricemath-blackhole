@@ -52,10 +52,12 @@ private fun inputCount(m: Method) = m.parameterCount - (if (hasMode(m)) 1 else 0
 private fun headerNames(): List<String> {
     val text = File(root, "capi/include/ricemath_blackhole.h").readText()
     val names = Regex("^int32_t rm_blackhole_(\\w+)\\(", RegexOption.MULTILINE).findAll(text)
-        .map { it.groupValues[1].removeSuffix("_with") }.distinct().toList()
+        .map { it.groupValues[1] }.distinct().toList()
     require(names.isNotEmpty()) { "no function found in the header" }
     // The C number forms come with the own task of this language.
-    return names.filter { n -> listOf("_f32", "_ratio", "_i64").none { n.endsWith(it) && n.removeSuffix(it).removeSuffix("_with") in names } }
+    return names.filter { n ->
+        listOf("_f32", "_ratio", "_i64").none { n.endsWith(it) && n.removeSuffix(it) in names }
+    }.map { it.removeSuffix("_with") }.distinct()
 }
 
 private fun missing(source: String, reasons: Set<String>): List<String> =
