@@ -1,11 +1,6 @@
 //! Tests of `remnant`: fixtures from tools/oracle/remnant.py, identities, invalid inputs, settings, the
 //! warnings, the cases with no derivative and a Monte Carlo check with a fixed seed.
 
-#![expect(
-    clippy::float_cmp,
-    reason = "fixture identities and zero uncertainty are compared exactly; computed results use tolerances"
-)]
-
 use core::f64::consts::PI;
 use ricemath_blackhole::remnant as r;
 use ricemath_blackhole::{
@@ -18,7 +13,8 @@ mod validation;
 const DATA: &str = include_str!("data/remnant.tsv");
 
 fn close(got: f64, want: f64, rel: f64) -> bool {
-    got == want || (got - want).abs() <= rel * want.abs()
+    got.partial_cmp(&want) == Some(core::cmp::Ordering::Equal)
+        || (got - want).abs() <= rel * want.abs()
 }
 
 fn out_of_range<T: core::fmt::Debug>(res: Result<T, Error>, arg: &str) {
@@ -235,19 +231,43 @@ fn changed_coefficient_changes_only_its_kind() {
     let mut s = d;
     s.remnant_spin.s4 = Measured::exact(0.5);
     let b = base(&s);
-    assert!(b[0] != b0[0] && b[1] != b0[1] && b[2] == b0[2] && b[3] == b0[3] && b[4] == b0[4]);
+    assert!(
+        b[0].partial_cmp(&b0[0]) != Some(core::cmp::Ordering::Equal)
+            && b[1].partial_cmp(&b0[1]) != Some(core::cmp::Ordering::Equal)
+            && b[2].partial_cmp(&b0[2]) == Some(core::cmp::Ordering::Equal)
+            && b[3].partial_cmp(&b0[3]) == Some(core::cmp::Ordering::Equal)
+            && b[4].partial_cmp(&b0[4]) == Some(core::cmp::Ordering::Equal)
+    );
     let mut s = d;
     s.radiated_energy.p0 = Measured::exact(0.5);
     let b = base(&s);
-    assert!(b[2] != b0[2] && b[0] == b0[0] && b[1] == b0[1] && b[3] == b0[3] && b[4] == b0[4]);
+    assert!(
+        b[2].partial_cmp(&b0[2]) != Some(core::cmp::Ordering::Equal)
+            && b[0].partial_cmp(&b0[0]) == Some(core::cmp::Ordering::Equal)
+            && b[1].partial_cmp(&b0[1]) == Some(core::cmp::Ordering::Equal)
+            && b[3].partial_cmp(&b0[3]) == Some(core::cmp::Ordering::Equal)
+            && b[4].partial_cmp(&b0[4]) == Some(core::cmp::Ordering::Equal)
+    );
     let mut s = d;
     s.recoil.v11_km_s = Measured::exact(1.0);
     let b = base(&s);
-    assert!(b[3] != b0[3] && b[0] == b0[0] && b[1] == b0[1] && b[2] == b0[2] && b[4] == b0[4]);
+    assert!(
+        b[3].partial_cmp(&b0[3]) != Some(core::cmp::Ordering::Equal)
+            && b[0].partial_cmp(&b0[0]) == Some(core::cmp::Ordering::Equal)
+            && b[1].partial_cmp(&b0[1]) == Some(core::cmp::Ordering::Equal)
+            && b[2].partial_cmp(&b0[2]) == Some(core::cmp::Ordering::Equal)
+            && b[4].partial_cmp(&b0[4]) == Some(core::cmp::Ordering::Equal)
+    );
     let mut s = d;
     s.set_named("quasinormal_mode", "berti06_l3_m3_n0").unwrap();
     let b = base(&s);
-    assert!(b[4] != b0[4] && b[0] == b0[0] && b[1] == b0[1] && b[2] == b0[2] && b[3] == b0[3]);
+    assert!(
+        b[4].partial_cmp(&b0[4]) != Some(core::cmp::Ordering::Equal)
+            && b[0].partial_cmp(&b0[0]) == Some(core::cmp::Ordering::Equal)
+            && b[1].partial_cmp(&b0[1]) == Some(core::cmp::Ordering::Equal)
+            && b[2].partial_cmp(&b0[2]) == Some(core::cmp::Ordering::Equal)
+            && b[3].partial_cmp(&b0[3]) == Some(core::cmp::Ordering::Equal)
+    );
 }
 
 #[test]

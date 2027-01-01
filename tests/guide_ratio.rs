@@ -20,11 +20,11 @@ fn ratio_block() -> String {
 
 #[test]
 fn ratio_block_is_the_output_of_the_example() {
-    assert_eq!(ratio_block(), guide_ratio::ratio_output());
+    assert_eq!(ratio_block(), guide_ratio::ratio_output().unwrap());
 }
 
 #[test]
 fn a_changed_number_is_found() {
     let changed = ratio_block().replacen("1.667", "1.668", 1);
-    assert_ne!(changed, guide_ratio::ratio_output());
+    assert_ne!(changed, guide_ratio::ratio_output().unwrap());
 }

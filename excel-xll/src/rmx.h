@@ -79,6 +79,9 @@ LPXLOPER12 rmx_xl_plain(int idx, LPXLOPER12 *a, LPXLOPER12 settings);
 LPXLOPER12 rmx_xl_u(int idx, LPXLOPER12 *a, LPXLOPER12 *sd, LPXLOPER12 settings);
 LPXLOPER12 rmx_xl_propagate(int idx, LPXLOPER12 mode_key, LPXLOPER12 values, LPXLOPER12 sds, LPXLOPER12 corr,
                             LPXLOPER12 settings);
+LPXLOPER12 rmx_xl_batch(int idx, LPXLOPER12 *a, LPXLOPER12 settings);
+LPXLOPER12 rmx_xl_settings_update(int form, LPXLOPER12 key, LPXLOPER12 value, LPXLOPER12 extra, LPXLOPER12 settings);
+LPXLOPER12 rmx_xl_settings_check(LPXLOPER12 settings, int fingerprint);
 LPXLOPER12 rmx_xl_settings(LPXLOPER12 settings);
 LPXLOPER12 rmx_xl_settings_from_file(LPXLOPER12 path);
 LPXLOPER12 rmx_xl_settings_from_env(void);

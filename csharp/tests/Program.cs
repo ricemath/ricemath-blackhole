@@ -17,6 +17,8 @@ internal static class Program
             ("uncertain: the _u and _propagate forms agree with the plain form", () => Tests.Uncertain(root)),
             ("settings: the cases of spec/config_cases.tsv", () => Tests.ConfigCases(root)),
             ("settings: defaults, file, environment, default, yaml, describe", Tests.SettingsApi),
+            ("batch: reference rows, settings, empty arrays and errors", () => Tests.BatchReplay(root)),
+            ("settings: exact fractions, fingerprints and validation", () => Tests.ExactSettings(root)),
             ("threads: four threads give the same results", Tests.Threads),
             ("page: csharp/README.md has the mark and the example of the page", () => Tests.Page(root)),
         };

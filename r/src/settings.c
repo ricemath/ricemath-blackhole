@@ -152,3 +152,10 @@ SEXP rmb_settings_info(void)
     UNPROTECT(1);
     return out;
 }
+
+SEXP rmb_settings_validate(SEXP settings)
+{
+    DETAIL(d);
+    int status = rm_blackhole_settings_validate(rmb_settings_block(settings), &d);
+    return status ? rmb_failure(status, &d, 0) : Rf_ScalarLogical(1);
+}

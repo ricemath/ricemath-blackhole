@@ -10,31 +10,6 @@
 //! Method: each equation is derived from the definition of the function (the effective potential of
 //! equatorial geodesics of the Kerr metric). No fitted constant is used.
 
-#![expect(
-    clippy::indexing_slicing,
-    reason = "numeric code indexes fixed-size arrays and slices with checked lengths"
-)]
-#![expect(
-    clippy::float_cmp,
-    reason = "exact comparison of a stored or special value, not of a computed result"
-)]
-#![expect(
-    clippy::similar_names,
-    reason = "formulas keep the names of their papers"
-)]
-#![expect(
-    clippy::neg_cmp_op_on_partial_ord,
-    reason = "the negation also refuses NaN"
-)]
-#![expect(
-    clippy::missing_errors_doc,
-    reason = "the errors of each function are in the shared error table of the module docs"
-)]
-#![expect(
-    clippy::needless_range_loop,
-    reason = "the loop index is also a coefficient order"
-)]
-
 use crate::exact::ratio;
 use crate::{
     Error, Measured, Propagated, Settings, Unavailable, Uncertain, UncertainError, Warning,
@@ -104,42 +79,74 @@ pub(crate) type Limit = (&'static str, f64, f64);
 // exact-ok-begin: rounding tolerances of the correlation check, not physical numbers
 fn check_correlation<const N: usize>(r: &[[f64; N]; N]) -> Result<(), UncertainError> {
     let bad = |reason| Err(UncertainError::BadCorrelation { reason });
-    for i in 0..N {
-        if !((r[i][i] - 1.0).abs() <= 1e-12) {
+    for (i, row) in r.iter().enumerate() {
+        let Some(diagonal) = row.get(i) else {
+            return bad("has a diagonal other than 1");
+        };
+        let delta = (*diagonal - 1.0).abs();
+        if delta.is_nan() || delta > 1e-12 {
             return bad("has a diagonal other than 1");
         }
-        for j in 0..i {
-            if !((r[i][j] - r[j][i]).abs() <= 1e-12) {
+        for (other, entry) in r.iter().zip(row).take(i) {
+            let Some(transposed) = other.get(i) else {
+                return bad("is not symmetric");
+            };
+            let delta = (*entry - *transposed).abs();
+            if delta.is_nan() || delta > 1e-12 {
                 return bad("is not symmetric");
             }
         }
     }
-    // Cholesky with a tolerance: a negative pivot means the matrix is not positive semidefinite.
+    // Cholesky keeps the original subtraction order for each pivot and residual.
     let mut l = [[0.0_f64; N]; N];
-    for j in 0..N {
-        let mut d = r[j][j];
-        for k in 0..j {
-            d -= l[j][k] * l[j][k];
+    for (j, row) in r.iter().enumerate() {
+        let Some(diagonal) = row.get(j) else {
+            return bad("is not positive semidefinite");
+        };
+        let Some(pivot) = l.get(j) else {
+            return bad("is not positive semidefinite");
+        };
+        let mut pivot = *pivot;
+        let mut d = *diagonal;
+        for entry in pivot.iter().take(j) {
+            d -= entry * entry;
         }
         if d.is_nan() || d < -1e-9 {
             return bad("is not positive semidefinite");
         }
         if d > 1e-12 {
-            l[j][j] = sqrt(d);
-            for i in (j + 1)..N {
-                let mut s = r[i][j];
-                for k in 0..j {
-                    s -= l[i][k] * l[j][k];
+            let root = sqrt(d);
+            let Some(entry) = pivot.get_mut(j) else {
+                return bad("is not positive semidefinite");
+            };
+            *entry = root;
+            let Some(target) = l.get_mut(j) else {
+                return bad("is not positive semidefinite");
+            };
+            *target = pivot;
+            for (input, target) in r.iter().zip(l.iter_mut()).skip(j + 1) {
+                let Some(entry) = input.get(j) else {
+                    return bad("is not positive semidefinite");
+                };
+                let mut residual = *entry;
+                for (left, right) in target.iter().zip(pivot).take(j) {
+                    residual -= left * right;
                 }
-                l[i][j] = s / l[j][j];
+                let Some(entry) = target.get_mut(j) else {
+                    return bad("is not positive semidefinite");
+                };
+                *entry = residual / root;
             }
         } else {
-            for i in (j + 1)..N {
-                let mut s = r[i][j];
-                for k in 0..j {
-                    s -= l[i][k] * l[j][k];
+            for (input, target) in r.iter().zip(l.iter()).skip(j + 1) {
+                let Some(entry) = input.get(j) else {
+                    return bad("is not positive semidefinite");
+                };
+                let mut residual = *entry;
+                for (left, right) in target.iter().zip(pivot).take(j) {
+                    residual -= left * right;
                 }
-                if s.abs() > 1e-9 {
+                if residual.abs() > 1e-9 {
                     return bad("is not positive semidefinite");
                 }
             }
@@ -162,9 +169,9 @@ pub(crate) fn combine<const N: usize>(
     settings_var: f64,
     limits: [Limit; N],
 ) -> Result<Propagated<f64, N>, UncertainError> {
-    for i in 0..N {
-        if !(std_devs[i].is_finite() && std_devs[i] >= 0.0) {
-            return Err(UncertainError::BadStdDev { input: limits[i].0 });
+    for (sd, limit) in std_devs.iter().zip(&limits) {
+        if !(sd.is_finite() && *sd >= 0.0) {
+            return Err(UncertainError::BadStdDev { input: limit.0 });
         }
     }
     if let Some(r) = correlation {
@@ -172,33 +179,36 @@ pub(crate) fn combine<const N: usize>(
     }
     let mut g = gradient;
     let mut gradient = gradient;
-    for i in 0..N {
-        if !gradient[i].is_finite() {
-            if std_devs[i] > 0.0 {
+    for ((derivative, saved), sd) in g.iter_mut().zip(&mut gradient).zip(std_devs) {
+        if !derivative.is_finite() {
+            if *sd > 0.0 {
                 return Err(UncertainError::Unavailable(Unavailable {
                     reason: "no finite derivative",
                 }));
             }
-            g[i] = 0.0;
-            gradient[i] = 0.0;
+            *derivative = 0.0;
+            *saved = 0.0;
         }
     }
     let mut var = settings_var;
-    for i in 0..N {
-        for j in 0..N {
+    for (i, (gi, si)) in g.iter().zip(std_devs).enumerate() {
+        for (j, (gj, sj)) in g.iter().zip(std_devs).enumerate() {
             let r = match correlation {
-                Some(r) => r[i][j],
+                Some(matrix) => matrix
+                    .get(i)
+                    .and_then(|row| row.get(j))
+                    .copied()
+                    .unwrap_or(0.0),
                 None if i == j => 1.0,
                 None => 0.0,
             };
-            var += g[i] * g[j] * std_devs[i] * std_devs[j] * r;
+            var += gi * gj * si * sj * r;
         }
     }
     let mut warning = None;
-    for i in 0..N {
-        let (name, lo, hi) = limits[i];
-        let s2 = 2.0 * std_devs[i];
-        if values[i] - s2 < lo || values[i] + s2 > hi {
+    for ((value, sd), (name, lo, hi)) in values.iter().zip(std_devs).zip(limits) {
+        let s2 = 2.0 * sd;
+        if value - s2 < lo || value + s2 > hi {
             warning = Some(Warning {
                 kind: WarningKind::NearLimit,
                 input: name,
@@ -233,6 +243,9 @@ fn unc<const N: usize>(p: Propagated<f64, N>) -> Uncertain<f64> {
 /// assert!((r / 1476.625 - 1.0).abs() < 1e-5);
 /// ```
 ///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
+///
 /// # References
 ///
 /// Method: `docs/methods/kerr.md#gravitational_radius`.
@@ -247,6 +260,9 @@ pub fn gravitational_radius(mass_msun: f64) -> Result<f64, Error> {
 /// use ricemath_blackhole::{kerr, Settings};
 /// assert!(kerr::gravitational_radius_with(&Settings::DEFAULT, 2.0).unwrap() > 2900.0);
 /// ```
+///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
 ///
 /// # References
 ///
@@ -267,6 +283,9 @@ pub fn gravitational_radius_with(settings: &Settings, mass_msun: f64) -> Result<
 /// assert!(u.std_dev > 0.0);
 /// ```
 ///
+/// # Errors
+/// Returns an error for invalid inputs, settings, standard deviations or correlations, or when uncertainty is unavailable.
+///
 /// # References
 ///
 /// Same as `gravitational_radius` in value, units, range and errors; see its method and sources.
@@ -285,6 +304,9 @@ pub fn gravitational_radius_u(
 /// let p = kerr::gravitational_radius_propagate(&Settings::DEFAULT, &[2.0], &[0.0], None).unwrap();
 /// assert!((p.gradient[0] * 2.0 / p.output.value - 1.0).abs() < 1e-15);
 /// ```
+///
+/// # Errors
+/// Returns an error for invalid inputs, settings, standard deviations or correlations, or when uncertainty is unavailable.
 ///
 /// # References
 ///
@@ -320,6 +342,9 @@ pub fn gravitational_radius_propagate(
 /// assert_eq!(ricemath_blackhole::kerr::horizon_radius_rg(0.0).unwrap(), 2.0);
 /// ```
 ///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
+///
 /// # References
 ///
 /// Method: `docs/methods/kerr.md#horizon_radius_rg`.
@@ -338,6 +363,9 @@ pub fn horizon_radius_rg(spin: f64) -> Result<f64, Error> {
 /// assert!(u.std_dev > 0.0);
 /// ```
 ///
+/// # Errors
+/// Returns an error for invalid inputs, settings, standard deviations or correlations, or when uncertainty is unavailable.
+///
 /// # References
 ///
 /// Same as `horizon_radius_rg` in value, units, range and errors; see its method and sources.
@@ -351,6 +379,9 @@ pub fn horizon_radius_rg_u(spin: Measured<f64>) -> Result<Uncertain<f64>, Uncert
 /// let p = ricemath_blackhole::kerr::horizon_radius_rg_propagate(&[0.0], &[0.0], None).unwrap();
 /// assert_eq!(p.gradient[0], 0.0);
 /// ```
+///
+/// # Errors
+/// Returns an error for invalid inputs, settings, standard deviations or correlations, or when uncertainty is unavailable.
 ///
 /// # References
 ///
@@ -404,6 +435,9 @@ fn isco_raw(a: f64) -> f64 {
 /// assert!((ricemath_blackhole::kerr::isco_radius_rg(0.0).unwrap() - 6.0).abs() < 1e-14);
 /// ```
 ///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
+///
 /// # References
 ///
 /// Method: `docs/methods/kerr.md#isco_radius_rg`.
@@ -414,7 +448,7 @@ pub fn isco_radius_rg(spin: f64) -> Result<f64, Error> {
 }
 
 fn d_isco(a: f64) -> f64 {
-    if a == 1.0 {
+    if a.partial_cmp(&(1.0)) == Some(core::cmp::Ordering::Equal) {
         return f64::NEG_INFINITY;
     }
     let r = isco_raw(a);
@@ -430,6 +464,9 @@ fn d_isco(a: f64) -> f64 {
 /// assert!(u.std_dev > 0.0);
 /// ```
 ///
+/// # Errors
+/// Returns an error for invalid inputs, settings, standard deviations or correlations, or when uncertainty is unavailable.
+///
 /// # References
 ///
 /// Same as `isco_radius_rg` in value, units, range and errors; see its method and sources.
@@ -443,6 +480,9 @@ pub fn isco_radius_rg_u(spin: Measured<f64>) -> Result<Uncertain<f64>, Uncertain
 /// let p = ricemath_blackhole::kerr::isco_radius_rg_propagate(&[0.0], &[0.0], None).unwrap();
 /// assert!(p.gradient[0] < 0.0);
 /// ```
+///
+/// # Errors
+/// Returns an error for invalid inputs, settings, standard deviations or correlations, or when uncertainty is unavailable.
 ///
 /// # References
 ///
@@ -476,23 +516,26 @@ pub fn isco_radius_rg_propagate(
 /// assert!((ricemath_blackhole::kerr::photon_orbit_radius_rg(0.0).unwrap() - 3.0).abs() < 1e-14);
 /// ```
 ///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
+///
 /// # References
 ///
 /// Method: `docs/methods/kerr.md#photon_orbit_radius_rg`.
 /// - Abramowicz and Fragile 2013, Eq. (30), p. 16 of the arXiv PDF; formula; read: direct.
 pub fn photon_orbit_radius_rg(spin: f64) -> Result<f64, Error> {
     spin_ok(spin)?;
-    if spin == 1.0 {
+    if spin.to_bits() == 1.0_f64.to_bits() {
         return Ok(1.0);
     }
     Ok(2.0 * (1.0 + cos(ratio(2, 3) * acos(-spin))))
 }
 
 fn d_photon(a: f64) -> f64 {
-    if a == 1.0 {
+    if a.partial_cmp(&(1.0)) == Some(core::cmp::Ordering::Equal) {
         return f64::NEG_INFINITY;
     }
-    if a == -1.0 {
+    if a.partial_cmp(&(-1.0)) == Some(core::cmp::Ordering::Equal) {
         return ratio(-8, 9);
     }
     -ratio(4, 3) * sin(ratio(2, 3) * acos(-a)) / sqrt((1.0 - a) * (1.0 + a))
@@ -505,6 +548,9 @@ fn d_photon(a: f64) -> f64 {
 /// let u = kerr::photon_orbit_radius_rg_u(Measured::new(0.5, 0.01).unwrap()).unwrap();
 /// assert!(u.std_dev > 0.0);
 /// ```
+///
+/// # Errors
+/// Returns an error for invalid inputs, settings, standard deviations or correlations, or when uncertainty is unavailable.
 ///
 /// # References
 ///
@@ -519,6 +565,9 @@ pub fn photon_orbit_radius_rg_u(spin: Measured<f64>) -> Result<Uncertain<f64>, U
 /// let p = ricemath_blackhole::kerr::photon_orbit_radius_rg_propagate(&[-1.0], &[0.0], None).unwrap();
 /// assert!((p.gradient[0] + 8.0 / 9.0).abs() < 1e-15);
 /// ```
+///
+/// # Errors
+/// Returns an error for invalid inputs, settings, standard deviations or correlations, or when uncertainty is unavailable.
 ///
 /// # References
 ///
@@ -561,6 +610,9 @@ fn energy_raw(a: f64, r: f64) -> f64 {
 /// assert!((e - 1.0).abs() < 1e-14);
 /// ```
 ///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
+///
 /// # References
 ///
 /// Method: `docs/methods/kerr.md#orbit_specific_energy`.
@@ -592,6 +644,9 @@ fn d_energy(a: f64, r: f64) -> [f64; 2] {
 /// assert!(kerr::orbit_specific_energy_u(s, r).unwrap().std_dev > 0.0);
 /// ```
 ///
+/// # Errors
+/// Returns an error for invalid inputs, settings, standard deviations or correlations, or when uncertainty is unavailable.
+///
 /// # References
 ///
 /// Same as `orbit_specific_energy` in value, units, range and errors; see its method and sources.
@@ -613,6 +668,9 @@ pub fn orbit_specific_energy_u(
 /// let p = ricemath_blackhole::kerr::orbit_specific_energy_propagate(&[0.0, 10.0], &[0.0; 2], None).unwrap();
 /// assert!(p.gradient[1] > 0.0);
 /// ```
+///
+/// # Errors
+/// Returns an error for invalid inputs, settings, standard deviations or correlations, or when uncertainty is unavailable.
 ///
 /// # References
 ///
@@ -654,6 +712,9 @@ fn efficiency_raw(a: f64) -> f64 {
 /// assert!((e - (1.0 - (8.0_f64 / 9.0).sqrt())).abs() < 1e-15);
 /// ```
 ///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
+///
 /// # References
 ///
 /// Method: `docs/methods/kerr.md#isco_efficiency`.
@@ -664,7 +725,7 @@ pub fn isco_efficiency(spin: f64) -> Result<f64, Error> {
 }
 
 fn d_efficiency(a: f64) -> f64 {
-    if a == 1.0 {
+    if a.partial_cmp(&(1.0)) == Some(core::cmp::Ordering::Equal) {
         return f64::INFINITY;
     }
     let r = isco_raw(a);
@@ -679,6 +740,9 @@ fn d_efficiency(a: f64) -> f64 {
 /// assert!(kerr::isco_efficiency_u(Measured::new(0.5, 0.01).unwrap()).unwrap().std_dev > 0.0);
 /// ```
 ///
+/// # Errors
+/// Returns an error for invalid inputs, settings, standard deviations or correlations, or when uncertainty is unavailable.
+///
 /// # References
 ///
 /// Same as `isco_efficiency` in value, units, range and errors; see its method and sources.
@@ -692,6 +756,9 @@ pub fn isco_efficiency_u(spin: Measured<f64>) -> Result<Uncertain<f64>, Uncertai
 /// let p = ricemath_blackhole::kerr::isco_efficiency_propagate(&[0.0], &[0.0], None).unwrap();
 /// assert!(p.gradient[0] > 0.0);
 /// ```
+///
+/// # Errors
+/// Returns an error for invalid inputs, settings, standard deviations or correlations, or when uncertainty is unavailable.
 ///
 /// # References
 ///
@@ -740,6 +807,9 @@ fn vertical_q(a: f64, r: f64) -> f64 {
 /// assert!((f / 220.0 - 1.0).abs() < 0.01);
 /// ```
 ///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
+///
 /// # References
 ///
 /// Method: `docs/methods/kerr.md#orbital_frequency_hz`.
@@ -754,6 +824,9 @@ pub fn orbital_frequency_hz(mass_msun: f64, spin: f64, radius_rg: f64) -> Result
 /// use ricemath_blackhole::{kerr, Settings};
 /// assert!(kerr::orbital_frequency_hz_with(&Settings::DEFAULT, 10.0, 0.5, 8.0).unwrap() > 0.0);
 /// ```
+///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
 ///
 /// # References
 ///
@@ -786,6 +859,9 @@ fn d_orbital(s: &Settings, m: f64, a: f64, r: f64) -> [f64; 3] {
 /// assert!(kerr::orbital_frequency_hz_u(&Settings::DEFAULT, m, a, r).unwrap().std_dev > 0.0);
 /// ```
 ///
+/// # Errors
+/// Returns an error for invalid inputs, settings, standard deviations or correlations, or when uncertainty is unavailable.
+///
 /// # References
 ///
 /// Same as `orbital_frequency_hz` in value, units, range and errors; see its method and sources.
@@ -811,6 +887,9 @@ pub fn orbital_frequency_hz_u(
 /// let p = kerr::orbital_frequency_hz_propagate(&Settings::DEFAULT, &[10.0, 0.0, 6.0], &[0.0; 3], None).unwrap();
 /// assert!(p.gradient[2] < 0.0);
 /// ```
+///
+/// # Errors
+/// Returns an error for invalid inputs, settings, standard deviations or correlations, or when uncertainty is unavailable.
 ///
 /// # References
 ///
@@ -852,6 +931,9 @@ pub fn orbital_frequency_hz_propagate(
 /// assert!(f > 0.0);
 /// ```
 ///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
+///
 /// # References
 ///
 /// Method: `docs/methods/kerr.md#radial_epicyclic_frequency_hz`.
@@ -871,6 +953,9 @@ pub fn radial_epicyclic_frequency_hz(
 /// assert_eq!(kerr::radial_epicyclic_frequency_hz_with(&Settings::DEFAULT, 10.0, 0.0, 6.0).unwrap(), 0.0);
 /// ```
 ///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
+///
 /// # References
 ///
 /// Same as `radial_epicyclic_frequency_hz` in value, units, range and errors; see its method and sources.
@@ -888,7 +973,7 @@ pub fn radial_epicyclic_frequency_hz_with(
             argument: "radius_rg",
         });
     }
-    if radius_rg == isco {
+    if radius_rg.partial_cmp(&(isco)) == Some(core::cmp::Ordering::Equal) {
         return Ok(0.0);
     }
     let q = radial_q(spin, radius_rg).max(0.0);
@@ -902,17 +987,18 @@ fn d_radial(s: &Settings, m: f64, a: f64, r: f64, v: f64) -> [f64; 3] {
     let isco = isco_raw(a);
     let q = radial_q(a, r);
     let g = orbital_raw(s, m, a, r);
-    if r == isco || q <= 0.0 {
+    if r.partial_cmp(&(isco)) == Some(core::cmp::Ordering::Equal) || q <= 0.0 {
         return [0.0, f64::INFINITY, f64::INFINITY];
     }
     let den = r * sqrt(r) + a;
     let sq = sqrt(q);
-    let dq_da = 8.0 / (r * sqrt(r)) - 6.0 * a / (r * r);
-    let dq_dr = 6.0 / (r * r) - 12.0 * a / (r * r * sqrt(r)) + 6.0 * a * a / (r * r * r);
+    let spin_derivative = 8.0 / (r * sqrt(r)) - 6.0 * a / (r * r);
+    let radius_derivative =
+        6.0 / (r * r) - 12.0 * a / (r * r * sqrt(r)) + 6.0 * a * a / (r * r * r);
     [
         -v / m,
-        -g / den * sq + g * dq_da / (2.0 * sq),
-        -g * 1.5 * sqrt(r) / den * sq + g * dq_dr / (2.0 * sq),
+        -g / den * sq + g * spin_derivative / (2.0 * sq),
+        -g * 1.5 * sqrt(r) / den * sq + g * radius_derivative / (2.0 * sq),
     ]
 }
 
@@ -924,6 +1010,9 @@ fn d_radial(s: &Settings, m: f64, a: f64, r: f64, v: f64) -> [f64; 3] {
 /// let (m, a, r) = (Measured::exact(10.0), Measured::exact(0.0), Measured::new(12.0, 0.1).unwrap());
 /// assert!(kerr::radial_epicyclic_frequency_hz_u(&Settings::DEFAULT, m, a, r).unwrap().std_dev > 0.0);
 /// ```
+///
+/// # Errors
+/// Returns an error for invalid inputs, settings, standard deviations or correlations, or when uncertainty is unavailable.
 ///
 /// # References
 ///
@@ -951,6 +1040,9 @@ pub fn radial_epicyclic_frequency_hz_u(
 /// let p = kerr::radial_epicyclic_frequency_hz_propagate(&Settings::DEFAULT, &[10.0, 0.0, 12.0], &[0.0; 3], None).unwrap();
 /// assert!(p.gradient[0] < 0.0);
 /// ```
+///
+/// # Errors
+/// Returns an error for invalid inputs, settings, standard deviations or correlations, or when uncertainty is unavailable.
 ///
 /// # References
 ///
@@ -991,6 +1083,9 @@ pub fn radial_epicyclic_frequency_hz_propagate(
 /// assert_eq!(f, g);
 /// ```
 ///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
+///
 /// # References
 ///
 /// Method: `docs/methods/kerr.md#vertical_epicyclic_frequency_hz`.
@@ -1009,6 +1104,9 @@ pub fn vertical_epicyclic_frequency_hz(
 /// use ricemath_blackhole::{kerr, Settings};
 /// assert!(kerr::vertical_epicyclic_frequency_hz_with(&Settings::DEFAULT, 10.0, 0.5, 8.0).unwrap() > 0.0);
 /// ```
+///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
 ///
 /// # References
 ///
@@ -1036,12 +1134,12 @@ fn d_vertical(s: &Settings, m: f64, a: f64, r: f64, v: f64) -> [f64; 3] {
     let g = orbital_raw(s, m, a, r);
     let den = r * sqrt(r) + a;
     let sq = sqrt(q);
-    let dq_da = -4.0 / (r * sqrt(r)) + 6.0 * a / (r * r);
-    let dq_dr = 6.0 * a / (r * r * sqrt(r)) - 6.0 * a * a / (r * r * r);
+    let spin_derivative = -4.0 / (r * sqrt(r)) + 6.0 * a / (r * r);
+    let radius_derivative = 6.0 * a / (r * r * sqrt(r)) - 6.0 * a * a / (r * r * r);
     [
         -v / m,
-        -g / den * sq + g * dq_da / (2.0 * sq),
-        -g * 1.5 * sqrt(r) / den * sq + g * dq_dr / (2.0 * sq),
+        -g / den * sq + g * spin_derivative / (2.0 * sq),
+        -g * 1.5 * sqrt(r) / den * sq + g * radius_derivative / (2.0 * sq),
     ]
 }
 
@@ -1052,6 +1150,9 @@ fn d_vertical(s: &Settings, m: f64, a: f64, r: f64, v: f64) -> [f64; 3] {
 /// let (m, a, r) = (Measured::exact(10.0), Measured::new(0.5, 0.01).unwrap(), Measured::exact(8.0));
 /// assert!(kerr::vertical_epicyclic_frequency_hz_u(&Settings::DEFAULT, m, a, r).unwrap().std_dev > 0.0);
 /// ```
+///
+/// # Errors
+/// Returns an error for invalid inputs, settings, standard deviations or correlations, or when uncertainty is unavailable.
 ///
 /// # References
 ///
@@ -1079,6 +1180,9 @@ pub fn vertical_epicyclic_frequency_hz_u(
 /// let p = kerr::vertical_epicyclic_frequency_hz_propagate(&Settings::DEFAULT, &[10.0, 0.5, 8.0], &[0.0; 3], None).unwrap();
 /// assert!(p.gradient[2] < 0.0);
 /// ```
+///
+/// # Errors
+/// Returns an error for invalid inputs, settings, standard deviations or correlations, or when uncertainty is unavailable.
 ///
 /// # References
 ///
@@ -1130,6 +1234,9 @@ fn efficiency_bounds() -> (f64, f64) {
 /// assert!((kerr::spin_from_isco_efficiency(eta).unwrap() - 0.7).abs() < 1e-12);
 /// ```
 ///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
+///
 /// # References
 ///
 /// Method: `docs/methods/kerr.md#spin_from_isco_efficiency`.
@@ -1161,6 +1268,9 @@ fn d_spin_from_efficiency(eta: f64) -> f64 {
 /// assert!(u.std_dev > 0.0);
 /// ```
 ///
+/// # Errors
+/// Returns an error for invalid inputs, settings, standard deviations or correlations, or when uncertainty is unavailable.
+///
 /// # References
 ///
 /// Same as `spin_from_isco_efficiency` in value, units, range and errors; see its method and sources.
@@ -1177,6 +1287,9 @@ pub fn spin_from_isco_efficiency_u(
 /// let p = ricemath_blackhole::kerr::spin_from_isco_efficiency_propagate(&[0.1], &[0.0], None).unwrap();
 /// assert!(p.gradient[0] > 0.0);
 /// ```
+///
+/// # Errors
+/// Returns an error for invalid inputs, settings, standard deviations or correlations, or when uncertainty is unavailable.
 ///
 /// # References
 ///

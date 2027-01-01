@@ -1,0 +1,1 @@
+- Account for 62 Office.js C exports through settings and range aliases, eight worksheet settings operations, and explicit metadata backend limitations. Replay settings and ranges against the reference data.

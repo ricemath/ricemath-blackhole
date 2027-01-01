@@ -80,11 +80,28 @@ a settings object, or a cell array of key and value pairs.
 | `ricemath.blackhole.set_default_settings(s)` | the settings that all calls use from now on |
 | `ricemath.blackhole.settings_set(s, key, value)` | a number, `[value std_dev]`, or the name of a set |
 | `ricemath.blackhole.settings_get(s, key)` | `[value std_dev]` |
+| `ricemath.blackhole.settings_validate(s)` | validate settings; raise an error for invalid settings |
 | `ricemath.blackhole.settings_yaml(s)` | the settings as YAML text |
 | `ricemath.blackhole.describe_settings(s)` | the key, value, unit, citation and meaning of each setting |
 
 At load time the default settings are the defaults of the library, then the file that the variable
 `RICEMATH_CONFIG` names, then the variables `RICEMATH_BLACKHOLE_*`.
+
+## Batch calls
+
+The array forms below provide the batch operations. They preserve the input shape and accept scalar
+broadcasting. The `_with` settings are given as `opts.settings`. A bad element raises an error naming its
+index; these calls return an array on success rather than the C batch status and partially filled output.
+
+| C header function | MATLAB array function |
+|---|---|
+| `batch_gw_frequency_hz_with` | `ricemath.blackhole.gw_gw_frequency_hz` |
+| `batch_horizon_radius_rg` | `ricemath.blackhole.kerr_horizon_radius_rg` |
+| `batch_isco_efficiency` | `ricemath.blackhole.kerr_isco_efficiency` |
+| `batch_isco_radius_rg` | `ricemath.blackhole.kerr_isco_radius_rg` |
+| `batch_orbital_frequency_hz_with` | `ricemath.blackhole.kerr_orbital_frequency_hz` |
+| `batch_photon_orbit_radius_rg` | `ricemath.blackhole.kerr_photon_orbit_radius_rg` |
+| `batch_strain_amplitude_face_on_with` | `ricemath.blackhole.gw_strain_amplitude_face_on` |
 
 ## Functions
 

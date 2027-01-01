@@ -36,6 +36,7 @@ void *rmb_settings_block(SEXP raw);
 
 SEXP rmb_call(SEXP name, SEXP settings, SEXP mode, SEXP args, SEXP sds);
 SEXP rmb_settings_default(void);
+SEXP rmb_settings_validate(SEXP settings);
 SEXP rmb_settings_apply(SEXP settings, SEXP text, SEXP form);
 SEXP rmb_settings_apply_env_var(SEXP settings, SEXP name, SEXP value);
 SEXP rmb_settings_yaml(SEXP settings);

@@ -1,4 +1,7 @@
 /* The XLOPER12 layer: arguments in, results out, the error cells, and the registration records. */
+#include <errno.h>
+#include <inttypes.h>
+#include <limits.h>
 #include <math.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -439,6 +442,45 @@ LPXLOPER12 rmx_xl_propagate(int idx, LPXLOPER12 mode_key, LPXLOPER12 values, LPX
     return r;
 }
 
+/* Batch calls use the scalar dispatch so each range element has identical settings and errors. */
+LPXLOPER12 rmx_xl_batch(int idx, LPXLOPER12 *a, LPXLOPER12 settings)
+{
+    const rmx_fn *f = rmx_fn_at(idx);
+    int rows = 1, cols = 1;
+    if (a[0] != NULL && (a[0]->xltype & 0xFFFu) == xltypeMulti) {
+        rows = a[0]->val.array.rows;
+        cols = a[0]->val.array.columns;
+    }
+    if (rows <= 0 || cols <= 0 || rows > INT_MAX / cols) {
+        return fail_arg("range", "has invalid dimensions");
+    }
+    for (int k = 0; k < f->n; k++) {
+        int multi = a[k] != NULL && (a[k]->xltype & 0xFFFu) == xltypeMulti;
+        if (is_empty(a[k]) || (multi && (a[k]->val.array.rows != rows || a[k]->val.array.columns != cols)) ||
+            (!multi && rows * cols != 1) || (multi && a[k]->val.array.lparray == NULL)) {
+            return fail_arg("range", "inputs must have the same nonempty shape");
+        }
+    }
+    LPXLOPER12 result = make_array(rows, cols);
+    if (result == NULL) {
+        return fail_arg("result", "out of memory");
+    }
+    for (int i = 0; i < rows * cols; i++) {
+        LPXLOPER12 cells[8];
+        for (int k = 0; k < f->n; k++) {
+            cells[k] = (a[k]->xltype & 0xFFFu) == xltypeMulti ? &a[k]->val.array.lparray[i] : a[k];
+        }
+        LPXLOPER12 value = rmx_xl_plain(idx, cells, settings);
+        if (value == NULL || (value->xltype & 0xFFFu) != xltypeNum) {
+            rmx_xl_free(result);
+            return value;
+        }
+        set_num(&result->val.array.lparray[i], value->val.num);
+        rmx_xl_free(value);
+    }
+    return result;
+}
+
 /* ---- settings functions ---- */
 static LPXLOPER12 text_result(char *text, rmx_error *e)
 {
@@ -551,6 +593,98 @@ LPXLOPER12 rmx_xl_settings_get(LPXLOPER12 key, LPXLOPER12 settings)
     return rmx_make_num(m.value);
 }
 
+/* Accept exact 64-bit fraction integers as text; numeric cells must be exact integers. */
+static int read_integer(LPXLOPER12 x, const char *name, int64_t *out, rmx_error *e)
+{
+    if (x != NULL && (x->xltype & 0xFFFu) == xltypeStr) {
+        char buf[80], *end;
+        if (x->val.str[0] >= sizeof buf || read_text(x, name, buf, sizeof buf, e) != 0) {
+            rmx_error_set(e, RM_BLACKHOLE_BAD_ARGUMENT, name, "must be an integer in text");
+            return -1;
+        }
+        errno = 0;
+        intmax_t value = strtoimax(buf, &end, 10);
+        if (errno == 0 && end != buf && *end == '\0' && value >= INT64_MIN && value <= INT64_MAX) {
+            *out = (int64_t)value;
+            return 0;
+        }
+    } else {
+        double value;
+        if (read_num(x, name, &value, e) == 0 && isfinite(value) &&
+            fabs(value) <= 9007199254740991.0 && trunc(value) == value) {
+            *out = (int64_t)value;
+            return 0;
+        }
+    }
+    rmx_error_set(e, RM_BLACKHOLE_BAD_ARGUMENT, name, "must be an exact signed 64-bit integer; use text for large integers");
+    return -1;
+}
+
+LPXLOPER12 rmx_xl_settings_update(int form, LPXLOPER12 key, LPXLOPER12 value, LPXLOPER12 extra, LPXLOPER12 settings)
+{
+    rmx_error e = {0};
+    rmx_block own;
+    const void *s = NULL;
+    char k[200], named[200];
+    double v, sd = 0;
+    int64_t num, den;
+    rm_blackhole_detail d = {0};
+    if (read_text(key, "key", k, sizeof k, &e) != 0) {
+        return fail_arg("key", "must be nonempty text");
+    }
+    if (settings_of(settings, &own, &s, &e) != 0) {
+        return fail(&e);
+    }
+    if (own.p == NULL && rmx_settings_with_text(&own, "", &e) != 0) {
+        return fail(&e);
+    }
+    int status = RM_BLACKHOLE_BAD_ARGUMENT;
+    if (form == 0) {
+        if (read_num(value, "value", &v, &e) == 0 && read_num(extra, "std_dev", &sd, &e) >= 0) {
+            status = rm_blackhole_settings_set(own.p, (const uint8_t *)k, strlen(k), v, sd, &d);
+        }
+    } else if (form == 1) {
+        if (read_integer(value, "num", &num, &e) == 0 && read_integer(extra, "den", &den, &e) == 0) {
+            status = rm_blackhole_settings_set_fraction(own.p, (const uint8_t *)k, strlen(k), num, den, &d);
+        }
+    } else if (read_text(value, "set_key", named, sizeof named, &e) == 0) {
+        status = rm_blackhole_settings_set_named(own.p, (const uint8_t *)k, strlen(k), (const uint8_t *)named, strlen(named), &d);
+    }
+    if (status != 0) {
+        if (e.status == 0 && d.kind == 0) {
+            rmx_error_set(&e, status, "value", "is missing");
+        } else if (e.status == 0) {
+            rmx_error_from_detail(&e, status, &d);
+        }
+        return block_text(&own, status, &e);
+    }
+    return block_text(&own, 0, &e);
+}
+
+LPXLOPER12 rmx_xl_settings_check(LPXLOPER12 settings, int fingerprint)
+{
+    rmx_error e;
+    rmx_block own;
+    const void *s = NULL;
+    rm_blackhole_detail d = {0};
+    uint64_t hash = 0;
+    if (settings_of(settings, &own, &s, &e) != 0) {
+        return fail(&e);
+    }
+    int status = fingerprint ? rm_blackhole_settings_fingerprint(s, &hash, &d) : rm_blackhole_settings_validate(s, &d);
+    rmx_block_free(&own);
+    if (status != 0) {
+        rmx_error_from_detail(&e, status, &d);
+        return fail(&e);
+    }
+    if (fingerprint) {
+        char text[32];
+        snprintf(text, sizeof text, "%" PRIu64, hash);
+        return rmx_make_str(text);
+    }
+    return rmx_make_num(1);
+}
+
 LPXLOPER12 rmx_xl_describe(LPXLOPER12 settings)
 {
     rmx_error e;
@@ -612,6 +746,12 @@ LPXLOPER12 rmx_xl_last_error(void)
 
 /* ---- registration ---- */
 static const char *const settings_udfs[][3] = {
+#include "../generated/batch_registration.h"
+    {"rmx_settings_set", "BLACKHOLE_SETTINGS_SET", "key,value,std_dev,settings"},
+    {"rmx_settings_set_fraction", "BLACKHOLE_SETTINGS_SET_FRACTION", "key,num,den,settings"},
+    {"rmx_settings_set_named", "BLACKHOLE_SETTINGS_SET_NAMED", "key,set_key,settings"},
+    {"rmx_settings_validate", "BLACKHOLE_SETTINGS_VALIDATE", "settings"},
+    {"rmx_settings_fingerprint", "BLACKHOLE_SETTINGS_FINGERPRINT", "settings"},
     {"rmx_settings", "BLACKHOLE_SETTINGS", "settings"},
     {"rmx_settings_from_file", "BLACKHOLE_SETTINGS_FROM_FILE", "path"},
     {"rmx_settings_from_env", "BLACKHOLE_SETTINGS_FROM_ENV", ""},

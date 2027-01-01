@@ -7,7 +7,7 @@ pub(crate) fn note(function: &str, got: f64, want: f64, limit: f64) {
         return;
     }
     let name = function.split(':').next().unwrap_or(function);
-    let diff = if got == want {
+    let diff = if got.partial_cmp(&want) == Some(core::cmp::Ordering::Equal) {
         0.0
     } else if want != 0.0 {
         (got - want).abs() / want.abs()

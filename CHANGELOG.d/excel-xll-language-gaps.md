@@ -1,0 +1,1 @@
+- Close 57 Excel XLL coverage gaps: document 45 existing worksheet names, add seven batch calls and five settings calls, and replay range results against the oracle data.
