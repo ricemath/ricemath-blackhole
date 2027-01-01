@@ -61,15 +61,14 @@ Explicit settings and changes to package settings apply to each form.
 
 The shared index also names forms the present binding cannot carry:
 
-- `batch`: all seven array calls keep their double buffer interface. The index has
-  no float32, integer or ratio array forms. Kernel selection is internal to Rust.
-- `exact`: `fraction` already takes an integer numerator and denominator. Python
-  uses `Fraction` for this operation; there is no separate scalar C export, including
-  for the indexed float32 conversion.
-- `settings`: `named_set_value` is a text-key lookup whose result is already measured;
-  use settings access, which has no scalar number forms.
-- `uncertain`: `linear_from_log10` and `log10_from_linear` take measured structures,
-  rather than plain scalar arguments; no scalar C exports carry these structures.
+| Indexed function | Reason |
+|---|---|
+| `batch.batch_kernel`, `batch.force_scalar_kernel` | Rust kernel selection is internal, with no scalar real arguments. |
+| `batch.horizon_radius_rg_batch`, `batch.isco_radius_rg_batch`, `batch.photon_orbit_radius_rg_batch`, `batch.isco_efficiency_batch` | Existing double buffers carry plain values; the index defines no float32, integer or ratio buffer form. |
+| `batch.orbital_frequency_hz_batch`, `batch.gw_frequency_hz_batch`, `batch.strain_amplitude_face_on_batch` | Existing double buffers carry plain values; the index defines no float32, integer or ratio buffer form. |
+| `exact.fraction` | Takes an integer numerator and denominator. Python uses `Fraction`; there is no scalar C export, including for the indexed float32 conversion. |
+| `settings.named_set_value` | A text-key lookup with a measured result; use settings access rather than scalar number forms. |
+| `uncertain.linear_from_log10`, `uncertain.log10_from_linear` | Take measured structures; the present C binding has no exports carrying these structures. |
 
 ## The same call with an uncertainty
 

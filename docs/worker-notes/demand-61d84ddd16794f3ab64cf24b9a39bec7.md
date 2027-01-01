@@ -5,3 +5,4 @@ Use focused checks only; the full gate belongs to merge tests.
 The C forms and shared index exist; extend the existing generator and shared ctypes dispatcher, then cover every indexed scalar form.
 The focused precision checks and existing fixture replay pass. Found C forms without settings variants; preserve their settings through the existing C plain call and apply checked form conversion.
 Added index-driven tests for scalar examples and C symbols, integer precision, ratio bounds, zero denominator, f32 overflow, settings, dispatch, and optional NumPy import behavior.
+The language coverage checker and assistant catalog pass. Added the Number types page and excluded non-scalar entries; lint, formatting and workspace clippy are being checked.

@@ -51,7 +51,11 @@ def example(row: dict[str, str]) -> tuple[Any, Any, list[str], list[Fraction]]:
     name = row["function"].removesuffix("_with")
     function = getattr(mod, name)
     descriptor = getattr(mod, "_" + name)
-    prefix = [rb.settings.as_dict()["quasinormal_mode"]] if descriptor.mode else []
+    prefix = (
+        [rb.settings.describe(as_dict=True)["quasinormal_mode"]["value"]]
+        if descriptor.mode
+        else []
+    )
     return function, descriptor, prefix, args
 
 
@@ -147,7 +151,7 @@ class NumberForms(unittest.TestCase):
         page = (ROOT / "python/README.md").read_text()
         for row in ROWS:
             if row["module"] not in MODULES:
-                self.assertIn("`" + row["module"] + "`", page)
+                self.assertIn(f"`{row['module']}.{row['function']}`", page)
                 continue
             function, descriptor, _, _ = example(row)
             names = (
@@ -212,6 +216,8 @@ class NumberForms(unittest.TestCase):
 
     def test_f32_output_range_and_bool(self) -> None:
         """The f32 form refuses overflow; bool never becomes a real number."""
+        with self.assertRaises(ValueError):
+            rb.kerr.horizon_radius_rg(np.float32(math.inf))
         large = np.finfo(np.float32).max
         with self.assertRaises(ValueError):
             rb.accretion.eddington_luminosity_erg_s(large)
