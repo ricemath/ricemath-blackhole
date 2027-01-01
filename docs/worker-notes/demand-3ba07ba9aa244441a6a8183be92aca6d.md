@@ -2,3 +2,4 @@ Continue C number forms implementation; preserve existing APIs and task scope.
 Inspect retained Java, PHP and Swift coverage failures before changing code.
 Run focused checks through mw-test; full gate reserved for merge tests.
 Confirmed Swift regression test counts deferred forms while its positive coverage test filters them; PHP and Java fixes already appear present.
+Updated Swift coverage helper and added orphan-form regression; Java coverage test and PHP name coverage pass.
