@@ -103,7 +103,7 @@ def render_module(module, funcs, refs, numbers):
         flags = (f'{len(args)}, {mode}, {"with" in forms}, '
                  f'{forms["u"][0].startswith("const rm_blackhole_settings*")}, '
                  f'{forms["propagate"][0].startswith("const rm_blackhole_settings*")}')
-        row = numbers[module, short + ("_with" if "with" in forms else "")]
+        row = numbers.get((module, short + "_with"), numbers[module, short])
         number_names = tuple(f"{module}_{row["function"]}_{suffix}" if row[column] != "-" else None
                              for suffix, column in (("f32", "f32"), ("ratio", "ratio"), ("i64", "integer")))
         out += ["", "", f'_{short} = Fn("{module}_{short}", {flags}, {number_names!r}, {row["ratio"] == "exact"})', "", ""]

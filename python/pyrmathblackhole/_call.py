@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import ctypes
 import enum
+import math
 import sys
 from collections.abc import Mapping, Sequence
 from ctypes import POINTER, c_char_p, c_double, c_int32, c_size_t, c_void_p
@@ -88,7 +89,7 @@ def _is_float32(value: Any) -> bool:
 
 def _checked_float(value: Any) -> float:
     result = float(value)
-    if isinstance(value, int) and result != value:
+    if isinstance(value, (int, Fraction)) and (isinstance(value, int) or value.denominator == 1) and result != value:
         raise ValueError("integer cannot be represented exactly by a float")
     return result
 
@@ -105,6 +106,10 @@ def _number_args(fn: Fn, args: list[Any]) -> tuple[str, list[Any]]:
         raise TypeError("bool is not a real argument")
     if all(_is_float32(a) for a in args) and fn.number_names[0] is not None:
         return "f32", [float(a) for a in args]
+    if all(isinstance(a, int) for a in args) and fn.number_names[2] is not None:
+        if any(not -(2**63) <= a < 2**63 for a in args):
+            raise OverflowError("integer must fit signed 64-bit")
+        return "i64", args
     if all(isinstance(a, (int, Fraction)) for a in args):
         if fn.number_names[1] is not None:
             return "ratio", [_ratio_arg(a) for a in args]
@@ -127,7 +132,7 @@ class Fn:
             fn = getattr(LIB, f"rm_blackhole_{name}")
             scalar = {"f32": ctypes.c_float, "ratio": _Ratio, "i64": ctypes.c_int64}[form]
             output = _Ratio if self.exact and form != "f32" else ctypes.c_float if form == "f32" else c_double
-            args: list[Any] = [c_void_p] if self.plain_s else []
+            args: list[Any] = [c_void_p] if name is not None and "_with_" in name else []
             if self.mode:
                 args += [c_char_p, c_size_t]
             fn.argtypes = args + [scalar] * self.n + [POINTER(output), POINTER(Detail)]
@@ -181,15 +186,22 @@ def invoke(fn: Fn, settings: Settings | Mapping[str, Any] | None, args: list[Any
     d = Detail()
     if correlation is None and not any(isinstance(a, Measured) for a in args):
         form, values = _number_args(fn, args)
-        output = _Ratio if fn.exact and form == "ratio" else ctypes.c_float if form == "f32" else c_double
+        fallback = form != "plain" and fn.plain_s and "_with_" not in (fn.number_names[0] or "")
+        if fallback:
+            # These scalar forms have no settings export: retain the existing settings call.
+            values = [_checked_float(a) for a in args]
+        output = _Ratio if fn.exact and form in ("ratio", "i64") else ctypes.c_float if form == "f32" and not fallback else c_double
         out = output()
-        status = fn.c(form)(*_prefix(fn, "plain", settings, mode_key), *values,
+        status = fn.c("plain" if fallback else form)(*_prefix(fn, "plain", settings, mode_key), *values,
                                ctypes.byref(out), ctypes.byref(d))
         _check(status, d)
         if isinstance(out, _Ratio):
             return Fraction(out.num, out.den)
         if form == "f32":
-            return type(args[0])(out.value)
+            rounded = ctypes.c_float(out.value).value
+            if not math.isfinite(rounded):
+                raise ValueError("result is outside the finite f32 range")
+            return type(args[0])(rounded)
         return out.value
     pairs = [(_checked_float(a), float(getattr(a, "std_dev", 0.0))) for a in args]
     res = CUncertain()
