@@ -494,6 +494,34 @@ pub extern "C" fn rmw_settings_validate(handle: u32, detail: usize) -> i32 {
     }
 }
 
+// Number forms keep fractions in integer form across the wasm boundary.
+fn number_ratio_input(
+    num: i64,
+    den: i64,
+    argument: &'static str,
+    rounded: bool,
+) -> Result<ricemath_blackhole::Fraction, i32> {
+    use ricemath_blackhole::{ExactNumber, Fraction};
+    let error = || status_error(Error::OutOfRange { argument });
+    let fraction = Fraction::new(i128::from(num), i128::from(den)).ok_or_else(error)?;
+    if rounded && fraction.denom() == 1 {
+        let integer = i64::try_from(fraction.numer()).map_err(|_| error())?;
+        integer.to_f64().ok_or_else(error)?;
+    }
+    Ok(fraction)
+}
+
+fn number_ratio_output(out: usize, value: ricemath_blackhole::Fraction) -> Result<(), i32> {
+    let mut bytes = [0_u8; 32];
+    let (num, den) = bytes.split_at_mut(16);
+    num.copy_from_slice(&value.numer().to_le_bytes());
+    den.copy_from_slice(&value.denom().to_le_bytes());
+    write_bytes(out, &bytes)
+}
+
+// The shared list can contain no exact formula yet.
+const _: fn(usize, ricemath_blackhole::Fraction) -> Result<(), i32> = number_ratio_output;
+
 // ---- the calls of the modules ----
 
 macro_rules! plain_fn {
