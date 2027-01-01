@@ -207,3 +207,56 @@ fn propagate_has_the_bits_of_rust_with_and_without_correlation() {
         RMW_BAD_ARGUMENT
     );
 }
+
+#[test]
+fn number_forms_check_outputs_and_preserve_them_after_errors() {
+    let sentinel = f64::MAX;
+    let out = put(&[sentinel]);
+    assert_eq!(rmw_kerr_horizon_radius_rg_ratio(1, 2, 0), RMW_NULL_POINTER);
+    assert_eq!(
+        rmw_kerr_horizon_radius_rg_ratio(1, 2, out + 4),
+        RMW_BAD_ARGUMENT
+    );
+    for (num, den) in [(1, 0), (2, 1), ((1_i64 << 53) + 1, 1)] {
+        assert_eq!(
+            rmw_kerr_horizon_radius_rg_ratio(num, den, out),
+            RMW_ERROR_OUT_OF_RANGE
+        );
+        assert_eq!(get(out, 0).to_bits(), sentinel.to_bits());
+    }
+    assert_eq!(
+        rmw_kerr_gravitational_radius_i64((1_i64 << 53) + 1, out),
+        RMW_ERROR_OUT_OF_RANGE
+    );
+    assert_eq!(get(out, 0).to_bits(), sentinel.to_bits());
+    assert_eq!(
+        rmw_kerr_gravitational_radius_f32(f32::MAX, out),
+        RMW_ERROR_NOT_FINITE
+    );
+    assert_eq!(get(out, 0).to_bits(), sentinel.to_bits());
+    assert_eq!(rmw_kerr_horizon_radius_rg_f32(0.5, out), RMW_OK);
+    assert_eq!(
+        get(out, 0).to_bits(),
+        f64::from(kerr::horizon_radius_rg_f32(0.5).unwrap()).to_bits()
+    );
+    assert_eq!(rmw_kerr_horizon_radius_rg_ratio(-1, -2, out), RMW_OK);
+    assert_eq!(
+        get(out, 0).to_bits(),
+        kerr::horizon_radius_rg_ratio((1_i64, 2_i64))
+            .unwrap()
+            .to_bits()
+    );
+    let settings = rmw_settings_new();
+    assert_eq!(
+        rmw_kerr_gravitational_radius_with_ratio(settings, 1, 2, out),
+        RMW_OK
+    );
+    let before_error = get(out, 0).to_bits();
+    assert_eq!(
+        rmw_kerr_gravitational_radius_with_ratio(0, 1, 2, out),
+        RMW_BAD_ARGUMENT
+    );
+    assert_eq!(get(out, 0).to_bits(), before_error);
+    assert_eq!(rmw_settings_free(settings), RMW_OK);
+    assert_eq!(rmw_free(out, 8), RMW_OK);
+}
