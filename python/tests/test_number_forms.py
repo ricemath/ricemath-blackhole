@@ -33,7 +33,7 @@ def example(row):
     name = row['function'].removesuffix('_with')
     function = getattr(mod, name)
     descriptor = getattr(mod, '_' + name)
-    prefix = [rb.settings.quasinormal_mode.key] if descriptor.mode else []
+    prefix = [rb.settings.quasinormal_mode.set_key] if descriptor.mode else []
     return function, descriptor, prefix, args
 
 

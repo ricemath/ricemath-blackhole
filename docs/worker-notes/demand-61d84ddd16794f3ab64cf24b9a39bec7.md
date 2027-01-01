@@ -4,3 +4,4 @@ Use focused checks only; the full gate belongs to merge tests.
 - 2027-01-01T16:46:58Z launcher: no commit for 60 s; 93 s elapsed. Files changed so far: docs/worker-notes/demand-61d84ddd16794f3ab64cf24b9a39bec7.md.
 The C forms and shared index exist; extend the existing generator and shared ctypes dispatcher, then cover every indexed scalar form.
 The focused precision checks and existing fixture replay pass. Found C forms without settings variants; preserve their settings through the existing C plain call and apply checked form conversion.
+Added index-driven tests for scalar examples and C symbols, integer precision, ratio bounds, zero denominator, f32 overflow, settings, dispatch, and optional NumPy import behavior.
