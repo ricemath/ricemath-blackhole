@@ -1,0 +1,1 @@
+- Python scalar calls select checked integer, Fraction and NumPy float32 forms under their existing names; generated hints and index coverage tests describe the supported inputs.

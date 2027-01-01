@@ -30,3 +30,6 @@ extend = "ruff.toml"
 "tools/oracle/remnant.py" = ["ANN001", "ANN201", "D103", "E501", "E731", "PLR0913", "PLR0917"]
 "tools/oracle/tde.py" = ["ANN001", "ANN201", "ANN202", "D103", "E501"]
 "tools/oracle/winds.py" = ["ANN001", "ANN201", "ANN202", "D103", "E501", "E741"]
+
+# Python bindings use unittest and exercise their private C boundary after checkout import.
+"python/tests/test_number_forms.py" = ["E402", "PT009", "PT027", "SLF001", "S603"]

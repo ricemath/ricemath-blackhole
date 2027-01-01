@@ -29,6 +29,47 @@ The code blocks on this page are run by the test gate (`python/tests/test_user_p
 
 The result is in units of G M / c^2. A plain number in gives a plain `float` out.
 
+## Number types
+
+Each scalar function keeps one name. All `float` inputs use the plain C call with
+unchanged result bits. All integer or `fractions.Fraction` inputs use checked number
+forms. The scalar functions in this release return rounded floats for ratios; a form
+marked exact returns a `Fraction`. No current scalar formula is marked exact.
+
+```pycon
+>>> from fractions import Fraction
+>>> rb.kerr.horizon_radius_rg(0.0)
+2.0
+>>> rb.kerr.horizon_radius_rg(0)
+2.0
+>>> rb.kerr.horizon_radius_rg(Fraction(0, 1))
+2.0
+>>> import numpy as np
+>>> float(rb.kerr.horizon_radius_rg(np.float32(0)))
+2.0
+
+```
+
+NumPy is optional. It is not imported by this package. When every real input is a
+`numpy.float32`, the result is a `numpy.float32`, calculated in double precision and
+rounded once. An output outside the finite float32 range is an error. Mixed floating
+inputs use the plain call. In a mix with a float, each integer must fit that float
+exactly; `2**53 + 1` is refused. Rounded integer forms apply the same check. Ratio
+numerators and denominators must fit signed 64-bit integers. A zero denominator and
+`bool` are refused. `Measured` inputs and `correlation=` retain the uncertainty call.
+Explicit settings and changes to package settings apply to each form.
+
+The shared index also names forms the present binding cannot carry:
+
+| Indexed function | Reason |
+|---|---|
+| `batch.batch_kernel`, `batch.force_scalar_kernel` | Rust kernel selection is internal, with no scalar real arguments. |
+| `batch.horizon_radius_rg_batch`, `batch.isco_radius_rg_batch`, `batch.photon_orbit_radius_rg_batch`, `batch.isco_efficiency_batch` | Existing double buffers carry plain values; the index defines no float32, integer or ratio buffer form. |
+| `batch.orbital_frequency_hz_batch`, `batch.gw_frequency_hz_batch`, `batch.strain_amplitude_face_on_batch` | Existing double buffers carry plain values; the index defines no float32, integer or ratio buffer form. |
+| `exact.fraction` | Takes an integer numerator and denominator. Python uses `Fraction`; there is no scalar C export, including for the indexed float32 conversion. |
+| `settings.named_set_value` | A text-key lookup with a measured result; use settings access rather than scalar number forms. |
+| `uncertain.linear_from_log10`, `uncertain.log10_from_linear` | Take measured structures; the present C binding has no exports carrying these structures. |
+
 ## The same call with an uncertainty
 
 Give a `rb.Measured(value, std_dev)` and the result is an `Uncertain`: a float with `std_dev` and an optional
