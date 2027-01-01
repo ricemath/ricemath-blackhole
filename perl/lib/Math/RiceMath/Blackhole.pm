@@ -42,6 +42,7 @@ my $DETAIL_SIZE = 56;
 
 # %FN is filled by Math::RiceMath::Blackhole::Functions (written by tools/gen_perl.py).
 our %FN;
+our %BATCH;
 our @EXPORT_OK;
 our %EXPORT_TAGS;
 
@@ -229,6 +230,25 @@ sub settings_set {
     return $copy;
 }
 
+# A fraction is passed as integers to the core, without decimal conversion in Perl.
+sub settings_set_fraction {
+    my ($s, $key, $num, $den) = @_;
+    my $copy = $s->clone;
+    my $kb = $key;
+    my $d = "\0" x $DETAIL_SIZE;
+    _check(_fn('settings_set_fraction', qw( opaque opaque size_t sint64 sint64 opaque ))
+        ->call(_ptr($copy->{bytes}), _ptr($kb), length $kb, $num, $den, _ptr($d)), $d);
+    return $copy;
+}
+
+sub settings_validate {
+    my ($settings) = @_;
+    my $s = _resolve($settings);
+    my $d = "\0" x $DETAIL_SIZE;
+    _check(_fn('settings_validate', qw( opaque opaque ))->call(_ptr($s->{bytes}), _ptr($d)), $d);
+    return 1;
+}
+
 sub settings_get {
     my ($s, $key) = @_;
     my $kb  = $key;
@@ -288,6 +308,33 @@ sub describe_settings {
 }
 
 # ---- function calls ----------------------------------------------------------
+
+# Keep packed input and output buffers alive until the C call has returned.
+sub _invoke_batch {
+    my ($name, @args) = @_;
+    my $opts = ref $args[-1] eq 'HASH' ? pop @args : {};
+    my ($names, $has_s) = @{$BATCH{$name}};
+    _bad('arguments', 'expected one array reference for each input') if @args != @{$names};
+    my $len;
+    my @buffers;
+    for my $i (0 .. $#args) {
+        _bad($names->[$i], 'must be an array reference') unless ref $args[$i] eq 'ARRAY';
+        $len //= scalar @{$args[$i]};
+        _bad($names->[$i], 'arrays must have equal lengths') if @{$args[$i]} != $len;
+        push @buffers, pack 'd*', @{$args[$i]};
+    }
+    my (@types, @call);
+    if ($has_s) {
+        push @types, 'opaque';
+        push @call, _ptr(_resolve($opts->{settings})->{bytes});
+    }
+    push @types, ('opaque') x @buffers, 'size_t', 'opaque', 'size_t', 'opaque';
+    my $out = "\0" x (8 * $len);
+    my $d = "\0" x $DETAIL_SIZE;
+    push @call, (map { _ptr($_) } @buffers), $len, _ptr($out), $len, _ptr($d);
+    _check(_fn($name, @types)->call(@call), $d);
+    return [unpack 'd*', $out];
+}
 
 sub _is_uncertain {
     return ref $_[0] && eval { $_[0]->isa('Math::RiceMath::Blackhole::Uncertain') }
@@ -382,8 +429,8 @@ _init_default();
 require Math::RiceMath::Blackhole::Functions;
 
 my @SETTINGS_API = qw( settings settings_from_file settings_from_env set_default_settings settings_set
-    settings_get settings_yaml settings_fingerprint describe_settings );
-push @EXPORT_OK, @SETTINGS_API, keys %FN;
+    settings_get settings_yaml settings_fingerprint describe_settings settings_set_fraction settings_validate );
+push @EXPORT_OK, @SETTINGS_API, keys %FN, keys %BATCH;
 $EXPORT_TAGS{all}      = [@EXPORT_OK];
 $EXPORT_TAGS{settings} = [@SETTINGS_API];
 

@@ -50,7 +50,22 @@ def render_functions(rows):
         if words and words[1]:
             out.append(f"- Valid inputs: {words[1]}.")
         out.append("")
+    for name, args, settings in batch_rows():
+        out += [f"### `{name}`", "", f"- Inputs: {', '.join(args)} (array references of equal length).",
+                "- Result: an array reference of values in input order."]
+        if settings:
+            out.append("- Options: `settings`, as for the scalar call.")
+        out += ["- Errors: an invalid element raises the same exception as the scalar call.", ""]
     return "\n".join(out)
+
+
+def batch_rows():
+    """Read array arguments and settings flags directly from the C declarations."""
+    rows = []
+    for name, params in re.findall(r"^int32_t rm_blackhole_(batch_\w+)\((.*?)\);", pw.HEADER.read_text(), re.MULTILINE):
+        args = [p.split()[-1] for p in params.split(", ") if p.startswith("const double*")]
+        rows.append((name, args, params.startswith("const rm_blackhole_settings*")))
+    return rows
 
 
 def render():
@@ -76,6 +91,14 @@ def render():
         out.append(f"# {spec.get('formula', short)}. Units: {spec.get('units', 'SI')}.")
         out.append(f"# {name}({', '.join(sig)}, {{ std_dev => ..., settings => ..., correlation => ... }})")
         out.append(f"sub Math::RiceMath::Blackhole::{name} {{ return Math::RiceMath::Blackhole::_invoke( '{name}', @_ ) }}")
+        out.append("")
+    out += ["%Math::RiceMath::Blackhole::BATCH = (", ]
+    for name, args, settings in batch_rows():
+        names = ", ".join(f"'{a}'" for a in args)
+        out.append(f"    {name} => [ [{names}], {int(settings)} ],")
+    out += [");", ""]
+    for name, _args, _settings in batch_rows():
+        out.append(f"sub Math::RiceMath::Blackhole::{name} {{ return Math::RiceMath::Blackhole::_invoke_batch( '{name}', @_ ) }}")
         out.append("")
     out += ["1;", ""]
     return "\n".join(out), len(rows), render_functions(rows)
