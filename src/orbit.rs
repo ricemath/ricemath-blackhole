@@ -26,14 +26,6 @@
 //! constant of the settings.
 
 #![expect(
-    clippy::similar_names,
-    reason = "formulas keep the names of their papers"
-)]
-#![expect(
-    clippy::missing_errors_doc,
-    reason = "the errors of each function are in the shared error table of the module docs"
-)]
-#![expect(
     clippy::suboptimal_flops,
     reason = "the written form of a formula must stay as in its paper; fused forms change the bits"
 )]
@@ -206,6 +198,9 @@ fn eval_period(s: &Settings, x: &[f64; 2]) -> Result<Eval<2>, Error> {
 /// assert!(p > 1.0000 && p < 1.0001);
 /// ```
 ///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
+///
 /// # References
 ///
 /// Method: `docs/methods/orbit.md#orbital_period_yr`.
@@ -251,6 +246,9 @@ fn eval_kepler(_s: &Settings, x: &[f64; 2]) -> Result<Eval<2>, Error> {
 /// assert_eq!(ea, 1.0);
 /// ```
 ///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
+///
 /// # References
 ///
 /// Method: `docs/methods/orbit.md#eccentric_anomaly_rad`.
@@ -292,6 +290,9 @@ fn eval_true(_s: &Settings, x: &[f64; 2]) -> Result<Eval<2>, Error> {
 /// assert_eq!(f, 0.7);
 /// ```
 ///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
+///
 /// # References
 ///
 /// Method: `docs/methods/orbit.md#true_anomaly_rad`.
@@ -321,7 +322,7 @@ fn position(a: f64, e: f64, i: f64, node: f64, w: f64, ea: f64) -> [(f64, [f64; 
     let north = cn * cu - sn * su * ci;
     let east = sn * cu + cn * su * ci;
     let z = si * su;
-    let (dr_a, dr_e, dr_ea) = (q, -a * cos(ea), a * e * sin(ea));
+    let (dr_a, dr_e, anomaly_derivative) = (q, -a * cos(ea), a * e * sin(ea));
     let make = |x: f64, du: f64, di: f64, dnode: f64| {
         (
             r * x,
@@ -331,7 +332,7 @@ fn position(a: f64, e: f64, i: f64, node: f64, w: f64, ea: f64) -> [(f64, [f64; 
                 r * di,
                 r * dnode,
                 r * du,
-                dr_ea * x + r * du * df_dea,
+                anomaly_derivative * x + r * du * df_dea,
             ],
         )
     };
@@ -394,6 +395,9 @@ fn eval_east(_s: &Settings, x: &[f64; 6]) -> Result<Eval<6>, Error> {
 /// assert_eq!(n, 0.1);
 /// ```
 ///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
+///
 /// # References
 ///
 /// Method: `docs/methods/orbit.md#sky_offset_north_arcsec`.
@@ -437,6 +441,9 @@ forms_plain! {
 /// let e = ricemath_blackhole::orbit::sky_offset_east_arcsec(0.1, 0.0, 0.0, 0.0, 0.0, 0.0).unwrap();
 /// assert_eq!(e, 0.0);
 /// ```
+///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
 ///
 /// # References
 ///
@@ -533,6 +540,9 @@ fn eval_rv(s: &Settings, x: &[f64; 6]) -> Result<Eval<6>, Error> {
 /// assert!(v > 29.0 && v < 31.0);
 /// ```
 ///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
+///
 /// # References
 ///
 /// Method: `docs/methods/orbit.md#radial_velocity_km_s`.
@@ -607,6 +617,9 @@ fn eval_precession(s: &Settings, x: &[f64; 3]) -> Result<Eval<3>, Error> {
 /// let d = ricemath_blackhole::orbit::schwarzschild_precession_rad(4.0e6, 1000.0, 0.0).unwrap();
 /// assert!(d > 7.0e-4 && d < 8.0e-4);
 /// ```
+///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
 ///
 /// # References
 ///
@@ -687,6 +700,9 @@ fn eval_redshift(s: &Settings, x: &[f64; 4]) -> Result<Eval<4>, Error> {
 /// assert!(z > 0.0);
 /// ```
 ///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
+///
 /// # References
 ///
 /// Method: `docs/methods/orbit.md#relativistic_redshift`.
@@ -755,6 +771,9 @@ fn eval_roemer(s: &Settings, x: &[f64; 5]) -> Result<Eval<5>, Error> {
 /// let d = ricemath_blackhole::orbit::roemer_delay_s(1.0, 0.0, FRAC_PI_2, FRAC_PI_2, 0.0).unwrap();
 /// assert!(d > 498.0 && d < 500.0);
 /// ```
+///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
 ///
 /// # References
 ///
@@ -853,6 +872,9 @@ fn eval_shapiro(s: &Settings, x: &[f64; 5]) -> Result<Eval<5>, Error> {
 /// let d = ricemath_blackhole::orbit::shapiro_delay_s(4.0e6, 0.0, 0.0, 0.0, 1.0).unwrap();
 /// assert_eq!(d, 0.0);
 /// ```
+///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
 ///
 /// # References
 ///

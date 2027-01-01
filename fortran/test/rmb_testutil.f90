@@ -98,11 +98,12 @@ contains
     start = 1
     cells = ""
     do i = 1, len_trim(line) + 1
-      if (i == len_trim(line) + 1 .or. line(i:i) == achar(9)) then
-        count = count + 1
-        if (count <= size(cells)) cells(count) = line(start:i - 1)
-        start = i + 1
+      if (i <= len_trim(line)) then
+        if (line(i:i) /= achar(9)) cycle
       end if
+      count = count + 1
+      if (count <= size(cells)) cells(count) = line(start:i - 1)
+      start = i + 1
     end do
   end subroutine split_tabs
 

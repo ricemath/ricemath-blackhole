@@ -17,20 +17,8 @@
 //! same code that gives the value.
 
 #![expect(
-    clippy::indexing_slicing,
-    reason = "numeric code indexes fixed-size arrays and slices with checked lengths"
-)]
-#![expect(
-    clippy::missing_errors_doc,
-    reason = "the errors of each function are in the shared error table of the module docs"
-)]
-#![expect(
     clippy::suboptimal_flops,
     reason = "the written form of a formula must stay as in its paper; fused forms change the bits"
-)]
-#![expect(
-    clippy::trivially_copy_pass_by_ref,
-    reason = "the signatures are the public API"
 )]
 
 use crate::accretion::{finite, positive};
@@ -60,7 +48,9 @@ impl<const N: usize> D<N> {
     }
     fn seed(v: f64, i: usize) -> Self {
         let mut d = [0.0; N];
-        d[i] = 1.0;
+        if let Some(target) = d.get_mut(i) {
+            *target = 1.0;
+        }
         D { v, d }
     }
     fn chain(self, v: f64, dv: f64) -> Self {
@@ -83,30 +73,32 @@ impl<const N: usize> D<N> {
         let v = pow(self.v, y.v);
         let lx = log(self.v);
         let mut d = [0.0; N];
-        for i in 0..N {
+        for ((target, derivative), exponent) in d.iter_mut().zip(self.d).zip(y.d) {
             let mut t = 0.0;
-            if self.d[i] != 0.0 {
-                t += y.v * self.d[i] / self.v;
+            if derivative != 0.0 {
+                t += y.v * derivative / self.v;
             }
-            if y.d[i] != 0.0 {
-                t += lx * y.d[i];
+            if exponent != 0.0 {
+                t += lx * exponent;
             }
-            d[i] = v * t;
+            *target = v * t;
         }
         D { v, d }
     }
 }
 
 macro_rules! dual_op {
-    ($tr:ident, $f:ident, |$a:ident, $b:ident| $v:expr, |$ai:ident, $bi:ident, $i:ident| $d:expr) => {
+    ($tr:ident, $f:ident, |$a:ident, $b:ident| $v:expr, |$ai:ident, $bi:ident, $ad:ident, $bd:ident| $d:expr) => {
         impl<const N: usize> $tr<D<N>> for D<N> {
             type Output = D<N>;
             fn $f(self, rhs: D<N>) -> D<N> {
                 let ($a, $b) = (self, rhs);
                 let mut d = [0.0; N];
-                for $i in 0..N {
+                for ((target, $ad), $bd) in d.iter_mut().zip($a.d).zip($b.d) {
                     let ($ai, $bi) = (&$a, &$b);
-                    d[$i] = $d;
+                    let _ = ($ai, $bi);
+                    let _ = ($ai, $bi);
+                    *target = $d;
                 }
                 D { v: $v, d }
             }
@@ -120,25 +112,25 @@ macro_rules! dual_op {
     };
 }
 
-dual_op!(Add, add, |a, b| a.v + b.v, |a, b, i| a.d[i] + b.d[i]);
-dual_op!(Sub, sub, |a, b| a.v - b.v, |a, b, i| a.d[i] - b.d[i]);
-dual_op!(Mul, mul, |a, b| a.v * b.v, |a, b, i| {
+dual_op!(Add, add, |a, b| a.v + b.v, |a, b, ad, bd| ad + bd);
+dual_op!(Sub, sub, |a, b| a.v - b.v, |a, b, ad, bd| ad - bd);
+dual_op!(Mul, mul, |a, b| a.v * b.v, |a, b, ad, bd| {
     let mut t = 0.0;
-    if a.d[i] != 0.0 {
-        t += b.v * a.d[i];
+    if ad != 0.0 {
+        t += b.v * ad;
     }
-    if b.d[i] != 0.0 {
-        t += a.v * b.d[i];
+    if bd != 0.0 {
+        t += a.v * bd;
     }
     t
 });
-dual_op!(Div, div, |a, b| a.v / b.v, |a, b, i| {
+dual_op!(Div, div, |a, b| a.v / b.v, |a, b, ad, bd| {
     let mut t = 0.0;
-    if a.d[i] != 0.0 {
-        t += a.d[i] / b.v;
+    if ad != 0.0 {
+        t += ad / b.v;
     }
-    if b.d[i] != 0.0 {
-        t -= a.v * b.d[i] / (b.v * b.v);
+    if bd != 0.0 {
+        t -= a.v * bd / (b.v * b.v);
     }
     t
 });
@@ -159,18 +151,20 @@ fn norm<const N: usize>(parts: &[D<N>]) -> D<N> {
     }
     let v = sqrt(s);
     let mut d = [0.0; N];
-    for i in 0..N {
+    for (i, target) in d.iter_mut().enumerate() {
         if v == 0.0 {
-            let moved = parts.iter().any(|p| p.d[i] != 0.0);
-            d[i] = if moved { INF } else { 0.0 };
+            let moved = parts
+                .iter()
+                .any(|p| p.d.get(i).copied().unwrap_or(0.0) != 0.0);
+            *target = if moved { INF } else { 0.0 };
         } else {
             let mut t = 0.0;
             for p in parts {
-                if p.d[i] != 0.0 {
-                    t += p.v * p.d[i];
+                if p.d.get(i).copied().unwrap_or(0.0) != 0.0 {
+                    t += p.v * p.d.get(i).copied().unwrap_or(0.0);
                 }
             }
-            d[i] = t / v;
+            *target = t / v;
         }
     }
     D { v, d }
@@ -180,9 +174,8 @@ fn norm<const N: usize>(parts: &[D<N>]) -> D<N> {
 /// deviation above 0 has no finite derivative.
 fn coefficient_var<const N: usize>(r: &D<N>, first: usize, sds: &[f64]) -> f64 {
     let mut var = 0.0;
-    for (k, sd) in sds.iter().enumerate() {
+    for (g, sd) in r.d.iter().skip(first).zip(sds) {
         if *sd > 0.0 {
-            let g = r.d[first + k];
             if !g.is_finite() {
                 return f64::NAN;
             }
@@ -194,22 +187,24 @@ fn coefficient_var<const N: usize>(r: &D<N>, first: usize, sds: &[f64]) -> f64 {
 
 fn grad_of<const N: usize, const M: usize>(r: &D<N>) -> [f64; M] {
     let mut g = [0.0; M];
-    g.copy_from_slice(&r.d[..M]);
+    for (target, source) in g.iter_mut().zip(r.d) {
+        *target = source;
+    }
     g
 }
 
 fn coeffs<const N: usize, const K: usize>(first: usize, set: [Measured<f64>; K]) -> [D<N>; K] {
     let mut out = [D::<N>::k(0.0); K];
-    for k in 0..K {
-        out[k] = D::seed(set[k].value(), first + k);
+    for (k, (target, coefficient)) in out.iter_mut().zip(set).enumerate() {
+        *target = D::seed(coefficient.value(), first + k);
     }
     out
 }
 
 fn sds<const K: usize>(set: [Measured<f64>; K]) -> [f64; K] {
     let mut out = [0.0; K];
-    for k in 0..K {
-        out[k] = set[k].std_dev();
+    for (target, coefficient) in out.iter_mut().zip(set) {
+        *target = coefficient.std_dev();
     }
     out
 }
@@ -439,6 +434,9 @@ fn eval_spin_aligned(s: &Settings, x: &[f64; 3]) -> Result<Ev<3>, Error> {
 /// assert!(a > 0.686 && a < 0.687);
 /// ```
 ///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
+///
 /// # References
 ///
 /// Method: `docs/methods/remnant.md#final_spin_aligned`.
@@ -458,6 +456,9 @@ pub fn final_spin_aligned(
 
 /// `final_spin_aligned` with the settings of the caller. Same units, range and errors.
 ///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
+///
 /// # References
 ///
 /// Same as `final_spin_aligned` in value, units, range and errors; see its method and sources.
@@ -472,6 +473,9 @@ pub fn final_spin_aligned_with(
 
 /// `final_spin_aligned` with one `Measured` for each input: the result and its standard deviation (inputs and
 /// coefficients), with `near_limit` or `outside_calibration` warnings where they apply.
+///
+/// # Errors
+/// Returns an error for invalid inputs, settings, standard deviations or correlations, or when uncertainty is unavailable.
 ///
 /// # References
 ///
@@ -501,6 +505,9 @@ pub fn final_spin_aligned_u(
 
 /// The low-level form of `final_spin_aligned`: values, standard deviations, an optional correlation matrix;
 /// gives the exact gradient.
+///
+/// # Errors
+/// Returns an error for invalid inputs, settings, standard deviations or correlations, or when uncertainty is unavailable.
 ///
 /// # References
 ///
@@ -598,6 +605,9 @@ fn eval_final_spin(s: &Settings, x: &[f64; 6]) -> Result<Ev<6>, Error> {
 /// assert!(a > 0.686 && a < 0.687);
 /// ```
 ///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
+///
 /// # References
 ///
 /// Method: `docs/methods/remnant.md#final_spin`.
@@ -623,6 +633,9 @@ pub fn final_spin(
 }
 
 /// `final_spin` with the settings of the caller. Same units, range and errors.
+///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
 ///
 /// # References
 ///
@@ -654,6 +667,9 @@ pub fn final_spin_with(
 
 /// `final_spin` with one `Measured` for each input: the result and its standard deviation (inputs and
 /// coefficients).
+///
+/// # Errors
+/// Returns an error for invalid inputs, settings, standard deviations or correlations, or when uncertainty is unavailable.
 ///
 /// # References
 ///
@@ -687,6 +703,9 @@ pub fn final_spin_u(
 /// The low-level form of `final_spin`: values, standard deviations, an optional correlation matrix; gives
 /// the exact gradient. A point where the vector has no derivative (length 0) gives `Unavailable` when an input
 /// with a standard deviation above 0 moves the vector.
+///
+/// # Errors
+/// Returns an error for invalid inputs, settings, standard deviations or correlations, or when uncertainty is unavailable.
 ///
 /// # References
 ///
@@ -754,6 +773,9 @@ fn eval_mass_fraction(s: &Settings, x: &[f64; 3]) -> Result<Ev<3>, Error> {
 /// assert!(f > 0.951 && f < 0.952);
 /// ```
 ///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
+///
 /// # References
 ///
 /// Method: `docs/methods/remnant.md#final_mass_fraction`.
@@ -773,6 +795,9 @@ pub fn final_mass_fraction(
 
 /// `final_mass_fraction` with the settings of the caller. Same units, range and errors.
 ///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
+///
 /// # References
 ///
 /// Same as `final_mass_fraction` in value, units, range and errors; see its method and sources.
@@ -786,6 +811,9 @@ pub fn final_mass_fraction_with(
 }
 
 /// `final_mass_fraction` with one `Measured` for each input: the result and its standard deviation.
+///
+/// # Errors
+/// Returns an error for invalid inputs, settings, standard deviations or correlations, or when uncertainty is unavailable.
 ///
 /// # References
 ///
@@ -808,6 +836,9 @@ pub fn final_mass_fraction_u(
 
 /// The low-level form of `final_mass_fraction`: values, standard deviations, an optional correlation matrix;
 /// gives the exact gradient.
+///
+/// # Errors
+/// Returns an error for invalid inputs, settings, standard deviations or correlations, or when uncertainty is unavailable.
 ///
 /// # References
 ///
@@ -923,6 +954,9 @@ fn eval_recoil(s: &Settings, x: &[f64; 7]) -> Result<Ev<7>, Error> {
 /// assert!(v > 174.0 && v < 177.0);
 /// ```
 ///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
+///
 /// # References
 ///
 /// Method: `docs/methods/remnant.md#recoil_speed_km_s`.
@@ -949,6 +983,9 @@ pub fn recoil_speed_km_s(
 }
 
 /// `recoil_speed_km_s` with the settings of the caller. Same units, range and errors.
+///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
 ///
 /// # References
 ///
@@ -981,6 +1018,9 @@ pub fn recoil_speed_km_s_with(
 }
 
 /// `recoil_speed_km_s` with one `Measured` for each input: the result and its standard deviation.
+///
+/// # Errors
+/// Returns an error for invalid inputs, settings, standard deviations or correlations, or when uncertainty is unavailable.
 ///
 /// # References
 ///
@@ -1015,6 +1055,9 @@ pub fn recoil_speed_km_s_u(
 
 /// The low-level form of `recoil_speed_km_s`: values, standard deviations, an optional correlation matrix;
 /// gives the exact gradient.
+///
+/// # Errors
+/// Returns an error for invalid inputs, settings, standard deviations or correlations, or when uncertainty is unavailable.
 ///
 /// # References
 ///
@@ -1059,7 +1102,10 @@ fn eval_qnm_frequency(s: &Settings, mode: &QuasinormalMode, x: &[f64; 2]) -> Res
     let kv = [c.std_dev(), gm.std_dev()];
     for (i, sd) in kv.iter().enumerate() {
         if *sd > 0.0 {
-            var += value.d[5 + i] * value.d[5 + i] * sd * sd;
+            var += value.d.get(5 + i).copied().unwrap_or(0.0)
+                * value.d.get(5 + i).copied().unwrap_or(0.0)
+                * sd
+                * sd;
         }
     }
     Ok(Ev {
@@ -1092,6 +1138,9 @@ fn eval_qnm_frequency(s: &Settings, mode: &QuasinormalMode, x: &[f64; 2]) -> Res
 /// assert!(f > 1185.0 && f < 1195.0);
 /// ```
 ///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
+///
 /// # References
 ///
 /// Method: `docs/methods/remnant.md#qnm_frequency_hz`.
@@ -1105,6 +1154,9 @@ pub fn qnm_frequency_hz(
 }
 
 /// `qnm_frequency_hz` with the constants of the settings of the caller. Same units, range and errors.
+///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
 ///
 /// # References
 ///
@@ -1121,6 +1173,9 @@ pub fn qnm_frequency_hz_with(
 /// `qnm_frequency_hz` with one `Measured` for each input: the result and its standard deviation (inputs,
 /// coefficients of the mode and constants), with the warning `outside_calibration` for a spin outside the
 /// range of the mode.
+///
+/// # Errors
+/// Returns an error for invalid inputs, settings, standard deviations or correlations, or when uncertainty is unavailable.
 ///
 /// # References
 ///
@@ -1143,6 +1198,9 @@ pub fn qnm_frequency_hz_u(
 
 /// The low-level form of `qnm_frequency_hz`: values, standard deviations, an optional correlation matrix;
 /// gives the exact gradient.
+///
+/// # Errors
+/// Returns an error for invalid inputs, settings, standard deviations or correlations, or when uncertainty is unavailable.
 ///
 /// # References
 ///
@@ -1170,7 +1228,11 @@ fn mark_outside(mode: &QuasinormalMode, j: f64, out: &mut Uncertain<f64>) {
     }
 }
 
-fn eval_qnm_quality(mode: &QuasinormalMode, x: &[f64; 1]) -> Result<Ev<1>, Error> {
+fn eval_qnm_quality(
+    mode: &QuasinormalMode,
+    x: impl core::borrow::Borrow<[f64; 1]>,
+) -> Result<Ev<1>, Error> {
+    let x = x.borrow();
     spin_final(x[0])?;
     let cf = [mode.q1, mode.q2, mode.q3];
     all_finite(&cf, "quasinormal_mode")?;
@@ -1204,16 +1266,22 @@ fn eval_qnm_quality(mode: &QuasinormalMode, x: &[f64; 1]) -> Result<Ev<1>, Error
 /// assert!(q > 2.11 && q < 2.13);
 /// ```
 ///
+/// # Errors
+/// Returns an error when an input or a setting is outside its supported range.
+///
 /// # References
 ///
 /// Method: `docs/methods/remnant.md#qnm_quality_factor`.
 /// - Berti et al. 2006, Eq. E2; Tables VIII to X; formula; read: direct.
 pub fn qnm_quality_factor(mode: &QuasinormalMode, spin_final: f64) -> Result<f64, Error> {
-    finite(eval_qnm_quality(mode, &[spin_final])?.value)
+    finite(eval_qnm_quality(mode, [spin_final])?.value)
 }
 
 /// `qnm_quality_factor` with a `Measured` final spin: the result and its standard deviation (input and
 /// coefficients of the mode), with the warning `outside_calibration` for a spin outside the range of the mode.
+///
+/// # Errors
+/// Returns an error for invalid inputs, settings, standard deviations or correlations, or when uncertainty is unavailable.
 ///
 /// # References
 ///
@@ -1228,6 +1296,9 @@ pub fn qnm_quality_factor_u(
 
 /// The low-level form of `qnm_quality_factor`: values, standard deviations, an optional correlation matrix;
 /// gives the exact gradient.
+///
+/// # Errors
+/// Returns an error for invalid inputs, settings, standard deviations or correlations, or when uncertainty is unavailable.
 ///
 /// # References
 ///

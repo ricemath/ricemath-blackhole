@@ -2,15 +2,6 @@
 //! the same order. No fused multiply-add. Inputs are checked in safe code; a group with an invalid input
 //! or a result that is not finite is left to the scalar kernel, which reports the error.
 
-#![expect(
-    clippy::multiple_unsafe_ops_per_block,
-    reason = "one SAFETY comment covers the intrinsics of a vector step"
-)]
-#![expect(
-    clippy::indexing_slicing,
-    reason = "the lane arrays have a fixed length"
-)]
-
 use core::arch::x86_64::{
     __m256d, _mm256_add_pd, _mm256_div_pd, _mm256_loadu_pd, _mm256_mul_pd, _mm256_set1_pd,
     _mm256_sqrt_pd, _mm256_storeu_pd, _mm256_sub_pd,
@@ -23,17 +14,13 @@ use core::arch::x86_64::{
 #[target_feature(enable = "avx2")]
 unsafe fn horizon4(a: &[f64; 4]) -> [f64; 4] {
     let mut out = [0.0; 4];
-    // SAFETY: the pointers come from arrays of 4 `f64`, which the unaligned load and store accept; the
-    // caller of this function guarantees AVX2.
-    unsafe {
-        let one: __m256d = _mm256_set1_pd(1.0);
-        let x = _mm256_loadu_pd(a.as_ptr());
-        let product = _mm256_mul_pd(_mm256_sub_pd(one, x), _mm256_add_pd(one, x));
-        _mm256_storeu_pd(
-            out.as_mut_ptr(),
-            _mm256_add_pd(one, _mm256_sqrt_pd(product)),
-        );
-    }
+    let one: __m256d = _mm256_set1_pd(1.0);
+    // SAFETY: a points to four f64 values; the caller guarantees AVX2.
+    let x = unsafe { _mm256_loadu_pd(a.as_ptr()) };
+    let product = _mm256_mul_pd(_mm256_sub_pd(one, x), _mm256_add_pd(one, x));
+    let result = _mm256_add_pd(one, _mm256_sqrt_pd(product));
+    // SAFETY: out has space for four f64 values; the caller guarantees AVX2.
+    unsafe { _mm256_storeu_pd(out.as_mut_ptr(), result) };
     out
 }
 
@@ -44,24 +31,27 @@ unsafe fn horizon4(a: &[f64; 4]) -> [f64; 4] {
 #[target_feature(enable = "avx2")]
 unsafe fn gw4(year: f64, p: &[f64; 4], z: &[f64; 4]) -> [f64; 4] {
     let mut out = [0.0; 4];
-    // SAFETY: the pointers come from arrays of 4 `f64`, which the unaligned load and store accept; the
-    // caller of this function guarantees AVX2.
-    unsafe {
-        let one = _mm256_set1_pd(1.0);
-        let denominator = _mm256_mul_pd(
-            _mm256_mul_pd(_mm256_loadu_pd(p.as_ptr()), _mm256_set1_pd(year)),
-            _mm256_add_pd(one, _mm256_loadu_pd(z.as_ptr())),
-        );
-        _mm256_storeu_pd(
-            out.as_mut_ptr(),
-            _mm256_div_pd(_mm256_set1_pd(2.0), denominator),
-        );
-    }
+    let one = _mm256_set1_pd(1.0);
+    // SAFETY: p points to four f64 values; the caller guarantees AVX2.
+    let periods = unsafe { _mm256_loadu_pd(p.as_ptr()) };
+    // SAFETY: z points to four f64 values; the caller guarantees AVX2.
+    let redshifts = unsafe { _mm256_loadu_pd(z.as_ptr()) };
+    let denominator = _mm256_mul_pd(
+        _mm256_mul_pd(periods, _mm256_set1_pd(year)),
+        _mm256_add_pd(one, redshifts),
+    );
+    let result = _mm256_div_pd(_mm256_set1_pd(2.0), denominator);
+    // SAFETY: out has space for four f64 values; the caller guarantees AVX2.
+    unsafe { _mm256_storeu_pd(out.as_mut_ptr(), result) };
     out
 }
 
 fn group(s: &[f64]) -> [f64; 4] {
-    [s[0], s[1], s[2], s[3]]
+    let mut out = [0.0; 4];
+    for (target, source) in out.iter_mut().zip(s) {
+        *target = *source;
+    }
+    out
 }
 
 /// Fill the start of `out` for the valid groups of 4 spins. Returns the number of elements written; the

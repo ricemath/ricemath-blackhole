@@ -59,3 +59,37 @@ test_that("the settings after each case have the bits of the Rust call", {
     }
   }
 })
+
+# Given config replay cases, When validated, Then every resulting settings object remains valid and unchanged.
+test_that("settings_validate replays the configuration cases without mutation", {
+  expect_true(settings_validate())
+  expect_true(settings_validate(list()))
+  for (case in config_cases()) {
+    s <- run_case(case)$settings
+    before <- s
+    result <- withVisible(settings_validate(s))
+    expect_true(result$value, info = case[[1L]])
+    expect_false(result$visible)
+    expect_identical(s, before)
+  }
+  err <- tryCatch(settings_validate(1), ricemath_blackhole_error = function(e) e)
+  expect_s3_class(err, "ricemath_blackhole_error")
+  expect_identical(err$argument, "settings")
+})
+
+# Given a nonfinite numeric field, When validated, Then the C validator reports its error without mutation.
+test_that("settings_validate rejects a nonfinite field", {
+  s <- settings()
+  raw <- unclass(s)
+  bytes <- writeBin(unname(settings_get(s, "constants.speed_of_light")[[1L]]), raw())
+  starts <- seq_len(length(raw) - length(bytes) + 1L)
+  positions <- Filter(function(i) identical(raw[i + seq_along(bytes) - 1L], bytes), starts)
+  expect_length(positions, 1L)
+  raw[positions[[1L]] + seq_along(bytes) - 1L] <- writeBin(NaN, raw())
+  bad <- structure(raw, class = class(s))
+  before <- bad
+  err <- tryCatch(settings_validate(bad), ricemath_blackhole_error = function(e) e)
+  expect_s3_class(err, "ricemath_blackhole_error")
+  expect_identical(err$kind, "OutOfRange")
+  expect_identical(bad, before)
+})

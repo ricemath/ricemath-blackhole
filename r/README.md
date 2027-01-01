@@ -38,6 +38,24 @@ tryCatch(kerr_isco_radius_rg(2), ricemath_blackhole_error = function(e) e$kind)
 `std_dev` gives an uncertain result: a data frame with the columns `value`, `std_dev` and `warning`. A function with
 more than one argument takes a named list, for example `std_dev = list(mass_msun = 0.1)`.
 
+## Batch calls
+
+The vector functions also provide the seven batch operations of the C library:
+
+| C operation | R function |
+| --- | --- |
+| `batch_gw_frequency_hz_with` | `gw_gw_frequency_hz` |
+| `batch_horizon_radius_rg` | `kerr_horizon_radius_rg` |
+| `batch_isco_efficiency` | `kerr_isco_efficiency` |
+| `batch_isco_radius_rg` | `kerr_isco_radius_rg` |
+| `batch_orbital_frequency_hz_with` | `kerr_orbital_frequency_hz` |
+| `batch_photon_orbit_radius_rg` | `kerr_photon_orbit_radius_rg` |
+| `batch_strain_amplitude_face_on_with` | `gw_strain_amplitude_face_on` |
+
+Pass a vector for each input, or a scalar to reuse it for every element. The result is a numeric
+vector; an empty input gives an empty result. A failure reports the first failing element in `index`.
+The frequency and strain functions accept `settings` for the `_with` operations.
+
 ## Errors
 
 An error is a condition of class `ricemath_blackhole_error` with the fields `kind`, `argument` and `reason`
@@ -56,7 +74,10 @@ set_default_settings(s)
 ```
 
 Other functions: `settings_from_file()`, `settings_from_env()`, `settings_get()`, `settings_set()`,
-`settings_yaml()` and `describe_settings()`. See `docs/pages/settings.md` for the keys.
+`settings_yaml()`, `settings_validate()` and `describe_settings()`. See `docs/pages/settings.md` for the keys.
+
+`settings_validate(s)` checks every value using the C validator and returns invisible `TRUE`.
+Invalid values signal a `ricemath_blackhole_error`. It accepts the same settings argument as the numeric calls.
 
 The same library is also available for C#: see `csharp/README.md`.
 

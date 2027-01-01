@@ -1,11 +1,6 @@
 //! Tests of `accretion`: fixtures from tools/oracle/accretion.py, identities, invalid inputs, warnings,
 //! settings and a Monte Carlo check with a fixed seed.
 
-#![expect(
-    clippy::float_cmp,
-    reason = "fixture identities and zero uncertainty are compared exactly; computed results use tolerances"
-)]
-
 use ricemath_blackhole::accretion as a;
 use ricemath_blackhole::{Error, Measured, Settings, UncertainError, WarningKind, exact};
 
@@ -23,7 +18,8 @@ fn num(text: &str) -> f64 {
 }
 
 fn close(got: f64, want: f64, rel: f64) -> bool {
-    got == want || (got - want).abs() <= rel * want.abs()
+    got.partial_cmp(&want) == Some(core::cmp::Ordering::Equal)
+        || (got - want).abs() <= rel * want.abs()
 }
 
 fn arr<const N: usize>(x: &[f64; 4]) -> [f64; N] {

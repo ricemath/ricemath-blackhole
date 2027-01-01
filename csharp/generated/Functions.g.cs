@@ -2515,6 +2515,186 @@ public static unsafe partial class Blackhole
         return new Propagated(ToUncertain(o), gradient);
     }
 
+    /// <summary>Batch values in input order. Empty inputs return an empty array; invalid inputs throw BlackholeException.</summary>
+    public static unsafe double[] BatchHorizonRadiusRg(double[] spin)
+    {
+        ArgumentNullException.ThrowIfNull(spin);
+        if (spin.Length == 0)
+        {
+            return Array.Empty<double>();
+        }
+
+        var output = new double[spin.Length];
+        Detail d = default;
+        int status;
+        fixed (double* p0 = spin, po = output)
+        {
+            status = Native.rm_blackhole_batch_horizon_radius_rg(p0, (nuint)spin.Length, po, (nuint)output.Length, &d);
+        }
+
+        Check(status, d);
+        return output;
+    }
+
+    /// <summary>Batch values in input order. Empty inputs return an empty array; invalid inputs throw BlackholeException.</summary>
+    public static unsafe double[] BatchIscoRadiusRg(double[] spin)
+    {
+        ArgumentNullException.ThrowIfNull(spin);
+        if (spin.Length == 0)
+        {
+            return Array.Empty<double>();
+        }
+
+        var output = new double[spin.Length];
+        Detail d = default;
+        int status;
+        fixed (double* p0 = spin, po = output)
+        {
+            status = Native.rm_blackhole_batch_isco_radius_rg(p0, (nuint)spin.Length, po, (nuint)output.Length, &d);
+        }
+
+        Check(status, d);
+        return output;
+    }
+
+    /// <summary>Batch values in input order. Empty inputs return an empty array; invalid inputs throw BlackholeException.</summary>
+    public static unsafe double[] BatchPhotonOrbitRadiusRg(double[] spin)
+    {
+        ArgumentNullException.ThrowIfNull(spin);
+        if (spin.Length == 0)
+        {
+            return Array.Empty<double>();
+        }
+
+        var output = new double[spin.Length];
+        Detail d = default;
+        int status;
+        fixed (double* p0 = spin, po = output)
+        {
+            status = Native.rm_blackhole_batch_photon_orbit_radius_rg(p0, (nuint)spin.Length, po, (nuint)output.Length, &d);
+        }
+
+        Check(status, d);
+        return output;
+    }
+
+    /// <summary>Batch values in input order. Empty inputs return an empty array; invalid inputs throw BlackholeException.</summary>
+    public static unsafe double[] BatchIscoEfficiency(double[] spin)
+    {
+        ArgumentNullException.ThrowIfNull(spin);
+        if (spin.Length == 0)
+        {
+            return Array.Empty<double>();
+        }
+
+        var output = new double[spin.Length];
+        Detail d = default;
+        int status;
+        fixed (double* p0 = spin, po = output)
+        {
+            status = Native.rm_blackhole_batch_isco_efficiency(p0, (nuint)spin.Length, po, (nuint)output.Length, &d);
+        }
+
+        Check(status, d);
+        return output;
+    }
+
+    /// <summary>Batch values in input order. Empty inputs return an empty array; invalid inputs throw BlackholeException.</summary>
+    public static unsafe double[] BatchOrbitalFrequencyHz(double[] massMsun, double[] spin, double[] radiusRg, Settings? settings = null)
+    {
+        ArgumentNullException.ThrowIfNull(massMsun);
+        ArgumentNullException.ThrowIfNull(spin);
+        ArgumentNullException.ThrowIfNull(radiusRg);
+        if (spin.Length != massMsun.Length)
+        {
+            throw new BlackholeException("BadArgument", "spin", "input arrays must have equal lengths");
+        }
+
+        if (radiusRg.Length != massMsun.Length)
+        {
+            throw new BlackholeException("BadArgument", "radiusRg", "input arrays must have equal lengths");
+        }
+
+        if (massMsun.Length == 0)
+        {
+            return Array.Empty<double>();
+        }
+
+        using var block = Settings.Open(settings);
+        var output = new double[massMsun.Length];
+        Detail d = default;
+        int status;
+        fixed (double* p0 = massMsun, p1 = spin, p2 = radiusRg, po = output)
+        {
+            status = Native.rm_blackhole_batch_orbital_frequency_hz_with(block.Ptr, p0, p1, p2, (nuint)massMsun.Length, po, (nuint)output.Length, &d);
+        }
+
+        Check(status, d);
+        return output;
+    }
+
+    /// <summary>Batch values in input order. Empty inputs return an empty array; invalid inputs throw BlackholeException.</summary>
+    public static unsafe double[] BatchGwFrequencyHz(double[] orbitalPeriodYr, double[] redshift, Settings? settings = null)
+    {
+        ArgumentNullException.ThrowIfNull(orbitalPeriodYr);
+        ArgumentNullException.ThrowIfNull(redshift);
+        if (redshift.Length != orbitalPeriodYr.Length)
+        {
+            throw new BlackholeException("BadArgument", "redshift", "input arrays must have equal lengths");
+        }
+
+        if (orbitalPeriodYr.Length == 0)
+        {
+            return Array.Empty<double>();
+        }
+
+        using var block = Settings.Open(settings);
+        var output = new double[orbitalPeriodYr.Length];
+        Detail d = default;
+        int status;
+        fixed (double* p0 = orbitalPeriodYr, p1 = redshift, po = output)
+        {
+            status = Native.rm_blackhole_batch_gw_frequency_hz_with(block.Ptr, p0, p1, (nuint)orbitalPeriodYr.Length, po, (nuint)output.Length, &d);
+        }
+
+        Check(status, d);
+        return output;
+    }
+
+    /// <summary>Batch values in input order. Empty inputs return an empty array; invalid inputs throw BlackholeException.</summary>
+    public static unsafe double[] BatchStrainAmplitudeFaceOn(double[] chirpMassMsun, double[] gwFrequencyHz, double[] distanceMpc, Settings? settings = null)
+    {
+        ArgumentNullException.ThrowIfNull(chirpMassMsun);
+        ArgumentNullException.ThrowIfNull(gwFrequencyHz);
+        ArgumentNullException.ThrowIfNull(distanceMpc);
+        if (gwFrequencyHz.Length != chirpMassMsun.Length)
+        {
+            throw new BlackholeException("BadArgument", "gwFrequencyHz", "input arrays must have equal lengths");
+        }
+
+        if (distanceMpc.Length != chirpMassMsun.Length)
+        {
+            throw new BlackholeException("BadArgument", "distanceMpc", "input arrays must have equal lengths");
+        }
+
+        if (chirpMassMsun.Length == 0)
+        {
+            return Array.Empty<double>();
+        }
+
+        using var block = Settings.Open(settings);
+        var output = new double[chirpMassMsun.Length];
+        Detail d = default;
+        int status;
+        fixed (double* p0 = chirpMassMsun, p1 = gwFrequencyHz, p2 = distanceMpc, po = output)
+        {
+            status = Native.rm_blackhole_batch_strain_amplitude_face_on_with(block.Ptr, p0, p1, p2, (nuint)chirpMassMsun.Length, po, (nuint)output.Length, &d);
+        }
+
+        Check(status, d);
+        return output;
+    }
+
     /// <summary>One entry for each function of the C header, in the order of the modules.</summary>
     public static IReadOnlyList<FunctionInfo> Functions { get; } = new FunctionInfo[]
     {
