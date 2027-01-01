@@ -1,5 +1,7 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
+import { spawnSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
 import { test } from "node:test";
 import * as bh from "../index.js";
 import { EXAMPLES } from "./number-form-examples.js";
@@ -121,4 +123,19 @@ test("integer precision, zero denominators, type and range errors are explicit",
     try { bh.kerr.horizonRadiusRgRatio(2n); } catch { /* expected */ }
   }
   assert.equal(bh.memoryBytes(), before, "number forms return their work memory after calls and errors");
+});
+
+
+test("the Number types page examples produce their documented output", () => {
+  const page = fs.readFileSync(new URL("wasm/js/README.md", root), "utf8").split("## Number types\n")[1];
+  const source = /```js\n([\s\S]*?)```/.exec(page)[1]
+    .replace('"@ricemath/blackhole"', JSON.stringify(new URL("../index.js", import.meta.url).href))
+    .replace("await load();", 'await load(await (await import("node:fs/promises")).readFile(process.env.BLACKHOLE_WASM));');
+  const expected = /Output:\n\n```text\n([\s\S]*?)```/.exec(page)[1];
+  const run = spawnSync(process.execPath, ["--input-type=module", "--eval", source], {
+    encoding: "utf8", timeout: 10000,
+    env: { ...process.env, BLACKHOLE_WASM: process.env.BLACKHOLE_WASM ?? fileURLToPath(new URL("target/wasm32-unknown-unknown/release/ricemath_blackhole_wasm.wasm", root)) },
+  });
+  assert.equal(run.status, 0, run.stderr);
+  assert.equal(run.stdout, expected);
 });
