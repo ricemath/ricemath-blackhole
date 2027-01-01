@@ -183,15 +183,6 @@ def folders(body: str) -> set[str]:
 
 def shorten(text: str, langs: set[str]) -> tuple[str, list[str]]:
     """Return the gate without the steps that are not needed, and the titles of these steps."""
-    omitted_parts = []
-    if PARTS.search(text):
-        bodies = []
-        for path in sorted((ROOT / "tools/gate.d").glob("[0-9][0-9]-*.sh")):
-            body, omitted = shorten(path.read_text(), langs)
-            omitted_parts.extend(omitted)
-            # Gate parts run in separate shells, so their setup stays local.
-            bodies.append("(\n" + body + "\n)\n")
-        text = PARTS.sub(lambda _: "".join(bodies), text)
     # Language lint executes only the selected languages supported by this checker.
     lint_languages = {"wasm", "go", "ada", "r", "java", "csharp", "fortran",
                       "cobol", "perl", "matlab", "excel"}
@@ -201,7 +192,7 @@ def shorten(text: str, langs: set[str]) -> tuple[str, list[str]]:
     parts = sections(text)
     out = {
         i
-        for i, (title, _) in enumerate(parts[:-1])
+        for i, (title, _) in enumerate(parts)
         if title
         and (language(title) not in {None, *langs}
              or ("rust" not in langs and CORE.match(title)))
@@ -216,6 +207,15 @@ def shorten(text: str, langs: set[str]) -> tuple[str, list[str]]:
         if i in out and (shared or any(uses(later, name) for name in names(body))):
             out.remove(i)
     short = "".join(body for i, (_, body) in enumerate(parts) if i not in out)
+    omitted_parts = []
+    if PARTS.search(short):
+        bodies = []
+        for path in sorted((ROOT / "tools/gate.d").glob("[0-9][0-9]-*.sh")):
+            body, omitted = shorten(path.read_text(), langs)
+            omitted_parts.extend(omitted)
+            # Gate parts run in separate shells, so their setup stays local.
+            bodies.append("(\n" + body + "\n)\n")
+        short = PARTS.sub(lambda _: "".join(bodies), short)
     return short.replace("GATE GREEN", "GATE GREEN (SCOPED)"), omitted_parts + [
         parts[i][0] for i in sorted(out) if parts[i][0]
     ]
