@@ -116,7 +116,9 @@ class NumberForms(unittest.TestCase):
         if form != "plain":
             self._assert_c_example(row, form, result)
 
-    def _assert_c_example(self, row: dict[str, str], form: str, result: float | Fraction | np.float32) -> None:
+    def _assert_c_example(
+        self, row: dict[str, str], form: str, result: float | Fraction | np.float32
+    ) -> None:
         """Every C export stays usable, including default and settings variants."""
         _, descriptor, prefix, values = example(row)
         defaults = not row["function"].endswith("_with")
