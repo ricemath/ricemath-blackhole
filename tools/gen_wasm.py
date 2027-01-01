@@ -65,7 +65,7 @@ def number_forms():
             write = "number_ratio_output(out, v)" if exact else "write_f64s(out, &[f64::from(v)])" if suffix == "f32" else "write_f64s(out, &[v])"
             out += [f"/// The `{suffix}` form of `{mod}::{name}`; outputs are unchanged on error.",
                     "#[unsafe(no_mangle)]",
-                    f"pub extern "C" fn rmw_{mod}_{name}_{suffix}({', '.join(params)}) -> i32 {{",
+                    f'pub extern "C" fn rmw_{mod}_{name}_{suffix}({", ".join(params)}) -> i32 {{',
                     f"    tri!(check(out, {32 if exact else 8}));"]
             out += [f"    {line}" for line in checks]
             out += [f"    match {call} {{", f"        Ok(v) => st({write}),",
