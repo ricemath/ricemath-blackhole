@@ -53,6 +53,17 @@ def render_functions(rows):
     return "\n".join(out)
 
 
+def number_exclusions():
+    """Name deferred C number forms in the format read by the Perl coverage test."""
+    names = set(re.findall(r"^int32_t rm_blackhole_(\w+)\(", pw.HEADER.read_text(), re.MULTILINE))
+    lines = ["## C number forms", "", "These C forms have no Perl wrapper:", ""]
+    for name in sorted(names):
+        plain, _, suffix = name.rpartition("_")
+        if suffix in ("f32", "ratio", "i64") and plain in names:
+            lines.append(f"- `{name}` (plain): the forms of this language come with its own task")
+    return "\n".join(lines) + "\n"
+
+
 def render():
     found = pw.parse_header()
     rows = []
@@ -78,7 +89,7 @@ def render():
         out.append(f"sub Math::RiceMath::Blackhole::{name} {{ return Math::RiceMath::Blackhole::_invoke( '{name}', @_ ) }}")
         out.append("")
     out += ["1;", ""]
-    return "\n".join(out), len(rows), render_functions(rows)
+    return "\n".join(out), len(rows), render_functions(rows) + "\n" + number_exclusions()
 
 
 def main():
