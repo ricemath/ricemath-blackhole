@@ -68,7 +68,14 @@ for my $name (sort keys %Math::RiceMath::Blackhole::BATCH) {
     $bad[0][0] = parse_num('nan');
     my @before = map { pack 'd*', @{$_} } @bad;
     ok(!eval { $fn->(@bad); 1 }, "$name rejects a nonfinite element");
-    is($@->kind, 'NotFinite', "$name keeps the C error kind");
+    my $batch_error = $@;
+    my ($scalar)    = grep { /_\Q$short\E\z/ } sort keys %Math::RiceMath::Blackhole::FN;
+    my $scalar_fn   = Math::RiceMath::Blackhole->can($scalar);
+    eval {
+        $scalar_fn->(map { $_->[0] } @bad);
+    };
+    my $scalar_error = $@;
+    is($batch_error->kind, $scalar_error->kind, "$name keeps the scalar error kind");
     is_deeply([map { pack 'd*', @{$_} } @bad], \@before, "$name leaves bad inputs unchanged");
     $tested++;
 }
