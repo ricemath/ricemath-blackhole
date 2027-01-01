@@ -19,9 +19,18 @@ fn r_batch_and_validation_gaps_are_closed() {
         ("batch_horizon_radius_rg", "kerr_horizon_radius_rg"),
         ("batch_isco_efficiency", "kerr_isco_efficiency"),
         ("batch_isco_radius_rg", "kerr_isco_radius_rg"),
-        ("batch_orbital_frequency_hz_with", "kerr_orbital_frequency_hz"),
-        ("batch_photon_orbit_radius_rg", "kerr_photon_orbit_radius_rg"),
-        ("batch_strain_amplitude_face_on_with", "gw_strain_amplitude_face_on"),
+        (
+            "batch_orbital_frequency_hz_with",
+            "kerr_orbital_frequency_hz",
+        ),
+        (
+            "batch_photon_orbit_radius_rg",
+            "kerr_photon_orbit_radius_rg",
+        ),
+        (
+            "batch_strain_amplitude_face_on_with",
+            "gw_strain_amplitude_face_on",
+        ),
     ] {
         assert!(!gaps.lines().any(|line| line == c_name), "R gap: {c_name}");
         assert!(coverage.contains(&format!("| r | {c_name} | the name is {r_name} |")));
